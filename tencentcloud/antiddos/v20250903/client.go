@@ -45,6 +45,126 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewCreateProtectionRequest() (request *CreateProtectionRequest) {
+    request = &CreateProtectionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "CreateProtection")
+    
+    
+    return
+}
+
+func NewCreateProtectionResponse() (response *CreateProtectionResponse) {
+    response = &CreateProtectionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateProtection
+// <p>This API is used to create a DDoS Defender protection instance.</p><p>A protection instance is the basic unit that carries protection policies and protected resources in DDoS Defender. After creation, you can configure protection policies in the instance and bind cloud resources that need protection.</p><p><strong>Prerequisites:</strong> The current Tencent Cloud root account has subscribed to a DDoS Defender plan. For details, see <a href="https://www.tencentcloud.com/document/product/297/137989?from_cn_redirect=1">Purchase Guide</a>.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) CreateProtection(request *CreateProtectionRequest) (response *CreateProtectionResponse, err error) {
+    return c.CreateProtectionWithContext(context.Background(), request)
+}
+
+// CreateProtection
+// <p>This API is used to create a DDoS Defender protection instance.</p><p>A protection instance is the basic unit that carries protection policies and protected resources in DDoS Defender. After creation, you can configure protection policies in the instance and bind cloud resources that need protection.</p><p><strong>Prerequisites:</strong> The current Tencent Cloud root account has subscribed to a DDoS Defender plan. For details, see <a href="https://www.tencentcloud.com/document/product/297/137989?from_cn_redirect=1">Purchase Guide</a>.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) CreateProtectionWithContext(ctx context.Context, request *CreateProtectionRequest) (response *CreateProtectionResponse, err error) {
+    if request == nil {
+        request = NewCreateProtectionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "CreateProtection")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateProtection require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateProtectionResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteProtectionRequest() (request *DeleteProtectionRequest) {
+    request = &DeleteProtectionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "DeleteProtection")
+    
+    
+    return
+}
+
+func NewDeleteProtectionResponse() (response *DeleteProtectionResponse) {
+    response = &DeleteProtectionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteProtection
+// <p>This API is used to delete a protection instance.</p>
+//
+// <p>After deletion, the protection instance and its bound protection policies will no longer take effect. Ensure that no protected resources are in use in the protection instance, or rebind the protected resources to another protection instance in advance.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteProtection(request *DeleteProtectionRequest) (response *DeleteProtectionResponse, err error) {
+    return c.DeleteProtectionWithContext(context.Background(), request)
+}
+
+// DeleteProtection
+// <p>This API is used to delete a protection instance.</p>
+//
+// <p>After deletion, the protection instance and its bound protection policies will no longer take effect. Ensure that no protected resources are in use in the protection instance, or rebind the protected resources to another protection instance in advance.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteProtectionWithContext(ctx context.Context, request *DeleteProtectionRequest) (response *DeleteProtectionResponse, err error) {
+    if request == nil {
+        request = NewDeleteProtectionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "DeleteProtection")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteProtection require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteProtectionResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeDDoSBlockRecordsRequest() (request *DescribeDDoSBlockRecordsRequest) {
     request = &DescribeDDoSBlockRecordsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -66,12 +186,26 @@ func NewDescribeDDoSBlockRecordsResponse() (response *DescribeDDoSBlockRecordsRe
 
 // DescribeDDoSBlockRecords
 // Query block unblock records and unblocking quota info.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) DescribeDDoSBlockRecords(request *DescribeDDoSBlockRecordsRequest) (response *DescribeDDoSBlockRecordsResponse, err error) {
     return c.DescribeDDoSBlockRecordsWithContext(context.Background(), request)
 }
 
 // DescribeDDoSBlockRecords
 // Query block unblock records and unblocking quota info.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) DescribeDDoSBlockRecordsWithContext(ctx context.Context, request *DescribeDDoSBlockRecordsRequest) (response *DescribeDDoSBlockRecordsResponse, err error) {
     if request == nil {
         request = NewDescribeDDoSBlockRecordsRequest()
@@ -85,6 +219,302 @@ func (c *Client) DescribeDDoSBlockRecordsWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewDescribeDDoSBlockRecordsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeProtectionResourcesRequest() (request *DescribeProtectionResourcesRequest) {
+    request = &DescribeProtectionResourcesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "DescribeProtectionResources")
+    
+    
+    return
+}
+
+func NewDescribeProtectionResourcesResponse() (response *DescribeProtectionResourcesResponse) {
+    response = &DescribeProtectionResourcesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeProtectionResources
+// <p>This API is used to query the protected resources bound to a protection instance by the protection instance ID. Pagination and filtering by resource type are supported.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeProtectionResources(request *DescribeProtectionResourcesRequest) (response *DescribeProtectionResourcesResponse, err error) {
+    return c.DescribeProtectionResourcesWithContext(context.Background(), request)
+}
+
+// DescribeProtectionResources
+// <p>This API is used to query the protected resources bound to a protection instance by the protection instance ID. Pagination and filtering by resource type are supported.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeProtectionResourcesWithContext(ctx context.Context, request *DescribeProtectionResourcesRequest) (response *DescribeProtectionResourcesResponse, err error) {
+    if request == nil {
+        request = NewDescribeProtectionResourcesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "DescribeProtectionResources")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeProtectionResources require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeProtectionResourcesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeProtectionsRequest() (request *DescribeProtectionsRequest) {
+    request = &DescribeProtectionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "DescribeProtections")
+    
+    
+    return
+}
+
+func NewDescribeProtectionsResponse() (response *DescribeProtectionsResponse) {
+    response = &DescribeProtectionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeProtections
+// <p>This API is used to query the DDoS Defender protection instances that the current account has permission to access by filter conditions, with pagination supported.</p>
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeProtections(request *DescribeProtectionsRequest) (response *DescribeProtectionsResponse, err error) {
+    return c.DescribeProtectionsWithContext(context.Background(), request)
+}
+
+// DescribeProtections
+// <p>This API is used to query the DDoS Defender protection instances that the current account has permission to access by filter conditions, with pagination supported.</p>
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeProtectionsWithContext(ctx context.Context, request *DescribeProtectionsRequest) (response *DescribeProtectionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeProtectionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "DescribeProtections")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeProtections require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeProtectionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeResourceProtectionsRequest() (request *DescribeResourceProtectionsRequest) {
+    request = &DescribeResourceProtectionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "DescribeResourceProtections")
+    
+    
+    return
+}
+
+func NewDescribeResourceProtectionsResponse() (response *DescribeResourceProtectionsResponse) {
+    response = &DescribeResourceProtectionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeResourceProtections
+// <p>This API is used to query the DDoS Defender protection instance currently bound to a cloud resource by the six-segment resource format.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeResourceProtections(request *DescribeResourceProtectionsRequest) (response *DescribeResourceProtectionsResponse, err error) {
+    return c.DescribeResourceProtectionsWithContext(context.Background(), request)
+}
+
+// DescribeResourceProtections
+// <p>This API is used to query the DDoS Defender protection instance currently bound to a cloud resource by the six-segment resource format.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeResourceProtectionsWithContext(ctx context.Context, request *DescribeResourceProtectionsRequest) (response *DescribeResourceProtectionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeResourceProtectionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "DescribeResourceProtections")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeResourceProtections require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeResourceProtectionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyProtectionRequest() (request *ModifyProtectionRequest) {
+    request = &ModifyProtectionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "ModifyProtection")
+    
+    
+    return
+}
+
+func NewModifyProtectionResponse() (response *ModifyProtectionResponse) {
+    response = &ModifyProtectionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyProtection
+// This API is used to modify a protection instance. You can modify the name of the protection instance.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyProtection(request *ModifyProtectionRequest) (response *ModifyProtectionResponse, err error) {
+    return c.ModifyProtectionWithContext(context.Background(), request)
+}
+
+// ModifyProtection
+// This API is used to modify a protection instance. You can modify the name of the protection instance.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyProtectionWithContext(ctx context.Context, request *ModifyProtectionRequest) (response *ModifyProtectionResponse, err error) {
+    if request == nil {
+        request = NewModifyProtectionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "ModifyProtection")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyProtection require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyProtectionResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyProtectionResourceRequest() (request *ModifyProtectionResourceRequest) {
+    request = &ModifyProtectionResourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "ModifyProtectionResource")
+    
+    
+    return
+}
+
+func NewModifyProtectionResourceResponse() (response *ModifyProtectionResourceResponse) {
+    response = &ModifyProtectionResourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyProtectionResource
+// <p>This API is used to modify the protected resources of a protection instance.</p><p>This API is used to add, replace, or remove protected resources (that is, cloud resources bound to the instance for protection) in a protection instance.</p>
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_SECURITYLACKOFRESOURCES = "OperationDenied.SecurityLackOfResources"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyProtectionResource(request *ModifyProtectionResourceRequest) (response *ModifyProtectionResourceResponse, err error) {
+    return c.ModifyProtectionResourceWithContext(context.Background(), request)
+}
+
+// ModifyProtectionResource
+// <p>This API is used to modify the protected resources of a protection instance.</p><p>This API is used to add, replace, or remove protected resources (that is, cloud resources bound to the instance for protection) in a protection instance.</p>
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  OPERATIONDENIED = "OperationDenied"
+//  OPERATIONDENIED_SECURITYLACKOFRESOURCES = "OperationDenied.SecurityLackOfResources"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyProtectionResourceWithContext(ctx context.Context, request *ModifyProtectionResourceRequest) (response *ModifyProtectionResourceResponse, err error) {
+    if request == nil {
+        request = NewModifyProtectionResourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "ModifyProtectionResource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyProtectionResource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyProtectionResourceResponse()
     err = c.Send(request, response)
     return
 }
