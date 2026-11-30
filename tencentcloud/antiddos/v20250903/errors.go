@@ -35,6 +35,9 @@ const (
 	// The quota limit is exceeded.
 	LIMITEXCEEDED = "LimitExceeded"
 
+	// Missing parameter error.
+	MISSINGPARAMETER = "MissingParameter"
+
 	// Operation denied.
 	OPERATIONDENIED = "OperationDenied"
 
@@ -49,6 +52,9 @@ const (
 
 	// Unauthorized operation.
 	UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+
+	// Unknown parameter error.
+	UNKNOWNPARAMETER = "UnknownParameter"
 
 	// The operation is not supported.
 	UNSUPPORTEDOPERATION = "UnsupportedOperation"

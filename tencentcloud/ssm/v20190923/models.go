@@ -22,105 +22,105 @@ import (
 
 // Predefined struct for user
 type CreateProductSecretRequestParams struct {
-	// Credential name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens, and underscores and must begin with a letter or digit.
+	// <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Prefix of the user account name, which is specified by you and can contain up to 8 characters.
-	// Supported character sets include:
-	// Digits: [0, 9].
-	// Lowercase letters: [a, z].
-	// Uppercase letters: [A, Z].
-	// Special symbols: underscore.
-	// The prefix must begin with a letter.
+	// <p>Prefix of the user account name, specified by the user. It can contain up to 8 characters.<br>Valid characters:<br>Digits: [0, 9]<br>Lowercase letters: [a, z]<br>Uppercase letters: [A, Z]<br>Special characters (English symbols): Underscore (_)<br>The prefix must start with an uppercase or lowercase letter.</p>
 	UserNamePrefix *string `json:"UserNamePrefix,omitnil,omitempty" name:"UserNamePrefix"`
 
-	// Name of the Tencent Cloud service bound to the credential, such as `Mysql`. The `DescribeSupportedProducts` API can be used to get the names of the supported Tencent Cloud services.
+	// <p>Name of the cloud service bound to the credential, such as Mysql. You can call the DescribeSupportedProducts API to obtain the supported cloud service names.</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// Tencent Cloud service instance ID.
+	// <p>Cloud service instance ID.</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// Domain name of the account in the form of IP. You can enter `%`.
+	// <p>Domain name of the account, in IP format. % is supported.</p>
 	Domains []*string `json:"Domains,omitnil,omitempty" name:"Domains"`
 
-	// List of permissions that need to be granted when the credential is bound to a Tencent Cloud service.
+	// <p>List of permissions to grant when binding the credential to a cloud service instance.</p>
 	PrivilegesList []*ProductPrivilegeUnit `json:"PrivilegesList,omitnil,omitempty" name:"PrivilegesList"`
 
-	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
+	// <p>Description used to describe the purpose in detail, up to 2048 bytes.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Specifies the KMS CMK that encrypts the credential.
-	// If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-	// You can also specify a custom KMS CMK created in the same region for encryption.
+	// <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// List of tags.
+	// <p>Tag list.</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// User-Defined rotation start time in the format of 2006-01-02 15:04:05.
-	// When `EnableRotation` is `True`, this parameter is required.
+	// <p>User-defined rotation start time in the format of 2006-01-02 15:04:05.<br>This parameter is required when EnableRotation is True.</p>
 	RotationBeginTime *string `json:"RotationBeginTime,omitnil,omitempty" name:"RotationBeginTime"`
 
-	// Specifies whether to enable rotation
-	// True - enable
-	// False - do not enable
-	// If this parameter is not specified, `False` will be used by default.
+	// <p>Specifies whether to enable rotation.<br>True: Enable<br>False: Disable<br>If this parameter is not specified, False is used by default.</p>
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
-	// Rotation frequency in days. Default value: 1 day.
+	// <p>Rotation period in days. Default value: 1.</p>
 	RotationFrequency *int64 `json:"RotationFrequency,omitnil,omitempty" name:"RotationFrequency"`
+
+	// <p>ID of the dedicated KMS cluster. This parameter is valid when KmsKeyId is empty and a valid HsmClusterId exists in the user's KMS.</p>
+	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
+
+	// <p>Account remarks</p>
+	AccountRemark *string `json:"AccountRemark,omitnil,omitempty" name:"AccountRemark"`
+
+	// <p>Database account type. This parameter is used only when creating SQL Server credentials. Only L3 is supported.</p><p>Valid values:</p><ul><li>L3: Account with regular permissions</li></ul>
+	AccountType *string `json:"AccountType,omitnil,omitempty" name:"AccountType"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
 }
 
 type CreateProductSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Credential name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens, and underscores and must begin with a letter or digit.
+	// <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Prefix of the user account name, which is specified by you and can contain up to 8 characters.
-	// Supported character sets include:
-	// Digits: [0, 9].
-	// Lowercase letters: [a, z].
-	// Uppercase letters: [A, Z].
-	// Special symbols: underscore.
-	// The prefix must begin with a letter.
+	// <p>Prefix of the user account name, specified by the user. It can contain up to 8 characters.<br>Valid characters:<br>Digits: [0, 9]<br>Lowercase letters: [a, z]<br>Uppercase letters: [A, Z]<br>Special characters (English symbols): Underscore (_)<br>The prefix must start with an uppercase or lowercase letter.</p>
 	UserNamePrefix *string `json:"UserNamePrefix,omitnil,omitempty" name:"UserNamePrefix"`
 
-	// Name of the Tencent Cloud service bound to the credential, such as `Mysql`. The `DescribeSupportedProducts` API can be used to get the names of the supported Tencent Cloud services.
+	// <p>Name of the cloud service bound to the credential, such as Mysql. You can call the DescribeSupportedProducts API to obtain the supported cloud service names.</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// Tencent Cloud service instance ID.
+	// <p>Cloud service instance ID.</p>
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// Domain name of the account in the form of IP. You can enter `%`.
+	// <p>Domain name of the account, in IP format. % is supported.</p>
 	Domains []*string `json:"Domains,omitnil,omitempty" name:"Domains"`
 
-	// List of permissions that need to be granted when the credential is bound to a Tencent Cloud service.
+	// <p>List of permissions to grant when binding the credential to a cloud service instance.</p>
 	PrivilegesList []*ProductPrivilegeUnit `json:"PrivilegesList,omitnil,omitempty" name:"PrivilegesList"`
 
-	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
+	// <p>Description used to describe the purpose in detail, up to 2048 bytes.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Specifies the KMS CMK that encrypts the credential.
-	// If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-	// You can also specify a custom KMS CMK created in the same region for encryption.
+	// <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// List of tags.
+	// <p>Tag list.</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// User-Defined rotation start time in the format of 2006-01-02 15:04:05.
-	// When `EnableRotation` is `True`, this parameter is required.
+	// <p>User-defined rotation start time in the format of 2006-01-02 15:04:05.<br>This parameter is required when EnableRotation is True.</p>
 	RotationBeginTime *string `json:"RotationBeginTime,omitnil,omitempty" name:"RotationBeginTime"`
 
-	// Specifies whether to enable rotation
-	// True - enable
-	// False - do not enable
-	// If this parameter is not specified, `False` will be used by default.
+	// <p>Specifies whether to enable rotation.<br>True: Enable<br>False: Disable<br>If this parameter is not specified, False is used by default.</p>
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
-	// Rotation frequency in days. Default value: 1 day.
+	// <p>Rotation period in days. Default value: 1.</p>
 	RotationFrequency *int64 `json:"RotationFrequency,omitnil,omitempty" name:"RotationFrequency"`
+
+	// <p>ID of the dedicated KMS cluster. This parameter is valid when KmsKeyId is empty and a valid HsmClusterId exists in the user's KMS.</p>
+	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
+
+	// <p>Account remarks</p>
+	AccountRemark *string `json:"AccountRemark,omitnil,omitempty" name:"AccountRemark"`
+
+	// <p>Database account type. This parameter is used only when creating SQL Server credentials. Only L3 is supported.</p><p>Valid values:</p><ul><li>L3: Account with regular permissions</li></ul>
+	AccountType *string `json:"AccountType,omitnil,omitempty" name:"AccountType"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
 }
 
 func (r *CreateProductSecretRequest) ToJsonString() string {
@@ -147,6 +147,10 @@ func (r *CreateProductSecretRequest) FromJsonString(s string) error {
 	delete(f, "RotationBeginTime")
 	delete(f, "EnableRotation")
 	delete(f, "RotationFrequency")
+	delete(f, "KmsHsmClusterId")
+	delete(f, "AccountRemark")
+	delete(f, "AccountType")
+	delete(f, "EncryptType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateProductSecretRequest has unknown keys!", "")
 	}
@@ -155,19 +159,16 @@ func (r *CreateProductSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateProductSecretResponseParams struct {
-	// Name of the created credential.
+	// <p>Name of the created secret.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Tag operation return code. 0: success; 1: internal error; 2: business processing error.
-	// Note: this field may return null, indicating that no valid values can be obtained.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error.</p>
 	TagCode *uint64 `json:"TagCode,omitnil,omitempty" name:"TagCode"`
 
-	// Tag operation return message.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Return message of the tag operation.</p>
 	TagMsg *string `json:"TagMsg,omitnil,omitempty" name:"TagMsg"`
 
-	// ID of the created Tencent Cloud service credential async task.
+	// <p>ID of the asynchronous task for creating the cloud product secret.</p>
 	FlowID *int64 `json:"FlowID,omitnil,omitempty" name:"FlowID"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -192,49 +193,57 @@ func (r *CreateProductSecretResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSSHKeyPairSecretRequestParams struct {
-	// Secret name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens and underscores and must begin with a letter or digit.
+	// <p>Credential name. It must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the project to which the created SSH key belongs.
+	// <p>ID of the project to which the SSH key pair belongs after creation.</p>
 	ProjectId *int64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// Description, such as what it is used for. It contains up to 2,048 bytes.
+	// <p>Description used to describe the purpose and other details. It can contain up to 2,048 bytes.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Specifies a KMS CMK to encrypt the secret.
-	// If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-	// You can also specify a custom KMS CMK created in the same region for encryption.
+	// <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// List of tags.
+	// <p>Tag list.</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// Name of the SSH key pair, which only contains digits, letters and underscores and must start with a digit or letter. The maximum length is 25 characters.
+	// <p>User-defined name of the SSH key pair. It can contain digits, letters, and underscores (_), must start with a digit or letter, and can contain up to 25 characters.</p>
 	SSHKeyName *string `json:"SSHKeyName,omitnil,omitempty" name:"SSHKeyName"`
+
+	// <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and a valid HsmClusterId exists in KMS.</p>
+	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
 }
 
 type CreateSSHKeyPairSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Secret name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens and underscores and must begin with a letter or digit.
+	// <p>Credential name. It must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and must start with a letter or digit.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the project to which the created SSH key belongs.
+	// <p>ID of the project to which the SSH key pair belongs after creation.</p>
 	ProjectId *int64 `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// Description, such as what it is used for. It contains up to 2,048 bytes.
+	// <p>Description used to describe the purpose and other details. It can contain up to 2,048 bytes.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Specifies a KMS CMK to encrypt the secret.
-	// If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.
-	// You can also specify a custom KMS CMK created in the same region for encryption.
+	// <p>Specifies the KMS CMK used to encrypt the credential.<br>If this parameter is empty, the CMK created by Secrets Manager by default is used for encryption.<br>You can also specify a KMS CMK created in the same region for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// List of tags.
+	// <p>Tag list.</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// Name of the SSH key pair, which only contains digits, letters and underscores and must start with a digit or letter. The maximum length is 25 characters.
+	// <p>User-defined name of the SSH key pair. It can contain digits, letters, and underscores (_), must start with a digit or letter, and can contain up to 25 characters.</p>
 	SSHKeyName *string `json:"SSHKeyName,omitnil,omitempty" name:"SSHKeyName"`
+
+	// <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and a valid HsmClusterId exists in KMS.</p>
+	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key</li><li>1: Software key</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
 }
 
 func (r *CreateSSHKeyPairSecretRequest) ToJsonString() string {
@@ -255,6 +264,8 @@ func (r *CreateSSHKeyPairSecretRequest) FromJsonString(s string) error {
 	delete(f, "KmsKeyId")
 	delete(f, "Tags")
 	delete(f, "SSHKeyName")
+	delete(f, "KmsHsmClusterId")
+	delete(f, "EncryptType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSSHKeyPairSecretRequest has unknown keys!", "")
 	}
@@ -263,21 +274,19 @@ func (r *CreateSSHKeyPairSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSSHKeyPairSecretResponseParams struct {
-	// Name of the created secret.
+	// <p>Name of the created credential.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the created SSH key.
+	// <p>ID of the created SSH key.</p>
 	SSHKeyID *string `json:"SSHKeyID,omitnil,omitempty" name:"SSHKeyID"`
 
-	// Name of the created SSH key.
+	// <p>Name of the created SSH key.</p>
 	SSHKeyName *string `json:"SSHKeyName,omitnil,omitempty" name:"SSHKeyName"`
 
-	// Tag return code. `0`: success; `1`: internal error; `2`: business processing error.
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Return code for tag operation. 0: Success; 1: Internal error; 2: Business processing error</p>
 	TagCode *uint64 `json:"TagCode,omitnil,omitempty" name:"TagCode"`
 
-	// Tag return message.
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Return message for tag operation.</p>
 	TagMsg *string `json:"TagMsg,omitnil,omitempty" name:"TagMsg"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -302,63 +311,75 @@ func (r *CreateSSHKeyPairSecretResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSecretRequestParams struct {
-	// Secret name, which must be unique in the same region. It can contain 128 bytes ([a-z], [A-Z], [0-9], [-_]). It must begin with a letter or digit. Note that it cannot be modified once created. 
+	// <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and the first character must be a letter or digit. Once created, it cannot be modified.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Secret version. It can contain up to 64 bytes ([a-z], [A-Z], [0-9], [-_.]). It must begin with a letter or digit. `SecretName` and `VersionId` are used to query the Secret information. If it is left empty, the initial Secret version number is used by default.
+	// <p>Credential version, which is used together with SecretName to query credential information. It can contain up to 64 bytes and can contain only letters, digits, hyphens (-), underscores (_), and periods (.), and must start with a letter or digit. If it is empty, the default initial credential version is used. This parameter is optional. If it is empty or the credential is a cloud product credential, the version defaults to SSM_Current.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Description information, such as the detailed use cases. It can be up to 2048 bytes.
+	// <p>Description, which is used to describe the purpose in detail. It can contain up to 2048 bytes.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// KMS CMK used for Secret encryption. If this parameter is left empty, SecretsManager will create a CMK by default. You can also specify a KMS CMK that is created in the same region.
+	// <p>Specifies the KMS CMK used to encrypt the credential. If it is empty, the CMK created by Secrets Manager by default is used for encryption. You can also specify a KMS CMK created by yourself in the same region for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// Secret type. It defaults to `custom`.
+	// <p>Credential type. The default value is 0, which indicates a custom credential.</p>
 	SecretType *uint64 `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
-	// Base64-encoded plaintext of a binary secret. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+	// <p>Plaintext of the binary credential after base64 encoding. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// The plaintext of a Secret in text format. It does not require base64 encoding. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+	// <p>Plaintext of the text credential, which does not need to be base64 encoded. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
 
-	// Additional configuration of the Secret in JSON format
+	// <p>JSON string used to specify additional configuration for a specific credential type.</p>
 	AdditionalConfig *string `json:"AdditionalConfig,omitnil,omitempty" name:"AdditionalConfig"`
 
-	// List of tags.
+	// <p>Tag list.</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and the user's KMS has a valid HsmClusterId.</p>
+	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
+
+	// <p>Credential encryption type.</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Software key encryption</li></ul>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
 }
 
 type CreateSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Secret name, which must be unique in the same region. It can contain 128 bytes ([a-z], [A-Z], [0-9], [-_]). It must begin with a letter or digit. Note that it cannot be modified once created. 
+	// <p>Credential name, which must be unique within the same region and can contain up to 128 bytes. It can contain only letters, digits, hyphens (-), and underscores (_), and the first character must be a letter or digit. Once created, it cannot be modified.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Secret version. It can contain up to 64 bytes ([a-z], [A-Z], [0-9], [-_.]). It must begin with a letter or digit. `SecretName` and `VersionId` are used to query the Secret information. If it is left empty, the initial Secret version number is used by default.
+	// <p>Credential version, which is used together with SecretName to query credential information. It can contain up to 64 bytes and can contain only letters, digits, hyphens (-), underscores (_), and periods (.), and must start with a letter or digit. If it is empty, the default initial credential version is used. This parameter is optional. If it is empty or the credential is a cloud product credential, the version defaults to SSM_Current.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Description information, such as the detailed use cases. It can be up to 2048 bytes.
+	// <p>Description, which is used to describe the purpose in detail. It can contain up to 2048 bytes.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// KMS CMK used for Secret encryption. If this parameter is left empty, SecretsManager will create a CMK by default. You can also specify a KMS CMK that is created in the same region.
+	// <p>Specifies the KMS CMK used to encrypt the credential. If it is empty, the CMK created by Secrets Manager by default is used for encryption. You can also specify a KMS CMK created by yourself in the same region for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// Secret type. It defaults to `custom`.
+	// <p>Credential type. The default value is 0, which indicates a custom credential.</p>
 	SecretType *uint64 `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
-	// Base64-encoded plaintext of a binary secret. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+	// <p>Plaintext of the binary credential after base64 encoding. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// The plaintext of a Secret in text format. It does not require base64 encoding. Either `SecretBinary` or `SecretString` is required to be set but not both. A maximum of 32KB is supported.
+	// <p>Plaintext of the text credential, which does not need to be base64 encoded. You must set either SecretBinary or SecretString, but not both. The maximum size is 32 KB.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
 
-	// Additional configuration of the Secret in JSON format
+	// <p>JSON string used to specify additional configuration for a specific credential type.</p>
 	AdditionalConfig *string `json:"AdditionalConfig,omitnil,omitempty" name:"AdditionalConfig"`
 
-	// List of tags.
+	// <p>Tag list.</p>
 	Tags []*Tag `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>ID of the dedicated KMS cluster. This parameter is valid only when KmsKeyId is empty and the user's KMS has a valid HsmClusterId.</p>
+	KmsHsmClusterId *string `json:"KmsHsmClusterId,omitnil,omitempty" name:"KmsHsmClusterId"`
+
+	// <p>Credential encryption type.</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Software key encryption</li></ul>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
 }
 
 func (r *CreateSecretRequest) ToJsonString() string {
@@ -382,6 +403,8 @@ func (r *CreateSecretRequest) FromJsonString(s string) error {
 	delete(f, "SecretString")
 	delete(f, "AdditionalConfig")
 	delete(f, "Tags")
+	delete(f, "KmsHsmClusterId")
+	delete(f, "EncryptType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSecretRequest has unknown keys!", "")
 	}
@@ -390,18 +413,16 @@ func (r *CreateSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateSecretResponseParams struct {
-	// Name of the new Secret.
+	// <p>Name of the newly created credential.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the new Secret version.
+	// <p>Newly created credential version.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Return code of tag operation. `0`: success; `1`: internal error; `2`: business processing error
-	// Note: This field may return `null`, indicating that no valid value was found.
+	// <p>Return code of the tag operation. 0: success; 1: internal error; 2: business processing error</p>
 	TagCode *uint64 `json:"TagCode,omitnil,omitempty" name:"TagCode"`
 
-	// Return message of tag operation.
-	// Note: This field may return `null`, indicating that no valid value was found.
+	// <p>Return message of the tag operation</p>
 	TagMsg *string `json:"TagMsg,omitnil,omitempty" name:"TagMsg"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -425,34 +446,101 @@ func (r *CreateSecretResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type CreateServiceRequestParams struct {
+	// <p>Only PostPay is supported. It is case-sensitive.</p><p>Valid values:</p><ul><li>PostPay: Postpaid pay-as-you-go billing mode</li></ul><p>Only PostPay is supported. It is case-sensitive.</p>
+	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>Creation request identifier generated by the client. The same value must be used when retrying the same logical creation.</p><p>Parameter format: 1 to 64 visible ASCII characters (from ! to ~).</p><p>Input restrictions: required. It cannot contain spaces, Chinese characters, or control characters. It is recommended to use ssm-&lt;UUID&gt; and not to include keys or personal information.</p><p>Default value: Leave it empty. It is generated by the caller. Do not set a fixed default value.</p><p>SSM passes it through to the billing side and does not store or return it. If the order status is unknown, verify the order first before deciding whether to retry with the original value.</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+type CreateServiceRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Only PostPay is supported. It is case-sensitive.</p><p>Valid values:</p><ul><li>PostPay: Postpaid pay-as-you-go billing mode</li></ul><p>Only PostPay is supported. It is case-sensitive.</p>
+	PayMode *string `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>Creation request identifier generated by the client. The same value must be used when retrying the same logical creation.</p><p>Parameter format: 1 to 64 visible ASCII characters (from ! to ~).</p><p>Input restrictions: required. It cannot contain spaces, Chinese characters, or control characters. It is recommended to use ssm-&lt;UUID&gt; and not to include keys or personal information.</p><p>Default value: Leave it empty. It is generated by the caller. Do not set a fixed default value.</p><p>SSM passes it through to the billing side and does not store or return it. If the order status is unknown, verify the order first before deciding whether to retry with the original value.</p>
+	ClientToken *string `json:"ClientToken,omitnil,omitempty" name:"ClientToken"`
+}
+
+func (r *CreateServiceRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateServiceRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PayMode")
+	delete(f, "ClientToken")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateServiceRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateServiceResponseParams struct {
+	// <p>SSM service resource ID, which is saved by the caller to identify the service resource.</p><p>Parameter format: For postpaid services in phase 1, the ID is ssm_ plus AppId, for example, ssm_1250000000.</p><p>Default value: Leave it empty.</p><p>When returned, the resource may still be being provisioned, which does not mean that the service is available.</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>Billing transaction order number, which is used to verify the activation order.</p><p>Parameter format: Leave it empty. No fixed length or pure numeric format is guaranteed.</p><p>Default value: Leave it empty.</p><p>Order number returned by the billing system. The formation of an order does not mean that the provisioning is complete.</p>
+	OrderId *string `json:"OrderId,omitnil,omitempty" name:"OrderId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateServiceResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateServiceResponseParams `json:"Response"`
+}
+
+func (r *CreateServiceResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateServiceResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteSecretRequestParams struct {
-	// Name of the Secret to be deleted.
+	// <p>Specifies the name of the credential to delete.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Scheduled deletion time (in days), indicating the number of retention days for the secret. Value range: 0-30. If it is `0`, the secret is deleted immediately.
-	// For an SSH key secret, this field can only be `0`.
+	// <p>Specifies the scheduled deletion date, in days. 0 (default) indicates immediate deletion, and 1-30 indicates the number of days to retain before permanent deletion.<br>When the credential type is SSH key pair credential, this field can only be set to 0.</p>
 	RecoveryWindowInDays *uint64 `json:"RecoveryWindowInDays,omitnil,omitempty" name:"RecoveryWindowInDays"`
 
-	// Specifies whether to delete the SSH key from both the secret and the SSH key list in the CVM console. This field is only valid for SSH key secrets. Valid values:
-	// `True`: deletes SSH key from both the secret and SSH key list in the CVM console. Note that the deletion will fail if the SSH key is already bound to a CVM instance.
-	// `False`: only deletes the SSH key information in the secret.
+	// <p>This field is valid when the credential type is SSH key pair credential. Valid values:<br>True -- Cleans up not only the SSH key information stored in this credential, but also the SSH key pair on the CVM side. Note that if the SSH key is bound to a CVM instance at this time, the cleanup will fail.<br>False -- Cleans up only the SSH key information stored in this credential, and does not clean up on the CVM side.</p>
 	CleanSSHKey *bool `json:"CleanSSHKey,omitnil,omitempty" name:"CleanSSHKey"`
+
+	// <p>Deletion mode</p><p>Valid values:</p><ul><li>0: Deletes only the credential.</li><li>1: Deletes both the credential and the account.</li></ul>
+	DeleteMode *uint64 `json:"DeleteMode,omitnil,omitempty" name:"DeleteMode"`
 }
 
 type DeleteSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the Secret to be deleted.
+	// <p>Specifies the name of the credential to delete.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Scheduled deletion time (in days), indicating the number of retention days for the secret. Value range: 0-30. If it is `0`, the secret is deleted immediately.
-	// For an SSH key secret, this field can only be `0`.
+	// <p>Specifies the scheduled deletion date, in days. 0 (default) indicates immediate deletion, and 1-30 indicates the number of days to retain before permanent deletion.<br>When the credential type is SSH key pair credential, this field can only be set to 0.</p>
 	RecoveryWindowInDays *uint64 `json:"RecoveryWindowInDays,omitnil,omitempty" name:"RecoveryWindowInDays"`
 
-	// Specifies whether to delete the SSH key from both the secret and the SSH key list in the CVM console. This field is only valid for SSH key secrets. Valid values:
-	// `True`: deletes SSH key from both the secret and SSH key list in the CVM console. Note that the deletion will fail if the SSH key is already bound to a CVM instance.
-	// `False`: only deletes the SSH key information in the secret.
+	// <p>This field is valid when the credential type is SSH key pair credential. Valid values:<br>True -- Cleans up not only the SSH key information stored in this credential, but also the SSH key pair on the CVM side. Note that if the SSH key is bound to a CVM instance at this time, the cleanup will fail.<br>False -- Cleans up only the SSH key information stored in this credential, and does not clean up on the CVM side.</p>
 	CleanSSHKey *bool `json:"CleanSSHKey,omitnil,omitempty" name:"CleanSSHKey"`
+
+	// <p>Deletion mode</p><p>Valid values:</p><ul><li>0: Deletes only the credential.</li><li>1: Deletes both the credential and the account.</li></ul>
+	DeleteMode *uint64 `json:"DeleteMode,omitnil,omitempty" name:"DeleteMode"`
 }
 
 func (r *DeleteSecretRequest) ToJsonString() string {
@@ -470,6 +558,7 @@ func (r *DeleteSecretRequest) FromJsonString(s string) error {
 	delete(f, "SecretName")
 	delete(f, "RecoveryWindowInDays")
 	delete(f, "CleanSSHKey")
+	delete(f, "DeleteMode")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteSecretRequest has unknown keys!", "")
 	}
@@ -478,11 +567,14 @@ func (r *DeleteSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteSecretResponseParams struct {
-	// Name of deleted Secret.
+	// <p>Specifies the name of the secret to delete.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Secret deletion time, formatted as a Unix timestamp.
+	// <p>Date when the secret is deleted, in unix timestamp.</p>
 	DeleteTime *int64 `json:"DeleteTime,omitnil,omitempty" name:"DeleteTime"`
+
+	// <p>Asynchronous deletion task ID.</p>
+	FlowID *int64 `json:"FlowID,omitnil,omitempty" name:"FlowID"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -506,20 +598,20 @@ func (r *DeleteSecretResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteSecretVersionRequestParams struct {
-	// Name of the Secret.
+	// <p>Specifies the credential name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the Secret version to be deleted.
+	// <p>Specifies the version number of the credential to delete under this name.</p><p>Only custom credential versions can be deleted. If the target version holds the Stage_Current label, FailedOperation is returned. You must first migrate the label to another existing version through UpdateSecret. If there are concurrent writes or rotations and the shared write lock is not obtained, OperationDenied is returned.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 }
 
 type DeleteSecretVersionRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the Secret.
+	// <p>Specifies the credential name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the Secret version to be deleted.
+	// <p>Specifies the version number of the credential to delete under this name.</p><p>Only custom credential versions can be deleted. If the target version holds the Stage_Current label, FailedOperation is returned. You must first migrate the label to another existing version through UpdateSecret. If there are concurrent writes or rotations and the shared write lock is not obtained, OperationDenied is returned.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 }
 
@@ -545,10 +637,10 @@ func (r *DeleteSecretVersionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteSecretVersionResponseParams struct {
-	// Name of the Secret.
+	// <p>Secret name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Version ID of the Secret.
+	// <p>Secret version number.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -605,7 +697,7 @@ func (r *DescribeAsyncRequestInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAsyncRequestInfoResponseParams struct {
-	// 0: processing, 1: processing succeeded, 2: processing failed
+	// 0: Processing, 1: Succeeded, 2: Failed
 	TaskStatus *int64 `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
 
 	// Task description.
@@ -633,14 +725,14 @@ func (r *DescribeAsyncRequestInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRotationDetailRequestParams struct {
-	// Specifies the name of the credential for which to get the credential rotation details.
+	// Specifies the name of the credential whose rotation details are to be obtained.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type DescribeRotationDetailRequest struct {
 	*tchttp.BaseRequest
 	
-	// Specifies the name of the credential for which to get the credential rotation details.
+	// Specifies the name of the credential whose rotation details are to be obtained.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -665,19 +757,16 @@ func (r *DescribeRotationDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRotationDetailResponseParams struct {
-	// Whether to enable rotation. `true`: enabled; `false`: disabled.
+	// Indicates whether rotation is allowed. true indicates that rotation is enabled, and false indicates that rotation is disabled.
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
-	// Rotation frequency in days. Default value: 1 day.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// Rotation frequency, in days. Default value: 1 day.
 	Frequency *int64 `json:"Frequency,omitnil,omitempty" name:"Frequency"`
 
-	// Last rotation time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// Time of the latest rotation, displayed as a time string in the format of 2006-01-02 15:04:05.
 	LatestRotateTime *string `json:"LatestRotateTime,omitnil,omitempty" name:"LatestRotateTime"`
 
-	// Next rotation start time, which is an explicitly visible time string in the format of 2006-01-02 15:04:05.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// Time when the next rotation starts, displayed as a time string in the format of 2006-01-02 15:04:05.
 	NextRotateBeginTime *string `json:"NextRotateBeginTime,omitnil,omitempty" name:"NextRotateBeginTime"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -702,14 +791,14 @@ func (r *DescribeRotationDetailResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRotationHistoryRequestParams struct {
-	// Specifies the name of the credential for which to get the credential rotation records.
+	// <p>Specifies the name of the credential whose rotation history is to be obtained.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type DescribeRotationHistoryRequest struct {
 	*tchttp.BaseRequest
 	
-	// Specifies the name of the credential for which to get the credential rotation records.
+	// <p>Specifies the name of the credential whose rotation history is to be obtained.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -734,11 +823,14 @@ func (r *DescribeRotationHistoryRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRotationHistoryResponseParams struct {
-	// List of version numbers.
+	// <p>List of version numbers</p>
 	VersionIDs []*string `json:"VersionIDs,omitnil,omitempty" name:"VersionIDs"`
 
-	// Number of version numbers. The maximum number of version numbers that can be shown to users is 10.
+	// <p>Number of version numbers. The maximum number of version numbers that can be displayed to users is 10.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Information about the account associated with the secret</p>
+	AccountInfoList []*SecretAccountInfo `json:"AccountInfoList,omitnil,omitempty" name:"AccountInfoList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -762,14 +854,14 @@ func (r *DescribeRotationHistoryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSecretRequestParams struct {
-	// Name of a Secret whose detailed information is to be obtained.
+	// <p>Specifies the name of the credential whose details are to be obtained.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type DescribeSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of a Secret whose detailed information is to be obtained.
+	// <p>Specifies the name of the credential whose details are to be obtained.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -794,65 +886,71 @@ func (r *DescribeSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSecretResponseParams struct {
-	// Name of the Secret.
+	// <p>Credential name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Description of the Secret.
+	// <p>Credential description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// ID of the KMS CMK used for encryption.
+	// <p>KMS CMK ID used for encryption.</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// Creator UIN.
+	// <p>Creator UIN.</p>
 	CreateUin *uint64 `json:"CreateUin,omitnil,omitempty" name:"CreateUin"`
 
-	// Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+	// <p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Deletion time, formatted as a Unix timestamp. For a Secret that is not in `PendingDelete` status, this value is 0.
+	// <p>Deletion date, Unix timestamp. The value is 0 for credentials not in the pending deletion status.</p>
 	DeleteTime *uint64 `json:"DeleteTime,omitnil,omitempty" name:"DeleteTime"`
 
-	// Creation time.
+	// <p>Creation date.</p>
 	CreateTime *uint64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// 0: custom secret; 1: database credential; 2: SSH key secret; 3: cloud API key (AKSK) secret (To use this function, you need to contact the cloud assistant to activate the allowlist separately); 4: Redis secret.Note: This field may return `null`, indicating no valid value can be obtained.
+	// <p>0 -- user-defined credential type; 1 -- database credential type; 2 -- SSH key pair credential type; 3 -- cloud API key (AKSK) credential type (to use this feature, contact cloud assistant to enable the allowlist separately); 4 -- Redis credential type.</p>
 	SecretType *int64 `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
-	// Tencent Cloud service name.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Cloud product name.</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// Tencent Cloud service instance ID.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Cloud product instance ID.</p>
 	ResourceID *string `json:"ResourceID,omitnil,omitempty" name:"ResourceID"`
 
-	// Whether to enable rotation. `True`: enable rotation; `False`: disable rotation.
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Whether to enable rotation: True -- enable rotation; False -- disable rotation.</p>
 	RotationStatus *bool `json:"RotationStatus,omitnil,omitempty" name:"RotationStatus"`
 
-	// Rotation frequency in days by default.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Rotation period, in days by default.</p>
 	RotationFrequency *int64 `json:"RotationFrequency,omitnil,omitempty" name:"RotationFrequency"`
 
-	// Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>This field is valid when the credential type is SSH key pair credential, and it indicates the name of the SSH key pair credential.</p>
 	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
 
-	// Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>This field is valid when the credential type is SSH key pair credential, and it indicates the project ID to which the SSH key pair belongs.</p>
 	ProjectID *int64 `json:"ProjectID,omitnil,omitempty" name:"ProjectID"`
 
-	// ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>This field is valid when the credential type is SSH key pair credential, and it indicates the ID of the CVM instance associated with the SSH key pair.</p>
 	AssociatedInstanceIDs []*string `json:"AssociatedInstanceIDs,omitnil,omitempty" name:"AssociatedInstanceIDs"`
 
-	// UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>This field is valid when the credential type is cloud API key pair credential, and it indicates the UIN of the user to which the cloud API key pair belongs.</p>
 	TargetUin *uint64 `json:"TargetUin,omitnil,omitempty" name:"TargetUin"`
 
-	// Additional configuration of the Secret
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Additional credential configuration</p>
 	AdditionalConfig *string `json:"AdditionalConfig,omitnil,omitempty" name:"AdditionalConfig"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
+
+	// <p>Credential update status</p>
+	EncryptSwitching *bool `json:"EncryptSwitching,omitnil,omitempty" name:"EncryptSwitching"`
+
+	// <p>Creator uin string</p>
+	CreateUinString *string `json:"CreateUinString,omitnil,omitempty" name:"CreateUinString"`
+
+	// <p>UIN string of the user</p>
+	TargetUinString *string `json:"TargetUinString,omitnil,omitempty" name:"TargetUinString"`
+
+	// <p>Account information of the corresponding cloud product</p>
+	AccountInfoList []*SecretAccountInfo `json:"AccountInfoList,omitnil,omitempty" name:"AccountInfoList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -905,11 +1003,15 @@ func (r *DescribeSupportedProductsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportedProductsResponseParams struct {
-	// List of all supported Tencent Cloud products.
-	// The correspondence between each cloud product and secrets type is as follows:When `SecretType` is 1, the list of supported cloud products includes: Mysql, Tdsql-mysql, Tdsql_C_Mysql;When `SecretType` is 2, the supported product list is: Cvm;When `SecretType` is 3, the supported product list is: Cam (To use this function, you need to contact the cloud assistant to activate the allowlist separately);When `SecretType` is 4, the supported product list is: Redis.
+	// List of all supported cloud products.
+	// The mapping between each cloud product and credential type is as follows:
+	// When SecretType is 1, the supported cloud products include: Mysql, Tdsql-mysql, and Tdsql_C_Mysql;
+	// When SecretType is 2, the supported product list is: Cvm;
+	// When SecretType is 3, the supported product list is: Cam (to use this feature, contact Cloud Assistant to enable the allowlist separately);
+	// When SecretType is 4, the supported product list is: Redis.
 	Products []*string `json:"Products,omitnil,omitempty" name:"Products"`
 
-	// Number of supported services
+	// Number of supported products
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -934,14 +1036,14 @@ func (r *DescribeSupportedProductsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DisableSecretRequestParams struct {
-	// Name of the Secret to be disabled.
+	// Specifies the name of the secret to disable.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type DisableSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the Secret to be disabled.
+	// Specifies the name of the secret to disable.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -966,7 +1068,7 @@ func (r *DisableSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DisableSecretResponseParams struct {
-	// Name of the disabled Secret.
+	// Name of the disabled credential.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -991,14 +1093,14 @@ func (r *DisableSecretResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type EnableSecretRequestParams struct {
-	// Name of the Secret to be enabled.
+	// Specifies the name of the secret to enable.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type EnableSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the Secret to be enabled.
+	// Specifies the name of the secret to enable.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -1023,7 +1125,7 @@ func (r *EnableSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type EnableSecretResponseParams struct {
-	// Name of the enabled Secret.
+	// Name of the enabled credential.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1102,20 +1204,20 @@ func (r *GetRegionsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetSSHKeyPairValueRequestParams struct {
-	// Secret name. This field is only valid for SSH key secrets.
+	// Secret name. This secret can only be of the SSH key pair secret type.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the key pair, which is the unique identifier of the key pair in the CVM.
+	// SSH key pair ID, which is the unique identifier of the SSH key pair in CVM.
 	SSHKeyId *string `json:"SSHKeyId,omitnil,omitempty" name:"SSHKeyId"`
 }
 
 type GetSSHKeyPairValueRequest struct {
 	*tchttp.BaseRequest
 	
-	// Secret name. This field is only valid for SSH key secrets.
+	// Secret name. This secret can only be of the SSH key pair secret type.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the key pair, which is the unique identifier of the key pair in the CVM.
+	// SSH key pair ID, which is the unique identifier of the SSH key pair in CVM.
 	SSHKeyId *string `json:"SSHKeyId,omitnil,omitempty" name:"SSHKeyId"`
 }
 
@@ -1141,24 +1243,24 @@ func (r *GetSSHKeyPairValueRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetSSHKeyPairValueResponseParams struct {
-	// ID of the SSH key.
+	// SSH key pair ID.
 	SSHKeyID *string `json:"SSHKeyID,omitnil,omitempty" name:"SSHKeyID"`
 
-	// Plaintext value of the Base64-encoded public key.
+	// Public key in plaintext, encoded in base64.
 	PublicKey *string `json:"PublicKey,omitnil,omitempty" name:"PublicKey"`
 
-	// Plaintext value of the Base64-encoded private key.
+	// Private key in plaintext, encoded in base64.
 	PrivateKey *string `json:"PrivateKey,omitnil,omitempty" name:"PrivateKey"`
 
-	// ID of the project to which the SSH key belongs.
+	// ID of the project to which the key pair belongs.
 	ProjectID *int64 `json:"ProjectID,omitnil,omitempty" name:"ProjectID"`
 
-	// Description of the SSH key.
-	// The description can be modified in the CVM console.
+	// Description of the SSH key pair.
+	// Users can modify the description of the key pair in the CVM console.
 	SSHKeyDescription *string `json:"SSHKeyDescription,omitnil,omitempty" name:"SSHKeyDescription"`
 
-	// Name of the SSH key.
-	// The name can be modified in the CVM console.
+	// Name of the SSH key pair.
+	// Users can modify the name of the key pair in the CVM console.
 	SSHKeyName *string `json:"SSHKeyName,omitnil,omitempty" name:"SSHKeyName"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1183,23 +1285,39 @@ func (r *GetSSHKeyPairValueResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetSecretValueRequestParams struct {
-	// Name of a Secret.
+	// <p>Specifies the name of the credential.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Specifies the version number of the corresponding credential.
-	// For Tencent Cloud service credentials such as MySQL credentials, this API is used to get the plaintext information of a previously rotated credential by specifying the credential name and historical version number. If you want to get the plaintext of the credential version currently in use, you need to specify the version number as `SSM_Current`.
+	// <p>Specifies the version ID of the credential to read. If only VersionId is passed, the specified version is read. For cloud product credentials and Redis/MongoDB credentials, the current version can be read through SSM_Current.</p><p>Input limits: If VersionStage is also specified, both must point to the same version; Otherwise, ResourceNotFound is returned.</p><p>For custom, cloud product, and Redis/MongoDB credentials, if neither VersionId nor VersionStage is specified, the version pointed to by the Stage_Current tag is read by default. If this tag is not set, InvalidParameterValue is returned, and it does not fall back to SSM_Current.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>PEM-format public key used to encrypt the returned credential value. RSA 2048 and SM2 are supported. If not specified, the credential value is returned in the original way.</p>
+	EncryptionPublicKey *string `json:"EncryptionPublicKey,omitnil,omitempty" name:"EncryptionPublicKey"`
+
+	// <p>Asymmetric encryption algorithm. It takes effect only when EncryptionPublicKey is specified. Supported algorithms: SM2, SM2_C1C3C2_ASN1, RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. The default value is SM2.</p>
+	EncryptionAlgorithm *string `json:"EncryptionAlgorithm,omitnil,omitempty" name:"EncryptionAlgorithm"`
+
+	// <p>Tag used to select the credential version. It supports custom, cloud product, and Redis/MongoDB credentials.</p><p>Valid values:</p><ul><li>Stage_Current: Reads the version bound to the current version tag set by the user. The tag is not set automatically and does not migrate with the account.</li></ul><p>Only Stage_Current is supported, and it is case-sensitive. If only the tag is passed, the value is obtained based on the binding relationship. If it is passed together with VersionId, both must point to the same version. If neither is passed, Stage_Current is resolved by default. If this tag is not set, InvalidParameterValue is returned.</p>
+	VersionStage *string `json:"VersionStage,omitnil,omitempty" name:"VersionStage"`
 }
 
 type GetSecretValueRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of a Secret.
+	// <p>Specifies the name of the credential.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Specifies the version number of the corresponding credential.
-	// For Tencent Cloud service credentials such as MySQL credentials, this API is used to get the plaintext information of a previously rotated credential by specifying the credential name and historical version number. If you want to get the plaintext of the credential version currently in use, you need to specify the version number as `SSM_Current`.
+	// <p>Specifies the version ID of the credential to read. If only VersionId is passed, the specified version is read. For cloud product credentials and Redis/MongoDB credentials, the current version can be read through SSM_Current.</p><p>Input limits: If VersionStage is also specified, both must point to the same version; Otherwise, ResourceNotFound is returned.</p><p>For custom, cloud product, and Redis/MongoDB credentials, if neither VersionId nor VersionStage is specified, the version pointed to by the Stage_Current tag is read by default. If this tag is not set, InvalidParameterValue is returned, and it does not fall back to SSM_Current.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
+
+	// <p>PEM-format public key used to encrypt the returned credential value. RSA 2048 and SM2 are supported. If not specified, the credential value is returned in the original way.</p>
+	EncryptionPublicKey *string `json:"EncryptionPublicKey,omitnil,omitempty" name:"EncryptionPublicKey"`
+
+	// <p>Asymmetric encryption algorithm. It takes effect only when EncryptionPublicKey is specified. Supported algorithms: SM2, SM2_C1C3C2_ASN1, RSAES_PKCS1_V1_5, RSAES_OAEP_SHA_1, and RSAES_OAEP_SHA_256. The default value is SM2.</p>
+	EncryptionAlgorithm *string `json:"EncryptionAlgorithm,omitnil,omitempty" name:"EncryptionAlgorithm"`
+
+	// <p>Tag used to select the credential version. It supports custom, cloud product, and Redis/MongoDB credentials.</p><p>Valid values:</p><ul><li>Stage_Current: Reads the version bound to the current version tag set by the user. The tag is not set automatically and does not migrate with the account.</li></ul><p>Only Stage_Current is supported, and it is case-sensitive. If only the tag is passed, the value is obtained based on the binding relationship. If it is passed together with VersionId, both must point to the same version. If neither is passed, Stage_Current is resolved by default. If this tag is not set, InvalidParameterValue is returned.</p>
+	VersionStage *string `json:"VersionStage,omitnil,omitempty" name:"VersionStage"`
 }
 
 func (r *GetSecretValueRequest) ToJsonString() string {
@@ -1216,6 +1334,9 @@ func (r *GetSecretValueRequest) FromJsonString(s string) error {
 	}
 	delete(f, "SecretName")
 	delete(f, "VersionId")
+	delete(f, "EncryptionPublicKey")
+	delete(f, "EncryptionAlgorithm")
+	delete(f, "VersionStage")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "GetSecretValueRequest has unknown keys!", "")
 	}
@@ -1224,18 +1345,16 @@ func (r *GetSecretValueRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetSecretValueResponseParams struct {
-	// Name of the Secret.
+	// <p>Credential name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the Secret version.
+	// <p>Version number of the credential.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// When creating a credential (CreateSecret), if you specify binary data, this field will be the Base64-encoded returned result. The application needs to Base64-decode the result to get the original data.
-	// Either `SecretBinary` or `SecretString` cannot be empty.
+	// <p>If binary data is specified when creating a credential (CreateSecret), this field is returned and encoded in base64. The application needs to decode the base64 data to obtain the original data.<br>Only one of SecretBinary and SecretString is not empty.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// When creating a credential (CreateSecret), if you specify general text data, this field will be the returned result.
-	// Either `SecretBinary` or `SecretString` cannot be empty.
+	// <p>If plaintext data is specified when creating a credential (CreateSecret), this field is returned.<br>Only one of SecretBinary and SecretString is not empty.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1289,15 +1408,38 @@ func (r *GetServiceStatusRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type GetServiceStatusResponseParams struct {
-	// `true`: The service is activated; `false`: The service is not activated.
+	// <p>true indicates that the service is activated, and false indicates that the service is not activated.</p>
 	ServiceEnabled *bool `json:"ServiceEnabled,omitnil,omitempty" name:"ServiceEnabled"`
 
-	// Invalid service type. `0`: not purchased; `1`: normal; `2`: suspended due to arrears; `3`: resource released
+	// <p>Service unavailability type. Valid values: 0 - not purchased; 1 - normal; 2 - service suspended due to overdue payment; 3 - resource released.</p>
 	InvalidType *int64 `json:"InvalidType,omitnil,omitempty" name:"InvalidType"`
 
-	// `true`: Allow SSM to manage Tencent Cloud API key secrets.
-	// `false`: Forbid SSM to manage Tencent Cloud API key secrets.
+	// <p>true indicates that the user can use the key escrow feature, and <br>false indicates that the user cannot use the key escrow feature for the time being.</p>
 	AccessKeyEscrowEnabled *bool `json:"AccessKeyEscrowEnabled,omitnil,omitempty" name:"AccessKeyEscrowEnabled"`
+
+	// <p>Expiration time.</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>Computing performance limit.</p>
+	QPSLimit *int64 `json:"QPSLimit,omitnil,omitempty" name:"QPSLimit"`
+
+	// <p>Credential quantity limit.</p>
+	SecretLimit *int64 `json:"SecretLimit,omitnil,omitempty" name:"SecretLimit"`
+
+	// <p>Billing mode.</p>
+	PayModel *string `json:"PayModel,omitnil,omitempty" name:"PayModel"`
+
+	// <p>Auto-renewal flag. Valid values: 0 - Manual renewal; 1 - Auto-renewal; 2 - No renewal upon expiration.</p>
+	RenewFlag *int64 `json:"RenewFlag,omitnil,omitempty" name:"RenewFlag"`
+
+	// <p>Resource ID.</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>Number of managed credentials.</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Region ID of the prepaid SSM resource.</p>
+	ResourceRegion *int64 `json:"ResourceRegion,omitnil,omitempty" name:"ResourceRegion"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -1321,14 +1463,14 @@ func (r *GetServiceStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListSecretVersionIdsRequestParams struct {
-	// Name of the Secret.
+	// Credential name
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type ListSecretVersionIdsRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the Secret.
+	// Credential name
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -1353,11 +1495,10 @@ func (r *ListSecretVersionIdsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListSecretVersionIdsResponseParams struct {
-	// Name of the Secret.
+	// Credential name.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// `VersionId` list.
-	// Note: This field may return `null`, indicating that no valid value was found.
+	// List of VersionIds.
 	Versions []*VersionInfo `json:"Versions,omitnil,omitempty" name:"Versions"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1382,79 +1523,69 @@ func (r *ListSecretVersionIdsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListSecretsRequestParams struct {
-	// Starting position of the list, starting at 0. If not specified, 0 is used by default.
+	// <p>Start position of the query list, starting from 0. The default value is 0 if not set.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Maximum number of returned Secrets in a query. If not set or set to 0, 20 is used by default.
+	// <p>Maximum number of results returned for a single query. The default value is 20 if it is set to 0 or not set.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Sorting order according to the creation time. If not set or set to 0, descending order is used; if set to 1, ascending order is used.
+	// <p>Sorting method by creation time. The default value is 0, which indicates descending order. 1 indicates ascending order.</p>
 	OrderType *uint64 `json:"OrderType,omitnil,omitempty" name:"OrderType"`
 
-	// Filter based on credential status.
-	// The default value is 0, indicating to query all.
-	// 1: query the list of credentials in `Enabled` status.
-	// 2: query the list of credentials in `Disabled` status.
-	// 3: query the list of credentials in `PendingDelete` status.
-	// 4: query the list of credentials in `PendingCreate` status.
-	// 5: query the list of credentials in `CreateFailed` status.
-	// The `PendingCreate` and `CreateFailed` status only take effect when `SecretType` is Tencent Cloud service credential
+	// <p>Filters by credential status.<br>The default value is 0, which indicates querying all.<br>1 -- Indicates querying the list of Enabled credentials.<br>2 -- Indicates querying the list of Disabled credentials.<br>3 -- Indicates querying the list of PendingDelete credentials.<br>4 -- Indicates PendingCreate.<br>5 -- Indicates CreateFailed.<br>The PendingCreate and CreateFailed statuses only take effect when SecretType is a cloud product credential.</p>
 	State *uint64 `json:"State,omitnil,omitempty" name:"State"`
 
-	// Filter according to Secret names. If left empty, this filter is not applied.
+	// <p>Filters by credential name. An empty value indicates no filtering.</p>
 	SearchSecretName *string `json:"SearchSecretName,omitnil,omitempty" name:"SearchSecretName"`
 
-	// Tag filter.
+	// <p>Tag filter condition.</p>
 	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
 
-	// `0` (default): user-defined secret.
-	// `1`: Tencent Cloud services secret.
-	// `2`: SSH key secret.
-	// `3`: Tencent Cloud API key secret.
+	// <p>0 -- Indicates a user-defined credential. The default value is 0.<br>1 -- Indicates a user cloud product credential.<br>2 -- Indicates an SSH key pair credential.<br>3 -- Indicates a cloud API key pair credential.</p>
 	SecretType *uint64 `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
-	// This parameter only takes effect when the value of the SecretType parameter is 1.\nWhen the value of SecretType is `1`:
-	// If the ProductName value is empty, it means querying all types of Tencent Cloud product secrets;If the ProductName value is a specific cloud product value such as MySQL, it means querying MySQL database credential;If the ProductName value is multiple cloud product values, such as: Mysql, Tdsql-mysql, Tdsql_C_Mysql (multiple values are separated by commas in English), it means querying the secrets of three cloud product types;To query the list of supported cloud products, use the interface: `DescribeSupportedProducts`.
+	// <p>This parameter only takes effect when the SecretType parameter value is 1.<br>When the SecretType value is 1:<br>If the ProductName value is empty, it indicates querying all types of cloud product credentials.<br>If the ProductName value is a specified cloud product value such as Mysql, it indicates querying Mysql database credentials.<br>If the ProductName value contains multiple cloud product values, such as Mysql,Tdsql-mysql,Tdsql_C_Mysql (multiple values separated by commas), it indicates querying credentials of three cloud product types.<br>For the supported cloud product list, call the DescribeSupportedProducts API.</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
+
+	// <p>Cloud product instance ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 }
 
 type ListSecretsRequest struct {
 	*tchttp.BaseRequest
 	
-	// Starting position of the list, starting at 0. If not specified, 0 is used by default.
+	// <p>Start position of the query list, starting from 0. The default value is 0 if not set.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Maximum number of returned Secrets in a query. If not set or set to 0, 20 is used by default.
+	// <p>Maximum number of results returned for a single query. The default value is 20 if it is set to 0 or not set.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Sorting order according to the creation time. If not set or set to 0, descending order is used; if set to 1, ascending order is used.
+	// <p>Sorting method by creation time. The default value is 0, which indicates descending order. 1 indicates ascending order.</p>
 	OrderType *uint64 `json:"OrderType,omitnil,omitempty" name:"OrderType"`
 
-	// Filter based on credential status.
-	// The default value is 0, indicating to query all.
-	// 1: query the list of credentials in `Enabled` status.
-	// 2: query the list of credentials in `Disabled` status.
-	// 3: query the list of credentials in `PendingDelete` status.
-	// 4: query the list of credentials in `PendingCreate` status.
-	// 5: query the list of credentials in `CreateFailed` status.
-	// The `PendingCreate` and `CreateFailed` status only take effect when `SecretType` is Tencent Cloud service credential
+	// <p>Filters by credential status.<br>The default value is 0, which indicates querying all.<br>1 -- Indicates querying the list of Enabled credentials.<br>2 -- Indicates querying the list of Disabled credentials.<br>3 -- Indicates querying the list of PendingDelete credentials.<br>4 -- Indicates PendingCreate.<br>5 -- Indicates CreateFailed.<br>The PendingCreate and CreateFailed statuses only take effect when SecretType is a cloud product credential.</p>
 	State *uint64 `json:"State,omitnil,omitempty" name:"State"`
 
-	// Filter according to Secret names. If left empty, this filter is not applied.
+	// <p>Filters by credential name. An empty value indicates no filtering.</p>
 	SearchSecretName *string `json:"SearchSecretName,omitnil,omitempty" name:"SearchSecretName"`
 
-	// Tag filter.
+	// <p>Tag filter condition.</p>
 	TagFilters []*TagFilter `json:"TagFilters,omitnil,omitempty" name:"TagFilters"`
 
-	// `0` (default): user-defined secret.
-	// `1`: Tencent Cloud services secret.
-	// `2`: SSH key secret.
-	// `3`: Tencent Cloud API key secret.
+	// <p>0 -- Indicates a user-defined credential. The default value is 0.<br>1 -- Indicates a user cloud product credential.<br>2 -- Indicates an SSH key pair credential.<br>3 -- Indicates a cloud API key pair credential.</p>
 	SecretType *uint64 `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
-	// This parameter only takes effect when the value of the SecretType parameter is 1.\nWhen the value of SecretType is `1`:
-	// If the ProductName value is empty, it means querying all types of Tencent Cloud product secrets;If the ProductName value is a specific cloud product value such as MySQL, it means querying MySQL database credential;If the ProductName value is multiple cloud product values, such as: Mysql, Tdsql-mysql, Tdsql_C_Mysql (multiple values are separated by commas in English), it means querying the secrets of three cloud product types;To query the list of supported cloud products, use the interface: `DescribeSupportedProducts`.
+	// <p>This parameter only takes effect when the SecretType parameter value is 1.<br>When the SecretType value is 1:<br>If the ProductName value is empty, it indicates querying all types of cloud product credentials.<br>If the ProductName value is a specified cloud product value such as Mysql, it indicates querying Mysql database credentials.<br>If the ProductName value contains multiple cloud product values, such as Mysql,Tdsql-mysql,Tdsql_C_Mysql (multiple values separated by commas), it indicates querying credentials of three cloud product types.<br>For the supported cloud product list, call the DescribeSupportedProducts API.</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
+
+	// <p>Cloud product instance ID</p>
+	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 }
 
 func (r *ListSecretsRequest) ToJsonString() string {
@@ -1477,6 +1608,8 @@ func (r *ListSecretsRequest) FromJsonString(s string) error {
 	delete(f, "TagFilters")
 	delete(f, "SecretType")
 	delete(f, "ProductName")
+	delete(f, "EncryptType")
+	delete(f, "InstanceID")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListSecretsRequest has unknown keys!", "")
 	}
@@ -1485,10 +1618,10 @@ func (r *ListSecretsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ListSecretsResponseParams struct {
-	// Number of filtered Secrets according to `State` and `SearchSecretName`.
+	// <p>Total number of credentials filtered by State and SearchSecretName.</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// List of Secret information.
+	// <p>Returns the list of credential information.</p>
 	SecretMetadatas []*SecretMetadata `json:"SecretMetadatas,omitnil,omitempty" name:"SecretMetadatas"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1512,78 +1645,110 @@ func (r *ListSecretsResponse) FromJsonString(s string) error {
 }
 
 type ProductPrivilegeUnit struct {
-	// Permission name. Valid values:
+	// Permission name. Currently supported options:
 	// GlobalPrivileges
 	// DatabasePrivileges
 	// TablePrivileges
 	// ColumnPrivileges
 	// 
-	// When the permission is `DatabasePrivileges`, the database name must be specified by the `Database` parameter;
+	// When the permission is DatabasePrivileges, the database name must be specified through the Database parameter;
 	// 
-	// When the permission is `TablePrivileges`, the database name and the table name in the database must be specified by the `Database` and `TableName` parameters;
+	// When the permission is TablePrivileges, the database name and the table name in the database must be specified through the Database and TableName parameters;
 	// 
-	// When the permission is `ColumnPrivileges`, the database name, table name in the database, and column name in the table must be specified by the `Database`, `TableName`, and `ColumnName` parameters.
+	// When the permission is ColumnPrivileges, the database, the table name in the database, and the column name in the table must be specified through the Database, TableName, and CoulmnName parameters.
 	PrivilegeName *string `json:"PrivilegeName,omitnil,omitempty" name:"PrivilegeName"`
 
-	// Permission list.
-	// For the `Mysql` service, optional permission values are:
+	// List of permissions.
+	// For Mysql, the optional permission values are:
 	// 
-	// 1. Valid values of `GlobalPrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-	// Note: if this parameter is not passed in, it means to clear the permission.
+	// 1. For GlobalPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "PROCESS", "DROP","REFERENCES","INDEX","ALTER","SHOW DATABASES","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+	// Note: If this parameter is not passed, the permission will be cleared.
 	// 
-	// 2. Valid values of `DatabasePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
-	// Note: if this parameter is not passed in, it means to clear the permission.
+	// 2. For DatabasePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE TEMPORARY TABLES","LOCK TABLES","EXECUTE","CREATE VIEW","SHOW VIEW","CREATE ROUTINE","ALTER ROUTINE","EVENT","TRIGGER".
+	// Note: If this parameter is not passed, the permission will be cleared.
 	// 
-	// 3. Valid values of `TablePrivileges`: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
-	// Note: if this parameter is not passed in, it means to clear the permission.
+	// 3. For TablePrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","DELETE","CREATE", "DROP","REFERENCES","INDEX","ALTER","CREATE VIEW","SHOW VIEW", "TRIGGER".
+	// Note: If this parameter is not passed, the permission will be cleared.
 	// 
-	// 4. Valid values of `ColumnPrivileges`: "SELECT","INSERT","UPDATE","REFERENCES".
-	// Note: if this parameter is not passed in, it means to clear the permission.
+	// 4. For ColumnPrivileges, the optional permission values are: "SELECT","INSERT","UPDATE","REFERENCES".
+	// Note: If this parameter is not passed, the permission will be cleared.
 	Privileges []*string `json:"Privileges,omitnil,omitempty" name:"Privileges"`
 
-	// This value takes effect only when `PrivilegeName` is `DatabasePrivileges`.
+	// This value is valid only when PrivilegeName is DatabasePrivileges.
 	Database *string `json:"Database,omitnil,omitempty" name:"Database"`
 
-	// This value takes effect only when `PrivilegeName` is `TablePrivileges`, and the `Database` parameter is required in this case to explicitly indicate the database instance.
+	// This value is valid only when PrivilegeName is TablePrivileges, and in this case, Database must be filled in to explicitly specify the database instance.
 	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
 
-	// This value takes effect only when `PrivilegeName` is `ColumnPrivileges`, and the following parameters are required in this case:
-	// Database: explicitly indicate the database instance.
-	// TableName: explicitly indicate the table
+	// This value is valid only when PrivilegeName is ColumnPrivileges, and in this case, the following must be filled in:
+	// Database - explicitly specifies the database instance.
+	// TableName - explicitly specifies the table.
 	ColumnName *string `json:"ColumnName,omitnil,omitempty" name:"ColumnName"`
+
+	// This value is valid only when PrivilegeName is SchemaPrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	SchemaName *string `json:"SchemaName,omitnil,omitempty" name:"SchemaName"`
+
+	// This value is valid only when PrivilegeName is SequencePrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	SequenceName *string `json:"SequenceName,omitnil,omitempty" name:"SequenceName"`
+
+	// This value is valid only when PrivilegeName is ProcedurePrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	ProcedureName *string `json:"ProcedureName,omitnil,omitempty" name:"ProcedureName"`
+
+	// This value is valid only when PrivilegeName is TypePrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	TypeName *string `json:"TypeName,omitnil,omitempty" name:"TypeName"`
+
+	// This value is valid only when PrivilegeName is FunctionPrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	FunctionName *string `json:"FunctionName,omitnil,omitempty" name:"FunctionName"`
+
+	// This value is valid only when PrivilegeName is ViewPrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	ViewName *string `json:"ViewName,omitnil,omitempty" name:"ViewName"`
+
+	// This value is valid only when PrivilegeName is MatviewPrivileges, and in this case, the following must be filled in:
+	// Currently required only for PostgreSQL.
+	MatviewName *string `json:"MatviewName,omitnil,omitempty" name:"MatviewName"`
 }
 
 // Predefined struct for user
 type PutSecretValueRequestParams struct {
-	// Name of a Secret where the version is added to.
+	// <p>Specifies the name of the secret to which a version is to be added.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the new Secret version. It can be up to 64 bytes, contain letters, digits, hyphens (-), and underscores (_), and must begin with a letter or digit.
+	// <p>Specifies the version number of the new secret version. This parameter is optional. If not specified, the system generates a UUID v4 and returns it through the response field VersionId.</p><p>Format: Up to 64 bytes, consisting of letters, digits, or a combination of - _ . and starting with a letter or digit.</p><p>Each call that omits VersionId generates a new version. To identify the same version or handle retries, the caller should generate and reuse VersionId. If the version number already exists, ResourceInUse.VersionIdExists is returned.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Base64-encoded binary credential information.
-	// Either `SecretBinary` or `SecretString` must be set.
+	// <p>Binary secret information, encoded in base64.<br>You must set either SecretBinary or SecretString, but not both.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// Secret information plaintext in text format, base64 encoding is not needed. Either `SecretBinary` or `SecretString` must be set.
+	// <p>Plaintext of the text secret information (base64 encoding is not required). You must set either SecretBinary or SecretString, but not both.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
+
+	// <p>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only.</p><p>Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</p>
+	VersionStage *string `json:"VersionStage,omitnil,omitempty" name:"VersionStage"`
 }
 
 type PutSecretValueRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of a Secret where the version is added to.
+	// <p>Specifies the name of the secret to which a version is to be added.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the new Secret version. It can be up to 64 bytes, contain letters, digits, hyphens (-), and underscores (_), and must begin with a letter or digit.
+	// <p>Specifies the version number of the new secret version. This parameter is optional. If not specified, the system generates a UUID v4 and returns it through the response field VersionId.</p><p>Format: Up to 64 bytes, consisting of letters, digits, or a combination of - _ . and starting with a letter or digit.</p><p>Each call that omits VersionId generates a new version. To identify the same version or handle retries, the caller should generate and reuse VersionId. If the version number already exists, ResourceInUse.VersionIdExists is returned.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Base64-encoded binary credential information.
-	// Either `SecretBinary` or `SecretString` must be set.
+	// <p>Binary secret information, encoded in base64.<br>You must set either SecretBinary or SecretString, but not both.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// Secret information plaintext in text format, base64 encoding is not needed. Either `SecretBinary` or `SecretString` must be set.
+	// <p>Plaintext of the text secret information (base64 encoding is not required). You must set either SecretBinary or SecretString, but not both.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
+
+	// <p>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only.</p><p>Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</p>
+	VersionStage *string `json:"VersionStage,omitnil,omitempty" name:"VersionStage"`
 }
 
 func (r *PutSecretValueRequest) ToJsonString() string {
@@ -1602,6 +1767,7 @@ func (r *PutSecretValueRequest) FromJsonString(s string) error {
 	delete(f, "VersionId")
 	delete(f, "SecretBinary")
 	delete(f, "SecretString")
+	delete(f, "VersionStage")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "PutSecretValueRequest has unknown keys!", "")
 	}
@@ -1610,10 +1776,10 @@ func (r *PutSecretValueRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type PutSecretValueResponseParams struct {
-	// Name of the Secret.
+	// <p>Secret name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Version ID that is newly added.
+	// <p>Newly added version number.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1638,14 +1804,14 @@ func (r *PutSecretValueResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RestoreSecretRequestParams struct {
-	// Name of the Secret to be restored.
+	// Specifies the name of the credential to restore.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type RestoreSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the Secret to be restored.
+	// Specifies the name of the credential to restore.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -1670,7 +1836,7 @@ func (r *RestoreSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RestoreSecretResponseParams struct {
-	// Name of the Secret.
+	// Secret name.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1695,14 +1861,14 @@ func (r *RestoreSecretResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RotateProductSecretRequestParams struct {
-	// Name of the credential to be rotated.
+	// Name of the credential to rotate.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
 type RotateProductSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of the credential to be rotated.
+	// Name of the credential to rotate.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 }
 
@@ -1727,7 +1893,7 @@ func (r *RotateProductSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RotateProductSecretResponseParams struct {
-	// Asynchronous rotation task ID. This field is valid when `SecretType` is `1` (i.e., the secret type is Tencent Cloud services secret, such as MySQL/TDSQL credentials).
+	// This field is valid when the secret type is a cloud product secret (that is, SecretType is 1, such as MySQL, Tdsql, and other managed secrets). It returns the ID of the asynchronous rotation task.
 	FlowID *int64 `json:"FlowID,omitnil,omitempty" name:"FlowID"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1750,107 +1916,123 @@ func (r *RotateProductSecretResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type SecretAccountInfo struct {
+	// <p>Account name</p>
+	AccountName *string `json:"AccountName,omitnil,omitempty" name:"AccountName"`
+
+	// <p>Host for account login</p>
+	Host []*string `json:"Host,omitnil,omitempty" name:"Host"`
+
+	// <p>Account status (active/pending rotation)</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>Account rotation time</p>
+	RotatedTime *string `json:"RotatedTime,omitnil,omitempty" name:"RotatedTime"`
+}
+
 type SecretMetadata struct {
-	// Credential name
+	// <p>Credential name</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Credential description
+	// <p>Description of the credential</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// KMS `KeyId` used to encrypt the credential
+	// <p>KMS KeyId used to encrypt the credential</p>
 	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
 
-	// Creator UIN
+	// <p>Creator UIN</p>
 	CreateUin *uint64 `json:"CreateUin,omitnil,omitempty" name:"CreateUin"`
 
-	// Credential status: Enabled, Disabled, PendingDelete, Creating, Failed.
+	// <p>Credential status: Enabled, Disabled, PendingDelete, Creating, Failed</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Credential deletion date, which takes effect for credentials in `PendingDelete` status and is in UNIX timestamp format
+	// <p>Deletion date of the credential, valid when the status is PendingDelete, in unix timestamp</p>
 	DeleteTime *uint64 `json:"DeleteTime,omitnil,omitempty" name:"DeleteTime"`
 
-	// Credential creation time in UNIX timestamp format
+	// <p>Creation time of the credential, in unix timestamp</p>
 	CreateTime *uint64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// Type of the KMS CMK used to encrypt the credential. `DEFAULT` represents the default key created by Secrets Manager, and `CUSTOMER` represents the user-specified key
+	// <p>KMS CMK type used to encrypt the credential. DEFAULT indicates the default key created by SecretsManager, and CUSTOMER indicates a user-specified key</p>
 	KmsKeyType *string `json:"KmsKeyType,omitnil,omitempty" name:"KmsKeyType"`
 
-	// 1: enable rotation; 0: disable rotation
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>1: -- Rotation enabled; 0: -- Rotation disabled</p>
 	RotationStatus *int64 `json:"RotationStatus,omitnil,omitempty" name:"RotationStatus"`
 
-	// Start time of the next rotation in UNIX timestamp format
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Start time of the next rotation, in unix timestamp</p>
 	NextRotationTime *uint64 `json:"NextRotationTime,omitnil,omitempty" name:"NextRotationTime"`
 
-	// 0: custom secret;1: database credential;2: SSH key secret;3: cloud API key secret;4: Redis secret;Note: This field may return `null`, indicating no valid value can be obtained.
+	// <p>0: -- User-defined credential; <br>1: -- Cloud product credential; <br>2: -- SSH key pair credential; <br>3: -- Cloud API key pair credential; <br>4: -- Redis credential;</p>
 	SecretType *int64 `json:"SecretType,omitnil,omitempty" name:"SecretType"`
 
-	// Tencent Cloud service name, which takes effect only when `SecretType` is 1 (Tencent Cloud service credential)
-	// Note: this field may return null, indicating that no valid values can be obtained.
+	// <p>Cloud product name, effective only when SecretType is 1, that is, the credential type is cloud product credential</p>
 	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
 
-	// Secret name. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Effective when the credential type is SSH key pair credential, used to indicate the name of the SSH key pair credential.</p>
 	ResourceName *string `json:"ResourceName,omitnil,omitempty" name:"ResourceName"`
 
-	// Project ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Effective when the credential type is SSH key pair credential, used to indicate the project ID to which the SSH key pair belongs.</p>
 	ProjectID *int64 `json:"ProjectID,omitnil,omitempty" name:"ProjectID"`
 
-	// ID of the CVM instance associated with the SSH key. ID. This field is only valid when the `SecretType` is set to `2` (SSH key secret).
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Effective when the credential type is SSH key pair credential, used to indicate the ID of the CVM instance associated with the SSH key pair.</p>
 	AssociatedInstanceIDs []*string `json:"AssociatedInstanceIDs,omitnil,omitempty" name:"AssociatedInstanceIDs"`
 
-	// UIN of the Tencent Cloud API key. This field is valid when the secret type is Tencent Cloud API key secret.
-	// Note: this field may return `null`, indicating that no valid values can be obtained.
+	// <p>Effective when the credential type is cloud API key pair credential, used to indicate the UIN of the user to which the cloud API key pair belongs.</p>
 	TargetUin *uint64 `json:"TargetUin,omitnil,omitempty" name:"TargetUin"`
 
-	// Rotation frequency in days. It takes effect when the rotation feature is enabled. 
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Rotation frequency, in days, effective when rotation is enabled.</p>
 	RotationFrequency *int64 `json:"RotationFrequency,omitnil,omitempty" name:"RotationFrequency"`
 
-	// ID of Tencent Cloud resource corresponding with the Secret. 
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>ID of the cloud product instance corresponding to the cloud product credential.</p>
 	ResourceID *string `json:"ResourceID,omitnil,omitempty" name:"ResourceID"`
 
-	// The rotation start time.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>User-specified start time of rotation.</p>
 	RotationBeginTime *string `json:"RotationBeginTime,omitnil,omitempty" name:"RotationBeginTime"`
+
+	// <p>Credential encryption type</p><p>Valid values:</p><ul><li>0: KMS key encryption</li><li>1: Soft key encryption</li></ul><p>Default value: 0</p>
+	EncryptType *uint64 `json:"EncryptType,omitnil,omitempty" name:"EncryptType"`
+
+	// <p>Credential key encryption switching in progress</p>
+	EncryptSwitching *bool `json:"EncryptSwitching,omitnil,omitempty" name:"EncryptSwitching"`
+
+	// <p>Creator UIN string</p>
+	CreateUinString *string `json:"CreateUinString,omitnil,omitempty" name:"CreateUinString"`
+
+	// <p>Owner UIN string</p><p>Used for compatibility with uint64 to prevent precision loss</p>
+	TargetUinString *string `json:"TargetUinString,omitnil,omitempty" name:"TargetUinString"`
 }
 
 type Tag struct {
-	// Tag key
+	// Tag key.
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// Tag value
+	// Tag value.
 	TagValue *string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 
 type TagFilter struct {
-	// Tag key
+	// Tag key.
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
-	// Tag value
+	// Tag value.
 	TagValue []*string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 }
 
 // Predefined struct for user
 type UpdateDescriptionRequestParams struct {
-	// Name of a Secret whose description is to be updated.
+	// Specifies the name of the credential whose description is to be updated.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// New description information, which can be up to 2048 bytes.
+	// New description, with a maximum length of 2048 bytes.
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
 type UpdateDescriptionRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of a Secret whose description is to be updated.
+	// Specifies the name of the credential whose description is to be updated.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// New description information, which can be up to 2048 bytes.
+	// New description, with a maximum length of 2048 bytes.
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -1876,7 +2058,7 @@ func (r *UpdateDescriptionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateDescriptionResponseParams struct {
-	// Name of the Secret.
+	// Secret name.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1901,38 +2083,38 @@ func (r *UpdateDescriptionResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateRotationStatusRequestParams struct {
-	// Tencent Cloud service credential name.
+	// Name of the cloud product credential.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Specifies whether to enable rotation.
-	// `true`: enables rotation.
-	// `false`: disables rotation.
+	// Indicates whether rotation is enabled.
+	// true -- rotation is enabled;
+	// false -- rotation is disabled.
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
-	// Rotation frequency in days. Value range: 30–365.
+	// Rotation period in days. Valid range: 30 to 365.
 	Frequency *int64 `json:"Frequency,omitnil,omitempty" name:"Frequency"`
 
-	// User-defined rotation start time in the format of 2006-01-02 15:04:05.
-	// When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the current time will be entered by default.
+	// User-defined expected rotation start time in the format of 2006-01-02 15:04:05.
+	// If EnableRotation is true and RotationBeginTime is not specified, the current time is used by default.
 	RotationBeginTime *string `json:"RotationBeginTime,omitnil,omitempty" name:"RotationBeginTime"`
 }
 
 type UpdateRotationStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// Tencent Cloud service credential name.
+	// Name of the cloud product credential.
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Specifies whether to enable rotation.
-	// `true`: enables rotation.
-	// `false`: disables rotation.
+	// Indicates whether rotation is enabled.
+	// true -- rotation is enabled;
+	// false -- rotation is disabled.
 	EnableRotation *bool `json:"EnableRotation,omitnil,omitempty" name:"EnableRotation"`
 
-	// Rotation frequency in days. Value range: 30–365.
+	// Rotation period in days. Valid range: 30 to 365.
 	Frequency *int64 `json:"Frequency,omitnil,omitempty" name:"Frequency"`
 
-	// User-defined rotation start time in the format of 2006-01-02 15:04:05.
-	// When `EnableRotation` is `true` and `RotationBeginTime` is left empty, the current time will be entered by default.
+	// User-defined expected rotation start time in the format of 2006-01-02 15:04:05.
+	// If EnableRotation is true and RotationBeginTime is not specified, the current time is used by default.
 	RotationBeginTime *string `json:"RotationBeginTime,omitnil,omitempty" name:"RotationBeginTime"`
 }
 
@@ -1982,35 +2164,39 @@ func (r *UpdateRotationStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateSecretRequestParams struct {
-	// Name of a Secret whose content is to be updated.
+	// <p>Specifies the name of the credential content to update.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the Secret version whose content is to be updated.
+	// <p>Specifies the existing version number whose content is to be updated or version label is to be set. This parameter is required.</p><p>If VersionStage is specified, the label is migrated to this version. If the target version does not exist, ResourceNotFound is returned. If the credential is in the PendingCreate or CreateFailed state, FailedOperation is returned.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// This field should be used and Base64-encoded if the content of the new credential is binary.
-	// Either `SecretBinary` or `SecretString` cannot be empty.
+	// <p>New binary credential content, which must be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// This field should be used without being Base64-encoded if the content of the new credential is text. Either `SecretBinary` or `SecretString` cannot be empty.
+	// <p>New text credential content, which does not need to be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
+
+	// <p>Sets or migrates the Stage_Current label to the existing version specified by VersionId. This parameter is case-sensitive.</p><p>Input limits: This parameter supports custom credentials, cloud product credentials, and Redis/MongoDB credentials. VersionId is required.</p><p>For custom credentials, you can set only the label or update the content at the same time. SecretString and SecretBinary cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, only label operations are supported, and both content fields must be omitted. The label is bound to the version number, and the original rotation process remains unchanged. Binding a historical version does not guarantee that the account and password are still valid.</p>
+	VersionStage *string `json:"VersionStage,omitnil,omitempty" name:"VersionStage"`
 }
 
 type UpdateSecretRequest struct {
 	*tchttp.BaseRequest
 	
-	// Name of a Secret whose content is to be updated.
+	// <p>Specifies the name of the credential content to update.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// ID of the Secret version whose content is to be updated.
+	// <p>Specifies the existing version number whose content is to be updated or version label is to be set. This parameter is required.</p><p>If VersionStage is specified, the label is migrated to this version. If the target version does not exist, ResourceNotFound is returned. If the credential is in the PendingCreate or CreateFailed state, FailedOperation is returned.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// This field should be used and Base64-encoded if the content of the new credential is binary.
-	// Either `SecretBinary` or `SecretString` cannot be empty.
+	// <p>New binary credential content, which must be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
 	SecretBinary *string `json:"SecretBinary,omitnil,omitempty" name:"SecretBinary"`
 
-	// This field should be used without being Base64-encoded if the content of the new credential is text. Either `SecretBinary` or `SecretString` cannot be empty.
+	// <p>New text credential content, which does not need to be Base64-encoded. Only custom credentials support content update through this API.</p><p>Input limits: If VersionStage is not specified, one and only one of SecretString and SecretBinary must be non-empty. If VersionStage is specified, both can be omitted to only migrate the label, but they cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, both fields must be omitted.</p>
 	SecretString *string `json:"SecretString,omitnil,omitempty" name:"SecretString"`
+
+	// <p>Sets or migrates the Stage_Current label to the existing version specified by VersionId. This parameter is case-sensitive.</p><p>Input limits: This parameter supports custom credentials, cloud product credentials, and Redis/MongoDB credentials. VersionId is required.</p><p>For custom credentials, you can set only the label or update the content at the same time. SecretString and SecretBinary cannot be non-empty at the same time. For cloud product credentials and Redis/MongoDB credentials, only label operations are supported, and both content fields must be omitted. The label is bound to the version number, and the original rotation process remains unchanged. Binding a historical version does not guarantee that the account and password are still valid.</p>
+	VersionStage *string `json:"VersionStage,omitnil,omitempty" name:"VersionStage"`
 }
 
 func (r *UpdateSecretRequest) ToJsonString() string {
@@ -2029,6 +2215,7 @@ func (r *UpdateSecretRequest) FromJsonString(s string) error {
 	delete(f, "VersionId")
 	delete(f, "SecretBinary")
 	delete(f, "SecretString")
+	delete(f, "VersionStage")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateSecretRequest has unknown keys!", "")
 	}
@@ -2037,10 +2224,10 @@ func (r *UpdateSecretRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateSecretResponseParams struct {
-	// Name of the Secret.
+	// <p>Credential name.</p>
 	SecretName *string `json:"SecretName,omitnil,omitempty" name:"SecretName"`
 
-	// Version ID of the Secret.
+	// <p>Credential version number.</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2064,9 +2251,12 @@ func (r *UpdateSecretResponse) FromJsonString(s string) error {
 }
 
 type VersionInfo struct {
-	// Version ID.
+	// <p>Version number</p>
 	VersionId *string `json:"VersionId,omitnil,omitempty" name:"VersionId"`
 
-	// Creation time, formatted as a Unix timestamp.
+	// <p>Creation time, unix timestamp.</p>
 	CreateTime *uint64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>List of public version tags held by this version, used to view tag targets.</p><p>Custom, cloud product, and Redis/MongoDB secrets return this field in the version list, containing only Stage_Current. An empty array [] is returned when there are no tags.</p>
+	VersionStages []*string `json:"VersionStages,omitnil,omitempty" name:"VersionStages"`
 }

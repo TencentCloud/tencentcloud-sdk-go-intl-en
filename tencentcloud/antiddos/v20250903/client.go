@@ -223,6 +223,64 @@ func (c *Client) DescribeDDoSBlockRecordsWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeDDoSProtectionPolicyRequest() (request *DescribeDDoSProtectionPolicyRequest) {
+    request = &DescribeDDoSProtectionPolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "DescribeDDoSProtectionPolicy")
+    
+    
+    return
+}
+
+func NewDescribeDDoSProtectionPolicyResponse() (response *DescribeDDoSProtectionPolicyResponse) {
+    response = &DescribeDDoSProtectionPolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDDoSProtectionPolicy
+// <p>This API is used to query the details of L3/4 DDoS protection policies under a protection instance by instance ID.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeDDoSProtectionPolicy(request *DescribeDDoSProtectionPolicyRequest) (response *DescribeDDoSProtectionPolicyResponse, err error) {
+    return c.DescribeDDoSProtectionPolicyWithContext(context.Background(), request)
+}
+
+// DescribeDDoSProtectionPolicy
+// <p>This API is used to query the details of L3/4 DDoS protection policies under a protection instance by instance ID.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeDDoSProtectionPolicyWithContext(ctx context.Context, request *DescribeDDoSProtectionPolicyRequest) (response *DescribeDDoSProtectionPolicyResponse, err error) {
+    if request == nil {
+        request = NewDescribeDDoSProtectionPolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "DescribeDDoSProtectionPolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDDoSProtectionPolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDDoSProtectionPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProtectionResourcesRequest() (request *DescribeProtectionResourcesRequest) {
     request = &DescribeProtectionResourcesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -385,6 +443,68 @@ func (c *Client) DescribeResourceProtectionsWithContext(ctx context.Context, req
     request.SetContext(ctx)
     
     response = NewDescribeResourceProtectionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyDDoSProtectionPolicyRequest() (request *ModifyDDoSProtectionPolicyRequest) {
+    request = &ModifyDDoSProtectionPolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("antiddos", APIVersion, "ModifyDDoSProtectionPolicy")
+    
+    
+    return
+}
+
+func NewModifyDDoSProtectionPolicyResponse() (response *ModifyDDoSProtectionPolicyResponse) {
+    response = &ModifyDDoSProtectionPolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDDoSProtectionPolicy
+// <p>This API is used to modify the L3/4 DDoS protection policy of a protection instance by the protection instance ID.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyDDoSProtectionPolicy(request *ModifyDDoSProtectionPolicyRequest) (response *ModifyDDoSProtectionPolicyResponse, err error) {
+    return c.ModifyDDoSProtectionPolicyWithContext(context.Background(), request)
+}
+
+// ModifyDDoSProtectionPolicy
+// <p>This API is used to modify the L3/4 DDoS protection policy of a protection instance by the protection instance ID.</p>
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyDDoSProtectionPolicyWithContext(ctx context.Context, request *ModifyDDoSProtectionPolicyRequest) (response *ModifyDDoSProtectionPolicyResponse, err error) {
+    if request == nil {
+        request = NewModifyDDoSProtectionPolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "antiddos", APIVersion, "ModifyDDoSProtectionPolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDDoSProtectionPolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDDoSProtectionPolicyResponse()
     err = c.Send(request, response)
     return
 }

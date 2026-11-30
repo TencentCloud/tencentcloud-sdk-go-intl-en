@@ -128,79 +128,77 @@ type AutoSnapshotPolicyInfo struct {
 	// Snapshot policy ID
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Snapshot policy name.
+	// Snapshot policy name
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
 	// Snapshot policy creation time
 	CreationTime *string `json:"CreationTime,omitnil,omitempty" name:"CreationTime"`
 
-	// Number of bound file systems
+	// Number of Associated File Systems
 	FileSystemNums *uint64 `json:"FileSystemNums,omitnil,omitempty" name:"FileSystemNums"`
 
-	// The specific day of the week on which to create a snapshot. This parameter is mutually exclusive with `DayOfMonth` and `IntervalDays`.
+	// Day of the week for scheduled snapshot backups. This parameter is mutually exclusive with DayOfMonth and IntervalDays.
 	DayOfWeek *string `json:"DayOfWeek,omitnil,omitempty" name:"DayOfWeek"`
 
-	// The hour of a day at which to regularly back up the snapshot
+	// Hour for scheduled snapshot backups
 	Hour *string `json:"Hour,omitnil,omitempty" name:"Hour"`
 
-	// Whether the periodic snapshot function is activated; 1 indicates activated, 0 indicates inactive.
+	// Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
 	IsActivated *uint64 `json:"IsActivated,omitnil,omitempty" name:"IsActivated"`
 
-	// Next time to trigger snapshot
+	// Next snapshot trigger time
 	NextActiveTime *string `json:"NextActiveTime,omitnil,omitempty" name:"NextActiveTime"`
 
-	// Snapshot policy status. available represents normal status. only status here.
+	// Snapshot policy status. available indicates that the snapshot policy is in a normal state. This is the only status.
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// Account ID.
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// Retention period
+	// Retention period.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 
-	// Region
+	// Region.
 	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
 
-	// File system information
+	// File System Information
 	FileSystems []*FileSystemByPolicy `json:"FileSystems,omitnil,omitempty" name:"FileSystems"`
 
-	// The specific day of the month on which to create a snapshot. This parameter is mutually exclusive with `DayOfWeek` and `IntervalDays`.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// Day of the month for scheduled snapshot backups. This parameter is mutually exclusive with DayOfWeek and IntervalDays.
 	DayOfMonth *string `json:"DayOfMonth,omitnil,omitempty" name:"DayOfMonth"`
 
-	// The snapshot interval (1 to 365 days). This parameter is mutually exclusive with `DayOfWeek` and `DayOfMonth`.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// Interval in days for scheduled snapshots. The parameter range is 1-365 days. This parameter is mutually exclusive with DayOfMonth and DayOfWeek.
 	IntervalDays *uint64 `json:"IntervalDays,omitnil,omitempty" name:"IntervalDays"`
 
-	// Snapshot retention time for cross-region replication, in days.
+	// Retention period of cross-region snapshot replication, in days.
 	CrossRegionsAliveDays *uint64 `json:"CrossRegionsAliveDays,omitnil,omitempty" name:"CrossRegionsAliveDays"`
 
-	// Snapshot policy tag.
+	// Snapshot policy tag
 	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type AvailableProtoStatus struct {
-	// Sale status. Valid values: sale_out (sold out), saling (purchasable), no_saling (non-purchasable)
+	// Sales status. The value can be sale_out, selling, or no_selling. Wherein, "sale_out" indicates Sold Out; "selling" indicates Available for Sale; "no_selling" indicates Not Available for Sale.
 	SaleStatus *string `json:"SaleStatus,omitnil,omitempty" name:"SaleStatus"`
 
-	// Protocol type. optional values: NFS, CIFS, and TURBO.
+	// Protocol type. Valid values: NFS, CIFS, and TURBO.
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 }
 
 type AvailableRegion struct {
-	// Region name, such as "ap-beijing"
+	// Zone name, for example, ap-beijing
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// Region name, such as "bj"
+	// Zone name, for example, bj
 	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
 
-	// Region availability. If a region has at least one AZ where resources are purchasable, this value will be `AVAILABLE`; otherwise, it will be `UNAVAILABLE`
+	// Zone availability. When at least one availability zone in the zone is available for sale, the value is Available. Otherwise, it is Unavailable.
 	RegionStatus *string `json:"RegionStatus,omitnil,omitempty" name:"RegionStatus"`
 
-	// Array of AZs
+	// Availability Zone Array
 	Zones []*AvailableZone `json:"Zones,omitnil,omitempty" name:"Zones"`
 
-	// Region name, such as "Guangzhou"
+	// Zone name (Chinese), for example, Guangzhou
 	RegionCnName *string `json:"RegionCnName,omitnil,omitempty" name:"RegionCnName"`
 }
 
@@ -208,49 +206,49 @@ type AvailableType struct {
 	// <p>Protocol and sale details</p>
 	Protocols []*AvailableProtoStatus `json:"Protocols,omitnil,omitempty" name:"Protocols"`
 
-	// <p>Storage type. In the return value, SD indicates General Standard Storage, HP indicates General Performance Storage, TB indicates Standard Turbo, and TP indicates High-Performance Turbo.</p>
+	// <p>Storage type. In the response, SD indicates Standard storage, HP indicates High-Performance storage, TB indicates Standard Turbo storage, and TP indicates High-Performance Turbo storage.</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Support for prepaid. In the return value, true means supported and false means unsupported.</p>
+	// <p>Whether prepaid is supported. In the response, true indicates supported, and false indicates not supported.</p>
 	Prepayment *bool `json:"Prepayment,omitnil,omitempty" name:"Prepayment"`
 
-	// <p>File system version</p><p>Enumeration value:</p><ul><li>v1.5: Universal Series</li><li>v3.1: Universal Series (enhanced)</li><li>v4.0: Turbo series</li></ul>
+	// <p>File system version.</p><p>Valid values:</p><ul><li>v1.5: General series</li><li>v3.1: General series (enhanced)</li><li>v4.0: Turbo series</li></ul>
 	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 }
 
 type AvailableZone struct {
-	// AZ name
+	// AZ name.
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// AZ ID
+	// AZ ID.
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// Chinese name of an AZ
+	// AZ Chinese name.
 	ZoneCnName *string `json:"ZoneCnName,omitnil,omitempty" name:"ZoneCnName"`
 
-	// Array of classes
+	// Type Array
 	Types []*AvailableType `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// Chinese and English names of an AZ
+	// AZ name in Chinese and English.
 	ZoneName *string `json:"ZoneName,omitnil,omitempty" name:"ZoneName"`
 }
 
 // Predefined struct for user
 type BindAutoSnapshotPolicyRequestParams struct {
-	// List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
 	FileSystemIds *string `json:"FileSystemIds,omitnil,omitempty" name:"FileSystemIds"`
 }
 
 type BindAutoSnapshotPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
 	FileSystemIds *string `json:"FileSystemIds,omitnil,omitempty" name:"FileSystemIds"`
 }
 
@@ -304,7 +302,6 @@ type BucketInfo struct {
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// Bucket region
-	// Note: This field may return null, indicating that no valid values can be obtained.
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 }
 
@@ -398,50 +395,50 @@ func (r *CreateAutoDeletePolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateAutoSnapshotPolicyRequestParams struct {
-	// Snapshot repeat time point. value range: 0-23 hr.
+	// Snapshot repeat time point, 0-23, in hours.
 	Hour *string `json:"Hour,omitnil,omitempty" name:"Hour"`
 
-	// Policy name, limited to 64 characters, only supports input of chinese, letters, numbers, _, or -.
+	// Policy name. It supports up to 64 characters and can only include Chinese characters, letters, digits, underscores (_), or hyphens (-).
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// Snapshot repeat date, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+	// Snapshot repeat day, from Monday to Sunday. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
 	DayOfWeek *string `json:"DayOfWeek,omitnil,omitempty" name:"DayOfWeek"`
 
-	// Specifies the snapshot retention duration in days. the default value is 0 (permanent).
+	// Snapshot retention period in days. Default value: 0, which indicates permanent retention.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 
-	// Snapshot monthly recurrence, select a day from the 1st to the 31st of each month, and a snapshot will be automatically created on that day. for example, 1 represents the 1st. choose one of the three: DayOfWeek, IntervalDays.
+	// Snapshot repeats monthly. Select a day from 1 to 31, and a snapshot will be automatically created on that day each month. For example, 1 indicates the 1st day. Choose one among this parameter, DayOfWeek, and IntervalDays.
 	DayOfMonth *string `json:"DayOfMonth,omitnil,omitempty" name:"DayOfMonth"`
 
-	// Interval days. choose one of the three with DayOfWeek and DayOfMonth.
+	// Interval in days. Choose one among this parameter, DayOfWeek, and DayOfMonth.
 	IntervalDays *uint64 `json:"IntervalDays,omitnil,omitempty" name:"IntervalDays"`
 
-	// Snapshot policy tag.
+	// Snapshot policy tag
 	ResourceTags []*TagInfo `json:"ResourceTags,omitnil,omitempty" name:"ResourceTags"`
 }
 
 type CreateAutoSnapshotPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Snapshot repeat time point. value range: 0-23 hr.
+	// Snapshot repeat time point, 0-23, in hours.
 	Hour *string `json:"Hour,omitnil,omitempty" name:"Hour"`
 
-	// Policy name, limited to 64 characters, only supports input of chinese, letters, numbers, _, or -.
+	// Policy name. It supports up to 64 characters and can only include Chinese characters, letters, digits, underscores (_), or hyphens (-).
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// Snapshot repeat date, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+	// Snapshot repeat day, from Monday to Sunday. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
 	DayOfWeek *string `json:"DayOfWeek,omitnil,omitempty" name:"DayOfWeek"`
 
-	// Specifies the snapshot retention duration in days. the default value is 0 (permanent).
+	// Snapshot retention period in days. Default value: 0, which indicates permanent retention.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 
-	// Snapshot monthly recurrence, select a day from the 1st to the 31st of each month, and a snapshot will be automatically created on that day. for example, 1 represents the 1st. choose one of the three: DayOfWeek, IntervalDays.
+	// Snapshot repeats monthly. Select a day from 1 to 31, and a snapshot will be automatically created on that day each month. For example, 1 indicates the 1st day. Choose one among this parameter, DayOfWeek, and IntervalDays.
 	DayOfMonth *string `json:"DayOfMonth,omitnil,omitempty" name:"DayOfMonth"`
 
-	// Interval days. choose one of the three with DayOfWeek and DayOfMonth.
+	// Interval in days. Choose one among this parameter, DayOfWeek, and DayOfMonth.
 	IntervalDays *uint64 `json:"IntervalDays,omitnil,omitempty" name:"IntervalDays"`
 
-	// Snapshot policy tag.
+	// Snapshot policy tag
 	ResourceTags []*TagInfo `json:"ResourceTags,omitnil,omitempty" name:"ResourceTags"`
 }
 
@@ -527,6 +524,9 @@ type CreateCfsFileSystemRequestParams struct {
 	// <p>Indicates whether the file system is encrypted. If this parameter is left empty, the file system is not encrypted by default.</p>
 	Encrypted *bool `json:"Encrypted,omitnil,omitempty" name:"Encrypted"`
 
+	// <p>Encryption key ID</p><p>Required only when encrypting General series file systems. Encryption for General series file systems is an allowlist feature and is not supported in all regions. To use it, submit a ticket.</p>
+	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
+
 	// <p>File system tag</p>
 	ResourceTags []*TagInfo `json:"ResourceTags,omitnil,omitempty" name:"ResourceTags"`
 
@@ -594,6 +594,9 @@ type CreateCfsFileSystemRequest struct {
 	// <p>Indicates whether the file system is encrypted. If this parameter is left empty, the file system is not encrypted by default.</p>
 	Encrypted *bool `json:"Encrypted,omitnil,omitempty" name:"Encrypted"`
 
+	// <p>Encryption key ID</p><p>Required only when encrypting General series file systems. Encryption for General series file systems is an allowlist feature and is not supported in all regions. To use it, submit a ticket.</p>
+	KmsKeyId *string `json:"KmsKeyId,omitnil,omitempty" name:"KmsKeyId"`
+
 	// <p>File system tag</p>
 	ResourceTags []*TagInfo `json:"ResourceTags,omitnil,omitempty" name:"ResourceTags"`
 
@@ -650,6 +653,7 @@ func (r *CreateCfsFileSystemRequest) FromJsonString(s string) error {
 	delete(f, "MountIP")
 	delete(f, "FsName")
 	delete(f, "Encrypted")
+	delete(f, "KmsKeyId")
 	delete(f, "ResourceTags")
 	delete(f, "ClientToken")
 	delete(f, "CcnId")
@@ -715,20 +719,20 @@ func (r *CreateCfsFileSystemResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsPGroupRequestParams struct {
-	// Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+	// Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Permission group description, which can contain 1-255 characters
+	// Permission group description information. It supports 1–255 characters.
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 }
 
 type CreateCfsPGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+	// Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Permission group description, which can contain 1-255 characters
+	// Permission group description information. It supports 1–255 characters.
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 }
 
@@ -754,19 +758,19 @@ func (r *CreateCfsPGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsPGroupResponseParams struct {
-	// Permission group ID
+	// Permission Group ID
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Permission group name
+	// Permission Group Name
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Permission group description
+	// Permission Group Description Information
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 
-	// The number of file systems bound to this permission group
+	// Number of File Systems Bound to this Permission Group
 	BindCfsNum *int64 `json:"BindCfsNum,omitnil,omitempty" name:"BindCfsNum"`
 
-	// Permission group creation time
+	// Permission Group Creation Time
 	CDate *string `json:"CDate,omitnil,omitempty" name:"CDate"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -791,46 +795,46 @@ func (r *CreateCfsPGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsRuleRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+	// Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+	// Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+	// Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-	// All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-	// no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-	// root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-	// no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+	// User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+	// all_squash: All access users (including root) are mapped to anonymous users or user groups.
+	// no_all_squash: All access users (including root) retain their original UID/GID information.
+	// root_squash: Maps the root user to an anonymous user or user group, while non-root users retain their original UID/GID information.
+	// no_root_squash: The effect is the same as no_all_squash. All access users (including root) retain their original UID/GID information.
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 }
 
 type CreateCfsRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+	// Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+	// Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 
-	// Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+	// Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-	// All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-	// no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-	// root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-	// no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+	// User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+	// all_squash: All access users (including root) are mapped to anonymous users or user groups.
+	// no_all_squash: All access users (including root) retain their original UID/GID information.
+	// root_squash: Maps the root user to an anonymous user or user group, while non-root users retain their original UID/GID information.
+	// no_root_squash: The effect is the same as no_all_squash. All access users (including root) retain their original UID/GID information.
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 }
 
@@ -862,13 +866,13 @@ type CreateCfsRuleResponseParams struct {
 	// Rule ID
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// Permission group ID
+	// Permission Group ID
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
 	// Client IP
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Read & write permissions
+	// Read-write permission
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
 	// User permission
@@ -899,10 +903,10 @@ func (r *CreateCfsRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsSnapshotRequestParams struct {
-	// File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Snapshot name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+	// Snapshot name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
 
 	// Snapshot tag
@@ -912,10 +916,10 @@ type CreateCfsSnapshotRequestParams struct {
 type CreateCfsSnapshotRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Snapshot name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+	// Snapshot name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
 
 	// Snapshot tag
@@ -945,7 +949,7 @@ func (r *CreateCfsSnapshotRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateCfsSnapshotResponseParams struct {
-	// File system snapshot ID
+	// File system snapshot id.
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1312,7 +1316,7 @@ type CreateLifecyclePolicyDownloadTaskRequestParams struct {
 	// Task ID
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Download file type, including FileSuccessList, FileTotalList, FileFailedList.
+	// Type of the file to download. Valid values: FileSuccessList, FileTotalList, and FileFailedList.
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
@@ -1322,7 +1326,7 @@ type CreateLifecyclePolicyDownloadTaskRequest struct {
 	// Task ID
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Download file type, including FileSuccessList, FileTotalList, FileFailedList.
+	// Type of the file to download. Valid values: FileSuccessList, FileTotalList, and FileFailedList.
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
@@ -1348,7 +1352,7 @@ func (r *CreateLifecyclePolicyDownloadTaskRequest) FromJsonString(s string) erro
 
 // Predefined struct for user
 type CreateLifecyclePolicyDownloadTaskResponseParams struct {
-	// Download path.
+	// Download path
 	DownloadAddress *string `json:"DownloadAddress,omitnil,omitempty" name:"DownloadAddress"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1373,7 +1377,7 @@ func (r *CreateLifecyclePolicyDownloadTaskResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type CreateLifecyclePolicyRequestParams struct {
-	// Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+	// Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
 	LifecyclePolicyName *string `json:"LifecyclePolicyName,omitnil,omitempty" name:"LifecyclePolicyName"`
 
 	// List of management rules associated with the lifecycle management policy.
@@ -1383,7 +1387,7 @@ type CreateLifecyclePolicyRequestParams struct {
 type CreateLifecyclePolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+	// Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
 	LifecyclePolicyName *string `json:"LifecyclePolicyName,omitnil,omitempty" name:"LifecyclePolicyName"`
 
 	// List of management rules associated with the lifecycle management policy.
@@ -1598,56 +1602,49 @@ func (r *CreateMigrationTaskResponse) FromJsonString(s string) error {
 }
 
 type DataFlowInfo struct {
-	// Data flow manage ID.
+	// <p>Data flow management ID</p>
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// Data flow name.
+	// <p>Data flow name</p>
 	DataFlowName *string `json:"DataFlowName,omitnil,omitempty" name:"DataFlowName"`
 
-	// Source data type.
+	// <p>Source data type</p>
 	SourceStorageType *string `json:"SourceStorageType,omitnil,omitempty" name:"SourceStorageType"`
 
-	// Source storage address.
+	// <p>Source storage address</p>
 	SourceStorageAddress *string `json:"SourceStorageAddress,omitnil,omitempty" name:"SourceStorageAddress"`
 
-	// Source path.
+	// <p>Source path</p>
 	SourcePath *string `json:"SourcePath,omitnil,omitempty" name:"SourcePath"`
 
-	// Directory path.
+	// <p>Target path in the file system specified when setting data flow. It must start with /cfs/ and represents a logical path inside the file storage instance, not a local mount point path.<br>Example:</p><ul><li>If the CFS root directory / is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/test1/test2.</li><li>If the CFS subdirectory /subdir is mounted, and you need to map the source directory on object storage to test1/test2 under the mount path, the value of this parameter is /cfs/subdir/test1/test2.</li></ul>
 	TargetPath *string `json:"TargetPath,omitnil,omitempty" name:"TargetPath"`
 
-	// available: effective.
-	// pending: configuring.
-	// unavailable.
-	// Deleting: deleting.
+	// <p>available: effective<br>pending: configuring<br>unavailable: ineffective<br>deleting: deleting</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Creation time.
+	// <p>Creation time.</p>
 	CreationTime *string `json:"CreationTime,omitnil,omitempty" name:"CreationTime"`
 
-	// File system ID
+	// <p>File system ID</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// 0: disable auto-update.
-	// 
-	// 1: enable auto-update.
+	// <p>0: Disable automatic update.</p><p>1: Enable automatic update.</p>
 	AutoRefresh *uint64 `json:"AutoRefresh,omitnil,omitempty" name:"AutoRefresh"`
 
-	// Topic Parameter used by KafkaConsumer during consumption
+	// <p>Topic parameter used by KafkaConsumer for consumption</p>
 	UserKafkaTopic *string `json:"UserKafkaTopic,omitnil,omitempty" name:"UserKafkaTopic"`
 
-	// Service address.
+	// <p>Service address</p>
 	ServerAddr *string `json:"ServerAddr,omitnil,omitempty" name:"ServerAddr"`
 
-	// Kafka consuming user name.
+	// <p>Kafka consumer username</p>
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// Auto refresh status, available: in effect.
-	// pending: configuring.
-	// unavailable.
+	// <p>Status of automatic refresh. available: effective<br>pending: configuring<br>unavailable: ineffective</p>
 	AutoRefreshStatus *string `json:"AutoRefreshStatus,omitnil,omitempty" name:"AutoRefreshStatus"`
 
-	// Automatically refresh start time.
+	// <p>Time when automatic refresh is enabled</p>
 	AutoRefreshTime *string `json:"AutoRefreshTime,omitnil,omitempty" name:"AutoRefreshTime"`
 }
 
@@ -1714,14 +1711,14 @@ func (r *DeleteAutoDeletePolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteAutoSnapshotPolicyRequestParams struct {
-	// Snapshot policy ID, which can be obtained by querying the snapshot policy interface through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// Snapshot policy ID, which can be obtained through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) API.
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 }
 
 type DeleteAutoSnapshotPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Snapshot policy ID, which can be obtained by querying the snapshot policy interface through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// Snapshot policy ID, which can be obtained through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) API.
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 }
 
@@ -1825,14 +1822,14 @@ func (r *DeleteCfsFileSystemResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCfsPGroupRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 }
 
 type DeleteCfsPGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 }
 
@@ -1857,10 +1854,10 @@ func (r *DeleteCfsPGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCfsPGroupResponseParams struct {
-	// Permission group ID
+	// Permission Group ID
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// User ID
+	// User ID.
 	AppId *int64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1885,20 +1882,20 @@ func (r *DeleteCfsPGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCfsRuleRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 }
 
 type DeleteCfsRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 }
 
@@ -1927,7 +1924,7 @@ type DeleteCfsRuleResponseParams struct {
 	// Rule ID
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// Permission group ID
+	// Permission Group ID
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1952,22 +1949,22 @@ func (r *DeleteCfsRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCfsSnapshotRequestParams struct {
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// Snapshot ID of the file system snapshot that needs to be deleted. specify either the snapshot ID or the ID list, at least one is required.
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// List of file system snapshot IDs to delete. Fill in at least one of the snapshot ID and ID list.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotIds []*string `json:"SnapshotIds,omitnil,omitempty" name:"SnapshotIds"`
 }
 
 type DeleteCfsSnapshotRequest struct {
 	*tchttp.BaseRequest
 	
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// Snapshot ID of the file system snapshot that needs to be deleted. specify either the snapshot ID or the ID list, at least one is required.
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// List of file system snapshot IDs to delete. Fill in at least one of the snapshot ID and ID list.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotIds []*string `json:"SnapshotIds,omitnil,omitempty" name:"SnapshotIds"`
 }
 
@@ -1993,7 +1990,7 @@ func (r *DeleteCfsSnapshotRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteCfsSnapshotResponseParams struct {
-	// File system ID
+	// File system ID.
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2018,20 +2015,20 @@ func (r *DeleteCfsSnapshotResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteDataFlowRequestParams struct {
-	// Data flow manage ID.
+	// Data flow management ID
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
 type DeleteDataFlowRequest struct {
 	*tchttp.BaseRequest
 	
-	// Data flow manage ID.
+	// Data flow management ID
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
@@ -2187,14 +2184,14 @@ func (r *DeleteLifecyclePolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteMigrationTaskRequestParams struct {
-	// Migration task ID
+	// Migration Task ID
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
 type DeleteMigrationTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// Migration task ID
+	// Migration Task ID
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
@@ -2318,19 +2315,19 @@ type DescribeAutoSnapshotPoliciesRequestParams struct {
 	// Snapshot policy ID
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Page offset
+	// Page number.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Page length
+	// Page length.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Filters
+	// Filter criteria.
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Ascending or descending order
+	// Ascending or descending order.
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field
+	// Sorting field. Valid values:
 	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
 }
 
@@ -2340,19 +2337,19 @@ type DescribeAutoSnapshotPoliciesRequest struct {
 	// Snapshot policy ID
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Page offset
+	// Page number.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Page length
+	// Page length.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Filters
+	// Filter criteria.
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Ascending or descending order
+	// Ascending or descending order.
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field
+	// Sorting field. Valid values:
 	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
 }
 
@@ -2439,7 +2436,7 @@ func (r *DescribeAvailableZoneInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAvailableZoneInfoResponseParams struct {
-	// <p>Resource sale status in each availability zone as well as supported storage types, storage protocol, etc.</p>
+	// <p>Resource availability, supported storage types, storage protocols, and other information of each AZ.</p>
 	RegionZones []*AvailableRegion `json:"RegionZones,omitnil,omitempty" name:"RegionZones"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2464,26 +2461,26 @@ func (r *DescribeAvailableZoneInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBucketListRequestParams struct {
-	// Data source service provider. Valid values: `COS` (Tencent Cloud COS), `OSS` (Alibaba Cloud OSS), and `OBS` (Huawei Cloud OBS).
+	// Data source service provider. COS: Tencent Cloud COS, OSS: Alibaba Cloud OSS, OBS: Huawei Cloud OBS.
 	SrcService *string `json:"SrcService,omitnil,omitempty" name:"SrcService"`
 
 	// SecretId of the data source account.
 	SrcSecretId *string `json:"SrcSecretId,omitnil,omitempty" name:"SrcSecretId"`
 
-	// SecretKey of the data source account
+	// SecretKey of the data source account.
 	SrcSecretKey *string `json:"SrcSecretKey,omitnil,omitempty" name:"SrcSecretKey"`
 }
 
 type DescribeBucketListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Data source service provider. Valid values: `COS` (Tencent Cloud COS), `OSS` (Alibaba Cloud OSS), and `OBS` (Huawei Cloud OBS).
+	// Data source service provider. COS: Tencent Cloud COS, OSS: Alibaba Cloud OSS, OBS: Huawei Cloud OBS.
 	SrcService *string `json:"SrcService,omitnil,omitempty" name:"SrcService"`
 
 	// SecretId of the data source account.
 	SrcSecretId *string `json:"SrcSecretId,omitnil,omitempty" name:"SrcSecretId"`
 
-	// SecretKey of the data source account
+	// SecretKey of the data source account.
 	SrcSecretKey *string `json:"SrcSecretKey,omitnil,omitempty" name:"SrcSecretKey"`
 }
 
@@ -2538,28 +2535,26 @@ func (r *DescribeBucketListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCfsFileSystemClientsRequestParams struct {
-	// File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-	// ](https://www.tencentcloud.com/zh/document/product/582/34514)
+	// File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Offset paging number, defaults to 0.
+	// Page Offset. Default value: 0.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Limit page size. default value 10. maximum value 100.
+	// Page size. Default value: 10. Maximum value: 100.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeCfsFileSystemClientsRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-	// ](https://www.tencentcloud.com/zh/document/product/582/34514)
+	// File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Offset paging number, defaults to 0.
+	// Page Offset. Default value: 0.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Limit page size. default value 10. maximum value 100.
+	// Page size. Default value: 10. Maximum value: 100.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -2589,7 +2584,7 @@ type DescribeCfsFileSystemClientsResponseParams struct {
 	// Client list
 	ClientList []*FileSystemClient `json:"ClientList,omitnil,omitempty" name:"ClientList"`
 
-	// Total number of file systems.
+	// Total number of file systems
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2752,7 +2747,7 @@ func (r *DescribeCfsPGroupsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCfsPGroupsResponseParams struct {
-	// Permission group information list
+	// Permission Group Information List
 	PGroupList []*PGroupInfo `json:"PGroupList,omitnil,omitempty" name:"PGroupList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2777,14 +2772,14 @@ func (r *DescribeCfsPGroupsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCfsRulesRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 }
 
 type DescribeCfsRulesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 }
 
@@ -2809,7 +2804,7 @@ func (r *DescribeCfsRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCfsRulesResponseParams struct {
-	// List of permission group rules
+	// Permission Group Rule List
 	RuleList []*PGroupRuleInfo `json:"RuleList,omitnil,omitempty" name:"RuleList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2863,7 +2858,7 @@ func (r *DescribeCfsServiceStatusRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCfsServiceStatusResponseParams struct {
-	// Current status of the CFS service for this user. Valid values: none (not activated), creating (activating), created (activated)
+	// The current status of the user's CFS service. "none" indicates Not Activated; "creating" indicates Being Activated; "created" indicates Activated.
 	CfsServiceStatus *string `json:"CfsServiceStatus,omitnil,omitempty" name:"CfsServiceStatus"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2942,64 +2937,64 @@ func (r *DescribeCfsSnapshotOverviewResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCfsSnapshotsRequestParams struct {
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Snapshot ID.
+	// Snapshot ID
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// Paging start position, defaults to 0.
+	// Pagination offset. Default value: 0.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Page length. default value 20.
+	// Page size. Default value: 20.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Filter criteria
-	// SnapshotId - Array of String - required: no - (filter condition) filter by snapshot ID.
-	// <br>SnapshotName - Array of String - required: no - (filter condition) filter by snapshot name.
-	// <br>FileSystemId - Array of String - required: no - (filter condition) filter by file system ID.
-	// <br>FsName - Array of String - required: no - (filtering conditions) filters file system names.
-	// <br>Status - Array of String - required: no - (filter criteria) filter by snapshot Status. Status classification: creating: under creation | available: running | deleting: deleting | rollbacking_new: being created for new file system | create-failed: creation failed.
-	// <br>tag-key - Array of String - required: no - (filter condition) filter by tag key.
-	// <br>tag:tag-key - Array of String - required: no - (filter condition) filter by tag key-value pair. replace tag-key with a specific tag key.
+	// Filter criteria.
+	// <br>SnapshotId - Array of String - optional - (Filter criteria) Filters by snapshot ID.
+	// <br>SnapshotName - Array of String - optional - (Filter criteria) Filters by snapshot name.
+	// <br>FileSystemId - Array of String - optional - (Filter criteria) Filters by file system ID.
+	// <br>FsName - Array of String - optional - (Filter criteria) Filters by file system name.
+	// <br>Status - Array of String - optional - (Filter criteria) Filters by snapshot status. Status categories: creating: Creating | available: Running | deleting: Deleting | rollbacking_new: Creating a new file system from the snapshot | create-failed: Failed to create.
+	// <br>tag-key - Array of String - optional - (Filter criteria) Filters by tag key.
+	// <br>tag:tag-key - Array of String - optional - (Filter criteria) Filters by tag key-value pair. Replace tag-key with the actual tag key.
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Sort by creation time to obtain value.
+	// Sort by creation time.
 	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
 
-	// Sorting order; ascending or descending order.
+	// Sort order: ascending or descending.
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 }
 
 type DescribeCfsSnapshotsRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Snapshot ID.
+	// Snapshot ID
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// Paging start position, defaults to 0.
+	// Pagination offset. Default value: 0.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Page length. default value 20.
+	// Page size. Default value: 20.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Filter criteria
-	// SnapshotId - Array of String - required: no - (filter condition) filter by snapshot ID.
-	// <br>SnapshotName - Array of String - required: no - (filter condition) filter by snapshot name.
-	// <br>FileSystemId - Array of String - required: no - (filter condition) filter by file system ID.
-	// <br>FsName - Array of String - required: no - (filtering conditions) filters file system names.
-	// <br>Status - Array of String - required: no - (filter criteria) filter by snapshot Status. Status classification: creating: under creation | available: running | deleting: deleting | rollbacking_new: being created for new file system | create-failed: creation failed.
-	// <br>tag-key - Array of String - required: no - (filter condition) filter by tag key.
-	// <br>tag:tag-key - Array of String - required: no - (filter condition) filter by tag key-value pair. replace tag-key with a specific tag key.
+	// Filter criteria.
+	// <br>SnapshotId - Array of String - optional - (Filter criteria) Filters by snapshot ID.
+	// <br>SnapshotName - Array of String - optional - (Filter criteria) Filters by snapshot name.
+	// <br>FileSystemId - Array of String - optional - (Filter criteria) Filters by file system ID.
+	// <br>FsName - Array of String - optional - (Filter criteria) Filters by file system name.
+	// <br>Status - Array of String - optional - (Filter criteria) Filters by snapshot status. Status categories: creating: Creating | available: Running | deleting: Deleting | rollbacking_new: Creating a new file system from the snapshot | create-failed: Failed to create.
+	// <br>tag-key - Array of String - optional - (Filter criteria) Filters by tag key.
+	// <br>tag:tag-key - Array of String - optional - (Filter criteria) Filters by tag key-value pair. Replace tag-key with the actual tag key.
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Sort by creation time to obtain value.
+	// Sort by creation time.
 	OrderField *string `json:"OrderField,omitnil,omitempty" name:"OrderField"`
 
-	// Sorting order; ascending or descending order.
+	// Sort order: ascending or descending.
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 }
 
@@ -3036,7 +3031,7 @@ type DescribeCfsSnapshotsResponseParams struct {
 	// Snapshot information description
 	Snapshots []*SnapshotInfo `json:"Snapshots,omitnil,omitempty" name:"Snapshots"`
 
-	// Total size of snapshots
+	// Snapshot list and summary
 	TotalSize *uint64 `json:"TotalSize,omitnil,omitempty" name:"TotalSize"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3061,38 +3056,38 @@ func (r *DescribeCfsSnapshotsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDataFlowRequestParams struct {
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Data flow ID, returned by creating a data flow.
+	// Data flow ID, which is returned by the data flow creation.
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// Number of query return values. it is 20 by default, and the maximum value is 100.
+	// Number of returned entries per query. Default value: 20. Maximum value: 100.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// Offset. Default value: 0.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// File system version; version number: v1.5, v3.0, v3.1, v4.0.
+	// File system version. Version numbers: v1.5, v3.0, v3.1, and v4.0.
 	CfsVersion *string `json:"CfsVersion,omitnil,omitempty" name:"CfsVersion"`
 }
 
 type DescribeDataFlowRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Data flow ID, returned by creating a data flow.
+	// Data flow ID, which is returned by the data flow creation.
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// Number of query return values. it is 20 by default, and the maximum value is 100.
+	// Number of returned entries per query. Default value: 20. Maximum value: 100.
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// Offset. Default value: 0.
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// File system version; version number: v1.5, v3.0, v3.1, v4.0.
+	// File system version. Version numbers: v1.5, v3.0, v3.1, and v4.0.
 	CfsVersion *string `json:"CfsVersion,omitnil,omitempty" name:"CfsVersion"`
 }
 
@@ -3121,7 +3116,7 @@ func (r *DescribeDataFlowRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDataFlowResponseParams struct {
-	// Total number of queries.
+	// Total number of queries
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// None.
@@ -3320,7 +3315,7 @@ type DescribeLifecyclePoliciesResponseParams struct {
 	// Total number of lifecycle management policies.
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Lifecycle management policy list.
+	// List of lifecycle management policies.
 	LifecyclePolicies []*LifecyclePolicy `json:"LifecyclePolicies,omitnil,omitempty" name:"LifecyclePolicies"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3345,26 +3340,26 @@ func (r *DescribeLifecyclePoliciesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeMigrationTasksRequestParams struct {
-	// The pagination offset. Default value: 0.
+	// Page offset. Default value: 0
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// Maximum number of entries per page. Default value: 20. Maximum value: 100.
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <br><li> taskId Filters by [migration task id]. type: String required: no<br></li><br><li> taskName does fuzzy search filtering by [migration task name]. type: String required: no the maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>.
+	// <br><li> taskId: Filters by migration task id. Type: String. Optional: No<br></li><br><li> taskName: Filters by migration task name with fuzzy search. Type: String. Optional: No. The maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 type DescribeMigrationTasksRequest struct {
 	*tchttp.BaseRequest
 	
-	// The pagination offset. Default value: 0.
+	// Page offset. Default value: 0
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
 	// Maximum number of entries per page. Default value: 20. Maximum value: 100.
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <br><li> taskId Filters by [migration task id]. type: String required: no<br></li><br><li> taskName does fuzzy search filtering by [migration task name]. type: String required: no the maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>.
+	// <br><li> taskId: Filters by migration task id. Type: String. Optional: No<br></li><br><li> taskName: Filters by migration task name with fuzzy search. Type: String. Optional: No. The maximum number of Filters per request is 10, and the maximum number of Filter.Values is 100.</li>
 	Filters []*Filter `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -3394,7 +3389,7 @@ type DescribeMigrationTasksResponseParams struct {
 	// Total number of migration tasks.
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Migration task details
+	// Migration task details.
 	MigrationTasks []*MigrationTaskInfo `json:"MigrationTasks,omitnil,omitempty" name:"MigrationTasks"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3419,14 +3414,14 @@ func (r *DescribeMigrationTasksResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeMountTargetsRequestParams struct {
-	// File system ID. you can obtain the ID by querying the file system list through the [describecfsfilesystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
 type DescribeMountTargetsRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID. you can obtain the ID by querying the file system list through the [describecfsfilesystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
@@ -3451,10 +3446,10 @@ func (r *DescribeMountTargetsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeMountTargetsResponseParams struct {
-	// Mount target details
+	// Mount Point Details
 	MountTargets []*MountInfo `json:"MountTargets,omitnil,omitempty" name:"MountTargets"`
 
-	// The number of mount targets
+	// Number of Mount Points
 	NumberOfMountTargets *int64 `json:"NumberOfMountTargets,omitnil,omitempty" name:"NumberOfMountTargets"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3479,26 +3474,26 @@ func (r *DescribeMountTargetsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSnapshotOperationLogsRequestParams struct {
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// Start time, format "YYYY-MM-DD hh:MM:ss".
+	// Start time in the format of "YYYY-MM-DD hh:mm:ss".
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// End time, format "YYYY-MM-DD hh:MM:ss".
+	// End time in the format of "YYYY-MM-DD hh:mm:ss".
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
 type DescribeSnapshotOperationLogsRequest struct {
 	*tchttp.BaseRequest
 	
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// Start time, format "YYYY-MM-DD hh:MM:ss".
+	// Start time in the format of "YYYY-MM-DD hh:mm:ss".
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// End time, format "YYYY-MM-DD hh:MM:ss".
+	// End time in the format of "YYYY-MM-DD hh:mm:ss".
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
@@ -3645,46 +3640,45 @@ type ExstraPerformanceInfo struct {
 }
 
 type FileSystemByPolicy struct {
-	// File system name
+	// File System Name
 	CreationToken *string `json:"CreationToken,omitnil,omitempty" name:"CreationToken"`
 
-	// File system ID
+	// File system ID.
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// File system size, in Byte.
+	// File system size, in bytes.
 	SizeByte *uint64 `json:"SizeByte,omitnil,omitempty" name:"SizeByte"`
 
 	// Storage type. HP: high-performance; SD: standard; TP: high-performance Turbo; TB: standard Turbo; THP: throughput.
 	StorageType *string `json:"StorageType,omitnil,omitempty" name:"StorageType"`
 
-	// Total snapshot size in GiB.
+	// Total snapshot size, in GiB.
 	TotalSnapshotSize *uint64 `json:"TotalSnapshotSize,omitnil,omitempty" name:"TotalSnapshotSize"`
 
-	// File system creation time
+	// File System Creation Time
 	CreationTime *string `json:"CreationTime,omitnil,omitempty" name:"CreationTime"`
 
-	// Region ID of the file system
+	// ID of the Zone Where the File System Resides
 	ZoneId *uint64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 }
 
 type FileSystemClient struct {
-	// IP address of the file system
+	// File System IP Address
 	CfsVip *string `json:"CfsVip,omitnil,omitempty" name:"CfsVip"`
 
-	// Client IP
+	// Client IP Address
 	ClientIp *string `json:"ClientIp,omitnil,omitempty" name:"ClientIp"`
 
-	// File system VPCID
+	// VPCID That File System Belongs to
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// Availability zone name, such as ap-beijing-1. see the region and availability zone list in the description [Introduction
-	// ](https://www.tencentcloud.com/zh/document/product/582/50830)
+	// AZ name, for example, ap-beijing-1. For more information, see [Overview](https://www.tencentcloud.com/document/api/582/38144?from_cn_redirect=1).
 	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
 
-	// AZ name
+	// AZ Chinese name.
 	ZoneName *string `json:"ZoneName,omitnil,omitempty" name:"ZoneName"`
 
-	// Path in which the file system is mounted to the client
+	// Path Information About File System Mounted to the Client
 	MountDirectory *string `json:"MountDirectory,omitnil,omitempty" name:"MountDirectory"`
 }
 
@@ -3857,22 +3851,19 @@ type LifecycleDataTaskInfo struct {
 }
 
 type LifecyclePolicy struct {
-	// <P>The time when the lifecycle management policy was created</p>.
+	// <p>Time when the lifecycle management policy was created.</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// <p>Lifecycle management policy ID.</p>.
+	// <p>Lifecycle management policy ID.</p>
 	LifecyclePolicyID *string `json:"LifecyclePolicyID,omitnil,omitempty" name:"LifecyclePolicyID"`
 
-	// <P>Lifecycle management policy name</p>.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Lifecycle management policy name.</p>
 	LifecyclePolicyName *string `json:"LifecyclePolicyName,omitnil,omitempty" name:"LifecyclePolicyName"`
 
-	// <P>List of management rules associated with the lifecycle management policy.</p>.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>List of management rules associated with the lifecycle management policy.</p>
 	LifecycleRules []*LifecycleRule `json:"LifecycleRules,omitnil,omitempty" name:"LifecycleRules"`
 
-	// <P>List of absolute paths for directories associated with the lifecycle management policy</p>.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>List of absolute paths of directories associated with the lifecycle management policy.</p>
 	Paths []*PathInfo `json:"Paths,omitnil,omitempty" name:"Paths"`
 }
 
@@ -3918,83 +3909,86 @@ type LifecycleRule struct {
 }
 
 type MigrationTaskInfo struct {
-	// Migration task name
+	// <p>Migration task name.</p>
 	TaskName *string `json:"TaskName,omitnil,omitempty" name:"TaskName"`
 
-	// Migration task ID
+	// <p>Migration task ID.</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Migration type. Valid values: `0` (bucket) and `1` (list). Default value: `0`.
+	// <p>Migration mode flag. Default value: 0. 0: Bucket migration; 1: Inventory migration.</p>
 	MigrationType *uint64 `json:"MigrationType,omitnil,omitempty" name:"MigrationType"`
 
-	// Migration mode. Default value: `0` (full migration).
+	// <p>Migration mode. Default value: 0. 0: Full migration.</p>
 	MigrationMode *uint64 `json:"MigrationMode,omitnil,omitempty" name:"MigrationMode"`
 
-	// Data source bucket name.
+	// <p>Data source bucket name.</p>
 	BucketName *string `json:"BucketName,omitnil,omitempty" name:"BucketName"`
 
-	// Source bucket region.
+	// <p>Region of the data source bucket.</p>
 	BucketRegion *string `json:"BucketRegion,omitnil,omitempty" name:"BucketRegion"`
 
-	// Data source bucket address.
+	// <p>Data source bucket address.</p>
 	BucketAddress *string `json:"BucketAddress,omitnil,omitempty" name:"BucketAddress"`
 
-	// Checklist address.
+	// <p>Inventory address.</p>
 	ListAddress *string `json:"ListAddress,omitnil,omitempty" name:"ListAddress"`
 
-	// File system instance name.
+	// <p>File system instance name</p>
 	FsName *string `json:"FsName,omitnil,omitempty" name:"FsName"`
 
-	// File system instance ID
+	// <p>File system instance Id</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// File system path
+	// <p>Directory path in the file system. It does not involve the actual mounted subdirectory or root directory, and does not need to be prefixed with /cfs/.</p>
 	FsPath *string `json:"FsPath,omitnil,omitempty" name:"FsPath"`
 
-	// Overwrite policy for files with the same name. Valid values: `0` (retain the file with the latest modified time), `1` (overwrite); and `2` (not overwrite). Default value: `0`.
+	// <p>Overwrite policy for files with the same name during migration. Default value: 0. 0: The file with the latest modification time takes precedence; 1: Full overwrite; 2: No overwrite.</p>
 	CoverType *uint64 `json:"CoverType,omitnil,omitempty" name:"CoverType"`
 
-	// Creation time
+	// <p>Creation time.</p>
 	CreateTime *int64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// Completion/Termination time.
+	// <p>Completion/termination time.</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+	// <p>Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.</p>
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Number of files.
+	// <p>Number of files</p>
 	FileTotalCount *uint64 `json:"FileTotalCount,omitnil,omitempty" name:"FileTotalCount"`
 
-	// Number of migrated files.
+	// <p>Number of migrated files</p>
 	FileMigratedCount *uint64 `json:"FileMigratedCount,omitnil,omitempty" name:"FileMigratedCount"`
 
-	// Number of failed files in migration.
+	// <p>Number of files that failed to migrate</p>
 	FileFailedCount *uint64 `json:"FileFailedCount,omitnil,omitempty" name:"FileFailedCount"`
 
-	// File capacity, in Byte.
+	// <p>File size, in bytes</p>
 	FileTotalSize *int64 `json:"FileTotalSize,omitnil,omitempty" name:"FileTotalSize"`
 
-	// Migrated file capacity in Byte.
+	// <p>Capacity of migrated files, in bytes</p>
 	FileMigratedSize *int64 `json:"FileMigratedSize,omitnil,omitempty" name:"FileMigratedSize"`
 
-	// Capacity of failed migration files, in Byte.
+	// <p>Capacity of files that failed to migrate, in bytes</p>
 	FileFailedSize *int64 `json:"FileFailedSize,omitnil,omitempty" name:"FileFailedSize"`
 
-	// Total inventory.
+	// <p>Full inventory.</p>
 	FileTotalList *string `json:"FileTotalList,omitnil,omitempty" name:"FileTotalList"`
 
-	// File list completed.
+	// <p>List of completed files.</p>
 	FileCompletedList *string `json:"FileCompletedList,omitnil,omitempty" name:"FileCompletedList"`
 
-	// Failed file list.
+	// <p>List of failed files.</p>
 	FileFailedList *string `json:"FileFailedList,omitnil,omitempty" name:"FileFailedList"`
 
-	// Source bucket path.
+	// <p>Source bucket path</p>
 	BucketPath *string `json:"BucketPath,omitnil,omitempty" name:"BucketPath"`
 
-	// Migration direction. valid values: 0 (cos migration to file system), 1 (file system migration to cos). default is 0.
+	// <p>Migration direction. 0: From COS to a file system; 1: From a file system to COS. Default value: 0.</p>
 	Direction *uint64 `json:"Direction,omitnil,omitempty" name:"Direction"`
+
+	// <p>Data source service provider.</p><p>Valid values:</p><ul><li>COS: Tencent Cloud COS</li><li>OSS: Alibaba Cloud OSS</li><li>OBS: Huawei Cloud OBS</li><li>BOS: Baidu Cloud BOS</li><li>TOS: Volcano Engine TOS</li></ul>
+	SrcService *string `json:"SrcService,omitnil,omitempty" name:"SrcService"`
 }
 
 // Predefined struct for user
@@ -4081,68 +4075,68 @@ func (r *ModifyAutoDeletePolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyDataFlowRequestParams struct {
-	// Data flow manage ID, obtained through the api for querying data flow.
+	// Data flow management ID, obtained through the data flow query API.
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+	// Data flow name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
 	DataFlowName *string `json:"DataFlowName,omitnil,omitempty" name:"DataFlowName"`
 
-	// Key ID.
+	// Secret ID.
 	SecretId *string `json:"SecretId,omitnil,omitempty" name:"SecretId"`
 
-	// key.
+	// Secret key.
 	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
 
 	// Topic Parameter used by KafkaConsumer during consumption
 	UserKafkaTopic *string `json:"UserKafkaTopic,omitnil,omitempty" name:"UserKafkaTopic"`
 
-	// Service address.
+	// Service address
 	ServerAddr *string `json:"ServerAddr,omitnil,omitempty" name:"ServerAddr"`
 
 	// name
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// Kafka consuming user password.
+	// Kafka consumer password
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
 
-	// Metadata incremental update switch; 1 enables, 0 disables.
+	// Metadata incremental update switch. 1: Enable; 0: Disable.
 	AutoRefresh *uint64 `json:"AutoRefresh,omitnil,omitempty" name:"AutoRefresh"`
 }
 
 type ModifyDataFlowRequest struct {
 	*tchttp.BaseRequest
 	
-	// Data flow manage ID, obtained through the api for querying data flow.
+	// Data flow management ID, obtained through the data flow query API.
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
-	// File system ID, which can be obtained by querying the file system through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Data flow name, supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+	// Data flow name. It supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
 	DataFlowName *string `json:"DataFlowName,omitnil,omitempty" name:"DataFlowName"`
 
-	// Key ID.
+	// Secret ID.
 	SecretId *string `json:"SecretId,omitnil,omitempty" name:"SecretId"`
 
-	// key.
+	// Secret key.
 	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
 
 	// Topic Parameter used by KafkaConsumer during consumption
 	UserKafkaTopic *string `json:"UserKafkaTopic,omitnil,omitempty" name:"UserKafkaTopic"`
 
-	// Service address.
+	// Service address
 	ServerAddr *string `json:"ServerAddr,omitnil,omitempty" name:"ServerAddr"`
 
 	// name
 	UserName *string `json:"UserName,omitnil,omitempty" name:"UserName"`
 
-	// Kafka consuming user password.
+	// Kafka consumer password
 	Password *string `json:"Password,omitnil,omitempty" name:"Password"`
 
-	// Metadata incremental update switch; 1 enables, 0 disables.
+	// Metadata incremental update switch. 1: Enable; 0: Disable.
 	AutoRefresh *uint64 `json:"AutoRefresh,omitnil,omitempty" name:"AutoRefresh"`
 }
 
@@ -4176,7 +4170,7 @@ func (r *ModifyDataFlowRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyDataFlowResponseParams struct {
-	// Data flow manage ID.
+	// Data flow management ID
 	DataFlowId *string `json:"DataFlowId,omitnil,omitempty" name:"DataFlowId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4201,32 +4195,32 @@ func (r *ModifyDataFlowResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyFileSystemAutoScaleUpRuleRequestParams struct {
-	// File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Threshold for triggering scaling. Value range: 10-90
+	// Scale-up threshold. The valid range is 10–90.
 	ScaleUpThreshold *uint64 `json:"ScaleUpThreshold,omitnil,omitempty" name:"ScaleUpThreshold"`
 
-	// Target threshold after expansion. value range: 10-90. the value must be less than ScaleUpThreshold.
+	// Target threshold after scale-up. The valid range is 10–90, and this value must be smaller than `ScaleUpThreshold`.
 	TargetThreshold *uint64 `json:"TargetThreshold,omitnil,omitempty" name:"TargetThreshold"`
 
-	// Rule status 0: turn off, 1: turn on; keep the original status if not specified.
+	// Rule status. 0: Disabled; 1: Enabled. If this parameter is not passed, the original status is retained.
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type ModifyFileSystemAutoScaleUpRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Threshold for triggering scaling. Value range: 10-90
+	// Scale-up threshold. The valid range is 10–90.
 	ScaleUpThreshold *uint64 `json:"ScaleUpThreshold,omitnil,omitempty" name:"ScaleUpThreshold"`
 
-	// Target threshold after expansion. value range: 10-90. the value must be less than ScaleUpThreshold.
+	// Target threshold after scale-up. The valid range is 10–90, and this value must be smaller than `ScaleUpThreshold`.
 	TargetThreshold *uint64 `json:"TargetThreshold,omitnil,omitempty" name:"TargetThreshold"`
 
-	// Rule status 0: turn off, 1: turn on; keep the original status if not specified.
+	// Rule status. 0: Disabled; 1: Enabled. If this parameter is not passed, the original status is retained.
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
@@ -4254,16 +4248,16 @@ func (r *ModifyFileSystemAutoScaleUpRuleRequest) FromJsonString(s string) error 
 
 // Predefined struct for user
 type ModifyFileSystemAutoScaleUpRuleResponseParams struct {
-	// File system ID
+	// File System ID
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Rule status 0: turn off, 1: turn on.
+	// Rule status. 0: Disabled; 1: Enabled.
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Expansion threshold. value range: 10-90.
+	// Scale-up threshold. The valid range is 10–90.
 	ScaleUpThreshold *uint64 `json:"ScaleUpThreshold,omitnil,omitempty" name:"ScaleUpThreshold"`
 
-	// Reach the threshold after expansion. value range: [10-90].
+	// Threshold reached after scale-up. The valid range is 10–90.
 	TargetThreshold *uint64 `json:"TargetThreshold,omitnil,omitempty" name:"TargetThreshold"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4288,7 +4282,7 @@ func (r *ModifyFileSystemAutoScaleUpRuleResponse) FromJsonString(s string) error
 
 // Predefined struct for user
 type ModifyLifecyclePolicyRequestParams struct {
-	// Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+	// Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
 	LifecyclePolicyName *string `json:"LifecyclePolicyName,omitnil,omitempty" name:"LifecyclePolicyName"`
 
 	// List of management rules associated with the lifecycle management policy.
@@ -4301,7 +4295,7 @@ type ModifyLifecyclePolicyRequestParams struct {
 type ModifyLifecyclePolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Lifecycle management policy name, a combination of chinese/english/digits/underscores/hyphens, no more than 64 characters.
+	// Lifecycle management policy name, consisting of Chinese characters/English letters/digits/underscores (_)/hyphens (-), up to 64 characters.
 	LifecyclePolicyName *string `json:"LifecyclePolicyName,omitnil,omitempty" name:"LifecyclePolicyName"`
 
 	// List of management rules associated with the lifecycle management policy.
@@ -4358,43 +4352,47 @@ func (r *ModifyLifecyclePolicyResponse) FromJsonString(s string) error {
 }
 
 type MountInfo struct {
-	// File system ID
+	// <p>File system ID</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Mount target ID
+	// <p>Mount target ID</p>
 	MountTargetId *string `json:"MountTargetId,omitnil,omitempty" name:"MountTargetId"`
 
-	// Mount target IP
+	// <p>Mount target IP</p>
 	IpAddress *string `json:"IpAddress,omitnil,omitempty" name:"IpAddress"`
 
-	// Mount root-directory
+	// <p>Mount root directory</p>
 	FSID *string `json:"FSID,omitnil,omitempty" name:"FSID"`
 
-	// Mount point status, including creating: under creation; available: running.
-	// Deleting: deleting.
-	// Creation failed.
+	// <p>Mount target status. Creating: Creating; available: Running; <br>Deleting: Deleting; <br>create_failed: Failed to create.</p>
 	LifeCycleState *string `json:"LifeCycleState,omitnil,omitempty" name:"LifeCycleState"`
 
-	// Network type, including VPC, CCN.
+	// <p>Network type. Valid values: VPC and CCN.</p>
 	NetworkInterface *string `json:"NetworkInterface,omitnil,omitempty" name:"NetworkInterface"`
 
-	// VPC ID
+	// <p>VPC ID</p>
 	VpcId *string `json:"VpcId,omitnil,omitempty" name:"VpcId"`
 
-	// VPC name
+	// <p>VPC name</p>
 	VpcName *string `json:"VpcName,omitnil,omitempty" name:"VpcName"`
 
-	// Subnet ID
+	// <p>Subnet Id</p>
 	SubnetId *string `json:"SubnetId,omitnil,omitempty" name:"SubnetId"`
 
-	// Subnet name
+	// <p>Subnet name.</p>
 	SubnetName *string `json:"SubnetName,omitnil,omitempty" name:"SubnetName"`
 
-	// CCN instance ID used by CFS Turbo
+	// <p>CCN ID used by CFS Turbo</p>
 	CcnID *string `json:"CcnID,omitnil,omitempty" name:"CcnID"`
 
-	// CCN IP range used by CFS Turbo
+	// <p>Subnet used by CFS Turbo in CCN</p>
 	CidrBlock *string `json:"CidrBlock,omitnil,omitempty" name:"CidrBlock"`
+
+	// <p>List of occupied user IPs</p>
+	ServerList []*string `json:"ServerList,omitnil,omitempty" name:"ServerList"`
+
+	// <p>Whether more than 200 IPs are occupied</p>
+	ServerListTruncated *bool `json:"ServerListTruncated,omitnil,omitempty" name:"ServerListTruncated"`
 }
 
 type PGroup struct {
@@ -4412,13 +4410,13 @@ type PGroupInfo struct {
 	// Permission group name
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Description
+	// Description information
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 
-	// Creation time
+	// Creation time.
 	CDate *string `json:"CDate,omitnil,omitempty" name:"CDate"`
 
-	// The number of bound file system
+	// Number of Associated File Systems
 	BindCfsNum *int64 `json:"BindCfsNum,omitnil,omitempty" name:"BindCfsNum"`
 }
 
@@ -4426,19 +4424,19 @@ type PGroupRuleInfo struct {
 	// Rule ID
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// Client IP allowed for access
+	// Accessible Client IP
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Read/write permission. ro: read-only; rw: read & write
+	// Read-write permissions. Wherein, "RO" indicates read-only and "RW" indicates read-write.
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-	// no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-	// root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-	// no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+	// all_squash: All access users (including root users) are mapped to anonymous users or groups.
+	// no_all_squash: All access users (including root users) retain their original UID/GID information.
+	// root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+	// no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// Rule priority. Value range: 1-100. 1 represents the highest priority, while 100 the lowest
+	// Rule priority. The parameter range is 1–100. "1" indicates the highest and "100" indicates the lowest.
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 }
 
@@ -4455,20 +4453,20 @@ type PathInfo struct {
 
 // Predefined struct for user
 type ScaleUpFileSystemRequestParams struct {
-	// File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Target capacity after scale-out (unit GiB).
+	// Target capacity for scale-out (in GiB)
 	TargetCapacity *uint64 `json:"TargetCapacity,omitnil,omitempty" name:"TargetCapacity"`
 }
 
 type ScaleUpFileSystemRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID, which can be obtained by querying the file system list; [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID, which can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Target capacity after scale-out (unit GiB).
+	// Target capacity for scale-out (in GiB)
 	TargetCapacity *uint64 `json:"TargetCapacity,omitnil,omitempty" name:"TargetCapacity"`
 }
 
@@ -4494,10 +4492,10 @@ func (r *ScaleUpFileSystemRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ScaleUpFileSystemResponseParams struct {
-	// File system ID
+	// File System Id
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Target capacity after scale-out (unit GiB).
+	// Target capacity for scale-out (in GiB)
 	TargetCapacity *uint64 `json:"TargetCapacity,omitnil,omitempty" name:"TargetCapacity"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4551,7 +4549,7 @@ func (r *SignUpCfsServiceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SignUpCfsServiceResponseParams struct {
-	// Current status of the CFS service for this user. Valid values: `creating` (activating); `created` (activated)
+	// The current status of the user's CFS service. "creating" indicates Being Activated; "created" indicates Activated.
 	CfsServiceStatus *string `json:"CfsServiceStatus,omitnil,omitempty" name:"CfsServiceStatus"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4575,66 +4573,67 @@ func (r *SignUpCfsServiceResponse) FromJsonString(s string) error {
 }
 
 type SnapshotInfo struct {
-	// <P>Snapshot creation time</p>.
+	// <p>Snapshot creation time.</p>
 	CreationTime *string `json:"CreationTime,omitnil,omitempty" name:"CreationTime"`
 
-	// <P>Snapshot name</p>.
+	// <p>Snapshot name.</p>
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
 
-	// <p>Snapshot ID.</p>.
+	// <p>Snapshot ID.</p>
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// <P>Snapshot status: creating - creating; available - running; deleting - deleting; rollbacking-new - creating new file system; create-failed - creation failed.</p>.
+	// <p>Snapshot status. creating: Creating; available: Running; deleting: Deleting; rollbacking-new: Creating a new file system; create-failed: Failed to create.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <P>Region name</p>.
+	// <p>Region name.</p>
 	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
 
-	// <p>File system ID</p>.
+	// <p>File system ID</p>
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// <p>Snapshot size</p><p>unit: MiB</p>.
+	// <p>Snapshot size</p><p>Unit: MiB</p>
 	Size *uint64 `json:"Size,omitnil,omitempty" name:"Size"`
 
-	// <P>Retention duration days</p>.
+	// <p>Retention period in days</p>
 	AliveDay *uint64 `json:"AliveDay,omitnil,omitempty" name:"AliveDay"`
 
-	// <P>Snapshot progress percentage. 1 means 1%. value range: 1-100.</p>.
+	// <p>Snapshot progress in percentage. 1 indicates 1%. Value range: 1-100.</p>
 	Percent *uint64 `json:"Percent,omitnil,omitempty" name:"Percent"`
 
-	// <p>Account ID.</p>.
+	// <p>Account ID</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <P>Snapshot deletion time</p>.
+	// <p>Snapshot deletion time.</p>
 	DeleteTime *string `json:"DeleteTime,omitnil,omitempty" name:"DeleteTime"`
 
-	// <P>File system name</p>.
+	// <p>File system name</p>
 	FsName *string `json:"FsName,omitnil,omitempty" name:"FsName"`
 
-	// <P>Snapshot tag.</p>.
+	// <p>Snapshot tag</p>
 	Tags []*TagInfo `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>Snapshot type. general indicates a snapshot of the general series. turbo indicates a snapshot of the turbo series.</p>.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Snapshot type. General: General series snapshot; Turbo: Turbo series snapshot.</p>
 	SnapshotType *string `json:"SnapshotType,omitnil,omitempty" name:"SnapshotType"`
 
-	// <P>Snapshot time reflects the data of the corresponding file system at a certain moment.</p>.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Actual snapshot time, which reflects the data of the file system at a specific point in time.</p>
 	SnapshotTime *string `json:"SnapshotTime,omitnil,omitempty" name:"SnapshotTime"`
+
+	// <p>Snapshot completion time.</p>
+	FinishTime *string `json:"FinishTime,omitnil,omitempty" name:"FinishTime"`
 }
 
 type SnapshotOperateLog struct {
 	// Operation type
-	// CreateCfsSnapshot: create a snapshot.
-	// DeleteCfsSnapshot: delete snapshot.
-	// CreateCfsFileSystem: create a file system.
-	// UpdateCfsSnapshotAttribute: update snapshot.
+	// CreateCfsSnapshot: Creates a snapshot
+	// DeleteCfsSnapshot: Deletes a snapshot
+	// CreateCfsFileSystem: Creates a file system
+	// UpdateCfsSnapshotAttribute: Updates a snapshot
 	Action *string `json:"Action,omitnil,omitempty" name:"Action"`
 
-	// Operation time
+	// Operation time.
 	ActionTime *string `json:"ActionTime,omitnil,omitempty" name:"ActionTime"`
 
-	// Operation name.
+	// Operation name
 	// CreateCfsSnapshot
 	// DeleteCfsSnapshot
 	// CreateCfsFileSystem
@@ -4644,18 +4643,18 @@ type SnapshotOperateLog struct {
 	// Operator uin.
 	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// 1- task in progress; 2- task success; 3- task failure.
+	// 1-In progress; 2-Succeeded; 3-Failed.
 	Result *uint64 `json:"Result,omitnil,omitempty" name:"Result"`
 }
 
 type SnapshotStatistics struct {
-	// Region
+	// Region.
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// Total number of snapshots
+	// Total Number of Snapshots
 	SnapshotNumber *uint64 `json:"SnapshotNumber,omitnil,omitempty" name:"SnapshotNumber"`
 
-	// Total snapshot capacity in MiB.
+	// Total snapshot capacity, in MiB.
 	SnapshotSize *uint64 `json:"SnapshotSize,omitnil,omitempty" name:"SnapshotSize"`
 }
 
@@ -4715,14 +4714,14 @@ func (r *StopLifecycleDataTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type StopMigrationTaskRequestParams struct {
-	// Migration task Id.
+	// Migration Task Id
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
 type StopMigrationTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// Migration task Id.
+	// Migration Task Id
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
@@ -4747,10 +4746,10 @@ func (r *StopMigrationTaskRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type StopMigrationTaskResponseParams struct {
-	// Migration task ID
+	// Migration Task Id
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Migration status. 0: completed; 1: creating; 2: running; 3: terminating; 4: terminated; 5: creation failed; 6: running failure; 7: ending; 8: deleting; 9: waiting.
+	// Migration status. 0: Completed; 1: Creating; 2: Running; 3: Terminating; 4: Terminated; 5: Failed to create; 6: Failed to run; 7: Ending; 8: Deleting; 9: Pending.
 	Status *uint64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4791,20 +4790,20 @@ type TieringDetailInfo struct {
 
 // Predefined struct for user
 type UnbindAutoSnapshotPolicyRequestParams struct {
-	// List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemIds *string `json:"FileSystemIds,omitnil,omitempty" name:"FileSystemIds"`
 
-	// Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 }
 
 type UnbindAutoSnapshotPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// List of file system ids to be unbound, separated by ",". file system ids can be obtained by querying the file system list through the [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1) api.
+	// List of file system IDs to unbind, separated by comma (,). You can obtain the file system IDs through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemIds *string `json:"FileSystemIds,omitnil,omitempty" name:"FileSystemIds"`
 
-	// Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 }
 
@@ -4855,56 +4854,56 @@ func (r *UnbindAutoSnapshotPolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateAutoSnapshotPolicyRequestParams struct {
-	// Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Snapshot policy name, no more than 64 characters.
+	// Snapshot policy name, up to 64 characters.
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// Snapshot periodic backup, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+	// Scheduled snapshot backup by day of the week. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
 	DayOfWeek *string `json:"DayOfWeek,omitnil,omitempty" name:"DayOfWeek"`
 
-	// The hour of a day at which to regularly back up the snapshot
+	// Hour for scheduled snapshot backups
 	Hour *string `json:"Hour,omitnil,omitempty" name:"Hour"`
 
-	// Snapshot retention days.
+	// Snapshot retention period in days.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 
-	// Whether the periodic snapshot function is activated; 1 indicates activate, 0 indicates inactive.
+	// Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
 	IsActivated *uint64 `json:"IsActivated,omitnil,omitempty" name:"IsActivated"`
 
-	// Scheduled snapshot creates a snapshot on the day of the month. this parameter is used in combination with DayOfWeek and IntervalDays. choose one of the three.
+	// Day of the month for scheduled snapshot creation. Choose one among this parameter, DayOfWeek, and IntervalDays.
 	DayOfMonth *string `json:"DayOfMonth,omitnil,omitempty" name:"DayOfMonth"`
 
-	// Periodically execute snapshots at interval days. this parameter is used in combination with DayOfWeek and DayOfMonth. choose one of the three.
+	// Interval in days for scheduled snapshots. Choose one among this parameter, DayOfWeek, and DayOfMonth.
 	IntervalDays *uint64 `json:"IntervalDays,omitnil,omitempty" name:"IntervalDays"`
 }
 
 type UpdateAutoSnapshotPolicyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Unbound snapshot policy ID, which can be obtained by querying through the [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1) api.
+	// ID of the snapshot policy to unbind, which can be obtained through [DescribeAutoSnapshotPolicies](https://www.tencentcloud.com/document/api/582/80208?from_cn_redirect=1).
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitnil,omitempty" name:"AutoSnapshotPolicyId"`
 
-	// Snapshot policy name, no more than 64 characters.
+	// Snapshot policy name, up to 64 characters.
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// Snapshot periodic backup, monday to sunday. 1 represents monday, 7 represents sunday. choose one from three: DayOfMonth, IntervalDays.
+	// Scheduled snapshot backup by day of the week. 1 indicates Monday and 7 indicates Sunday. Choose one among this parameter, DayOfMonth, and IntervalDays.
 	DayOfWeek *string `json:"DayOfWeek,omitnil,omitempty" name:"DayOfWeek"`
 
-	// The hour of a day at which to regularly back up the snapshot
+	// Hour for scheduled snapshot backups
 	Hour *string `json:"Hour,omitnil,omitempty" name:"Hour"`
 
-	// Snapshot retention days.
+	// Snapshot retention period in days.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 
-	// Whether the periodic snapshot function is activated; 1 indicates activate, 0 indicates inactive.
+	// Whether the scheduled snapshot feature is activated. 1 indicates activated; 0 indicates not activated.
 	IsActivated *uint64 `json:"IsActivated,omitnil,omitempty" name:"IsActivated"`
 
-	// Scheduled snapshot creates a snapshot on the day of the month. this parameter is used in combination with DayOfWeek and IntervalDays. choose one of the three.
+	// Day of the month for scheduled snapshot creation. Choose one among this parameter, DayOfWeek, and IntervalDays.
 	DayOfMonth *string `json:"DayOfMonth,omitnil,omitempty" name:"DayOfMonth"`
 
-	// Periodically execute snapshots at interval days. this parameter is used in combination with DayOfWeek and DayOfMonth. choose one of the three.
+	// Interval in days for scheduled snapshots. Choose one among this parameter, DayOfWeek, and DayOfMonth.
 	IntervalDays *uint64 `json:"IntervalDays,omitnil,omitempty" name:"IntervalDays"`
 }
 
@@ -4961,22 +4960,20 @@ func (r *UpdateAutoSnapshotPolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsFileSystemNameRequestParams struct {
-	// File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-	// ](https://www.tencentcloud.com/zh/document/product/582/34514)
+	// File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// User-Defined file system name, alphanumeric chinese characters or _,- within 64 bytes. at least one of them or CreationToken must be provided.
+	// User-defined file system name, which consists of Chinese characters, letters, digits, underscores (_), or hyphens (-) within 64 bytes. At least one of this parameter and CreationToken must be specified.
 	FsName *string `json:"FsName,omitnil,omitempty" name:"FsName"`
 }
 
 type UpdateCfsFileSystemNameRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-	// ](https://www.tencentcloud.com/zh/document/product/582/34514)
+	// File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// User-Defined file system name, alphanumeric chinese characters or _,- within 64 bytes. at least one of them or CreationToken must be provided.
+	// User-defined file system name, which consists of Chinese characters, letters, digits, underscores (_), or hyphens (-) within 64 bytes. At least one of this parameter and CreationToken must be specified.
 	FsName *string `json:"FsName,omitnil,omitempty" name:"FsName"`
 }
 
@@ -5002,13 +4999,13 @@ func (r *UpdateCfsFileSystemNameRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsFileSystemNameResponseParams struct {
-	// Custom file system name
+	// User-Defined File System Name
 	CreationToken *string `json:"CreationToken,omitnil,omitempty" name:"CreationToken"`
 
-	// File system ID
+	// File system ID.
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
-	// Custom file system name
+	// User-Defined File System Name
 	FsName *string `json:"FsName,omitnil,omitempty" name:"FsName"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5033,22 +5030,20 @@ func (r *UpdateCfsFileSystemNameResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsFileSystemPGroupRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-	// ](https://www.tencentcloud.com/zh/document/product/582/34514)
+	// File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
 type UpdateCfsFileSystemPGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// File system ID. obtain it by querying the file system interface [DescribeCfsFileSystems
-	// ](https://www.tencentcloud.com/zh/document/product/582/34514)
+	// File system ID, which can be obtained through the [API for querying file systems](https://www.tencentcloud.com/document/api/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
@@ -5074,10 +5069,10 @@ func (r *UpdateCfsFileSystemPGroupRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsFileSystemPGroupResponseParams struct {
-	// Permission group ID
+	// Permission Group ID
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// File system ID
+	// File System ID
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5102,20 +5097,20 @@ func (r *UpdateCfsFileSystemPGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsFileSystemSizeLimitRequestParams struct {
-	// File system capacity limit in GB. Value range: 0-1,073,741,824. If 0 is entered, no limit will be imposed on the file system capacity.
+	// File system capacity limit, in GB. Value range: 0-1073741824, where 0 indicates no limit on file system capacity.
 	FsLimit *uint64 `json:"FsLimit,omitnil,omitempty" name:"FsLimit"`
 
-	// File system ID. this feature requires allowlist for usage. please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. currently only common standard file system supports setting the storage capacity limit. this parameter can be obtained by [querying the file system](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID. This feature is not generally available. To use it, please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. Currently, only Standard file systems support setting a storage capacity limit. This parameter can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
 type UpdateCfsFileSystemSizeLimitRequest struct {
 	*tchttp.BaseRequest
 	
-	// File system capacity limit in GB. Value range: 0-1,073,741,824. If 0 is entered, no limit will be imposed on the file system capacity.
+	// File system capacity limit, in GB. Value range: 0-1073741824, where 0 indicates no limit on file system capacity.
 	FsLimit *uint64 `json:"FsLimit,omitnil,omitempty" name:"FsLimit"`
 
-	// File system ID. this feature requires allowlist for usage. please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. currently only common standard file system supports setting the storage capacity limit. this parameter can be obtained by [querying the file system](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
+	// File system ID. This feature is not generally available. To use it, please [submit a ticket](https://console.cloud.tencent.com/workorder/category?from=ticket-tab) to apply. Currently, only Standard file systems support setting a storage capacity limit. This parameter can be obtained through [DescribeCfsFileSystems](https://www.tencentcloud.com/document/product/582/38170?from_cn_redirect=1).
 	FileSystemId *string `json:"FileSystemId,omitnil,omitempty" name:"FileSystemId"`
 }
 
@@ -5163,26 +5158,26 @@ func (r *UpdateCfsFileSystemSizeLimitResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsPGroupRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+	// Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Permission group description, 1-255 characters. Name and Descinfo cannot be empty at the same time.
+	// Permission group description information. It supports 1–255 characters. Name and Descinfo cannot be empty at the same time.
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 }
 
 type UpdateCfsPGroupRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Permission group name, which can contain 1-64 Chinese characters, letters, numbers, underscores, or dashes
+	// Permission group name. It supports 1–64 characters and can only include Chinese characters, letters, digits, underscores, or hyphens.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Permission group description, 1-255 characters. Name and Descinfo cannot be empty at the same time.
+	// Permission group description information. It supports 1–255 characters. Name and Descinfo cannot be empty at the same time.
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 }
 
@@ -5215,7 +5210,7 @@ type UpdateCfsPGroupResponseParams struct {
 	// Permission group name
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Description
+	// Description information
 	DescInfo *string `json:"DescInfo,omitnil,omitempty" name:"DescInfo"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5240,52 +5235,52 @@ func (r *UpdateCfsPGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsRuleRequestParams struct {
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+	// Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+	// Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-	// All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-	// no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-	// root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-	// no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+	// User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+	// all_squash: All access users (including root users) are mapped to anonymous users or groups.
+	// no_all_squash: All access users (including root users) retain their original UID/GID information.
+	// root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+	// no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// Rule priority. value range: 1-100. among them, 1 is the highest and 100 is the minimum. default value: 100.
+	// Rule priority. The parameter range is 1-100. "1" indicates the highest and "100" indicates the lowest. The default value is 100.
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 }
 
 type UpdateCfsRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// Permission group ID, which can be obtained through the api [DescribeCfsPGroups](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
+	// Permission group ID, which can be obtained through the [DescribeCfsPGroups API](https://www.tencentcloud.com/document/api/582/38157?from_cn_redirect=1).
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
-	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) api.
+	// Rule ID, which can be obtained through the [DescribeCfsRules](https://www.tencentcloud.com/document/api/582/38156?from_cn_redirect=1) API.
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// You can enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default visiting address is `*`, indicating that all IPs are allowed. Please note that you need to enter the CVM instance's private IP here.
+	// Enter a single IP or IP range, such as 10.1.10.11 or 10.10.1.0/24. The default address is *, indicating that all IPs are allowed. Be sure to enter the CVM instance's private network IP.
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Read/write permission. Valid values: RO (read-only), RW (read & write). Default value: RO
+	// Read-write permissions. The value can be RO or RW. Wherein, "RO" indicates read-only and "RW" indicates read-write. It is read-only by default if not specified.
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
-	// User permission. valid values: all_squash, no_all_squash, root_squash, no_root_squash. default value: root_squash.
-	// All_squash: all accessing users (including the root user) will be mapped to anonymous users or groups.
-	// no_all_squash: all accessing users (including the root user) retain original UID/GID information.
-	// root_squash: maps visiting root user to anonymous user or user group. non-root user keeps original UID/GID information.
-	// no_root_squash: has the same effect as no_all_squash. all accessing users (including the root user) retain their original UID/GID information.
+	// User permissions. Valid values: all_squash, no_all_squash, root_squash, and no_root_squash. The default value is root_squash
+	// all_squash: All access users (including root users) are mapped to anonymous users or groups.
+	// no_all_squash: All access users (including root users) retain their original UID/GID information.
+	// root_squash: Maps root users to anonymous users or groups, while non-root users retain their original UID/GID information.
+	// no_root_squash: The effect is the same as that of no_all_squash. All access users (including root users) retain their original UID/GID information.
 	UserPermission *string `json:"UserPermission,omitnil,omitempty" name:"UserPermission"`
 
-	// Rule priority. value range: 1-100. among them, 1 is the highest and 100 is the minimum. default value: 100.
+	// Rule priority. The parameter range is 1-100. "1" indicates the highest and "100" indicates the lowest. The default value is 100.
 	Priority *int64 `json:"Priority,omitnil,omitempty" name:"Priority"`
 }
 
@@ -5315,16 +5310,16 @@ func (r *UpdateCfsRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsRuleResponseParams struct {
-	// Permission group ID
+	// Permission Group ID
 	PGroupId *string `json:"PGroupId,omitnil,omitempty" name:"PGroupId"`
 
 	// Rule ID
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// Client IP or IP range allowed for access
+	// Accessible Client IPs or IP Ranges
 	AuthClientIp *string `json:"AuthClientIp,omitnil,omitempty" name:"AuthClientIp"`
 
-	// Read & write permission
+	// Read-write permission
 	RWPermission *string `json:"RWPermission,omitnil,omitempty" name:"RWPermission"`
 
 	// User permission
@@ -5355,26 +5350,26 @@ func (r *UpdateCfsRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateCfsSnapshotAttributeRequestParams struct {
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// File system snapshot name, must fill in either this or AliveDays. snapshot name supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+	// File system snapshot name. Either this parameter or AliveDays must be specified. The snapshot name supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
 
-	// File system snapshot retention days. either this or SnapshotName must be specified. if the original setting has permanent retention attribute, it is not allowed to be modified to short-term validity.
+	// File system snapshot retention period in days. Either this parameter or SnapshotName must be specified. If the snapshot was originally set to permanent retention, changing it to a short-term retention period is not allowed.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 }
 
 type UpdateCfsSnapshotAttributeRequest struct {
 	*tchttp.BaseRequest
 	
-	// Snapshot ID, which can be obtained by querying through the [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1) api.
+	// Snapshot ID, which can be obtained through [DescribeCfsSnapshots](https://www.tencentcloud.com/document/api/582/80206?from_cn_redirect=1).
 	SnapshotId *string `json:"SnapshotId,omitnil,omitempty" name:"SnapshotId"`
 
-	// File system snapshot name, must fill in either this or AliveDays. snapshot name supports no more than 64 characters in length, supports chinese, numbers, _, and -.
+	// File system snapshot name. Either this parameter or AliveDays must be specified. The snapshot name supports up to 64 characters and can include Chinese characters, digits, underscores (_), and hyphens (-).
 	SnapshotName *string `json:"SnapshotName,omitnil,omitempty" name:"SnapshotName"`
 
-	// File system snapshot retention days. either this or SnapshotName must be specified. if the original setting has permanent retention attribute, it is not allowed to be modified to short-term validity.
+	// File system snapshot retention period in days. Either this parameter or SnapshotName must be specified. If the snapshot was originally set to permanent retention, changing it to a short-term retention period is not allowed.
 	AliveDays *uint64 `json:"AliveDays,omitnil,omitempty" name:"AliveDays"`
 }
 
