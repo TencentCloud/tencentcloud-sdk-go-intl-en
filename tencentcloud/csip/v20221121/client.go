@@ -17373,6 +17373,56 @@ func (c *Client) DescribeCWPMachineOsListWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeCWPMachinePortsRequest() (request *DescribeCWPMachinePortsRequest) {
+    request = &DescribeCWPMachinePortsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachinePorts")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachinePortsResponse() (response *DescribeCWPMachinePortsResponse) {
+    response = &DescribeCWPMachinePortsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachinePorts
+// Host asset fingerprint - port
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePorts(request *DescribeCWPMachinePortsRequest) (response *DescribeCWPMachinePortsResponse, err error) {
+    return c.DescribeCWPMachinePortsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachinePorts
+// Host asset fingerprint - port
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePortsWithContext(ctx context.Context, request *DescribeCWPMachinePortsRequest) (response *DescribeCWPMachinePortsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachinePortsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachinePorts")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachinePorts require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachinePortsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPMachinesRequest() (request *DescribeCWPMachinesRequest) {
     request = &DescribeCWPMachinesRequest{
         BaseRequest: &tchttp.BaseRequest{},
