@@ -1205,6 +1205,66 @@ func (c *Client) DescribeCustomerInfoWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeCustomerOrderRequest() (request *DescribeCustomerOrderRequest) {
+    request = &DescribeCustomerOrderRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("intlpartnersmgt", APIVersion, "DescribeCustomerOrder")
+    
+    
+    return
+}
+
+func NewDescribeCustomerOrderResponse() (response *DescribeCustomerOrderResponse) {
+    response = &DescribeCustomerOrderResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCustomerOrder
+// This API is used to query the order list of sub-customers.
+//
+// Data before November 20, 2026 does not support querying indirect sub-customer data. When querying direct sub-customer data, the data of both direct and indirect sub-customers is included. Second-level resellers are not supported to query sub-customer data.
+//
+// error code that may be returned:
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_SERVICEBUSY = "OperationDenied.ServiceBusy"
+//  UNAUTHORIZEDOPERATION_UINNOAUTH = "UnauthorizedOperation.UinNoAuth"
+func (c *Client) DescribeCustomerOrder(request *DescribeCustomerOrderRequest) (response *DescribeCustomerOrderResponse, err error) {
+    return c.DescribeCustomerOrderWithContext(context.Background(), request)
+}
+
+// DescribeCustomerOrder
+// This API is used to query the order list of sub-customers.
+//
+// Data before November 20, 2026 does not support querying indirect sub-customer data. When querying direct sub-customer data, the data of both direct and indirect sub-customers is included. Second-level resellers are not supported to query sub-customer data.
+//
+// error code that may be returned:
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED_SERVICEBUSY = "OperationDenied.ServiceBusy"
+//  UNAUTHORIZEDOPERATION_UINNOAUTH = "UnauthorizedOperation.UinNoAuth"
+func (c *Client) DescribeCustomerOrderWithContext(ctx context.Context, request *DescribeCustomerOrderRequest) (response *DescribeCustomerOrderResponse, err error) {
+    if request == nil {
+        request = NewDescribeCustomerOrderRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "intlpartnersmgt", APIVersion, "DescribeCustomerOrder")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCustomerOrder require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCustomerOrderResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCustomerOwnCostExplorerFilterRequest() (request *DescribeCustomerOwnCostExplorerFilterRequest) {
     request = &DescribeCustomerOwnCostExplorerFilterRequest{
         BaseRequest: &tchttp.BaseRequest{},

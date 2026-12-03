@@ -934,6 +934,83 @@ type CustomerBillDetailData struct {
 	ItemCode *string `json:"ItemCode,omitnil,omitempty" name:"ItemCode"`
 }
 
+type CustomerOrderData struct {
+	// <p>Large order number.</p>
+	BigDealId *string `json:"BigDealId,omitnil,omitempty" name:"BigDealId"`
+
+	// <p>Sub-order number.</p>
+	OrderId *string `json:"OrderId,omitnil,omitempty" name:"OrderId"`
+
+	// <p>Creation time.</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>Payment time.</p>
+	PayTime *string `json:"PayTime,omitnil,omitempty" name:"PayTime"`
+
+	// <p>Order status.</p><p>Valid values:</p><ul><li>1: Unpaid</li><li>2: Processing</li><li>5: Completed</li><li>7: Canceled</li><li>8: Expired</li></ul>
+	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Transaction type.</p><p>Valid values:</p><ul><li>prePurchase: Prepaid new purchase</li><li>preUpgrade: Prepaid upgrade</li><li>preDowngrade: Prepaid downgrade</li><li>preRenew: Prepaid renewal</li><li>preRefund: Prepaid refund</li><li>preModifyBand: Prepaid bandwidth adjustment</li><li>postPurchase: Postpaid new purchase</li><li>postModify: Postpaid configuration change</li></ul>
+	Action *string `json:"Action,omitnil,omitempty" name:"Action"`
+
+	// <p>Billing mode.</p><p>Valid values:</p><ul><li>0: Postpaid</li><li>1: Prepaid</li><li>2: Reserved instance</li><li>5: Spot instance</li></ul>
+	PayMode *int64 `json:"PayMode,omitnil,omitempty" name:"PayMode"`
+
+	// <p>Payer uin.</p>
+	PayerUin *uint64 `json:"PayerUin,omitnil,omitempty" name:"PayerUin"`
+
+	// <p>Order owner uin.</p>
+	OwnerUin *uint64 `json:"OwnerUin,omitnil,omitempty" name:"OwnerUin"`
+
+	// <p>Group management uin.</p>
+	AdminUin *uint64 `json:"AdminUin,omitnil,omitempty" name:"AdminUin"`
+
+	// <p>Operator.</p>
+	OperatorUin *uint64 `json:"OperatorUin,omitnil,omitempty" name:"OperatorUin"`
+
+	// <p>Product code.</p>
+	ProductCode *string `json:"ProductCode,omitnil,omitempty" name:"ProductCode"`
+
+	// <p>Product code name.</p>
+	ProductName *string `json:"ProductName,omitnil,omitempty" name:"ProductName"`
+
+	// <p>Subproduct code.</p>
+	SubProductCode *string `json:"SubProductCode,omitnil,omitempty" name:"SubProductCode"`
+
+	// <p>Subproduct code name.</p>
+	SubProductName *string `json:"SubProductName,omitnil,omitempty" name:"SubProductName"`
+
+	// <p>Resource id.</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>Product details.</p>
+	ProductInfo []*ProductInfo `json:"ProductInfo,omitnil,omitempty" name:"ProductInfo"`
+
+	// <p>Duration.</p>
+	TimeSpan *string `json:"TimeSpan,omitnil,omitempty" name:"TimeSpan"`
+
+	// <p>Time unit.</p>
+	TimeUnit *string `json:"TimeUnit,omitnil,omitempty" name:"TimeUnit"`
+
+	// <p>Currency.</p>
+	Currency *string `json:"Currency,omitnil,omitempty" name:"Currency"`
+
+	// <p>Original price.</p>
+	OriginalCost *string `json:"OriginalCost,omitnil,omitempty" name:"OriginalCost"`
+
+	// <p>Discounted price.</p>
+	DiscountCost *string `json:"DiscountCost,omitnil,omitempty" name:"DiscountCost"`
+
+	// <p>Voucher expense.</p>
+	VoucherDecline *string `json:"VoucherDecline,omitnil,omitempty" name:"VoucherDecline"`
+
+	// <p>Tax.</p>
+	Tax *string `json:"Tax,omitnil,omitempty" name:"Tax"`
+
+	// <p>Total amount.</p>
+	TotalCost *string `json:"TotalCost,omitnil,omitempty" name:"TotalCost"`
+}
+
 // Predefined struct for user
 type DescribeBillDetailRequestParams struct {
 	// <p>Query month, in the format of YYYY-MM, such as 2023-01</p>
@@ -1805,6 +1882,122 @@ func (r *DescribeCustomerInfoResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCustomerInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomerOrderRequestParams struct {
+	// <p>Start point of the query time window. Filter by order `create_time`. Must be in the same year as `end_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-07-23 15:04:05</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End point of the query time window. Filter by order `create_time`. Must be in the same year as `start_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-10-22 15:04:05</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>UIN of the queried sub-customer.</p>
+	CustomerUin *int64 `json:"CustomerUin,omitnil,omitempty" name:"CustomerUin"`
+
+	// <p>Sub-customer type: `Customer` = direct sub-customer, `ResellerCustomer` = indirect sub-customer (sub-customer under a second-level distributor). Only a master distributor can pass `ResellerCustomer`; otherwise, no permission is returned. A sub-customer does not need to pass this parameter when querying itself.</p><p>Valid values:</p><ul><li>`Customer`: direct sub-customer</li><li>`ResellerCustomer`: indirect sub-customer</li></ul>
+	CustomerUinType *string `json:"CustomerUinType,omitnil,omitempty" name:"CustomerUinType"`
+
+	// <p>Number of entries per page.</p><p>Value range: [1, 200]</p><p>Default value: 10</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>Page number.</p>
+	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
+
+	// <p>Order display status. Multiple values are supported with OR: 1 = unpaid, 2 = processing, 5 = completed, 6 = refunded, 7 = canceled, 8 = expired, 9 = shipment failed and refunded. Passing other values returns a parameter error.</p>
+	Status []*int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Sub-order number.</p>
+	OrderId *string `json:"OrderId,omitnil,omitempty" name:"OrderId"`
+
+	// <p>Main order number.</p>
+	BigDealId *string `json:"BigDealId,omitnil,omitempty" name:"BigDealId"`
+}
+
+type DescribeCustomerOrderRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Start point of the query time window. Filter by order `create_time`. Must be in the same year as `end_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-07-23 15:04:05</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End point of the query time window. Filter by order `create_time`. Must be in the same year as `start_time`.</p><p>Parameter format: Time format yyyy-MM-dd HH:mm:ss, for example, 2026-10-22 15:04:05</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>UIN of the queried sub-customer.</p>
+	CustomerUin *int64 `json:"CustomerUin,omitnil,omitempty" name:"CustomerUin"`
+
+	// <p>Sub-customer type: `Customer` = direct sub-customer, `ResellerCustomer` = indirect sub-customer (sub-customer under a second-level distributor). Only a master distributor can pass `ResellerCustomer`; otherwise, no permission is returned. A sub-customer does not need to pass this parameter when querying itself.</p><p>Valid values:</p><ul><li>`Customer`: direct sub-customer</li><li>`ResellerCustomer`: indirect sub-customer</li></ul>
+	CustomerUinType *string `json:"CustomerUinType,omitnil,omitempty" name:"CustomerUinType"`
+
+	// <p>Number of entries per page.</p><p>Value range: [1, 200]</p><p>Default value: 10</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>Page number.</p>
+	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
+
+	// <p>Order display status. Multiple values are supported with OR: 1 = unpaid, 2 = processing, 5 = completed, 6 = refunded, 7 = canceled, 8 = expired, 9 = shipment failed and refunded. Passing other values returns a parameter error.</p>
+	Status []*int64 `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Sub-order number.</p>
+	OrderId *string `json:"OrderId,omitnil,omitempty" name:"OrderId"`
+
+	// <p>Main order number.</p>
+	BigDealId *string `json:"BigDealId,omitnil,omitempty" name:"BigDealId"`
+}
+
+func (r *DescribeCustomerOrderRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomerOrderRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "CustomerUin")
+	delete(f, "CustomerUinType")
+	delete(f, "PageSize")
+	delete(f, "Page")
+	delete(f, "Status")
+	delete(f, "OrderId")
+	delete(f, "BigDealId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCustomerOrderRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomerOrderResponseParams struct {
+	// <p>Order data.</p>
+	Orders []*CustomerOrderData `json:"Orders,omitnil,omitempty" name:"Orders"`
+
+	// <p>Total number of orders.</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCustomerOrderResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCustomerOrderResponseParams `json:"Response"`
+}
+
+func (r *DescribeCustomerOrderResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomerOrderResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2936,6 +3129,14 @@ type PolicyProductList struct {
 
 	// Policy expiration time.
 	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
+}
+
+type ProductInfo struct {
+
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
 // Predefined struct for user

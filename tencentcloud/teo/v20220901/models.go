@@ -3800,7 +3800,7 @@ type CreateInferenceServiceRequestParams struct {
 	// <p>Name of the reasoning service. Length limited to 30 characters. Only lowercase letters, digits, and hyphens are supported. It must start with a letter and end with a number or letter. Repetition is not supported.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+	// <p>Model service listening port.</p><p>Valid range: [1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
 	// <p>Container configuration for the inference service. Currently, only support setting 1 container.</p>
@@ -3828,7 +3828,7 @@ type CreateInferenceServiceRequest struct {
 	// <p>Name of the reasoning service. Length limited to 30 characters. Only lowercase letters, digits, and hyphens are supported. It must start with a letter and end with a number or letter. Repetition is not supported.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+	// <p>Model service listening port.</p><p>Valid range: [1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
 	// <p>Container configuration for the inference service. Currently, only support setting 1 container.</p>
@@ -18812,20 +18812,26 @@ type InferenceContainerConfig struct {
 
 	// <p>Environment variables for the container runtime. Supports up to 10 variables.</p>
 	EnvironmentVariables []*InferenceEnvironmentVariable `json:"EnvironmentVariables,omitnil,omitempty" name:"EnvironmentVariables"`
+
+	// <p>Container health check configuration.</p>
+	HealthCheckConfig *InferenceHealthCheckConfig `json:"HealthCheckConfig,omitnil,omitempty" name:"HealthCheckConfig"`
 }
 
 type InferenceContainerConfigForModify struct {
-	// <p>Image type. Valid values: <li>TCR: an image from Tencent Cloud container mirroring service.</li></p>
+	// <p>Image type. Valid values: <li>TCR: Image from Tencent Cloud Container Registry.</li></p>
 	ImageType *string `json:"ImageType,omitnil,omitempty" name:"ImageType"`
 
-	// <p>TCR image repository info. Required when ImageType is TCR.</p>
+	// <p>TCR image repository information. Required when ImageType is TCR.</p>
 	TcrRepositoryConfig *InferenceTCRRepositoryConfig `json:"TcrRepositoryConfig,omitnil,omitempty" name:"TcrRepositoryConfig"`
 
-	// <p>Command executed at container startup. If left empty, the image's Entrypoint/CMD is used by default. Supports up to 1024 characters.</p>
+	// <p>Command executed at container startup. If not specified, the Entrypoint/CMD of the image is used by default. A maximum of 1024 characters is supported.</p>
 	StartupCommand *string `json:"StartupCommand,omitnil,omitempty" name:"StartupCommand"`
 
-	// <p>Environment variables of the container runtime. Supports up to 10 variables.</p>
+	// <p>Environment variables for the container runtime. A maximum of 50 variables is supported.</p>
 	EnvironmentVariables []*InferenceEnvironmentVariable `json:"EnvironmentVariables,omitnil,omitempty" name:"EnvironmentVariables"`
+
+	// <p>Container health check configuration.</p>
+	HealthCheckConfig *InferenceHealthCheckConfig `json:"HealthCheckConfig,omitnil,omitempty" name:"HealthCheckConfig"`
 }
 
 type InferenceDomain struct {
@@ -18877,13 +18883,13 @@ type InferenceHardwareConfig struct {
 }
 
 type InferenceHardwareConfigForModify struct {
-	// <p>CPU cores per instance allocation for the inference service. Currently only support integer values.</p><p>If left blank, no modification will be made.</p>
+	// <p>Number of CPU cores allocated to a single instance of the inference service. Currently, only integer values are supported.</p><p>If not specified, no modification is made.</p>
 	CPUNum *float64 `json:"CPUNum,omitnil,omitempty" name:"CPUNum"`
 
-	// <p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+	// <p>Memory size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
 	MemSize *int64 `json:"MemSize,omitnil,omitempty" name:"MemSize"`
 
-	// <p>Temporary disk space allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If left blank, no modification is made; if filled, it must be an integral multiple of <code>1024</code>.</p>
+	// <p>Ephemeral disk size allocated to a single instance of the inference service.</p><p>Unit: MB</p><p>If not specified, no modification is made. If specified, it must be an integer multiple of <code>1024</code>.</p>
 	DiskSize *int64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
 }
 
@@ -18918,9 +18924,70 @@ type InferenceHardwareSpecification struct {
 	AllowedGPUNums []*float64 `json:"AllowedGPUNums,omitnil,omitempty" name:"AllowedGPUNums"`
 }
 
+type InferenceHealthCheckConfig struct {
+	// <p>Startup probe.</p><p>If not specified, no startup probe check is configured.</p>
+	StartupProbe *InferenceProbe `json:"StartupProbe,omitnil,omitempty" name:"StartupProbe"`
+
+	// <p>Liveness probe.</p><p>If not specified, no liveness probe check is configured.</p>
+	LivenessProbe *InferenceProbe `json:"LivenessProbe,omitnil,omitempty" name:"LivenessProbe"`
+
+	// <p>Readiness probe.</p><p>If not specified, no readiness probe check is configured.</p>
+	ReadinessProbe *InferenceProbe `json:"ReadinessProbe,omitnil,omitempty" name:"ReadinessProbe"`
+}
+
 type InferenceManualInstanceConfig struct {
 	// Fixed instance count.
 	FixedInstanceCount *int64 `json:"FixedInstanceCount,omitnil,omitempty" name:"FixedInstanceCount"`
+}
+
+type InferenceProbe struct {
+	// <p>Probe check type.</p><p>Valid values:</p><ul><li>HTTPGet: HTTP GET check</li><li>TCPSocket: TCP socket check</li><li>GRPC: GRPC check</li></ul><p>Default value: HTTPGet</p>
+	ProbeType *string `json:"ProbeType,omitnil,omitempty" name:"ProbeType"`
+
+	// <p>HTTP GET request check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>HTTPGet</code>.</p><p> The probe is considered healthy when the HTTP response status code is greater than or equal to 200 and less than 400.</p>
+	HTTPGet *InferenceProbeHTTPGetConfig `json:"HTTPGet,omitnil,omitempty" name:"HTTPGet"`
+
+	// <p>TCP socket check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>TCPSocket</code>.</p><p>The probe is considered healthy when a TCP connection is successfully established.</p>
+	TCPSocket *InferenceProbeTCPSocketConfig `json:"TCPSocket,omitnil,omitempty" name:"TCPSocket"`
+
+	// <p>GRPC check configuration.</p><p>Input parameter restriction: required when <code>ProbeType</code> is set to <code>GRPC</code>.</p><p>Calls the gRPC health check API. The probe is considered healthy when the response <code>status</code> is <code>SERVING</code>.</p>
+	GRPC *InferenceProbeGRPCConfig `json:"GRPC,omitnil,omitempty" name:"GRPC"`
+
+	// <p>Initial delay time.</p><p>Valid range: [0, 600]</p><p>Unit: Seconds</p><p>Default value: 0</p>
+	InitialDelaySeconds *int64 `json:"InitialDelaySeconds,omitnil,omitempty" name:"InitialDelaySeconds"`
+
+	// <p>Probe interval.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 10</p>
+	PeriodSeconds *int64 `json:"PeriodSeconds,omitnil,omitempty" name:"PeriodSeconds"`
+
+	// <p>Probe timeout.</p><p>Valid range: [1, 120]</p><p>Unit: Seconds</p><p>Default value: 1</p>
+	TimeoutSeconds *int64 `json:"TimeoutSeconds,omitnil,omitempty" name:"TimeoutSeconds"`
+
+	// <p>Probe success threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 1</p><p>The value is fixed at 1 for startup probes and liveness probes.</p>
+	SuccessThreshold *int64 `json:"SuccessThreshold,omitnil,omitempty" name:"SuccessThreshold"`
+
+	// <p>Probe failure threshold.</p><p>Valid range: [1, 120]</p><p>Unit: Times</p><p>Default value: 3</p>
+	FailureThreshold *int64 `json:"FailureThreshold,omitnil,omitempty" name:"FailureThreshold"`
+}
+
+type InferenceProbeGRPCConfig struct {
+	// <p>Probe port</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>Probe service name.</p><p>Input limit: Up to 256 characters.</p><p>If not specified, the default behavior defined by gRPC is used.</p>
+	Service *string `json:"Service,omitnil,omitempty" name:"Service"`
+}
+
+type InferenceProbeHTTPGetConfig struct {
+	// <p>HTTP probe path.</p><p>Format: must start with <code>/</code> and can contain up to 256 characters.</p><p>Default value: <code>/health</code></p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>HTTP probe port.</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
+}
+
+type InferenceProbeTCPSocketConfig struct {
+	// <p>TCP socket probe port.</p><p>Default value: 0</p><p>If this parameter is left empty or set to <code>0</code>, the service <code>ListenPort</code> is used. If specified, the valid port range is <code>[1024, 9999]</code>.</p>
+	Port *int64 `json:"Port,omitnil,omitempty" name:"Port"`
 }
 
 type InferenceResourceConfig struct {
@@ -18949,19 +19016,19 @@ type InferenceResourceConfig struct {
 }
 
 type InferenceResourceConfigForModify struct {
-	// <p>Scaling method. Valid values: <li>Auto: automatically adjust the number of instances based on request volume;</li><li>Manual: manually set a fixed number of instances.</li></p>
+	// <p>Scaling method. Valid values: <li>Auto: Automatically adjusts the number of instances based on the request volume;</li><li>Manual: Manually sets a fixed number of instances.</li></p>
 	ScalingMode *string `json:"ScalingMode,omitnil,omitempty" name:"ScalingMode"`
 
-	// <p>Automatic scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
+	// <p>Auto scaling configuration for the inference service. Required when ScalingMode is Auto.</p>
 	AutoScalingConfig *InferenceAutoScalingConfig `json:"AutoScalingConfig,omitnil,omitempty" name:"AutoScalingConfig"`
 
-	// <p>Inference service manual setting instance configuration. Required when ScalingMode is Manual.</p>
+	// <p>Manual instance configuration for the inference service. Required when ScalingMode is Manual.</p>
 	ManualInstanceConfig *InferenceManualInstanceConfig `json:"ManualInstanceConfig,omitnil,omitempty" name:"ManualInstanceConfig"`
 
-	// <p>Concurrency of a single instance. Default value: 1.</p>
+	// <p>Number of concurrent requests per instance. Default value: 1.</p>
 	Concurrency *int64 `json:"Concurrency,omitnil,omitempty" name:"Concurrency"`
 
-	// <p>Hardware resource configuration of the inference service.</p>
+	// <p>Hardware resource configuration for the inference service.</p>
 	HardwareConfig *InferenceHardwareConfigForModify `json:"HardwareConfig,omitnil,omitempty" name:"HardwareConfig"`
 }
 
@@ -19011,43 +19078,46 @@ type InferenceScheduledScalingPolicy struct {
 }
 
 type InferenceService struct {
-	// Inference service ID.
+	// <p>Inference service ID.</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// Name of the inference service.
+	// <p>Inference service name.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Description information.
+	// <p>Description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.
+	// <p>Model service listening port.</p><p>Value range: [1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
-	// Request path list for the inference service. Supports up to 20 paths.
+	// <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
 	RequestPaths []*string `json:"RequestPaths,omitnil,omitempty" name:"RequestPaths"`
 
-	// Container configuration of the inference service.
+	// <p>Container configuration of the inference service.</p>
 	Containers []*InferenceContainerConfig `json:"Containers,omitnil,omitempty" name:"Containers"`
 
-	// Resource configuration of the inference service.
+	// <p>Resource configuration of the inference service.</p>
 	ResourceConfig *InferenceResourceConfig `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
 
-	// Status of the inference service, including the following: <li>Deploying: deployment in progress;</li><li>Running: running;</li><li>Stopping: stopping;</li><li>Stopped: stopped;</li><li>Exception: exception;</li><li>Banned: banned.</li>
+	// <p>Affinity configuration of the inference service.</p>
+	AffinityConfig *InferenceAffinityConfig `json:"AffinityConfig,omitnil,omitempty" name:"AffinityConfig"`
+
+	// <p>Inference service status, including the following: <li>Deploying: Deploying;</li><li>Running: Running;</li><li>Stopping: Stopping;</li><li>Stopped: Stopped;</li><li>Exception: Exception;</li><li>Banned: Banned.</li></p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Scaling status. Valid values: <li>Normal: running steadily with no scaling operation in progress;</li><li>ScalingOut: scaling out;</li><li>ScalingIn: scaling in.</li>
+	// <p>Scaling status. Valid values: <li>Normal: Running stably, with no ongoing scaling operations;</li><li>ScalingOut: Scaling out;</li><li>ScalingIn: Scaling in.</li></p>
 	ScalingStatus *string `json:"ScalingStatus,omitnil,omitempty" name:"ScalingStatus"`
 
-	// Number of currently running instances.
+	// <p>Number of currently running instances.</p>
 	CurrentInstanceCount *int64 `json:"CurrentInstanceCount,omitnil,omitempty" name:"CurrentInstanceCount"`
 
-	// Inference access address. You can access the underlying model for reasoning via links.
+	// <p>Inference access address. You can access the underlying model for inference through this link.</p>
 	InferenceURL *string `json:"InferenceURL,omitnil,omitempty" name:"InferenceURL"`
 
-	// Creation time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// <p>Creation time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// Last modification time in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// <p>Last modified time, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>.</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
@@ -21576,56 +21646,56 @@ func (r *ModifyHostsCertificateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInferenceServiceRequestParams struct {
-	// <p>Zone ID.</p>
+	// <p>Site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>Inference service ID.</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+	// <p>Port on which the model service listens.</p><p>Value range: [1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
-	// <p>Request path list for the inference service. Supports up to 20 paths.</p>
+	// <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
 	RequestPaths []*string `json:"RequestPaths,omitnil,omitempty" name:"RequestPaths"`
 
-	// <p>Container configuration for the inference service. Currently only support setting 1 container.</p>
+	// <p>Container configuration for the inference service. Currently, only one container can be configured.</p>
 	Containers []*InferenceContainerConfigForModify `json:"Containers,omitnil,omitempty" name:"Containers"`
 
-	// <p>Resource configuration of the inference service.</p>
+	// <p>Resource configuration for the inference service.</p>
 	ResourceConfig *InferenceResourceConfigForModify `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
 
-	// <p>Inference service affinity configuration</p>
+	// <p>Affinity configuration for the inference service</p>
 	AffinityConfig *InferenceAffinityConfig `json:"AffinityConfig,omitnil,omitempty" name:"AffinityConfig"`
 
-	// <p>Description. Length limit: no more than 60 characters.</p>
+	// <p>Description. The maximum length is 60 characters.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
 type ModifyInferenceServiceRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Zone ID.</p>
+	// <p>Site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>Inference service ID.</p>
 	ServiceId *string `json:"ServiceId,omitnil,omitempty" name:"ServiceId"`
 
-	// <p>Ports that the model service needs to monitor. Only integers between 1 and 65535 are supported.</p>
+	// <p>Port on which the model service listens.</p><p>Value range: [1024, 9999]</p>
 	ListenPort *int64 `json:"ListenPort,omitnil,omitempty" name:"ListenPort"`
 
-	// <p>Request path list for the inference service. Supports up to 20 paths.</p>
+	// <p>List of request paths for the inference service. A maximum of 20 paths is supported.</p>
 	RequestPaths []*string `json:"RequestPaths,omitnil,omitempty" name:"RequestPaths"`
 
-	// <p>Container configuration for the inference service. Currently only support setting 1 container.</p>
+	// <p>Container configuration for the inference service. Currently, only one container can be configured.</p>
 	Containers []*InferenceContainerConfigForModify `json:"Containers,omitnil,omitempty" name:"Containers"`
 
-	// <p>Resource configuration of the inference service.</p>
+	// <p>Resource configuration for the inference service.</p>
 	ResourceConfig *InferenceResourceConfigForModify `json:"ResourceConfig,omitnil,omitempty" name:"ResourceConfig"`
 
-	// <p>Inference service affinity configuration</p>
+	// <p>Affinity configuration for the inference service</p>
 	AffinityConfig *InferenceAffinityConfig `json:"AffinityConfig,omitnil,omitempty" name:"AffinityConfig"`
 
-	// <p>Description. Length limit: no more than 60 characters.</p>
+	// <p>Description. The maximum length is 60 characters.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -27073,6 +27143,20 @@ type TopEntryValue struct {
 	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 }
 
+type URLNormalizationParameters struct {
+	// <p>Indicates whether to enable URL normalization.</p><p>Valid values:</p><ul><li>on: Enables URL normalization.</li><li>off: Disables URL normalization.</li></ul><p>After it is enabled, client requests are normalized according to RFC-3986 when they arrive at the edge node. The rule engine, cache purge and prefetch, and security protection are all based on the normalized URL. It takes effect for both client access and origin-pull requests. Token authentication calculation still uses the URL before normalization. When the value of Switch is on, you need to set the URL normalization behavior (whether to enable converting backslashes to forward slashes ConvertBackslashesToForwardSlashes, whether to enable merging consecutive forward slashes CollapseConsecutiveSlashes, and whether to enable percent-encoding request parameters PercentEncodeRequestParams).</p>
+	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
+
+	// <p>Indicates whether to convert backslashes to forward slashes.</p><p>Valid values:</p><ul><li>on: Converts backslashes to forward slashes.</li><li>off: Does not convert backslashes to forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable converting backslashes to forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+	ConvertBackslashesToForwardSlashes *string `json:"ConvertBackslashesToForwardSlashes,omitnil,omitempty" name:"ConvertBackslashesToForwardSlashes"`
+
+	// <p>Indicates whether to merge consecutive forward slashes.</p><p>Valid values:</p><ul><li>on: Merges consecutive forward slashes.</li><li>off: Does not merge consecutive forward slashes.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable merging consecutive forward slashes, you need to enable URL normalization, that is, set Switch to on.</p>
+	CollapseConsecutiveSlashes *string `json:"CollapseConsecutiveSlashes,omitnil,omitempty" name:"CollapseConsecutiveSlashes"`
+
+	// <p>Indicates whether to enable percent-encoding for request parameters.</p><p>Valid values:</p><ul><li>on: Enables percent-encoding for request parameters.</li><li>off: Does not enable percent-encoding for request parameters.</li></ul><p>Default value: off</p><p>This field is a URL normalization behavior. To enable percent-encoding for request parameters, you need to enable URL normalization, that is, set Switch to on.</p>
+	PercentEncodeRequestParams *string `json:"PercentEncodeRequestParams,omitnil,omitempty" name:"PercentEncodeRequestParams"`
+}
+
 type URLPath struct {
 	// Execution action. Valid values:
 	// <li>follow: follow request;</li>
@@ -27575,74 +27659,77 @@ type Zone struct {
 }
 
 type ZoneConfig struct {
-	// Intelligent acceleration configuration.
+	// <p>Intelligent acceleration configuration.</p>
 	SmartRouting *SmartRoutingParameters `json:"SmartRouting,omitnil,omitempty" name:"SmartRouting"`
 
-	// Cache expiration time configuration.
+	// <p>Cache expiration time configuration.</p>
 	Cache *CacheConfigParameters `json:"Cache,omitnil,omitempty" name:"Cache"`
 
-	// Browser cache configuration.
+	// <p>Browser cache configuration.</p>
 	MaxAge *MaxAgeParameters `json:"MaxAge,omitnil,omitempty" name:"MaxAge"`
 
-	// Node cache key configuration.
+	// <p>Node cache key configuration.</p>
 	CacheKey *CacheKeyConfigParameters `json:"CacheKey,omitnil,omitempty" name:"CacheKey"`
 
-	// Cache pre-refresh configuration.
+	// <p>Cache prefresh configuration.</p>
 	CachePrefresh *CachePrefreshParameters `json:"CachePrefresh,omitnil,omitempty" name:"CachePrefresh"`
 
-	// Offline cache configuration.
+	// <p>Offline cache configuration.</p>
 	OfflineCache *OfflineCacheParameters `json:"OfflineCache,omitnil,omitempty" name:"OfflineCache"`
 
-	// Intelligent compression configuration.
+	// <p>Intelligent compression configuration.</p>
 	Compression *CompressionParameters `json:"Compression,omitnil,omitempty" name:"Compression"`
 
-	// Forced HTTPS redirect configuration for access protocols.
+	// <p>Forced HTTPS redirect configuration for access protocols.</p>
 	ForceRedirectHTTPS *ForceRedirectHTTPSParameters `json:"ForceRedirectHTTPS,omitnil,omitempty" name:"ForceRedirectHTTPS"`
 
-	// HSTS configuration.
+	// <p>HSTS-related configuration.</p>
 	HSTS *HSTSParameters `json:"HSTS,omitnil,omitempty" name:"HSTS"`
 
-	// TLS configuration.
+	// <p>TLS-related configuration.</p>
 	TLSConfig *TLSConfigParameters `json:"TLSConfig,omitnil,omitempty" name:"TLSConfig"`
 
-	// OCSP stapling configuration.
+	// <p>OCSP stapling configuration.</p>
 	OCSPStapling *OCSPStaplingParameters `json:"OCSPStapling,omitnil,omitempty" name:"OCSPStapling"`
 
-	// HTTP/2 configuration.
+	// <p>HTTP/2-related configuration.</p>
 	HTTP2 *HTTP2Parameters `json:"HTTP2,omitnil,omitempty" name:"HTTP2"`
 
-	// QUIC access configuration.
+	// <p>QUIC access configuration.</p>
 	QUIC *QUICParameters `json:"QUIC,omitnil,omitempty" name:"QUIC"`
 
-	// HTTP/2 origin-pull configuration.
+	// <p>HTTP/2 origin-pull configuration.</p>
 	UpstreamHTTP2 *UpstreamHTTP2Parameters `json:"UpstreamHTTP2,omitnil,omitempty" name:"UpstreamHTTP2"`
 
-	// IPv6 access configuration.
+	// <p>IPv6 access configuration.</p>
 	IPv6 *IPv6Parameters `json:"IPv6,omitnil,omitempty" name:"IPv6"`
 
-	// WebSocket configuration.
+	// <p>WebSocket configuration.</p>
 	WebSocket *WebSocketParameters `json:"WebSocket,omitnil,omitempty" name:"WebSocket"`
 
-	// Configuration for POST request transmission.
+	// <p>POST request transmission configuration.</p>
 	PostMaxSize *PostMaxSizeParameters `json:"PostMaxSize,omitnil,omitempty" name:"PostMaxSize"`
 
-	// Client IP origin-pull request header configuration.
+	// <p>Client IP origin-pull request header configuration.</p>
 	ClientIPHeader *ClientIPHeaderParameters `json:"ClientIPHeader,omitnil,omitempty" name:"ClientIPHeader"`
 
-	// Configuration of whether to carry the regional information of the client IP during origin-pull.
+	// <p>Configuration of whether to include the region information of the client IP during origin-pull.</p>
 	ClientIPCountry *ClientIPCountryParameters `json:"ClientIPCountry,omitnil,omitempty" name:"ClientIPCountry"`
 
-	// The gRPC protocol supports configuration.
+	// <p>gRPC protocol support configuration.</p>
 	Grpc *GrpcParameters `json:"Grpc,omitnil,omitempty" name:"Grpc"`
 
-	// Network error log configuration.
+	// <p>Network error logging configuration.</p>
 	NetworkErrorLogging *NetworkErrorLoggingParameters `json:"NetworkErrorLogging,omitnil,omitempty" name:"NetworkErrorLogging"`
 
-	// Acceleration optimization configuration in the Chinese mainland.
+	// <p>Acceleration optimization configuration for the Chinese mainland.</p>
 	AccelerateMainland *AccelerateMainlandParameters `json:"AccelerateMainland,omitnil,omitempty" name:"AccelerateMainland"`
 
-	// Standard Debug configuration.
+	// <p>Standard Debug configuration.</p>
 	StandardDebug *StandardDebugParameters `json:"StandardDebug,omitnil,omitempty" name:"StandardDebug"`
+
+	// <p>URL normalization configuration.</p>
+	URLNormalization *URLNormalizationParameters `json:"URLNormalization,omitnil,omitempty" name:"URLNormalization"`
 }
 
 type ZoneConfigParameters struct {
