@@ -756,9 +756,7 @@ func NewCreateEKYCWebhookResponse() (response *CreateEKYCWebhookResponse) {
 // This API is used to create an EKYC Webhook configuration.
 //
 // error code that may be returned:
-//  FAILEDOPERATION_AMLDBERROR = "FailedOperation.AMLDBError"
 //  FAILEDOPERATION_AMLINTERNALERROR = "FailedOperation.AMLInternalError"
-//  FAILEDOPERATION_AMLWEBHOOKDUPLICATE = "FailedOperation.AMLWebhookDuplicate"
 //  FAILEDOPERATION_EKYCWEBHOOKDUPLICATE = "FailedOperation.EKYCWebhookDuplicate"
 //  INVALIDPARAMETERVALUE_AMLFIELDVALIDATION = "InvalidParameterValue.AMLFieldValidation"
 //  INVALIDPARAMETERVALUE_EKYCFIELDVALIDATION = "InvalidParameterValue.EKYCFieldValidation"
@@ -773,9 +771,7 @@ func (c *Client) CreateEKYCWebhook(request *CreateEKYCWebhookRequest) (response 
 // This API is used to create an EKYC Webhook configuration.
 //
 // error code that may be returned:
-//  FAILEDOPERATION_AMLDBERROR = "FailedOperation.AMLDBError"
 //  FAILEDOPERATION_AMLINTERNALERROR = "FailedOperation.AMLInternalError"
-//  FAILEDOPERATION_AMLWEBHOOKDUPLICATE = "FailedOperation.AMLWebhookDuplicate"
 //  FAILEDOPERATION_EKYCWEBHOOKDUPLICATE = "FailedOperation.EKYCWebhookDuplicate"
 //  INVALIDPARAMETERVALUE_AMLFIELDVALIDATION = "InvalidParameterValue.AMLFieldValidation"
 //  INVALIDPARAMETERVALUE_EKYCFIELDVALIDATION = "InvalidParameterValue.EKYCFieldValidation"

@@ -1945,7 +1945,7 @@ type DescribeCloudTranscriptionRequestParams struct {
 	// SDKAppId of TRTC, which is the same as the SDKAppId of the room being transcribed.
 	SdkAppId *uint64 `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
 
-	// The unique Id of the transcription task will be returned upon successful startup.
+	// The unique Id of the transcription task will be returned upon creation.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
@@ -1955,7 +1955,7 @@ type DescribeCloudTranscriptionRequest struct {
 	// SDKAppId of TRTC, which is the same as the SDKAppId of the room being transcribed.
 	SdkAppId *uint64 `json:"SdkAppId,omitnil,omitempty" name:"SdkAppId"`
 
-	// The unique Id of the transcription task will be returned upon successful startup.
+	// The unique Id of the transcription task will be returned upon creation.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 }
 
@@ -1981,7 +1981,7 @@ func (r *DescribeCloudTranscriptionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCloudTranscriptionResponseParams struct {
-	// Time of starting the transcription task.
+	// The time when the transcription task starts.
 	StartTime *uint64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// Transcription task status. 

@@ -23,7 +23,7 @@ const (
 	// Operation failed.
 	FAILEDOPERATION = "FailedOperation"
 
-	// Failed to manipulate the AI API.
+	// Failed to operate the AI API.
 	FAILEDOPERATION_AITRANSCODEOPTIONFAIL = "FailedOperation.AiTranscodeOptionFail"
 
 	// Failed to change the task status.
@@ -125,7 +125,7 @@ const (
 	// You haven’t completed identity verification.
 	FAILEDOPERATION_NOREALNAMEAUTH = "FailedOperation.NoRealNameAuth"
 
-	// No records found.
+	// No record found.
 	FAILEDOPERATION_NOTFOUND = "FailedOperation.NotFound"
 
 	// The domain’s parent domain has already been added.
@@ -155,7 +155,7 @@ const (
 	// Internal error.
 	INTERNALERROR = "InternalError"
 
-	// For the transcoding template adding API.
+	// This error is for the API used to add transcoding templates.
 	INTERNALERROR_ARGSNOTMATCH = "InternalError.ArgsNotMatch"
 
 	// Internal service call error.
@@ -170,7 +170,7 @@ const (
 	// The template does not exist.
 	INTERNALERROR_CONFNOTFOUND = "InternalError.ConfNotFound"
 
-	// The number of templates exceeded the limit.
+	// The number of templates exceeds the limit.
 	INTERNALERROR_CONFOUTLIMIT = "InternalError.ConfOutLimit"
 
 	// The configuration does not exist.
@@ -242,7 +242,7 @@ const (
 	// No live stream.
 	INTERNALERROR_HASNOTLIVINGSTREAM = "InternalError.HasNotLivingStream"
 
-	// Parameter check failed.
+	// Parameter verification failed.
 	INTERNALERROR_INVALIDINPUT = "InternalError.InvalidInput"
 
 	// Invalid request.
@@ -278,7 +278,7 @@ const (
 	// Failed to query the upload information.
 	INTERNALERROR_QUERYUPLOADINFOFAILED = "InternalError.QueryUploadInfoFailed"
 
-	// The rule has already been configured.
+	// The rule is already configured.
 	INTERNALERROR_RULEALREADYEXIST = "InternalError.RuleAlreadyExist"
 
 	// The rule is in use.
@@ -311,7 +311,7 @@ const (
 	// Parameter error.
 	INVALIDPARAMETER = "InvalidParameter"
 
-	// Incorrect template name.
+	// Invalid template name.
 	INVALIDPARAMETER_ARGSNOTMATCH = "InvalidParameter.ArgsNotMatch"
 
 	// Incorrect custom COS filename.
@@ -371,7 +371,7 @@ const (
 	// The domain name exceeds the length limit.
 	INVALIDPARAMETER_DOMAINTOOLONG = "InvalidParameter.DomainTooLong"
 
-	// The GOP of an adaptive bitrate template is required and must be the same for each stream.
+	// The gop values of adaptive bitrate sub-templates must exist and be equal.
 	INVALIDPARAMETER_GOPMUSTEQUALANDEXISTS = "InvalidParameter.GopMustEqualAndExists"
 
 	// The number of inputs exceeds the limit.
@@ -437,7 +437,7 @@ const (
 	// Other errors.
 	INVALIDPARAMETER_OTHERERROR = "InvalidParameter.OtherError"
 
-	// Transcoding template already exists.
+	// The transcoding template already exists.
 	INVALIDPARAMETER_PROCESSORALREADYEXIST = "InvalidParameter.ProcessorAlreadyExist"
 
 	// Rule not found.
@@ -461,7 +461,7 @@ const (
 	// Failed to resolve the domain name.
 	INVALIDPARAMETER_URLNOTSAFE = "InvalidParameter.UrlNotSafe"
 
-	// Invalid parameter value.
+	// Parameter value error.
 	INVALIDPARAMETERVALUE = "InvalidParameterValue"
 
 	// Quota exceeded.
@@ -476,7 +476,7 @@ const (
 	// Reached the API rate limit.
 	LIMITEXCEEDED_RATELIMITEXCEEDED = "LimitExceeded.RateLimitExceeded"
 
-	// Parameter missing.
+	// Missing parameter error.
 	MISSINGPARAMETER = "MissingParameter"
 
 	// The resource is occupied.
@@ -527,7 +527,10 @@ const (
 	// The `TaskId` does not exist.
 	RESOURCENOTFOUND_TASKID = "ResourceNotFound.TaskId"
 
-	// The user proactively stopped the service.
+	// The template does not exist.
+	RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+
+	// The user proactively suspended the service.
 	RESOURCENOTFOUND_USERDISABLESERVICE = "ResourceNotFound.UserDisableService"
 
 	// The CSS service has not been activated.
@@ -557,6 +560,6 @@ const (
 	// The operation is not supported.
 	UNSUPPORTEDOPERATION = "UnsupportedOperation"
 
-	// Not a LVB code/new console mode
+	// Non-live streaming code/new console mode.
 	UNSUPPORTEDOPERATION_NOTLVBCODEMODE = "UnsupportedOperation.NotLVBCodeMode"
 )

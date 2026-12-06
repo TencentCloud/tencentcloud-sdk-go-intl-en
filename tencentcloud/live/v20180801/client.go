@@ -1819,9 +1819,9 @@ func NewCreateLiveTranscodeTemplateResponse() (response *CreateLiveTranscodeTemp
 }
 
 // CreateLiveTranscodeTemplate
-// This API is used to create a transcoding template. Up to 50 transcoding templates can be created in total. To use a template, you need to call [CreateLiveTranscodeRule](https://intl.cloud.tencent.com/document/product/267/32647?from_cn_redirect=1) to bind the template ID returned by this API to a stream.
+// This API is used to create a transcoding template. The maximum number of templates is 50. After the template id is returned, call [CreateLiveTranscodeRule](https://www.tencentcloud.com/document/product/267/32647?from_cn_redirect=1) to bind the returned template id to a stream for use.
 //
-// <br>For more information about transcoding, see [Live Remuxing and Transcoding](https://intl.cloud.tencent.com/document/product/267/32736?from_cn_redirect=1).
+// <br>Transcoding-related documentation: [Live Remuxing and Transcoding](https://www.tencentcloud.com/document/product/267/32736?from_cn_redirect=1).
 //
 // error code that may be returned:
 //  FAILEDOPERATION_AITRANSCODEOPTIONFAIL = "FailedOperation.AiTranscodeOptionFail"
@@ -1853,9 +1853,9 @@ func (c *Client) CreateLiveTranscodeTemplate(request *CreateLiveTranscodeTemplat
 }
 
 // CreateLiveTranscodeTemplate
-// This API is used to create a transcoding template. Up to 50 transcoding templates can be created in total. To use a template, you need to call [CreateLiveTranscodeRule](https://intl.cloud.tencent.com/document/product/267/32647?from_cn_redirect=1) to bind the template ID returned by this API to a stream.
+// This API is used to create a transcoding template. The maximum number of templates is 50. After the template id is returned, call [CreateLiveTranscodeRule](https://www.tencentcloud.com/document/product/267/32647?from_cn_redirect=1) to bind the returned template id to a stream for use.
 //
-// <br>For more information about transcoding, see [Live Remuxing and Transcoding](https://intl.cloud.tencent.com/document/product/267/32736?from_cn_redirect=1).
+// <br>Transcoding-related documentation: [Live Remuxing and Transcoding](https://www.tencentcloud.com/document/product/267/32736?from_cn_redirect=1).
 //
 // error code that may be returned:
 //  FAILEDOPERATION_AITRANSCODEOPTIONFAIL = "FailedOperation.AiTranscodeOptionFail"
@@ -2181,6 +2181,108 @@ func (c *Client) CreateScreenshotTaskWithContext(ctx context.Context, request *C
     request.SetContext(ctx)
     
     response = NewCreateScreenshotTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateSubtitleTemplateRequest() (request *CreateSubtitleTemplateRequest) {
+    request = &CreateSubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "CreateSubtitleTemplate")
+    
+    
+    return
+}
+
+func NewCreateSubtitleTemplateResponse() (response *CreateSubtitleTemplateResponse) {
+    response = &CreateSubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateSubtitleTemplate
+// This API is used to create a single subtitle template.
+//
+// error code that may be returned:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) CreateSubtitleTemplate(request *CreateSubtitleTemplateRequest) (response *CreateSubtitleTemplateResponse, err error) {
+    return c.CreateSubtitleTemplateWithContext(context.Background(), request)
+}
+
+// CreateSubtitleTemplate
+// This API is used to create a single subtitle template.
+//
+// error code that may be returned:
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) CreateSubtitleTemplateWithContext(ctx context.Context, request *CreateSubtitleTemplateRequest) (response *CreateSubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewCreateSubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "CreateSubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateSubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateSubtitleTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteCustomDictTemplateRequest() (request *DeleteCustomDictTemplateRequest) {
+    request = &DeleteCustomDictTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DeleteCustomDictTemplate")
+    
+    
+    return
+}
+
+func NewDeleteCustomDictTemplateResponse() (response *DeleteCustomDictTemplateResponse) {
+    response = &DeleteCustomDictTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteCustomDictTemplate
+// This API is used to delete a subtitle hotword template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteCustomDictTemplate(request *DeleteCustomDictTemplateRequest) (response *DeleteCustomDictTemplateResponse, err error) {
+    return c.DeleteCustomDictTemplateWithContext(context.Background(), request)
+}
+
+// DeleteCustomDictTemplate
+// This API is used to delete a subtitle hotword template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteCustomDictTemplateWithContext(ctx context.Context, request *DeleteCustomDictTemplateRequest) (response *DeleteCustomDictTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteCustomDictTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DeleteCustomDictTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteCustomDictTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteCustomDictTemplateResponse()
     err = c.Send(request, response)
     return
 }
@@ -3477,6 +3579,58 @@ func (c *Client) DeleteRecordTaskWithContext(ctx context.Context, request *Delet
     return
 }
 
+func NewDeleteSubtitleTemplateRequest() (request *DeleteSubtitleTemplateRequest) {
+    request = &DeleteSubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DeleteSubtitleTemplate")
+    
+    
+    return
+}
+
+func NewDeleteSubtitleTemplateResponse() (response *DeleteSubtitleTemplateResponse) {
+    response = &DeleteSubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteSubtitleTemplate
+// This API is used to delete a subtitle template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteSubtitleTemplate(request *DeleteSubtitleTemplateRequest) (response *DeleteSubtitleTemplateResponse, err error) {
+    return c.DeleteSubtitleTemplateWithContext(context.Background(), request)
+}
+
+// DeleteSubtitleTemplate
+// This API is used to delete a subtitle template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DeleteSubtitleTemplateWithContext(ctx context.Context, request *DeleteSubtitleTemplateRequest) (response *DeleteSubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewDeleteSubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DeleteSubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteSubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteSubtitleTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAllStreamPlayInfoListRequest() (request *DescribeAllStreamPlayInfoListRequest) {
     request = &DescribeAllStreamPlayInfoListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3663,6 +3817,58 @@ func (c *Client) DescribeConcurrentRecordStreamNumWithContext(ctx context.Contex
     request.SetContext(ctx)
     
     response = NewDescribeConcurrentRecordStreamNumResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCustomDictTemplatesRequest() (request *DescribeCustomDictTemplatesRequest) {
+    request = &DescribeCustomDictTemplatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeCustomDictTemplates")
+    
+    
+    return
+}
+
+func NewDescribeCustomDictTemplatesResponse() (response *DescribeCustomDictTemplatesResponse) {
+    response = &DescribeCustomDictTemplatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCustomDictTemplates
+// This API is used to return the subtitle hotword template list of the current user.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeCustomDictTemplates(request *DescribeCustomDictTemplatesRequest) (response *DescribeCustomDictTemplatesResponse, err error) {
+    return c.DescribeCustomDictTemplatesWithContext(context.Background(), request)
+}
+
+// DescribeCustomDictTemplates
+// This API is used to return the subtitle hotword template list of the current user.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeCustomDictTemplatesWithContext(ctx context.Context, request *DescribeCustomDictTemplatesRequest) (response *DescribeCustomDictTemplatesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCustomDictTemplatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeCustomDictTemplates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCustomDictTemplates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCustomDictTemplatesResponse()
     err = c.Send(request, response)
     return
 }
@@ -6219,7 +6425,7 @@ func NewDescribeLiveTranscodeTemplateResponse() (response *DescribeLiveTranscode
 }
 
 // DescribeLiveTranscodeTemplate
-// This API is used to get a single transcoding template.
+// This API is used to obtain a single transcoding template.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_NOTFOUND = "FailedOperation.NotFound"
@@ -6245,7 +6451,7 @@ func (c *Client) DescribeLiveTranscodeTemplate(request *DescribeLiveTranscodeTem
 }
 
 // DescribeLiveTranscodeTemplate
-// This API is used to get a single transcoding template.
+// This API is used to obtain a single transcoding template.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_NOTFOUND = "FailedOperation.NotFound"
@@ -6303,7 +6509,7 @@ func NewDescribeLiveTranscodeTemplatesResponse() (response *DescribeLiveTranscod
 }
 
 // DescribeLiveTranscodeTemplates
-// This API is used to get the transcoding template list.
+// This API is used to obtain the transcoding template list.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -6328,7 +6534,7 @@ func (c *Client) DescribeLiveTranscodeTemplates(request *DescribeLiveTranscodeTe
 }
 
 // DescribeLiveTranscodeTemplates
-// This API is used to get the transcoding template list.
+// This API is used to obtain the transcoding template list.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -7307,6 +7513,112 @@ func (c *Client) DescribeStreamPushInfoListWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeSubtitleTemplateRequest() (request *DescribeSubtitleTemplateRequest) {
+    request = &DescribeSubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeSubtitleTemplate")
+    
+    
+    return
+}
+
+func NewDescribeSubtitleTemplateResponse() (response *DescribeSubtitleTemplateResponse) {
+    response = &DescribeSubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubtitleTemplate
+// This API is used to obtain a single subtitle template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) DescribeSubtitleTemplate(request *DescribeSubtitleTemplateRequest) (response *DescribeSubtitleTemplateResponse, err error) {
+    return c.DescribeSubtitleTemplateWithContext(context.Background(), request)
+}
+
+// DescribeSubtitleTemplate
+// This API is used to obtain a single subtitle template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) DescribeSubtitleTemplateWithContext(ctx context.Context, request *DescribeSubtitleTemplateRequest) (response *DescribeSubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeSubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubtitleTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSubtitleTemplatesRequest() (request *DescribeSubtitleTemplatesRequest) {
+    request = &DescribeSubtitleTemplatesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "DescribeSubtitleTemplates")
+    
+    
+    return
+}
+
+func NewDescribeSubtitleTemplatesResponse() (response *DescribeSubtitleTemplatesResponse) {
+    response = &DescribeSubtitleTemplatesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSubtitleTemplates
+// This API is used to return the subtitle template list of the current user.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSubtitleTemplates(request *DescribeSubtitleTemplatesRequest) (response *DescribeSubtitleTemplatesResponse, err error) {
+    return c.DescribeSubtitleTemplatesWithContext(context.Background(), request)
+}
+
+// DescribeSubtitleTemplates
+// This API is used to return the subtitle template list of the current user.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSubtitleTemplatesWithContext(ctx context.Context, request *DescribeSubtitleTemplatesRequest) (response *DescribeSubtitleTemplatesResponse, err error) {
+    if request == nil {
+        request = NewDescribeSubtitleTemplatesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "DescribeSubtitleTemplates")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSubtitleTemplates require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSubtitleTemplatesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeTimeShiftRecordDetailRequest() (request *DescribeTimeShiftRecordDetailRequest) {
     request = &DescribeTimeShiftRecordDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -8015,6 +8327,60 @@ func (c *Client) ForbidLiveStreamWithContext(ctx context.Context, request *Forbi
     return
 }
 
+func NewModifyCustomDictTemplateRequest() (request *ModifyCustomDictTemplateRequest) {
+    request = &ModifyCustomDictTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "ModifyCustomDictTemplate")
+    
+    
+    return
+}
+
+func NewModifyCustomDictTemplateResponse() (response *ModifyCustomDictTemplateResponse) {
+    response = &ModifyCustomDictTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyCustomDictTemplate
+// This API is used to create a custom lexicon template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifyCustomDictTemplate(request *ModifyCustomDictTemplateRequest) (response *ModifyCustomDictTemplateResponse, err error) {
+    return c.ModifyCustomDictTemplateWithContext(context.Background(), request)
+}
+
+// ModifyCustomDictTemplate
+// This API is used to create a custom lexicon template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifyCustomDictTemplateWithContext(ctx context.Context, request *ModifyCustomDictTemplateRequest) (response *ModifyCustomDictTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifyCustomDictTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "ModifyCustomDictTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyCustomDictTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyCustomDictTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLiveCallbackTemplateRequest() (request *ModifyLiveCallbackTemplateRequest) {
     request = &ModifyLiveCallbackTemplateRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -8168,6 +8534,7 @@ func NewModifyLiveDomainCertBindingsResponse() (response *ModifyLiveDomainCertBi
 //  INVALIDPARAMETER_CRTDOMAINNOTFOUND = "InvalidParameter.CrtDomainNotFound"
 //  INVALIDPARAMETER_CRTKEYNOTMATCH = "InvalidParameter.CrtKeyNotMatch"
 //  INVALIDPARAMETER_CRTORKEYNOTEXIST = "InvalidParameter.CrtOrKeyNotExist"
+//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
 //  LIMITEXCEEDED_RATELIMITEXCEEDED = "LimitExceeded.RateLimitExceeded"
 //  RESOURCENOTFOUND_CRTDATENOTFOUND = "ResourceNotFound.CrtDateNotFound"
 //  RESOURCENOTFOUND_CRTDOMAINNOTFOUND = "ResourceNotFound.CrtDomainNotFound"
@@ -8220,6 +8587,7 @@ func (c *Client) ModifyLiveDomainCertBindings(request *ModifyLiveDomainCertBindi
 //  INVALIDPARAMETER_CRTDOMAINNOTFOUND = "InvalidParameter.CrtDomainNotFound"
 //  INVALIDPARAMETER_CRTKEYNOTMATCH = "InvalidParameter.CrtKeyNotMatch"
 //  INVALIDPARAMETER_CRTORKEYNOTEXIST = "InvalidParameter.CrtOrKeyNotExist"
+//  INVALIDPARAMETER_INPUTNUMLIMITEXCEEDED = "InvalidParameter.InputNumLimitExceeded"
 //  LIMITEXCEEDED_RATELIMITEXCEEDED = "LimitExceeded.RateLimitExceeded"
 //  RESOURCENOTFOUND_CRTDATENOTFOUND = "ResourceNotFound.CrtDateNotFound"
 //  RESOURCENOTFOUND_CRTDOMAINNOTFOUND = "ResourceNotFound.CrtDomainNotFound"
@@ -8907,7 +9275,7 @@ func NewModifyLiveTranscodeTemplateResponse() (response *ModifyLiveTranscodeTemp
 }
 
 // ModifyLiveTranscodeTemplate
-// This API is used to modify the transcoding template configuration.
+// This API is used to modify a transcoding template configuration.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_AITRANSCODEOPTIONFAIL = "FailedOperation.AiTranscodeOptionFail"
@@ -8937,7 +9305,7 @@ func (c *Client) ModifyLiveTranscodeTemplate(request *ModifyLiveTranscodeTemplat
 }
 
 // ModifyLiveTranscodeTemplate
-// This API is used to modify the transcoding template configuration.
+// This API is used to modify a transcoding template configuration.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_AITRANSCODEOPTIONFAIL = "FailedOperation.AiTranscodeOptionFail"
@@ -8975,6 +9343,60 @@ func (c *Client) ModifyLiveTranscodeTemplateWithContext(ctx context.Context, req
     request.SetContext(ctx)
     
     response = NewModifyLiveTranscodeTemplateResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySubtitleTemplateRequest() (request *ModifySubtitleTemplateRequest) {
+    request = &ModifySubtitleTemplateRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("live", APIVersion, "ModifySubtitleTemplate")
+    
+    
+    return
+}
+
+func NewModifySubtitleTemplateResponse() (response *ModifySubtitleTemplateResponse) {
+    response = &ModifySubtitleTemplateResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySubtitleTemplate
+// This API is used to modify a subtitle template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifySubtitleTemplate(request *ModifySubtitleTemplateRequest) (response *ModifySubtitleTemplateResponse, err error) {
+    return c.ModifySubtitleTemplateWithContext(context.Background(), request)
+}
+
+// ModifySubtitleTemplate
+// This API is used to modify a subtitle template.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND_TEMPLATENOTEXISTS = "ResourceNotFound.TemplateNotExists"
+func (c *Client) ModifySubtitleTemplateWithContext(ctx context.Context, request *ModifySubtitleTemplateRequest) (response *ModifySubtitleTemplateResponse, err error) {
+    if request == nil {
+        request = NewModifySubtitleTemplateRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "live", APIVersion, "ModifySubtitleTemplate")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySubtitleTemplate require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySubtitleTemplateResponse()
     err = c.Send(request, response)
     return
 }

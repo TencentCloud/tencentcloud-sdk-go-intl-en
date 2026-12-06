@@ -607,6 +607,62 @@ type CertInfo struct {
 	DomainList []*string `json:"DomainList,omitnil,omitempty" name:"DomainList"`
 }
 
+type ChildTemplateInfo struct {
+	// <p>Adaptive bitrate transcoding template, sub-template Id.<br>When used as an input parameter, fill in this field to update a sub-template; Otherwise, a new sub-template will be created.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>Sub-template name.</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
+	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
+
+	// <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
+	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
+
+	// <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
+
+	// <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>
+	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
+
+	// <p>Frame rate. Default value: 0.<br>Range: 0-60fps.</p>
+	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
+
+	// <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Value range: 2-6.<br>All sub-templates under the same parent template must have the same gop, and gop is required.</p>
+	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
+
+	// <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
+	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
+
+	// <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
+	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
+
+	// <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
+
+	// <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
+
+	// <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
+
+	// <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
+	ShortEdgeAsHeight *int64 `json:"ShortEdgeAsHeight,omitnil,omitempty" name:"ShortEdgeAsHeight"`
+
+	// <p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>Substream audio coding type. Default value: Auto.</p>
+	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
+
+	// <p>Substream audio bitrate</p><p>Unit: Kbps</p>
+	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
+}
+
 type ClientIpPlaySumInfo struct {
 	// Client IP in dotted-decimal notation.
 	ClientIp *string `json:"ClientIp,omitnil,omitempty" name:"ClientIp"`
@@ -2446,197 +2502,225 @@ func (r *CreateLiveTranscodeRuleResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateLiveTranscodeTemplateRequestParams struct {
-	// Template name, such as “900p”. This can be only a combination of letters and digits.
-	// Length limit:
-	//   Standard transcoding: 1-10 characters
-	//   Top speed codec transcoding: 3-10 characters
+	// <p>Template name, for example, 900p. Only letters and digits are supported.<br>Length limit:<br>  Standard transcoding: 1-10 characters<br>  TSC transcoding: 3-10 characters</p>
 	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
 
-	// Video bitrate in Kbps. Value range: 100-8000.
-	// Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+	// <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
 	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
 
-	// Audio codec. Default value: aac.
-	// Note: this parameter is unsupported now.
+	// <p>Audio coding. Default value: Auto.</p>
 	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
 
-	// Audio bitrate. Default value: 0.
-	// Value range: 0-500.
+	// <p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
 	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
 
-	// Video codec. Valid values: h264, h265, origin (default)
-	// 
-	// origin: original codec as the output codec
+	// <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
 	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
 
-	// Template description.
+	// <p>Template description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Whether to keep the video. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
 	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
 
-	// Width. Default value: 0.
-	// Value range: 0-3000
-	// It must be a multiple of 2. The original width is 0.
+	// <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
 	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
 
-	// Height. Default value: 0
-	// Value range: 0-3000
-	// The value must be a multiple of 2. The original height is `0`.
-	// This parameter is required for a top speed codec template (when `AiTransCode` is `1`).
+	// <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.<br>Required for TSC templates (when AiTransCode = 1).</p>
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Frame rate. Default value: 0.
-	// Value range: 0-60
+	// <p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
 	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
 
-	// Keyframe interval in seconds. Default value: original interval
-	// Value range: 2-6
+	// <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 1-6.</p>
 	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
 
-	// Rotation angle. Default value: 0.
-	// Valid values: 0, 90, 180, 270
+	// <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
 	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
 
-	// Encoding quality:
-	// baseline/main/high. Default value: baseline.
+	// <p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
 	Profile *string `json:"Profile,omitnil,omitempty" name:"Profile"`
 
-	// Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
 
-	// Whether to use the original height when the set height is higher than the original height.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
 
-	// Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
 
-	// Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+	// <p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
 	AiTransCode *int64 `json:"AiTransCode,omitnil,omitempty" name:"AiTransCode"`
 
-	// Bitrate compression ratio of top speed codec video.
-	// Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-	// 
-	// Value range: 0.0-0.5.
+	// <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9.</p>
 	AdaptBitratePercent *float64 `json:"AdaptBitratePercent,omitnil,omitempty" name:"AdaptBitratePercent"`
 
-	// Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+	// <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
 	ShortEdgeAsHeight *int64 `json:"ShortEdgeAsHeight,omitnil,omitempty" name:"ShortEdgeAsHeight"`
 
-	// The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMType *string `json:"DRMType,omitnil,omitempty" name:"DRMType"`
 
-	// The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMTracks *string `json:"DRMTracks,omitnil,omitempty" name:"DRMTracks"`
+
+	// <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+	IsAdaptiveBitRate *int64 `json:"IsAdaptiveBitRate,omitnil,omitempty" name:"IsAdaptiveBitRate"`
+
+	// <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
+
+	// <p>HLS segment type.<br>Valid values: ts, fmp4, and empty string.<br>Note: This parameter takes effect only when the encoding method is H.265. For non-H.265 encoding, you can set this field to an empty string.</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>Encoding tag.<br>Valid values: hvc1, hev1, and empty string.<br>Note: This parameter takes effect only when the HLS segment type is fmp4. For non-fmp4 segment types, you can set this field to an empty string.</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>Loudness.</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>Live subtitling template Id.</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
+	// <p>Whether to enable smart bitrate reduction. 1 indicates smart bitrate reduction. If smart bitrate reduction is enabled, AiTransCode = 1, Height = 0, VideoBitrate = 0, AdaptBitratePercent, and AudienceThreshold must be passed.</p>
+	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
+
+	// <p>Threshold of the number of viewers for smart bitrate reduction. This parameter is required when AudienceDrivenTranscode = 1.</p><p>Value range: [100, 1000000]</p>
+	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>Audio sample rate, which controls the audio sampling frequency.</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>Number of audio channels.</p><p>Unit: channel</p><p>1=mono, 2=stereo</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>Whether to passthrough SEI information    </p><p>0=No, 1=Yes</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>Maximum video bitrate</p><p>Value range: [101, 2000]</p><p>Unit: kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 type CreateLiveTranscodeTemplateRequest struct {
 	*tchttp.BaseRequest
 	
-	// Template name, such as “900p”. This can be only a combination of letters and digits.
-	// Length limit:
-	//   Standard transcoding: 1-10 characters
-	//   Top speed codec transcoding: 3-10 characters
+	// <p>Template name, for example, 900p. Only letters and digits are supported.<br>Length limit:<br>  Standard transcoding: 1-10 characters<br>  TSC transcoding: 3-10 characters</p>
 	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
 
-	// Video bitrate in Kbps. Value range: 100-8000.
-	// Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+	// <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
 	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
 
-	// Audio codec. Default value: aac.
-	// Note: this parameter is unsupported now.
+	// <p>Audio coding. Default value: Auto.</p>
 	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
 
-	// Audio bitrate. Default value: 0.
-	// Value range: 0-500.
+	// <p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
 	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
 
-	// Video codec. Valid values: h264, h265, origin (default)
-	// 
-	// origin: original codec as the output codec
+	// <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
 	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
 
-	// Template description.
+	// <p>Template description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Whether to keep the video. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
 	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
 
-	// Width. Default value: 0.
-	// Value range: 0-3000
-	// It must be a multiple of 2. The original width is 0.
+	// <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
 	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
 
-	// Height. Default value: 0
-	// Value range: 0-3000
-	// The value must be a multiple of 2. The original height is `0`.
-	// This parameter is required for a top speed codec template (when `AiTransCode` is `1`).
+	// <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.<br>Required for TSC templates (when AiTransCode = 1).</p>
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Frame rate. Default value: 0.
-	// Value range: 0-60
+	// <p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
 	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
 
-	// Keyframe interval in seconds. Default value: original interval
-	// Value range: 2-6
+	// <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 1-6.</p>
 	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
 
-	// Rotation angle. Default value: 0.
-	// Valid values: 0, 90, 180, 270
+	// <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
 	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
 
-	// Encoding quality:
-	// baseline/main/high. Default value: baseline.
+	// <p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
 	Profile *string `json:"Profile,omitnil,omitempty" name:"Profile"`
 
-	// Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
 
-	// Whether to use the original height when the set height is higher than the original height.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
 
-	// Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
 
-	// Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+	// <p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
 	AiTransCode *int64 `json:"AiTransCode,omitnil,omitempty" name:"AiTransCode"`
 
-	// Bitrate compression ratio of top speed codec video.
-	// Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-	// 
-	// Value range: 0.0-0.5.
+	// <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9.</p>
 	AdaptBitratePercent *float64 `json:"AdaptBitratePercent,omitnil,omitempty" name:"AdaptBitratePercent"`
 
-	// Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+	// <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
 	ShortEdgeAsHeight *int64 `json:"ShortEdgeAsHeight,omitnil,omitempty" name:"ShortEdgeAsHeight"`
 
-	// The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMType *string `json:"DRMType,omitnil,omitempty" name:"DRMType"`
 
-	// The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMTracks *string `json:"DRMTracks,omitnil,omitempty" name:"DRMTracks"`
+
+	// <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+	IsAdaptiveBitRate *int64 `json:"IsAdaptiveBitRate,omitnil,omitempty" name:"IsAdaptiveBitRate"`
+
+	// <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
+
+	// <p>HLS segment type.<br>Valid values: ts, fmp4, and empty string.<br>Note: This parameter takes effect only when the encoding method is H.265. For non-H.265 encoding, you can set this field to an empty string.</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>Encoding tag.<br>Valid values: hvc1, hev1, and empty string.<br>Note: This parameter takes effect only when the HLS segment type is fmp4. For non-fmp4 segment types, you can set this field to an empty string.</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>Loudness.</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>Live subtitling template Id.</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
+	// <p>Whether to enable smart bitrate reduction. 1 indicates smart bitrate reduction. If smart bitrate reduction is enabled, AiTransCode = 1, Height = 0, VideoBitrate = 0, AdaptBitratePercent, and AudienceThreshold must be passed.</p>
+	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
+
+	// <p>Threshold of the number of viewers for smart bitrate reduction. This parameter is required when AudienceDrivenTranscode = 1.</p><p>Value range: [100, 1000000]</p>
+	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>Audio sample rate, which controls the audio sampling frequency.</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>Number of audio channels.</p><p>Unit: channel</p><p>1=mono, 2=stereo</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>Whether to passthrough SEI information    </p><p>0=No, 1=Yes</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>Maximum video bitrate</p><p>Value range: [101, 2000]</p><p>Unit: kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 func (r *CreateLiveTranscodeTemplateRequest) ToJsonString() string {
@@ -2673,6 +2757,20 @@ func (r *CreateLiveTranscodeTemplateRequest) FromJsonString(s string) error {
 	delete(f, "ShortEdgeAsHeight")
 	delete(f, "DRMType")
 	delete(f, "DRMTracks")
+	delete(f, "IsAdaptiveBitRate")
+	delete(f, "AdaptiveChildren")
+	delete(f, "HlsContainerFormat")
+	delete(f, "HlsMp4VideoCodecTag")
+	delete(f, "OpenFaceBlur")
+	delete(f, "Loudness")
+	delete(f, "SubtitleTemplateId")
+	delete(f, "AudienceDrivenTranscode")
+	delete(f, "AudienceThreshold")
+	delete(f, "AudioSampleRate")
+	delete(f, "AudioChannels")
+	delete(f, "PassthroughSEI")
+	delete(f, "IdleStopTime")
+	delete(f, "MaxVideoBitrate")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLiveTranscodeTemplateRequest has unknown keys!", "")
 	}
@@ -2681,10 +2779,10 @@ func (r *CreateLiveTranscodeTemplateRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateLiveTranscodeTemplateResponseParams struct {
-	// Template ID.
+	// <p>Template Id.</p>
 	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
-	// The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
 
@@ -2999,6 +3097,63 @@ func (r *CreateScreenshotTaskResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+// Predefined struct for user
+type CreateSubtitleTemplateRequestParams struct {
+	// <p>Subtitle template.</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+type CreateSubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Subtitle template.</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+func (r *CreateSubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SubtitleTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateSubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateSubtitleTemplateResponseParams struct {
+	// <p>Template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateSubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateSubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *CreateSubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateSubtitleTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type DayStreamPlayInfo struct {
 	// Data point in time in the format of `yyyy-mm-dd HH:MM:SS`.
 	Time *string `json:"Time,omitnil,omitempty" name:"Time"`
@@ -3044,6 +3199,60 @@ type DelayInfo struct {
 	// -1: expired.
 	// 1: in effect.
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+// Predefined struct for user
+type DeleteCustomDictTemplateRequestParams struct {
+	// Subtitle template ID.
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DeleteCustomDictTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// Subtitle template ID.
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DeleteCustomDictTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCustomDictTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteCustomDictTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteCustomDictTemplateResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteCustomDictTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteCustomDictTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteCustomDictTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteCustomDictTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -4044,6 +4253,60 @@ func (r *DeleteRecordTaskResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteSubtitleTemplateRequestParams struct {
+	// <p>Subtitle template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DeleteSubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Subtitle template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DeleteSubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteSubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteSubtitleTemplateResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteSubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteSubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *DeleteSubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteSubtitleTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeAllStreamPlayInfoListRequestParams struct {
 	// The query time of the request, supports data query for the last one month. Interface request supports two time formats:
 	// 1) YYYY-MM-DDThh:mm:ssZ: ISO time format, for details, see [ISO Date Format Description](https://cloud.tencent.com/document/product/267/38543#:~:text=I- ,ISO,-%E6%97%A5%E6%9C%9F%E6%A0%BC%E5%BC%8F)
@@ -4362,6 +4625,70 @@ func (r *DescribeConcurrentRecordStreamNumResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeConcurrentRecordStreamNumResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomDictTemplatesRequestParams struct {
+	// <p>Page number.</p>
+	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
+
+	// <p>Page size.</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+}
+
+type DescribeCustomDictTemplatesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Page number.</p>
+	PageNum *int64 `json:"PageNum,omitnil,omitempty" name:"PageNum"`
+
+	// <p>Page size.</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+}
+
+func (r *DescribeCustomDictTemplatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomDictTemplatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "PageNum")
+	delete(f, "PageSize")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCustomDictTemplatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCustomDictTemplatesResponseParams struct {
+	// <p>List of subtitle templates.</p>
+	CustomDictTemplates []*HotWordsTemplate `json:"CustomDictTemplates,omitnil,omitempty" name:"CustomDictTemplates"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCustomDictTemplatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCustomDictTemplatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCustomDictTemplatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCustomDictTemplatesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -6836,7 +7163,7 @@ func (r *DescribeLiveTranscodeRulesResponse) FromJsonString(s string) error {
 // Predefined struct for user
 type DescribeLiveTranscodeTemplateRequestParams struct {
 	// Template ID.
-	// Note: get the template ID in the returned value of the [CreateLiveTranscodeTemplate](https://intl.cloud.tencent.com/document/product/267/32646?from_cn_redirect=1) API call.
+	// Note: Obtain the template ID from the response of the [CreateLiveTranscodeTemplate](https://www.tencentcloud.com/document/product/267/32646?from_cn_redirect=1) API call.
 	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 }
 
@@ -6844,7 +7171,7 @@ type DescribeLiveTranscodeTemplateRequest struct {
 	*tchttp.BaseRequest
 	
 	// Template ID.
-	// Note: get the template ID in the returned value of the [CreateLiveTranscodeTemplate](https://intl.cloud.tencent.com/document/product/267/32646?from_cn_redirect=1) API call.
+	// Note: Obtain the template ID from the response of the [CreateLiveTranscodeTemplate](https://www.tencentcloud.com/document/product/267/32646?from_cn_redirect=1) API call.
 	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 }
 
@@ -6872,7 +7199,7 @@ type DescribeLiveTranscodeTemplateResponseParams struct {
 	// Template information.
 	Template *TemplateInfo `json:"Template,omitnil,omitempty" name:"Template"`
 
-	// The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
 
@@ -6894,12 +7221,19 @@ func (r *DescribeLiveTranscodeTemplateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeLiveTranscodeTemplatesRequestParams struct {
-
+	// Transcoding template type. Default value: 0.
+	// 0: Standard transcoding template.
+	// 1: Adaptive bitrate transcoding template.
+	TemplateType *int64 `json:"TemplateType,omitnil,omitempty" name:"TemplateType"`
 }
 
 type DescribeLiveTranscodeTemplatesRequest struct {
 	*tchttp.BaseRequest
 	
+	// Transcoding template type. Default value: 0.
+	// 0: Standard transcoding template.
+	// 1: Adaptive bitrate transcoding template.
+	TemplateType *int64 `json:"TemplateType,omitnil,omitempty" name:"TemplateType"`
 }
 
 func (r *DescribeLiveTranscodeTemplatesRequest) ToJsonString() string {
@@ -6914,7 +7248,7 @@ func (r *DescribeLiveTranscodeTemplatesRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "TemplateType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLiveTranscodeTemplatesRequest has unknown keys!", "")
 	}
@@ -6926,7 +7260,7 @@ type DescribeLiveTranscodeTemplatesResponseParams struct {
 	// List of transcoding templates.
 	Templates []*TemplateInfo `json:"Templates,omitnil,omitempty" name:"Templates"`
 
-	// The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
 
@@ -8284,6 +8618,117 @@ func (r *DescribeStreamPushInfoListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeSubtitleTemplateRequestParams struct {
+	// <p>Template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+type DescribeSubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+}
+
+func (r *DescribeSubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TemplateId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubtitleTemplateResponseParams struct {
+	// <p>Subtitle template.</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubtitleTemplatesRequestParams struct {
+
+}
+
+type DescribeSubtitleTemplatesRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeSubtitleTemplatesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplatesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSubtitleTemplatesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeSubtitleTemplatesResponseParams struct {
+	// <p>List of subtitle templates.</p>
+	SubtitleTemplates []*SubtitleTemplate `json:"SubtitleTemplates,omitnil,omitempty" name:"SubtitleTemplates"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeSubtitleTemplatesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeSubtitleTemplatesResponseParams `json:"Response"`
+}
+
+func (r *DescribeSubtitleTemplatesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeSubtitleTemplatesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeTimeShiftRecordDetailRequestParams struct {
 	// The push domain.
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
@@ -9307,6 +9752,44 @@ type HlsSpecialParam struct {
 	FlowContinueDuration *uint64 `json:"FlowContinueDuration,omitnil,omitempty" name:"FlowContinueDuration"`
 }
 
+type HotWordsTemplate struct {
+	// <p>Template ID. This parameter is not required when calling CreateHotWordsTemplate.<br>This parameter is required when calling ModifyHotWordsTemplate.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>Template name. This parameter is required when calling CreateHotWordsTemplate.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Description.</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Hot words and weights, separated by commas.</p>
+	WordList *string `json:"WordList,omitnil,omitempty" name:"WordList"`
+
+	// <p>Creation time.</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>Update time.</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Lexicon type. hotword: hot words; term: terminology lexicon.</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Terminology library id. This parameter is valid only when type is term.</p>
+	TermBase *string `json:"TermBase,omitnil,omitempty" name:"TermBase"`
+
+	// <p>Valid for terminology. Source language.</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>Valid for terminology. Target language.</p>
+	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
+
+	// <p>Valid for terminology. Indicates whether it is bidirectional.</p>
+	Reversible *bool `json:"Reversible,omitnil,omitempty" name:"Reversible"`
+
+	// <p>Valid for terminology. Term pair.</p>
+	TermPhrase []*TermPhrase `json:"TermPhrase,omitnil,omitempty" name:"TermPhrase"`
+}
+
 type HttpCodeInfo struct {
 	// HTTP return code.
 	// Example: "2xx", "3xx", "4xx", "5xx".
@@ -9386,6 +9869,63 @@ type LiveDomainCertBindings struct {
 	// Note: Beijing time (UTC+8) is used.
 	// Note: This field may return null, indicating that no valid values can be obtained.
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+// Predefined struct for user
+type ModifyCustomDictTemplateRequestParams struct {
+	// <p>Live subtitling template.</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+}
+
+type ModifyCustomDictTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Live subtitling template.</p>
+	CustomDictTemplate *HotWordsTemplate `json:"CustomDictTemplate,omitnil,omitempty" name:"CustomDictTemplate"`
+}
+
+func (r *ModifyCustomDictTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCustomDictTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CustomDictTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyCustomDictTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyCustomDictTemplateResponseParams struct {
+	// <p>Template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyCustomDictTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyCustomDictTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifyCustomDictTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyCustomDictTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -10591,179 +11131,219 @@ func (r *ModifyLiveTimeShiftTemplateResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyLiveTranscodeTemplateRequestParams struct {
-	// Template ID.
+	// <p>Template Id.</p>
 	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
-	// Video codec. Valid values: h264, h265, origin (default)
-	// 
-	// origin: original codec as the output codec
+	// <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
 	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
 
-	// Audio codec. Defaut value: aac.
-	// Note: this parameter is unsupported now.
+	// <p>Audio coding. Default value: Auto.</p>
 	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
 
-	// Audio bitrate. Default value: 0.
-	// Value range: 0-500.
+	// <p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
 	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
 
-	// Template description.
+	// <p>Template description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Video bitrate in Kbps. Value range: 100-8000.
-	// Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+	// <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
 	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
 
-	// Width in pixels. Value range: 0-3000.
-	// It must be a multiple of 2. The original width is 0.
+	// <p>Width. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original width.</p>
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Whether to keep the video. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
 	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
 
-	// Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
 	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
 
-	// Height in pixels. Value range: 0-3000.
-	// It must be a multiple of 2. The original height is 0.
+	// <p>Height. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original height.</p>
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Frame rate in fps. Default value: 0.
-	// Value range: 0-60
+	// <p>Frame rate. Default value: 0.<br>Range: 0-60.</p>
 	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
 
-	// Keyframe interval in seconds.
-	// Value range: 2-6
+	// <p>Keyframe interval, in seconds.<br>Range: 2-6.</p>
 	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
 
-	// Rotation angle. Default value: 0.
-	// Valid values: 0, 90, 180, 270
+	// <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
 	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
 
-	// Encoding quality:
-	// baseline/main/high.
+	// <p>Encoding quality:<br>baseline/main/high.</p>
 	Profile *string `json:"Profile,omitnil,omitempty" name:"Profile"`
 
-	// Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
 
-	// Whether to use the original height when the set height is higher than the original height.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
 
-	// Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
 
-	// Bitrate compression ratio of top speed codec video.
-	// Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-	// 
-	// Value range: 0.0-0.5.
+	// <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9</p>
 	AdaptBitratePercent *float64 `json:"AdaptBitratePercent,omitnil,omitempty" name:"AdaptBitratePercent"`
 
-	// Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+	// <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
 	ShortEdgeAsHeight *int64 `json:"ShortEdgeAsHeight,omitnil,omitempty" name:"ShortEdgeAsHeight"`
 
-	// The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMType *string `json:"DRMType,omitnil,omitempty" name:"DRMType"`
 
-	// The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMTracks *string `json:"DRMTracks,omitnil,omitempty" name:"DRMTracks"`
+
+	// <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+	IsAdaptiveBitRate *int64 `json:"IsAdaptiveBitRate,omitnil,omitempty" name:"IsAdaptiveBitRate"`
+
+	// <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
+
+	// <p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>Loudness.</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>Live subtitling template Id.</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
+	// <p>Whether to enable smart bitrate reduction. 1 indicates that smart bitrate reduction is enabled.</p>
+	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
+
+	// <p>Threshold of the number of viewers for smart bitrate reduction. This parameter takes effect only when AudienceDrivenTranscode = 1. Value range: [100, 1000000].</p>
+	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>Audio sample rate</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>Audio channels: 1/2</p><p>Unit: channel</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>Whether to passthrough SEI information</p><p>0=No, 1=Yes</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>Maximum video bitrate: 101–2000kbps. 0 indicates that this item is not configured.</p><p>Unit: kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 type ModifyLiveTranscodeTemplateRequest struct {
 	*tchttp.BaseRequest
 	
-	// Template ID.
+	// <p>Template Id.</p>
 	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
-	// Video codec. Valid values: h264, h265, origin (default)
-	// 
-	// origin: original codec as the output codec
+	// <p>Video codec: h264/h265/origin. Default value: origin.</p><p>origin: Keep the original codec.</p>
 	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
 
-	// Audio codec. Defaut value: aac.
-	// Note: this parameter is unsupported now.
+	// <p>Audio coding. Default value: Auto.</p>
 	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
 
-	// Audio bitrate. Default value: 0.
-	// Value range: 0-500.
+	// <p>Audio bitrate. Default value: 0.<br>Range: 0-500.</p>
 	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
 
-	// Template description.
+	// <p>Template description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Video bitrate in Kbps. Value range: 100-8000.
-	// Note: the transcoding template requires that the bitrate be unique. Therefore, the final saved bitrate may be different from the input bitrate.
+	// <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
 	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
 
-	// Width in pixels. Value range: 0-3000.
-	// It must be a multiple of 2. The original width is 0.
+	// <p>Width. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original width.</p>
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Whether to keep the video. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the video. 0: No; 1: Yes. Default value: 1.</p>
 	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
 
-	// Whether to keep the audio. 0: no; 1: yes. Default value: 1.
+	// <p>Whether to keep the audio. 0: No; 1: Yes. Default value: 1.</p>
 	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
 
-	// Height in pixels. Value range: 0-3000.
-	// It must be a multiple of 2. The original height is 0.
+	// <p>Height. Value range: 0-3000.<br>The value must be a multiple of 2. 0 means the original height.</p>
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Frame rate in fps. Default value: 0.
-	// Value range: 0-60
+	// <p>Frame rate. Default value: 0.<br>Range: 0-60.</p>
 	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
 
-	// Keyframe interval in seconds.
-	// Value range: 2-6
+	// <p>Keyframe interval, in seconds.<br>Range: 2-6.</p>
 	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
 
-	// Rotation angle. Default value: 0.
-	// Valid values: 0, 90, 180, 270
+	// <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
 	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
 
-	// Encoding quality:
-	// baseline/main/high.
+	// <p>Encoding quality:<br>baseline/main/high.</p>
 	Profile *string `json:"Profile,omitnil,omitempty" name:"Profile"`
 
-	// Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
 
-	// Whether to use the original height when the set height is higher than the original height.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
 
-	// Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-	// 0: no, 1: yes
-	// Default value: 0.
+	// <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
 	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
 
-	// Bitrate compression ratio of top speed codec video.
-	// Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-	// 
-	// Value range: 0.0-0.5.
+	// <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5<br>Smart bitrate reduction: 0.5 to 0.9</p>
 	AdaptBitratePercent *float64 `json:"AdaptBitratePercent,omitnil,omitempty" name:"AdaptBitratePercent"`
 
-	// Whether to use the short side as the video height. 0: no, 1: yes. Default value: 0.
+	// <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
 	ShortEdgeAsHeight *int64 `json:"ShortEdgeAsHeight,omitnil,omitempty" name:"ShortEdgeAsHeight"`
 
-	// The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMType *string `json:"DRMType,omitnil,omitempty" name:"DRMType"`
 
-	// The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. You can choose only one video track (SD, HD, UHD1, or UHD2).
-	// If you do not pass this parameter or pass in an empty string, the existing configuration will be reset.
+	// <p>DRM encryption items. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.<br>If this parameter is not passed or is an empty string, the previous DRM configuration is cleared.</p>
 	DRMTracks *string `json:"DRMTracks,omitnil,omitempty" name:"DRMTracks"`
+
+	// <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+	IsAdaptiveBitRate *int64 `json:"IsAdaptiveBitRate,omitnil,omitempty" name:"IsAdaptiveBitRate"`
+
+	// <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
+
+	// <p>HLS segment type.<br>Valid values: ts and fmp4.<br>Note: This parameter takes effect only when the encoding method is H.265.</p>
+	HlsContainerFormat *string `json:"HlsContainerFormat,omitnil,omitempty" name:"HlsContainerFormat"`
+
+	// <p>Encoding tag.<br>Valid values: hvc1 and hev1.<br>Note: This parameter takes effect only when the HLS segment type is fmp4.</p>
+	HlsMp4VideoCodecTag *string `json:"HlsMp4VideoCodecTag,omitnil,omitempty" name:"HlsMp4VideoCodecTag"`
+
+	// <p>Face blurring feature.<br>0 or not specified: Disable.<br>1: Enable.</p>
+	OpenFaceBlur *int64 `json:"OpenFaceBlur,omitnil,omitempty" name:"OpenFaceBlur"`
+
+	// <p>Loudness.</p>
+	Loudness *float64 `json:"Loudness,omitnil,omitempty" name:"Loudness"`
+
+	// <p>Live subtitling template Id.</p>
+	SubtitleTemplateId *int64 `json:"SubtitleTemplateId,omitnil,omitempty" name:"SubtitleTemplateId"`
+
+	// <p>Whether to enable smart bitrate reduction. 1 indicates that smart bitrate reduction is enabled.</p>
+	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
+
+	// <p>Threshold of the number of viewers for smart bitrate reduction. This parameter takes effect only when AudienceDrivenTranscode = 1. Value range: [100, 1000000].</p>
+	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+
+	// <p>Audio sample rate</p><p>Unit: Hz</p><p>Only 44100 and 48000 are supported. 0 indicates that this item is not configured.</p>
+	AudioSampleRate *int64 `json:"AudioSampleRate,omitnil,omitempty" name:"AudioSampleRate"`
+
+	// <p>Audio channels: 1/2</p><p>Unit: channel</p>
+	AudioChannels *int64 `json:"AudioChannels,omitnil,omitempty" name:"AudioChannels"`
+
+	// <p>Whether to passthrough SEI information</p><p>0=No, 1=Yes</p>
+	PassthroughSEI *int64 `json:"PassthroughSEI,omitnil,omitempty" name:"PassthroughSEI"`
+
+	// <p>Threshold of the duration to stop the stream when no one is watching</p><p>Unit: seconds</p><p>Value range: 15–86400. 0 indicates that this item is not configured. Only standard transcoding and TSC templates are supported. Adaptive bitrate templates do not support the transcoding stop duration.</p>
+	IdleStopTime *int64 `json:"IdleStopTime,omitnil,omitempty" name:"IdleStopTime"`
+
+	// <p>Maximum video bitrate: 101–2000kbps. 0 indicates that this item is not configured.</p><p>Unit: kbps</p>
+	MaxVideoBitrate *int64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
 func (r *ModifyLiveTranscodeTemplateRequest) ToJsonString() string {
@@ -10799,6 +11379,20 @@ func (r *ModifyLiveTranscodeTemplateRequest) FromJsonString(s string) error {
 	delete(f, "ShortEdgeAsHeight")
 	delete(f, "DRMType")
 	delete(f, "DRMTracks")
+	delete(f, "IsAdaptiveBitRate")
+	delete(f, "AdaptiveChildren")
+	delete(f, "HlsContainerFormat")
+	delete(f, "HlsMp4VideoCodecTag")
+	delete(f, "OpenFaceBlur")
+	delete(f, "Loudness")
+	delete(f, "SubtitleTemplateId")
+	delete(f, "AudienceDrivenTranscode")
+	delete(f, "AudienceThreshold")
+	delete(f, "AudioSampleRate")
+	delete(f, "AudioChannels")
+	delete(f, "PassthroughSEI")
+	delete(f, "IdleStopTime")
+	delete(f, "MaxVideoBitrate")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLiveTranscodeTemplateRequest has unknown keys!", "")
 	}
@@ -10807,7 +11401,7 @@ func (r *ModifyLiveTranscodeTemplateRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyLiveTranscodeTemplateResponseParams struct {
-	// The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
 
@@ -10824,6 +11418,63 @@ func (r *ModifyLiveTranscodeTemplateResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyLiveTranscodeTemplateResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubtitleTemplateRequestParams struct {
+	// <p>Live subtitling template.</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+type ModifySubtitleTemplateRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Live subtitling template.</p>
+	SubtitleTemplate *SubtitleTemplate `json:"SubtitleTemplate,omitnil,omitempty" name:"SubtitleTemplate"`
+}
+
+func (r *ModifySubtitleTemplateRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubtitleTemplateRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SubtitleTemplate")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifySubtitleTemplateRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifySubtitleTemplateResponseParams struct {
+	// <p>Template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifySubtitleTemplateResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifySubtitleTemplateResponseParams `json:"Response"`
+}
+
+func (r *ModifySubtitleTemplateResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifySubtitleTemplateResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -12073,102 +12724,211 @@ type StreamOnlineInfo struct {
 	DomainName *string `json:"DomainName,omitnil,omitempty" name:"DomainName"`
 }
 
-type TemplateInfo struct {
-	// Codec: h264/h265/origin. Default value: h264.
-	// 
-	// origin: keep the original codec.
-	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
-
-	// Video bitrate. Value range: 0–8,000 Kbps.
-	// If the value is 0, the original bitrate will be retained.
-	// Note: transcoding templates require a unique bitrate. The final saved bitrate may differ from the input bitrate.
-	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
-
-	// Audio codec: aac. Default value: aac.
-	// Note: This parameter will not take effect for now and will be supported soon.
-	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
-
-	// Audio bitrate. Value range: 0–500 Kbps.
-	// 0 by default.
-	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
-
-	// Width. Default value: 0.
-	// Value range: [0-3,000].
-	// The value must be a multiple of 2. The original width is 0.
-	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
-
-	// Height. Default value: 0.
-	// Value range: [0-3,000].
-	// The value must be a multiple of 2. The original width is 0.
-	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
-
-	// Frame rate. Default value: 0.
-	// Range: 0-60 Fps.
-	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
-
-	// Keyframe interval, unit: second.
-	// Original interval by default
-	// Range: 2-6
-	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
-
-	// Rotation angle. Default value: 0.
-	// Value range: 0, 90, 180, 270
-	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
-
-	// Encoding quality:
-	// baseline/main/high. Default value: baseline.
-	Profile *string `json:"Profile,omitnil,omitempty" name:"Profile"`
-
-	// Whether to use the original bitrate when the set bitrate is larger than the original bitrate.
-	// 0: no, 1: yes
-	// Default value: 0.
-	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
-
-	// Whether to use the original height when the set height is higher than the original height.
-	// 0: no, 1: yes
-	// Default value: 0.
-	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
-
-	// Whether to use the original frame rate when the set frame rate is larger than the original frame rate.
-	// 0: no, 1: yes
-	// Default value: 0.
-	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
-
-	// Whether to keep the video. 0: no; 1: yes.
-	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
-
-	// Whether to keep the audio. 0: no; 1: yes.
-	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
-
-	// Template ID.
+type SubtitleTemplate struct {
+	// <p>Template ID. This parameter is not required when calling CreateSubtitleTemplate.<br>This parameter is required when calling ModifySubtitleTemplate.</p>
 	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
-	// Template name.
+	// <p>Template name. This parameter is required when calling CreateSubtitleTemplate. The prefix must be "subtitle", and the total name length must be 9–38 bytes.</p>
 	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
 
-	// Template description.
+	// <p>Subtitle description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Whether it is a top speed codec template. 0: no, 1: yes. Default value: 0.
+	// <p>Font.</p>
+	Font *string `json:"Font,omitnil,omitempty" name:"Font"`
+
+	// <p>Font color.</p>
+	FontColor *string `json:"FontColor,omitnil,omitempty" name:"FontColor"`
+
+	// <p>Whether to display the background box. 0: No; 3: Yes.</p>
+	DisplayBackgroundBox *int64 `json:"DisplayBackgroundBox,omitnil,omitempty" name:"DisplayBackgroundBox"`
+
+	// <p>Horizontal distance.</p>
+	XPositionPercent *int64 `json:"XPositionPercent,omitnil,omitempty" name:"XPositionPercent"`
+
+	// <p>Vertical distance.</p>
+	YPositionPercent *int64 `json:"YPositionPercent,omitnil,omitempty" name:"YPositionPercent"`
+
+	// <p>Maximum number of display lines.</p>
+	MaxLines *int64 `json:"MaxLines,omitnil,omitempty" name:"MaxLines"`
+
+	// <p>Maximum number of characters per line.</p>
+	MaxWordsPerLine *int64 `json:"MaxWordsPerLine,omitnil,omitempty" name:"MaxWordsPerLine"`
+
+	// <p>Preview content.</p>
+	PreviewContent *string `json:"PreviewContent,omitnil,omitempty" name:"PreviewContent"`
+
+	// <p>Preview window width.</p>
+	PreviewWindowWidth *int64 `json:"PreviewWindowWidth,omitnil,omitempty" name:"PreviewWindowWidth"`
+
+	// <p>Preview window height.</p>
+	PreviewWindowHeight *int64 `json:"PreviewWindowHeight,omitnil,omitempty" name:"PreviewWindowHeight"`
+
+	// <p>Background box color.</p>
+	BackgroundBoxColor *int64 `json:"BackgroundBoxColor,omitnil,omitempty" name:"BackgroundBoxColor"`
+
+	// <p>Background box opacity. 0: Fully transparent; 100: Fully opaque.</p>
+	BackgroundBoxAlpha *int64 `json:"BackgroundBoxAlpha,omitnil,omitempty" name:"BackgroundBoxAlpha"`
+
+	// <p>Language type of the audio/video source.<br>zh (Chinese), en (English), ja (Japanese), ko (Korean).</p>
+	SourceLanguage *string `json:"SourceLanguage,omitnil,omitempty" name:"SourceLanguage"`
+
+	// <p>Target language.</p>
+	TargetLanguage []*string `json:"TargetLanguage,omitnil,omitempty" name:"TargetLanguage"`
+
+	// <p>int</p><p>Default value: 0</p><p>Mode. 0: Subtitles; 1: Subtitles + simultaneous interpretation.</p>
+	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Font of translated subtitles.</p>
+	TranslateSubtitleFont *string `json:"TranslateSubtitleFont,omitnil,omitempty" name:"TranslateSubtitleFont"`
+
+	// <p>Color of the translated font.</p>
+	TranslateSubtitleFontColor *int64 `json:"TranslateSubtitleFontColor,omitnil,omitempty" name:"TranslateSubtitleFontColor"`
+
+	// <p>Subtitle display effect. 1: Delayed steady display; 2: Real-time dynamic display.</p>
+	DisplayMode *int64 `json:"DisplayMode,omitnil,omitempty" name:"DisplayMode"`
+
+	// <p>Subtitle delayed display time, in milliseconds. This parameter takes effect only when display_mode is 1.</p>
+	DelayTimeMS *int64 `json:"DelayTimeMS,omitnil,omitempty" name:"DelayTimeMS"`
+
+	// <p>Hot word ID.</p>
+	HotWordsConfID *int64 `json:"HotWordsConfID,omitnil,omitempty" name:"HotWordsConfID"`
+
+	// <p>Terminology library id.</p>
+	TermBaseConfID *int64 `json:"TermBaseConfID,omitnil,omitempty" name:"TermBaseConfID"`
+
+	// <p>Subtitle background type. 1: Preset style; 2: Custom upload.</p>
+	BackgroundType *int64 `json:"BackgroundType,omitnil,omitempty" name:"BackgroundType"`
+
+	// <p>Width of the text box as a percentage of the total video width. Value range: 0-100.</p>
+	TextBoxWidthPercent *int64 `json:"TextBoxWidthPercent,omitnil,omitempty" name:"TextBoxWidthPercent"`
+
+	// <p>url of the background image, which is the address after the image is uploaded to cos.</p>
+	BackgroudPicURL *string `json:"BackgroudPicURL,omitnil,omitempty" name:"BackgroudPicURL"`
+
+	// <p>Distance from the background image to the leftmost side of the subtitle content as a percentage of the total video width. Value range: -10000 to 10000.</p>
+	BackgroundPicXPositionPercent *int64 `json:"BackgroundPicXPositionPercent,omitnil,omitempty" name:"BackgroundPicXPositionPercent"`
+
+	// <p>Distance from the background image to the top-left corner of the subtitle content as a percentage of the total video height. Value range: -10000 to 10000.</p>
+	BackgroundPicYPositionPercent *int64 `json:"BackgroundPicYPositionPercent,omitnil,omitempty" name:"BackgroundPicYPositionPercent"`
+
+	// <p>Width of the background image as a percentage of the total subtitle width. Value range: 0-10000.</p>
+	BackgroundPicWidthPercent *int64 `json:"BackgroundPicWidthPercent,omitnil,omitempty" name:"BackgroundPicWidthPercent"`
+
+	// <p>Height of the background image as a percentage of the total subtitle height. Value range: 0-10000.</p>
+	BackgroundPicHeightPercent *int64 `json:"BackgroundPicHeightPercent,omitnil,omitempty" name:"BackgroundPicHeightPercent"`
+
+	// <p>Distance from the text box to the left side as a percentage of the total video width. Value range: 0-10000.</p>
+	TextBoxXPositionPercent *int64 `json:"TextBoxXPositionPercent,omitnil,omitempty" name:"TextBoxXPositionPercent"`
+
+	// <p>Distance from the text box to the bottom as a percentage of the total video height. Value range: 0-10000.</p>
+	TextBoxYPositionPercent *int64 `json:"TextBoxYPositionPercent,omitnil,omitempty" name:"TextBoxYPositionPercent"`
+
+	// <p>Real-time voice translation voice id. For specific values, refer to the list of voice ids supported by Tencent Cloud TTS. 1 represents the same voice.</p>
+	AudioTranslationVoiceType *int64 `json:"AudioTranslationVoiceType,omitnil,omitempty" name:"AudioTranslationVoiceType"`
+
+	// <p>id of the bound moderation template</p><p>Default value: 0</p><p>The default value is 0, indicating that no moderation template is bound.</p>
+	AuditConfId *int64 `json:"AuditConfId,omitnil,omitempty" name:"AuditConfId"`
+
+	// <p>biztype of the bound moderation template</p>
+	AudioTextBizType *string `json:"AudioTextBizType,omitnil,omitempty" name:"AudioTextBizType"`
+
+	// <p>Subtitle mode</p><p>Valid values:</p><ul><li>hardsub: embedded subtitles (hard subtitles, default)</li><li>softsub: sidecar subtitles (HLS + WebVTT)</li></ul><p>Default value: hardsub</p>
+	Mode *string `json:"Mode,omitnil,omitempty" name:"Mode"`
+
+	// <p>Monolingual or bilingual option</p><p>Valid values:</p><ul><li>mono: monolingual subtitles</li><li>dual: bilingual subtitles</li></ul><p>Default value: mono</p>
+	SubtitleLangType *string `json:"SubtitleLangType,omitnil,omitempty" name:"SubtitleLangType"`
+}
+
+type TemplateInfo struct {
+	// <p>Video codec: h264/h265/origin. Default value: h264.</p><p>origin: Keep the original codec.</p>
+	Vcodec *string `json:"Vcodec,omitnil,omitempty" name:"Vcodec"`
+
+	// <p>Video bitrate. Value range: 0kbps - 8000kbps.<br>0 means keeping the original bitrate.<br>Note: Transcoding templates require a unique bitrate, so the final saved bitrate may differ from the input bitrate.</p>
+	VideoBitrate *int64 `json:"VideoBitrate,omitnil,omitempty" name:"VideoBitrate"`
+
+	// <p>Audio coding. Default value: Auto.</p>
+	Acodec *string `json:"Acodec,omitnil,omitempty" name:"Acodec"`
+
+	// <p>Audio bitrate. Value range: 0kbps - 500kbps.<br>Default value: 0.</p>
+	AudioBitrate *int64 `json:"AudioBitrate,omitnil,omitempty" name:"AudioBitrate"`
+
+	// <p>Width. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original width.</p>
+	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
+
+	// <p>Height. Default value: 0.<br>Value range: [0-3000].<br>The value must be a multiple of 2. 0 means the original height.</p>
+	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
+
+	// <p>Frame rate. Default value: 0.<br>Range: 0-60fps</p>
+	Fps *int64 `json:"Fps,omitnil,omitempty" name:"Fps"`
+
+	// <p>Keyframe interval, in seconds.<br>Default value: original interval.<br>Range: 2-6.</p>
+	Gop *int64 `json:"Gop,omitnil,omitempty" name:"Gop"`
+
+	// <p>Rotation angle. Default value: 0.<br>Valid values: 0, 90, 180, and 270.</p>
+	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
+
+	// <p>Encoding quality:<br>baseline/main/high. Default value: baseline.</p>
+	Profile *string `json:"Profile,omitnil,omitempty" name:"Profile"`
+
+	// <p>Whether to use the original bitrate when the specified bitrate &gt; the original bitrate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+	BitrateToOrig *int64 `json:"BitrateToOrig,omitnil,omitempty" name:"BitrateToOrig"`
+
+	// <p>Whether to use the original height when the specified height &gt; the original height.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+	HeightToOrig *int64 `json:"HeightToOrig,omitnil,omitempty" name:"HeightToOrig"`
+
+	// <p>Whether to use the original frame rate when the specified frame rate &gt; the original frame rate.<br>0: No; 1: Yes.<br>Default value: 0.</p>
+	FpsToOrig *int64 `json:"FpsToOrig,omitnil,omitempty" name:"FpsToOrig"`
+
+	// <p>Whether to keep the video. 0: No; 1: Yes.</p>
+	NeedVideo *int64 `json:"NeedVideo,omitnil,omitempty" name:"NeedVideo"`
+
+	// <p>Whether to keep the audio. 0: No; 1: Yes.</p>
+	NeedAudio *int64 `json:"NeedAudio,omitnil,omitempty" name:"NeedAudio"`
+
+	// <p>Template ID.</p>
+	TemplateId *int64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
+
+	// <p>Template name.</p>
+	TemplateName *string `json:"TemplateName,omitnil,omitempty" name:"TemplateName"`
+
+	// <p>Template description.</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Whether it is a TSC template. 0: No; 1: Yes. Default value: 0.</p>
 	AiTransCode *int64 `json:"AiTransCode,omitnil,omitempty" name:"AiTransCode"`
 
-	// Bitrate compression ratio of top speed code video.
-	// Target bitrate of top speed code = VideoBitrate * (1-AdaptBitratePercent)
-	// 
-	// Value range: 0.0-0.5.
+	// <p>TSC video bitrate compression ratio.<br>TSC target bitrate = VideoBitrate * (1-AdaptBitratePercent)</p><p>Value range: 0.0 to 0.5</p>
 	AdaptBitratePercent *float64 `json:"AdaptBitratePercent,omitnil,omitempty" name:"AdaptBitratePercent"`
 
-	// Whether to take the shorter side as height. 0: no, 1: yes. Default value: 0.
-	// Note: this field may return `null`, indicating that no valid value is obtained.
+	// <p>Whether to use the short side as the height. 0: No; 1: Yes. Default value: 0.</p>
 	ShortEdgeAsHeight *int64 `json:"ShortEdgeAsHeight,omitnil,omitempty" name:"ShortEdgeAsHeight"`
 
-	// The DRM encryption type. Valid values: fairplay, normalaes, widevine.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>DRM encryption type. Valid values: fairplay, normalaes, and widevine.</p>
 	DRMType *string `json:"DRMType,omitnil,omitempty" name:"DRMType"`
 
-	// The tracks to encrypt. Valid values: AUDIO, SD, HD, UHD1, UHD2. Separate multiple tracks with “|”. You can choose only one video track (SD, HD, UHD1, or UHD2).
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>DRM encryption items, separated by |. Valid values: AUDIO, SD, HD, UHD1, and UHD2. The last four values form a group, and only one of them can be selected.</p>
 	DRMTracks *string `json:"DRMTracks,omitnil,omitempty" name:"DRMTracks"`
+
+	// <p>Whether to create adaptive bitrate. Default value: 0.<br>0: No.<br>1: Yes.</p>
+	IsAdaptiveBitRate *int64 `json:"IsAdaptiveBitRate,omitnil,omitempty" name:"IsAdaptiveBitRate"`
+
+	// <p>Adaptive bitrate, sub-transcoding template information. This parameter is valid only when IsAdaptiveBitRate is 1.</p>
+	AdaptiveChildren []*ChildTemplateInfo `json:"AdaptiveChildren,omitnil,omitempty" name:"AdaptiveChildren"`
+
+	// <p>Whether to transcode on demand. 0: No; 1: Yes.</p>
+	AudienceDrivenTranscode *int64 `json:"AudienceDrivenTranscode,omitnil,omitempty" name:"AudienceDrivenTranscode"`
+
+	// <p>Threshold of the number of viewers for on-demand transcoding.</p>
+	AudienceThreshold *int64 `json:"AudienceThreshold,omitnil,omitempty" name:"AudienceThreshold"`
+}
+
+type TermPhrase struct {
+	// <p>Source language.</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>Target language.</p>
+	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
 }
 
 type TimeShiftBillData struct {

@@ -253,11 +253,11 @@ func NewChatCompletionsResponse() (response *ChatCompletionsResponse) {
 }
 
 // ChatCompletions
-// Call the API to initiate a dialogue request.
+// This API is used to initiate a conversation request.
 //
-// This API supports AI-powered logging features such as intelligently generating retrieval analysis statements.
+// This API is used to support log service AI features such as intelligently generating search and analysis statements.
 //
-// Note: When calling this API via SSE streaming, ensure the request domain name is set to cls.ai.tencentcloudapi.com (configurable as cls.ai.internal.tencentcloudapi.com in a private network environment).
+// ⚠️Note: When calling this API through SSE streaming, make sure to set the request domain name (Endpoint) to cls.ai.tencentcloudapi.com (in a VPC private network environment, you can configure cls.ai.internal.tencentcloudapi.com).
 //
 // error code that may be returned:
 //  FAILEDOPERATION_TIMEOUT = "FailedOperation.Timeout"
@@ -267,11 +267,11 @@ func (c *Client) ChatCompletions(request *ChatCompletionsRequest) (response *Cha
 }
 
 // ChatCompletions
-// Call the API to initiate a dialogue request.
+// This API is used to initiate a conversation request.
 //
-// This API supports AI-powered logging features such as intelligently generating retrieval analysis statements.
+// This API is used to support log service AI features such as intelligently generating search and analysis statements.
 //
-// Note: When calling this API via SSE streaming, ensure the request domain name is set to cls.ai.tencentcloudapi.com (configurable as cls.ai.internal.tencentcloudapi.com in a private network environment).
+// ⚠️Note: When calling this API through SSE streaming, make sure to set the request domain name (Endpoint) to cls.ai.tencentcloudapi.com (in a VPC private network environment, you can configure cls.ai.internal.tencentcloudapi.com).
 //
 // error code that may be returned:
 //  FAILEDOPERATION_TIMEOUT = "FailedOperation.Timeout"

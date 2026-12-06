@@ -777,32 +777,32 @@ func (r *CancelRebuildIndexTaskResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ChatCompletionsRequestParams struct {
-	// <p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+	// <p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes log insights to identify root causes</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// <p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 historical sessions + new user question), arranged in the array in chronological order from old to new. Session data beyond this length will be discarded.</li><li>Message.Role available values: user, assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of Role order: [user assistant user assistant user ...].</li></ol>
+	// <p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 rounds of historical conversation + the new user question), arranged in the array from oldest to newest by conversation time. If the length exceeds this limit, old conversation data will be discarded.</li><li>Valid values of Message.Role: user and assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of the Role order: [user assistant user assistant user ...].</li></ol>
 	Messages []*Message `json:"Messages,omitnil,omitempty" name:"Messages"`
 
-	// <p>Streaming call switch.<br>Description:</p><ol><li>Defaults to non-streaming call (false) when no value is passed.</li><li>In streaming calls, results are incrementally returned via SSE protocol (return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming calls:<br>The calling method is the same as a regular HTTP request.<br>API response is time-consuming. If reduced latency is needed, set it to true.<br>Only the final result is returned once (return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different ways to obtain return values. Refer to comments or examples in the SDK (in the examples/cls/v20201016/ directory of each language SDK code repository).</li><li>Partial content may have been output, but if the FinishReason value in an intermediate response is "sensitive", it indicates the security review was not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and customize a replacement reminder, such as "I can't answer this question. Let's try another topic", to ensure terminal experience.</li></ol>
+	// <p>Streaming call switch.<br>Description:</p><ol><li>If no value is passed, non-streaming call (false) is used by default.</li><li>In streaming call, results are returned incrementally via the SSE protocol (the return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming call:<br>The call method is the same as a normal HTTP request.<br>The API response takes a long time. If lower latency is required, it is recommended to set it to true.<br>The final result is returned only once (the return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different methods to obtain the return value. For details, refer to the comments or examples in the SDK (in the examples/cls/v20201016/ directory of the SDK code repository for each language).</li><li>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, which indicates that the security review has not been passed. If the business scenario requires real-time text display, you need to withdraw the displayed content and customize a prompt instead, such as "I'm not able to answer this question. Let's change the topic", to ensure the terminal experience.</li></ol>
 	Stream *bool `json:"Stream,omitnil,omitempty" name:"Stream"`
 
-	// <p>Additional metadata information. For example: [{"Key":"topic_id","Value":"xxxxxxxx-xxxx"},{"Key":"topic_region","Value":"ap-guangzhou"}]</p><p>It is recommended to transmit metadata information as per the example, otherwise it may cause inaccurate results. For example, in text2sql, not passing topic_id or topic_region will lead to unable to generate accurate query statements based on the log topic index.</p>
+	// <p>Additional metadata information. For example: [{&quot;Key&quot;:&quot;topic_id&quot;,&quot;Value&quot;:&quot;xxxxxxxx-xxxx&quot;},{&quot;Key&quot;:&quot;topic_region&quot;,&quot;Value&quot;:&quot;ap-guangzhou&quot;}]</p><p>It is recommended to pass metadata information as shown in the example, otherwise the results may be inaccurate. For example, for text2sql and text2insight, if topic_id and topic_region are not passed, accurate search statements cannot be generated based on the log topic index.</p>
 	Metadata []*MetadataItem `json:"Metadata,omitnil,omitempty" name:"Metadata"`
 }
 
 type ChatCompletionsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+	// <p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes log insights to identify root causes</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
-	// <p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 historical sessions + new user question), arranged in the array in chronological order from old to new. Session data beyond this length will be discarded.</li><li>Message.Role available values: user, assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of Role order: [user assistant user assistant user ...].</li></ol>
+	// <p>Chat context information.<br>Description:</p><ol><li>The maximum length is 11 (5 rounds of historical conversation + the new user question), arranged in the array from oldest to newest by conversation time. If the length exceeds this limit, old conversation data will be discarded.</li><li>Valid values of Message.Role: user and assistant.<br>user and assistant must alternate, starting with a user question and ending with a user question. Content cannot be empty. Example of the Role order: [user assistant user assistant user ...].</li></ol>
 	Messages []*Message `json:"Messages,omitnil,omitempty" name:"Messages"`
 
-	// <p>Streaming call switch.<br>Description:</p><ol><li>Defaults to non-streaming call (false) when no value is passed.</li><li>In streaming calls, results are incrementally returned via SSE protocol (return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming calls:<br>The calling method is the same as a regular HTTP request.<br>API response is time-consuming. If reduced latency is needed, set it to true.<br>Only the final result is returned once (return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different ways to obtain return values. Refer to comments or examples in the SDK (in the examples/cls/v20201016/ directory of each language SDK code repository).</li><li>Partial content may have been output, but if the FinishReason value in an intermediate response is "sensitive", it indicates the security review was not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and customize a replacement reminder, such as "I can't answer this question. Let's try another topic", to ensure terminal experience.</li></ol>
+	// <p>Streaming call switch.<br>Description:</p><ol><li>If no value is passed, non-streaming call (false) is used by default.</li><li>In streaming call, results are returned incrementally via the SSE protocol (the return value is taken from Choices[n].Delta, and incremental data needs to be concatenated to obtain the complete result).</li><li>In non-streaming call:<br>The call method is the same as a normal HTTP request.<br>The API response takes a long time. If lower latency is required, it is recommended to set it to true.<br>The final result is returned only once (the return value is taken from Choices[n].Message).</li></ol><p>Note:</p><ol><li>When calling via SDK, streaming and non-streaming calls require different methods to obtain the return value. For details, refer to the comments or examples in the SDK (in the examples/cls/v20201016/ directory of the SDK code repository for each language).</li><li>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, which indicates that the security review has not been passed. If the business scenario requires real-time text display, you need to withdraw the displayed content and customize a prompt instead, such as "I'm not able to answer this question. Let's change the topic", to ensure the terminal experience.</li></ol>
 	Stream *bool `json:"Stream,omitnil,omitempty" name:"Stream"`
 
-	// <p>Additional metadata information. For example: [{"Key":"topic_id","Value":"xxxxxxxx-xxxx"},{"Key":"topic_region","Value":"ap-guangzhou"}]</p><p>It is recommended to transmit metadata information as per the example, otherwise it may cause inaccurate results. For example, in text2sql, not passing topic_id or topic_region will lead to unable to generate accurate query statements based on the log topic index.</p>
+	// <p>Additional metadata information. For example: [{&quot;Key&quot;:&quot;topic_id&quot;,&quot;Value&quot;:&quot;xxxxxxxx-xxxx&quot;},{&quot;Key&quot;:&quot;topic_region&quot;,&quot;Value&quot;:&quot;ap-guangzhou&quot;}]</p><p>It is recommended to pass metadata information as shown in the example, otherwise the results may be inaccurate. For example, for text2sql and text2insight, if topic_id and topic_region are not passed, accurate search statements cannot be generated based on the log topic index.</p>
 	Metadata []*MetadataItem `json:"Metadata,omitnil,omitempty" name:"Metadata"`
 }
 
@@ -833,16 +833,16 @@ type ChatCompletionsResponseParams struct {
 	// <p>Unix timestamp, in seconds.</p>
 	Created *uint64 `json:"Created,omitnil,omitempty" name:"Created"`
 
-	// <p>Token statistical information.</p>
+	// <p>Token usage statistics.</p>
 	Usage *ChatUsage `json:"Usage,omitnil,omitempty" name:"Usage"`
 
-	// <p>Id of the current request.</p>
+	// <p>Id of this request.</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>Reply content.</p>
+	// <p>Response content.</p>
 	Choices []*Choice `json:"Choices,omitnil,omitempty" name:"Choices"`
 
-	// <p>Feature name</p><p>Enumeration value:</p><ul><li>text2sql: Intelligent generation of retrieval analysis statement</li><li>text2sql-reasoning: Intelligent generation of retrieval analysis statement - deep thinking</li></ul>
+	// <p>Feature name</p><p>Valid values:</p><ul><li>text2sql: Intelligently generates search and analysis statements</li><li>text2insight: Intelligently analyzes logs to gain insights into root causes</li></ul>
 	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem. As a streaming response API, when the request is successfully completed, the RequestId will be placed in the Header "X-TC-RequestId" of the HTTP response.
@@ -1074,16 +1074,16 @@ func (r *CheckRechargeKafkaServerResponse) FromJsonString(s string) error {
 }
 
 type Choice struct {
-	// <p>End flag, which may be stop, sensitive, or tool_calls.<br>stop means the output ends normally.<br>sensitive means the security review is not passed.<br>tool_calls identifies a function call.</p><p>Note:<br>Partial content may have been output, but if the FinishReason value in the middle of the response is sensitive, it means the security review is not passed. If the business scenario requires real-time text display on the screen, manually withdraw the displayed content and recommend replacing it with a custom reminder, such as "I can't answer this issue. Let's try another topic," to ensure terminal experience.</p>
+	// <p>End flag, which can be stop, sensitive, or tool_calls.<br>stop indicates that the output ended normally.<br>sensitive indicates that the content failed security review.<br>tool_calls indicates a function call.</p><p>Note:<br>Some content may have been output, but the FinishReason value in a middle response segment is sensitive, indicating that the content failed security review. If your business scenario requires real-time text display, you need to withdraw the displayed content and replace it with a custom prompt, such as "I'm not able to answer this question. Let's talk about something else", to ensure the end-user experience.</p>
 	FinishReason *string `json:"FinishReason,omitnil,omitempty" name:"FinishReason"`
 
-	// <p>Incremental return value. This field is used when streaming.</p>
+	// <p>Incremental return value, used for streaming calls.</p>
 	Delta *Delta `json:"Delta,omitnil,omitempty" name:"Delta"`
 
-	// <p>Return value, used when Non-streaming calls.</p>
+	// <p>Return value, used for non-streaming calls.</p>
 	Message *Message `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// <p>Index value. This field is used when streaming.</p>
+	// <p>Index value, used for streaming calls.</p>
 	Index *int64 `json:"Index,omitnil,omitempty" name:"Index"`
 }
 
@@ -8523,16 +8523,16 @@ type DeliverRule struct {
 }
 
 type Delta struct {
-	// <p>Role</p><p>Enumeration value:</p><ul><li>user: User</li><li>assistant: AI assistant</li></ul>
+	// <p>Role</p><p>Valid values:</p><ul><li>user: user</li><li>assistant: AI assistant</li></ul>
 	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
 
 	// <p>Content details</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// <p>Thought chain content.<br>Used to show the model thinking process, only available in deep thinking mode. Returned as an output parameter only, no need to input it in multi-round dialogue.</p>
+	// <p>Chain of thought (CoT) content.<br>Used to display the model's thinking process. Available only in deep thinking mode. Returned only as an output parameter, and does not need to be passed as an input parameter in multi-turn conversations.</p>
 	ReasoningContent *string `json:"ReasoningContent,omitnil,omitempty" name:"ReasoningContent"`
 
-	// <p>Tool call generated by the model. Only support output parameter return.<br>For each output value, merge the Type, Name, and Arguments fields with Id as the flag.</p>
+	// <p>Tool calls generated by the model. Only supported as an output parameter.<br>For each output value, the Type, Name, and Arguments fields should be merged using Id as the identifier.</p>
 	ToolCalls []*ToolCall `json:"ToolCalls,omitnil,omitempty" name:"ToolCalls"`
 }
 
@@ -15418,16 +15418,16 @@ func (r *MergePartitionResponse) FromJsonString(s string) error {
 }
 
 type Message struct {
-	// <p>Role</p><p>Enumeration value:</p><ul><li>user: User</li><li>assistant: AI assistant</li></ul>
+	// <p>Role</p><p>Valid values:</p><ul><li>user: user</li><li>assistant: AI assistant</li></ul>
 	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
 
 	// <p>Text content</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// <p>Thought chain content.<br>Used to show the model thinking process, only available in deep thinking mode. Returned as an output parameter only. No need to import it into the input parameter during multi-round dialogue.</p>
+	// <p>Chain of thought (CoT) content.<br>Used to display the model's thinking process. Available only in deep thinking mode. Returned only as an output parameter, and does not need to be passed as an input parameter in multi-turn conversations.</p>
 	ReasoningContent *string `json:"ReasoningContent,omitnil,omitempty" name:"ReasoningContent"`
 
-	// <p>Tool call generated by the model. Only support output parameter return.</p>
+	// <p>Tool calls generated by the model. Only supported as an output parameter.</p>
 	ToolCalls []*ToolCall `json:"ToolCalls,omitnil,omitempty" name:"ToolCalls"`
 }
 
@@ -22069,7 +22069,7 @@ type ToolCall struct {
 	// <p>Tool call id</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>Invocation type of the tool, currently only support function</p>
+	// <p>Tool call type. Currently, only function is supported.</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
 	// <p>Specific function call</p>
@@ -22077,13 +22077,16 @@ type ToolCall struct {
 
 	// <p>Index value</p>
 	Index *uint64 `json:"Index,omitnil,omitempty" name:"Index"`
+
+	// <p>Thinking signature returned by the model. After executing the tool, it needs to be passed back unchanged in subsequent requests.</p>
+	ThoughtSignature *string `json:"ThoughtSignature,omitnil,omitempty" name:"ThoughtSignature"`
 }
 
 type ToolCallFunction struct {
 	// <p>Function name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Function parameter, usually a json string</p>
+	// <p>Function parameter, generally a json string</p>
 	Arguments *string `json:"Arguments,omitnil,omitempty" name:"Arguments"`
 }
 
