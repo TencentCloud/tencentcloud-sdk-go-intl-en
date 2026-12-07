@@ -2545,6 +2545,390 @@ func (c *Client) DescribeAdvertisingOverviewWithContext(ctx context.Context, req
     return
 }
 
+func NewDescribeAppAdvertChartRequest() (request *DescribeAppAdvertChartRequest) {
+    request = &DescribeAppAdvertChartRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeAppAdvertChart")
+    
+    
+    return
+}
+
+func NewDescribeAppAdvertChartResponse() (response *DescribeAppAdvertChartResponse) {
+    response = &DescribeAppAdvertChartResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAppAdvertChart
+// This API is used to query the time series data of ad metrics for a superapp within a specified date range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppAdvertChart(request *DescribeAppAdvertChartRequest) (response *DescribeAppAdvertChartResponse, err error) {
+    return c.DescribeAppAdvertChartWithContext(context.Background(), request)
+}
+
+// DescribeAppAdvertChart
+// This API is used to query the time series data of ad metrics for a superapp within a specified date range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppAdvertChartWithContext(ctx context.Context, request *DescribeAppAdvertChartRequest) (response *DescribeAppAdvertChartResponse, err error) {
+    if request == nil {
+        request = NewDescribeAppAdvertChartRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeAppAdvertChart")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAppAdvertChart require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAppAdvertChartResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAppDeviceRankingRequest() (request *DescribeAppDeviceRankingRequest) {
+    request = &DescribeAppDeviceRankingRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeAppDeviceRanking")
+    
+    
+    return
+}
+
+func NewDescribeAppDeviceRankingResponse() (response *DescribeAppDeviceRankingResponse) {
+    response = &DescribeAppDeviceRankingResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAppDeviceRanking
+// This API is used to query the rankings of mini programs and mini games in a superapp by the number of active devices and the number of new devices within a specified time range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppDeviceRanking(request *DescribeAppDeviceRankingRequest) (response *DescribeAppDeviceRankingResponse, err error) {
+    return c.DescribeAppDeviceRankingWithContext(context.Background(), request)
+}
+
+// DescribeAppDeviceRanking
+// This API is used to query the rankings of mini programs and mini games in a superapp by the number of active devices and the number of new devices within a specified time range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppDeviceRankingWithContext(ctx context.Context, request *DescribeAppDeviceRankingRequest) (response *DescribeAppDeviceRankingResponse, err error) {
+    if request == nil {
+        request = NewDescribeAppDeviceRankingRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeAppDeviceRanking")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAppDeviceRanking require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAppDeviceRankingResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAppReportDetailedDataRequest() (request *DescribeAppReportDetailedDataRequest) {
+    request = &DescribeAppReportDetailedDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeAppReportDetailedData")
+    
+    
+    return
+}
+
+func NewDescribeAppReportDetailedDataResponse() (response *DescribeAppReportDetailedDataResponse) {
+    response = &DescribeAppReportDetailedDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAppReportDetailedData
+// This API is used to query the daily report data of a superapp within a specified time range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppReportDetailedData(request *DescribeAppReportDetailedDataRequest) (response *DescribeAppReportDetailedDataResponse, err error) {
+    return c.DescribeAppReportDetailedDataWithContext(context.Background(), request)
+}
+
+// DescribeAppReportDetailedData
+// This API is used to query the daily report data of a superapp within a specified time range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppReportDetailedDataWithContext(ctx context.Context, request *DescribeAppReportDetailedDataRequest) (response *DescribeAppReportDetailedDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeAppReportDetailedDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeAppReportDetailedData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAppReportDetailedData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAppReportDetailedDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAppReportOverviewDataRequest() (request *DescribeAppReportOverviewDataRequest) {
+    request = &DescribeAppReportOverviewDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeAppReportOverviewData")
+    
+    
+    return
+}
+
+func NewDescribeAppReportOverviewDataResponse() (response *DescribeAppReportOverviewDataResponse) {
+    response = &DescribeAppReportOverviewDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAppReportOverviewData
+// This API is used to query overview data for a specified superapp.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppReportOverviewData(request *DescribeAppReportOverviewDataRequest) (response *DescribeAppReportOverviewDataResponse, err error) {
+    return c.DescribeAppReportOverviewDataWithContext(context.Background(), request)
+}
+
+// DescribeAppReportOverviewData
+// This API is used to query overview data for a specified superapp.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppReportOverviewDataWithContext(ctx context.Context, request *DescribeAppReportOverviewDataRequest) (response *DescribeAppReportOverviewDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeAppReportOverviewDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeAppReportOverviewData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAppReportOverviewData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAppReportOverviewDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAppReportOverviewTrendChartRequest() (request *DescribeAppReportOverviewTrendChartRequest) {
+    request = &DescribeAppReportOverviewTrendChartRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeAppReportOverviewTrendChart")
+    
+    
+    return
+}
+
+func NewDescribeAppReportOverviewTrendChartResponse() (response *DescribeAppReportOverviewTrendChartResponse) {
+    response = &DescribeAppReportOverviewTrendChartResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAppReportOverviewTrendChart
+// This API is used to query the time-series data of specified metrics in the superapp overview.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppReportOverviewTrendChart(request *DescribeAppReportOverviewTrendChartRequest) (response *DescribeAppReportOverviewTrendChartResponse, err error) {
+    return c.DescribeAppReportOverviewTrendChartWithContext(context.Background(), request)
+}
+
+// DescribeAppReportOverviewTrendChart
+// This API is used to query the time-series data of specified metrics in the superapp overview.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppReportOverviewTrendChartWithContext(ctx context.Context, request *DescribeAppReportOverviewTrendChartRequest) (response *DescribeAppReportOverviewTrendChartResponse, err error) {
+    if request == nil {
+        request = NewDescribeAppReportOverviewTrendChartRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeAppReportOverviewTrendChart")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAppReportOverviewTrendChart require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAppReportOverviewTrendChartResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAppUsageAnalysisTrendChartRequest() (request *DescribeAppUsageAnalysisTrendChartRequest) {
+    request = &DescribeAppUsageAnalysisTrendChartRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeAppUsageAnalysisTrendChart")
+    
+    
+    return
+}
+
+func NewDescribeAppUsageAnalysisTrendChartResponse() (response *DescribeAppUsageAnalysisTrendChartResponse) {
+    response = &DescribeAppUsageAnalysisTrendChartResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAppUsageAnalysisTrendChart
+// This API is used to query the time-series data of a specified usage metric for a superapp within a specified time range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppUsageAnalysisTrendChart(request *DescribeAppUsageAnalysisTrendChartRequest) (response *DescribeAppUsageAnalysisTrendChartResponse, err error) {
+    return c.DescribeAppUsageAnalysisTrendChartWithContext(context.Background(), request)
+}
+
+// DescribeAppUsageAnalysisTrendChart
+// This API is used to query the time-series data of a specified usage metric for a superapp within a specified time range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeAppUsageAnalysisTrendChartWithContext(ctx context.Context, request *DescribeAppUsageAnalysisTrendChartRequest) (response *DescribeAppUsageAnalysisTrendChartResponse, err error) {
+    if request == nil {
+        request = NewDescribeAppUsageAnalysisTrendChartRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeAppUsageAnalysisTrendChart")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAppUsageAnalysisTrendChart require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAppUsageAnalysisTrendChartResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeApplicationRequest() (request *DescribeApplicationRequest) {
     request = &DescribeApplicationRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2869,6 +3253,70 @@ func (c *Client) DescribeApplicationSensitiveAPIListWithContext(ctx context.Cont
     request.SetContext(ctx)
     
     response = NewDescribeApplicationSensitiveAPIListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeApplicationUsageAnalysisRequest() (request *DescribeApplicationUsageAnalysisRequest) {
+    request = &DescribeApplicationUsageAnalysisRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tcsas", APIVersion, "DescribeApplicationUsageAnalysis")
+    
+    
+    return
+}
+
+func NewDescribeApplicationUsageAnalysisResponse() (response *DescribeApplicationUsageAnalysisResponse) {
+    response = &DescribeApplicationUsageAnalysisResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeApplicationUsageAnalysis
+// This API is used to query usage analytics for a specified superapp within a specified date range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeApplicationUsageAnalysis(request *DescribeApplicationUsageAnalysisRequest) (response *DescribeApplicationUsageAnalysisResponse, err error) {
+    return c.DescribeApplicationUsageAnalysisWithContext(context.Background(), request)
+}
+
+// DescribeApplicationUsageAnalysis
+// This API is used to query usage analytics for a specified superapp within a specified date range.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_APPLICATIONIDNOTEXISTS = "InvalidParameter.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_APPLICATIONIDNOTEXISTS = "InvalidParameterValue.ApplicationIdNotExists"
+//  INVALIDPARAMETERVALUE_INVALIDDATATYPE = "InvalidParameterValue.InvalidDataType"
+//  INVALIDPARAMETERVALUE_INVALIDDATERANGE = "InvalidParameterValue.InvalidDateRange"
+//  INVALIDPARAMETERVALUE_INVALIDENDDATE = "InvalidParameterValue.InvalidEndDate"
+//  INVALIDPARAMETERVALUE_INVALIDMNPENGINETYPE = "InvalidParameterValue.InvalidMNPEngineType"
+//  INVALIDPARAMETERVALUE_INVALIDSTARTDATE = "InvalidParameterValue.InvalidStartDate"
+func (c *Client) DescribeApplicationUsageAnalysisWithContext(ctx context.Context, request *DescribeApplicationUsageAnalysisRequest) (response *DescribeApplicationUsageAnalysisResponse, err error) {
+    if request == nil {
+        request = NewDescribeApplicationUsageAnalysisRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tcsas", APIVersion, "DescribeApplicationUsageAnalysis")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeApplicationUsageAnalysis require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeApplicationUsageAnalysisResponse()
     err = c.Send(request, response)
     return
 }

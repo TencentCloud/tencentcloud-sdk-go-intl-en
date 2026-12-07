@@ -15635,21 +15635,25 @@ func NewSearchMediaBySemanticsResponse() (response *SearchMediaBySemanticsRespon
 }
 
 // SearchMediaBySemantics
-// Use natural language to conduct semantic search on media.
+// This API is used to perform semantic search on media using natural language.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 func (c *Client) SearchMediaBySemantics(request *SearchMediaBySemanticsRequest) (response *SearchMediaBySemanticsResponse, err error) {
     return c.SearchMediaBySemanticsWithContext(context.Background(), request)
 }
 
 // SearchMediaBySemantics
-// Use natural language to conduct semantic search on media.
+// This API is used to perform semantic search on media using natural language.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 func (c *Client) SearchMediaBySemanticsWithContext(ctx context.Context, request *SearchMediaBySemanticsRequest) (response *SearchMediaBySemanticsResponse, err error) {
     if request == nil {
         request = NewSearchMediaBySemanticsRequest()
@@ -16447,6 +16451,72 @@ func (c *Client) VerifyDomainRecordWithContext(ctx context.Context, request *Ver
     request.SetContext(ctx)
     
     response = NewVerifyDomainRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewVideoDepthEstimationRequest() (request *VideoDepthEstimationRequest) {
+    request = &VideoDepthEstimationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("vod", APIVersion, "VideoDepthEstimation")
+    
+    
+    return
+}
+
+func NewVideoDepthEstimationResponse() (response *VideoDepthEstimationResponse) {
+    response = &VideoDepthEstimationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// VideoDepthEstimation
+// This API is used to estimate the depth of a video. It takes a video as input and outputs a grayscale depth video, where white indicates near and black indicates far. The depth values are relative depths normalized within a single video. The output storage is controlled by OutputConfig, and the default temporary storage expires after 7 days. After the task is submitted successfully, a task ID is returned, and the result can be queried through DescribeTaskDetail.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_EXPIRETIME = "InvalidParameterValue.ExpireTime"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_URL = "InvalidParameterValue.Url"
+//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+func (c *Client) VideoDepthEstimation(request *VideoDepthEstimationRequest) (response *VideoDepthEstimationResponse, err error) {
+    return c.VideoDepthEstimationWithContext(context.Background(), request)
+}
+
+// VideoDepthEstimation
+// This API is used to estimate the depth of a video. It takes a video as input and outputs a grayscale depth video, where white indicates near and black indicates far. The depth values are relative depths normalized within a single video. The output storage is controlled by OutputConfig, and the default temporary storage expires after 7 days. After the task is submitted successfully, a task ID is returned, and the result can be queried through DescribeTaskDetail.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_EXPIRETIME = "InvalidParameterValue.ExpireTime"
+//  INVALIDPARAMETERVALUE_FILEID = "InvalidParameterValue.FileId"
+//  INVALIDPARAMETERVALUE_SESSIONCONTEXTTOOLONG = "InvalidParameterValue.SessionContextTooLong"
+//  INVALIDPARAMETERVALUE_SESSIONID = "InvalidParameterValue.SessionId"
+//  INVALIDPARAMETERVALUE_SESSIONIDTOOLONG = "InvalidParameterValue.SessionIdTooLong"
+//  INVALIDPARAMETERVALUE_URL = "InvalidParameterValue.Url"
+//  RESOURCENOTFOUND_USERNOTEXIST = "ResourceNotFound.UserNotExist"
+func (c *Client) VideoDepthEstimationWithContext(ctx context.Context, request *VideoDepthEstimationRequest) (response *VideoDepthEstimationResponse, err error) {
+    if request == nil {
+        request = NewVideoDepthEstimationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "vod", APIVersion, "VideoDepthEstimation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("VideoDepthEstimation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewVideoDepthEstimationResponse()
     err = c.Send(request, response)
     return
 }

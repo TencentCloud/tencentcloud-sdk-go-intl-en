@@ -5296,7 +5296,7 @@ type DescribeNodeSpec struct {
 
 // Predefined struct for user
 type DescribeNodeSpecRequestParams struct {
-	// <p>AZ ID. For more information, see https://document.capi.woa.com/document/api/1605/76892.</p>
+	// <p>AZ Id. You can query relevant information through the <a href="https://www.tencentcloud.com/document/product/1596/77929?from_cn_redirect=1">list of AZs</a>.</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>0: pay-as-you-go; 1: yearly/monthly subscription; 99: pay-as-you-go and yearly/monthly subscription. Incorrect values will not display billing information.</p>
@@ -5319,12 +5319,15 @@ type DescribeNodeSpecRequestParams struct {
 
 	// <p>Computing resource ID.</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>EMR resource node type</p><p>Valid values:</p><ul><li>common: common node</li><li>native: native node</li></ul>
+	NativeNodeType *string `json:"NativeNodeType,omitnil,omitempty" name:"NativeNodeType"`
 }
 
 type DescribeNodeSpecRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>AZ ID. For more information, see https://document.capi.woa.com/document/api/1605/76892.</p>
+	// <p>AZ Id. You can query relevant information through the <a href="https://www.tencentcloud.com/document/product/1596/77929?from_cn_redirect=1">list of AZs</a>.</p>
 	ZoneId *int64 `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>0: pay-as-you-go; 1: yearly/monthly subscription; 99: pay-as-you-go and yearly/monthly subscription. Incorrect values will not display billing information.</p>
@@ -5347,6 +5350,9 @@ type DescribeNodeSpecRequest struct {
 
 	// <p>Computing resource ID.</p>
 	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>EMR resource node type</p><p>Valid values:</p><ul><li>common: common node</li><li>native: native node</li></ul>
+	NativeNodeType *string `json:"NativeNodeType,omitnil,omitempty" name:"NativeNodeType"`
 }
 
 func (r *DescribeNodeSpecRequest) ToJsonString() string {
@@ -5369,6 +5375,7 @@ func (r *DescribeNodeSpecRequest) FromJsonString(s string) error {
 	delete(f, "SceneName")
 	delete(f, "ResourceBaseType")
 	delete(f, "ComputeResourceId")
+	delete(f, "NativeNodeType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeNodeSpecRequest has unknown keys!", "")
 	}

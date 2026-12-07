@@ -725,7 +725,7 @@ const (
 	// Resource does not exist: keyword.
 	RESOURCENOTFOUND_WORD = "ResourceNotFound.Word"
 
-	// Resources are unavailable.
+	// The resource is unavailable.
 	RESOURCEUNAVAILABLE = "ResourceUnavailable"
 
 	// Parameter error: M3u8 of MasterPlaylist is not supported.

@@ -2838,6 +2838,9 @@ type AigcVideoTaskOutput struct {
 	// <p>Task ID of the task whose task type is Procedure. If a task flow template (Procedure) is specified when initiating an <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">AIGC video generation task</a>, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
 	ProcedureTaskIds []*string `json:"ProcedureTaskIds,omitnil,omitempty" name:"ProcedureTaskIds"`
 
+	// <p>Input video duration.</p>
+	TotalInputVideoDuration *uint64 `json:"TotalInputVideoDuration,omitnil,omitempty" name:"TotalInputVideoDuration"`
+
 	// <p>Usage information of AIGC video tasks.</p>
 	Usage *AigcVideoTaskUsage `json:"Usage,omitnil,omitempty" name:"Usage"`
 }
@@ -8909,7 +8912,7 @@ type CreatePersonSampleRequestParams struct {
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.
-	// Note: The image must be a single portrait with clear facial features, with pixels not less than 200×200.
+	// Note: The image must be a single portrait with clear facial features, with pixels not less than 200*200.
 	FaceContents []*string `json:"FaceContents,omitnil,omitempty" name:"FaceContents"`
 
 	// Material tag
@@ -8937,7 +8940,7 @@ type CreatePersonSampleRequest struct {
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// String encoded from the material image in [Base64](https://tools.ietf.org/html/rfc4648). Only jpeg and png image formats are supported. Array length limit: 5 images.
-	// Note: The image must be a single portrait with clear facial features, with pixels not less than 200×200.
+	// Note: The image must be a single portrait with clear facial features, with pixels not less than 200*200.
 	FaceContents []*string `json:"FaceContents,omitnil,omitempty" name:"FaceContents"`
 
 	// Material tag
@@ -14429,7 +14432,7 @@ type DescribeCDNStatDetailsRequestParams struct {
 	// <li>Henan: Henan.</li>
 	// <li>Hubei: Hubei.</li>
 	// <li>Jiangxi: Jiangxi.</li>
-	// <li>Hu’nan: Hunan.</li>
+	// <li>Hu'nan: Hunan.</li>
 	// <li>Guizhou: Guizhou.</li>
 	// <li>Yunnan: Yunnan.</li>
 	// <li>Chongqing: Chongqing.</li>
@@ -14520,7 +14523,7 @@ type DescribeCDNStatDetailsRequest struct {
 	// <li>Henan: Henan.</li>
 	// <li>Hubei: Hubei.</li>
 	// <li>Jiangxi: Jiangxi.</li>
-	// <li>Hu’nan: Hunan.</li>
+	// <li>Hu'nan: Hunan.</li>
 	// <li>Guizhou: Guizhou.</li>
 	// <li>Yunnan: Yunnan.</li>
 	// <li>Chongqing: Chongqing.</li>
@@ -21676,7 +21679,7 @@ type ImageWatermarkInput struct {
 }
 
 type ImageWatermarkInputForUpdate struct {
-	// Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. Supports jpeg and png image formats.
+	// Base64-encoded string (https://tools.ietf.org/html/rfc4648) of the watermark image. jpeg and png image formats are supported.
 	ImageContent *string `json:"ImageContent,omitnil,omitempty" name:"ImageContent"`
 
 	// Width of a watermark, supporting two formats: % and px.
@@ -21684,15 +21687,15 @@ type ImageWatermarkInputForUpdate struct {
 	// <li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. Value range: [8, 4096].</li>
 	Width *string `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Height of a watermark, supporting two formats: % and px.
+	// Height of the watermark. Supports two formats: % and px.
 	// <li>If a string ends with %, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10%` means that `Height` is 10% of a video's height.</li>
 	// <li>If a string ends with px, it means the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. Value range: 0 or [8, 4096].</li>
 	Height *string `json:"Height,omitnil,omitempty" name:"Height"`
 
 	// Watermark repeat type. Usage scenario: the watermark is a dynamic image. Value range:
-	// <li>once: The dynamic watermark no longer appears after it is finished playing;</li>
-	// <li>repeat_last_frame: After the watermark finished playing, stay on the last frame;</li>
-	// <li>repeat: The watermark loops until the video ends.</li>
+	// <li>once: The dynamic watermark will no longer appear after it has finished playing;</li>
+	// <li>repeat_last_frame: After the watermark finishes playing, stay on the last frame;</li>
+	// <li>repeat: Watermark loops until the video ends.</li>
 	RepeatType *string `json:"RepeatType,omitnil,omitempty" name:"RepeatType"`
 
 	// Image transparency. Value range: [0, 100].
@@ -33023,56 +33026,74 @@ type ScratchRepairInfo struct {
 
 // Predefined struct for user
 type SearchMediaBySemanticsRequestParams struct {
-	// <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, if they access resources in on-demand applications (whether the default application or a newly created application), this field must be filled with the app ID.</b></p>
+	// <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. Customers who activate VOD on or after December 25, 2023 must set this field to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// <p>Content to search</p>
+	// <p>Content to search for</p>
 	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
 
-	// <p>Knowledge base ID. If left empty, the default knowledge base will be used</p>
+	// <p>Image FileId to search for.</p><p>Input restriction: The media asset must be of the <strong>image</strong> type, and this parameter, <code>Text</code>, and <code>Url</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+
+	// <p>Image Url to search for.</p><p>Input restriction: The Url must point to an <strong>image</strong>, and this parameter, <code>Text</code>, and <code>FileId</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// <p>Knowledge base ID. If this parameter is left empty, the default knowledge base is used.</p>
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitnil,omitempty" name:"KnowledgeBaseId"`
 
-	// <p>Number of returned records. Default value: 20.</p><p>Value range: [1, 100]</p>
+	// <p>Number of records to return. Default value: 20.</p><p>Value range: [1, 100]</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>File type. Match any element in the collection: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
+	// <p>File type. Match any element in the set: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
 	Categories []*string `json:"Categories,omitnil,omitempty" name:"Categories"`
 
-	// <p>Tag set, match any element in the collection.</p><p>Input parameter limits: Single tag length limit: 32 characters. Array length limit: 16.</p>
+	// <p>Set of category IDs. Match the categories with the specified IDs and all their subcategories.</p><li>Array length limit: 10.</li>
+	ClassIds []*int64 `json:"ClassIds,omitnil,omitempty" name:"ClassIds"`
+
+	// <p>Set of tags. Match any element in the set.</p><p>Input restriction: Length limit of a single tag: 32 characters. Array length limit: 16.</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>Collection of people, matching recording clips where all input people appear</p><p>Input limit: array length limit: 16</p>
+	// <p>Set of persons. Match segments where all the specified persons appear.</p><p>Input restriction: Array length limit: 16</p>
 	Persons []*string `json:"Persons,omitnil,omitempty" name:"Persons"`
 
-	// <p>Task type to search. Optional values: </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
+	// <p>Type of task to search for. Valid values:</p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
 	TaskTypes []*string `json:"TaskTypes,omitnil,omitempty" name:"TaskTypes"`
 }
 
 type SearchMediaBySemanticsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, if they access resources in on-demand applications (whether the default application or a newly created application), this field must be filled with the app ID.</b></p>
+	// <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. Customers who activate VOD on or after December 25, 2023 must set this field to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// <p>Content to search</p>
+	// <p>Content to search for</p>
 	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
 
-	// <p>Knowledge base ID. If left empty, the default knowledge base will be used</p>
+	// <p>Image FileId to search for.</p><p>Input restriction: The media asset must be of the <strong>image</strong> type, and this parameter, <code>Text</code>, and <code>Url</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+
+	// <p>Image Url to search for.</p><p>Input restriction: The Url must point to an <strong>image</strong>, and this parameter, <code>Text</code>, and <code>FileId</code> are <strong>mutually exclusive and only one of them can be specified</strong>.</p>
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// <p>Knowledge base ID. If this parameter is left empty, the default knowledge base is used.</p>
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitnil,omitempty" name:"KnowledgeBaseId"`
 
-	// <p>Number of returned records. Default value: 20.</p><p>Value range: [1, 100]</p>
+	// <p>Number of records to return. Default value: 20.</p><p>Value range: [1, 100]</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>File type. Match any element in the collection: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
+	// <p>File type. Match any element in the set: <li>Video: video file</li> <li>Audio: audio file</li> <li>Image: image file</li></p>
 	Categories []*string `json:"Categories,omitnil,omitempty" name:"Categories"`
 
-	// <p>Tag set, match any element in the collection.</p><p>Input parameter limits: Single tag length limit: 32 characters. Array length limit: 16.</p>
+	// <p>Set of category IDs. Match the categories with the specified IDs and all their subcategories.</p><li>Array length limit: 10.</li>
+	ClassIds []*int64 `json:"ClassIds,omitnil,omitempty" name:"ClassIds"`
+
+	// <p>Set of tags. Match any element in the set.</p><p>Input restriction: Length limit of a single tag: 32 characters. Array length limit: 16.</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>Collection of people, matching recording clips where all input people appear</p><p>Input limit: array length limit: 16</p>
+	// <p>Set of persons. Match segments where all the specified persons appear.</p><p>Input restriction: Array length limit: 16</p>
 	Persons []*string `json:"Persons,omitnil,omitempty" name:"Persons"`
 
-	// <p>Task type to search. Optional values: </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
+	// <p>Type of task to search for. Valid values:</p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
 	TaskTypes []*string `json:"TaskTypes,omitnil,omitempty" name:"TaskTypes"`
 }
 
@@ -33090,9 +33111,12 @@ func (r *SearchMediaBySemanticsRequest) FromJsonString(s string) error {
 	}
 	delete(f, "SubAppId")
 	delete(f, "Text")
+	delete(f, "FileId")
+	delete(f, "Url")
 	delete(f, "KnowledgeBaseId")
 	delete(f, "Limit")
 	delete(f, "Categories")
+	delete(f, "ClassIds")
 	delete(f, "Tags")
 	delete(f, "Persons")
 	delete(f, "TaskTypes")
@@ -33104,7 +33128,7 @@ func (r *SearchMediaBySemanticsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type SearchMediaBySemanticsResponseParams struct {
-	// <p>Media list.</p>
+	// <p>List of media.</p>
 	SearchResults []*SemanticsSearchResult `json:"SearchResults,omitnil,omitempty" name:"SearchResults"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -33426,19 +33450,19 @@ type SegmentConfigureInfoForUpdate struct {
 }
 
 type SemanticsSearchResult struct {
-	// <p>Media file unique identifier ID.</p>
+	// <p>Unique ID of the media file.</p>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// <p>Title generated by Intelligent Media Assets for the current clip</p>
+	// <p>Title generated by smart media asset for the current segment.</p>
 	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
 
-	// <p>Score of the video in this retrieval. A higher score indicates greater similarity to the retrieval value. Value ranges from 0 to 1.</p>
+	// <p>Score of the video in this search. A higher score indicates higher similarity to the search value. Value range: [0,1].</p>
 	Score *float64 `json:"Score,omitnil,omitempty" name:"Score"`
 
-	// <p>Start time of the video clip, unit: seconds</p>
+	// <p>Start time of the video segment, in seconds.</p>
 	StartTimeOffset *float64 `json:"StartTimeOffset,omitnil,omitempty" name:"StartTimeOffset"`
 
-	// <p>End time of the video segment, unit: seconds</p>
+	// <p>End time of the video segment, in seconds.</p>
 	EndTimeOffset *float64 `json:"EndTimeOffset,omitnil,omitempty" name:"EndTimeOffset"`
 }
 
@@ -34544,31 +34568,31 @@ type SvgWatermarkInput struct {
 
 type SvgWatermarkInputForUpdate struct {
 	// Width of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-	// <li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means the Width is 100 pixels. If 0px is entered and
-	// When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are set to 0px, it means the width of the watermark is the width of the original SVG image.</li>
+	// <li>If a string ends with px, it means the watermark Width is in pixels. For example, 100px means Width is 100 pixels. If you enter 0px and
+	// When Height is not 0px, it means the width of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the width of the watermark is the width of the original SVG image.</li>
 	// <li>If a string ends with W%, it indicates that the `Width` of a watermark is a percentage of a video's width. For example, `10W%` means that `Width` is 10% of a video's width.</li>
 	// <li>If a string ends with H%, it indicates that the `Width` of a watermark is a percentage of a video's height. For example, `10H%` means that `Width` is 10% of a video's height.</li>
 	// <li>If a string ends with S%, it indicates that the `Width` of a watermark is a percentage of a video's short side. For example, `10S%` means that `Width` is 10% of a video's short side.</li>
-	// <li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of the video. For example, `10L%` means that `Width` is 10% of the long side of the video.</li>
+	// <li>If a string ends with L%, it indicates that the `Width` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Width` is 10% of the long side of a video.</li>
 	// <li>When the string ends with %, it has the same meaning as W%.</li>
 	// Default value: 10W%.
 	Width *string `json:"Width,omitnil,omitempty" name:"Width"`
 
 	// Height of a watermark, supporting six formats: px, %, W%, H%, S%, and L%.
-	// <li>If a string ends with px, the watermark Height is in pixels. For example, 100px means the Height is 100 pixels. If 0px is entered and
+	// <li>If a string ends with px, it means the watermark Height is in pixels; for example, 100px means the Height is 100 pixels. If 0px is entered and
 	// When Width is not 0px, it means the height of the watermark is proportionally scaled based on the original SVG image. When both Width and Height are 0px, it means the height of the watermark is the height of the original SVG image.</li>
 	// <li>If a string ends with W%, it indicates that the `Height` of a watermark is a percentage of a video's width. For example, `10W%` means that `Height` is 10% of a video's width.</li>
 	// <li>If a string ends with H%, it indicates that the `Height` of a watermark is a percentage of a video's height. For example, `10H%` means that `Height` is 10% of a video's height.</li>
-	// <li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video's short side. For example, `10S%` means that `Height` is 10% of the video's short side.</li>
+	// <li>If a string ends with S%, it indicates that the `Height` of a watermark is a percentage of the video short side. For example, `10S%` means that `Height` is 10% of the video short side.</li>
 	// <li>If a string ends with L%, it indicates that the `Height` of a watermark is a percentage of the long side of a video. For example, `10L%` means that `Height` is 10% of the long side of a video.</li>
 	// <li>When the string ends with %, it has the same meaning as H%.</li>
 	// Default value: 0px.
 	Height *string `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Watermark period configuration, which is used to configure the periodic display and hiding of watermarks.
-	// Main usage scenarios: to prevent watermark occlusion in videos, set watermarks in multiple places. These watermarks are displayed and hidden periodically in a fixed sequence.
+	// Watermark cycle configuration, for configuring the periodic display and hiding of watermarks.
+	// Main usage scenarios: to prevent video occlusion, set watermarks in multiple places in the video. These watermarks are displayed and hidden periodically in a fixed sequence.
 	// For example, set four watermarks A, B, C, and D at the top-left corner, top-right corner, bottom-right corner, and bottom-left corner of the video respectively. When the video starts, { A displays for 5 seconds -> B displays for 5 seconds -> C displays for 5 seconds -> D displays for 5 seconds } -> A displays for 5 seconds -> B displays for 5 seconds -> ..., and only one watermark is displayed at any time.
-	// Curly braces {} indicate a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
+	// Curly braces {} represent a long cycle consisting of four watermarks: A, B, C, and D. You can see each long cycle lasts 20 seconds.
 	// You can see that A, B, C, and D are all displayed for 5 seconds and hidden for 15 seconds periodically, and they have a fixed display order.
 	// This configuration item is used to describe the periodic configuration of each watermark.
 	//
@@ -35158,14 +35182,14 @@ type TextWatermarkTemplateInput struct {
 
 type TextWatermarkTemplateInputForUpdate struct {
 	// Font type. Currently two are supported:
-	// <li>simkai.ttf: support Chinese and English;</li>
+	// <li>simkai.ttf: Chinese and English supported;</li>
 	// <li>arial.ttf: English only.</li>
 	FontType *string `json:"FontType,omitnil,omitempty" name:"FontType"`
 
 	// Font size. Format: Npx, where N is a numerical value.
 	FontSize *string `json:"FontSize,omitnil,omitempty" name:"FontSize"`
 
-	// Text color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
+	// Font color. Format: 0xRRGGBB. Default value: 0xFFFFFF (white).
 	FontColor *string `json:"FontColor,omitnil,omitempty" name:"FontColor"`
 
 	// Text opacity, value ranges from 0 to 1.
@@ -35878,6 +35902,125 @@ type VideoDenoiseInfo struct {
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
+type VideoDepthEstimationOutputConfig struct {
+	// <p>Storage mode. Valid values: Temporary (default, the output is stored temporarily for 7 days and no FileId is returned) and Permanent (the output is written to the media asset library of the current application and a FileId is returned).</p>
+	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
+
+	// <p>Name of the output media asset. This parameter takes effect only when StorageMode is Permanent. If not specified, the default value is depthVideoGenFile.</p>
+	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
+
+	// <p>Expiration time of the output media asset, in <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format</a>. This parameter takes effect only when StorageMode is Permanent. If not specified, the media asset never expires.</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>Whether to retain the audio of the original video. By default, the audio is not retained.</p><p>Valid values:</p><ul><li>ON: Retain the audio</li><li>OFF: Do not retain the audio</li></ul>
+	KeepAudio *string `json:"KeepAudio,omitnil,omitempty" name:"KeepAudio"`
+}
+
+// Predefined struct for user
+type VideoDepthEstimationRequestParams struct {
+	// <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
+	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
+
+	// Input video URL. Required. Three forms are supported and automatically identified by prefix:
+	// vod://{FileId} — References a VOD media asset under the current account. The media asset must exist and not be in a disabled state; otherwise, a parameter error will be reported. The source file is not affected.
+	// http(s)://... — A publicly downloadable video URL, with a maximum length of 8182 characters.
+	// data:{mime};base64,{payload} — Base64 inline media, suitable for small-sized materials. The maximum size after decoding is 20 MB, and the mime must be a video container type (such as video/mp4 or video/quicktime).
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// Output storage configuration. If not specified, temporary storage is used.
+	OutputConfig *VideoDepthEstimationOutputConfig `json:"OutputConfig,omitnil,omitempty" name:"OutputConfig"`
+
+	// Deduplication identifier. If a request with the same identifier was made within the last three days, the current request will return an error. The maximum length is 50 characters. If this parameter is not specified or is an empty string, no deduplication is performed.
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// Source context, used to pass through user request information. The task completion callback will return the value of this field. The maximum length is 1000 characters.
+	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
+
+	// Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.
+	TasksPriority *int64 `json:"TasksPriority,omitnil,omitempty" name:"TasksPriority"`
+
+	// Reserved field for special use.
+	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
+}
+
+type VideoDepthEstimationRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
+	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
+
+	// Input video URL. Required. Three forms are supported and automatically identified by prefix:
+	// vod://{FileId} — References a VOD media asset under the current account. The media asset must exist and not be in a disabled state; otherwise, a parameter error will be reported. The source file is not affected.
+	// http(s)://... — A publicly downloadable video URL, with a maximum length of 8182 characters.
+	// data:{mime};base64,{payload} — Base64 inline media, suitable for small-sized materials. The maximum size after decoding is 20 MB, and the mime must be a video container type (such as video/mp4 or video/quicktime).
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+	// Output storage configuration. If not specified, temporary storage is used.
+	OutputConfig *VideoDepthEstimationOutputConfig `json:"OutputConfig,omitnil,omitempty" name:"OutputConfig"`
+
+	// Deduplication identifier. If a request with the same identifier was made within the last three days, the current request will return an error. The maximum length is 50 characters. If this parameter is not specified or is an empty string, no deduplication is performed.
+	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
+
+	// Source context, used to pass through user request information. The task completion callback will return the value of this field. The maximum length is 1000 characters.
+	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
+
+	// Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.
+	TasksPriority *int64 `json:"TasksPriority,omitnil,omitempty" name:"TasksPriority"`
+
+	// Reserved field for special use.
+	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
+}
+
+func (r *VideoDepthEstimationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *VideoDepthEstimationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "SubAppId")
+	delete(f, "Url")
+	delete(f, "OutputConfig")
+	delete(f, "SessionId")
+	delete(f, "SessionContext")
+	delete(f, "TasksPriority")
+	delete(f, "ExtInfo")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "VideoDepthEstimationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type VideoDepthEstimationResponseParams struct {
+	// Task ID.
+	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type VideoDepthEstimationResponse struct {
+	*tchttp.BaseResponse
+	Response *VideoDepthEstimationResponseParams `json:"Response"`
+}
+
+func (r *VideoDepthEstimationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *VideoDepthEstimationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 type VideoDubbingAsyncInput struct {
 	// <p>Input video Url</p>
 	InputUrl *string `json:"InputUrl,omitnil,omitempty" name:"InputUrl"`
@@ -36315,14 +36458,14 @@ type WatermarkConfigureInfoForUpdate struct {
 }
 
 type WatermarkCycleConfigForUpdate struct {
-	// Playback time point when the watermark first appears in the video. Unit: second.
+	// Playback time point at which a watermark first appears in the video, in seconds.
 	StartTime *float64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// Duration of watermark display within a watermark cycle, in seconds.
+	// Duration of watermark display in a watermark cycle, in seconds.
 	DisplayDuration *float64 `json:"DisplayDuration,omitnil,omitempty" name:"DisplayDuration"`
 
 	// Duration of a watermark cycle, in seconds.
-	// 0 means a watermark lasts only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
+	// Set to 0, a watermark will last only one watermark cycle (displayed for DisplayDuration seconds in the entire video).
 	CycleDuration *float64 `json:"CycleDuration,omitnil,omitempty" name:"CycleDuration"`
 }
 

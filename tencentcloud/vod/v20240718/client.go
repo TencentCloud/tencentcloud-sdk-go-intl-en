@@ -65,7 +65,7 @@ func NewCreateIncrementalMigrationStrategyResponse() (response *CreateIncrementa
 }
 
 // CreateIncrementalMigrationStrategy
-// Create an incremental migration strategy for the storage of the professional application.
+// Create an incremental migration policy.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"
@@ -80,7 +80,7 @@ func (c *Client) CreateIncrementalMigrationStrategy(request *CreateIncrementalMi
 }
 
 // CreateIncrementalMigrationStrategy
-// Create an incremental migration strategy for the storage of the professional application.
+// Create an incremental migration policy.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"
@@ -127,17 +127,17 @@ func NewCreateStorageResponse() (response *CreateStorageResponse) {
 }
 
 // CreateStorage
-// This API is used to create storage for professional applications.
+// This API is used to create a bucket for professional edition applications.
 //
 // 
 //
 // Note:
 //
-// - This API is exclusively for professional applications.
+// -This interface is only used for professional applications.
 //
-// - When a customer creates a VOD professional application, the system automatically enables storage in certain regions by default. If the customer needs to enable storage in other regions, they can do so using this API.
+// -When a customer creates a professional edition application for video-on-demand (VOD), the system default enables storage in partial regions for customers. If users need to enable storage in other regions, they can use this API.
 //
-// - All storage regions and the regions where storage have already been enabled can be queried using the [DescribeStorageRegions](https://cloud.tencent.com/document/product/266/72480) API.
+// -You can query ALL storage regions and regions of the storage bucket that have already been enabled via the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/72480?from_cn_redirect=1) API.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_STORAGEREGIONBUCKETOVERLIMIT = "FailedOperation.StorageRegionBucketOverLimit"
@@ -150,17 +150,17 @@ func (c *Client) CreateStorage(request *CreateStorageRequest) (response *CreateS
 }
 
 // CreateStorage
-// This API is used to create storage for professional applications.
+// This API is used to create a bucket for professional edition applications.
 //
 // 
 //
 // Note:
 //
-// - This API is exclusively for professional applications.
+// -This interface is only used for professional applications.
 //
-// - When a customer creates a VOD professional application, the system automatically enables storage in certain regions by default. If the customer needs to enable storage in other regions, they can do so using this API.
+// -When a customer creates a professional edition application for video-on-demand (VOD), the system default enables storage in partial regions for customers. If users need to enable storage in other regions, they can use this API.
 //
-// - All storage regions and the regions where storage have already been enabled can be queried using the [DescribeStorageRegions](https://cloud.tencent.com/document/product/266/72480) API.
+// -You can query ALL storage regions and regions of the storage bucket that have already been enabled via the [DescribeStorageRegions](https://www.tencentcloud.com/document/product/266/72480?from_cn_redirect=1) API.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_STORAGEREGIONBUCKETOVERLIMIT = "FailedOperation.StorageRegionBucketOverLimit"
@@ -205,7 +205,7 @@ func NewCreateStorageCredentialsResponse() (response *CreateStorageCredentialsRe
 }
 
 // CreateStorageCredentials
-// The API is used to generate access credentials for VOD professional applications, such as generating credentials for client uploads.
+// This API is used to generate temporary access credentials for professional applications based on specified policies, such as temporary credentials for client upload.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_STORAGEREGIONBUCKETOVERLIMIT = "FailedOperation.StorageRegionBucketOverLimit"
@@ -218,7 +218,7 @@ func (c *Client) CreateStorageCredentials(request *CreateStorageCredentialsReque
 }
 
 // CreateStorageCredentials
-// The API is used to generate access credentials for VOD professional applications, such as generating credentials for client uploads.
+// This API is used to generate temporary access credentials for professional applications based on specified policies, such as temporary credentials for client upload.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_STORAGEREGIONBUCKETOVERLIMIT = "FailedOperation.StorageRegionBucketOverLimit"
@@ -263,7 +263,7 @@ func NewDeleteIncrementalMigrationStrategyResponse() (response *DeleteIncrementa
 }
 
 // DeleteIncrementalMigrationStrategy
-// Delete the incremental migration strategy.
+// Delete an incremental migration policy.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"
@@ -277,7 +277,7 @@ func (c *Client) DeleteIncrementalMigrationStrategy(request *DeleteIncrementalMi
 }
 
 // DeleteIncrementalMigrationStrategy
-// Delete the incremental migration strategy.
+// Delete an incremental migration policy.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"
@@ -323,7 +323,7 @@ func NewDescribeIncrementalMigrationStrategyInfosResponse() (response *DescribeI
 }
 
 // DescribeIncrementalMigrationStrategyInfos
-// Describe the information of the incremental migration strategy.
+// Query incremental migration policy information.
 //
 // error code that may be returned:
 //  INVALIDPARAMETER = "InvalidParameter"
@@ -333,7 +333,7 @@ func (c *Client) DescribeIncrementalMigrationStrategyInfos(request *DescribeIncr
 }
 
 // DescribeIncrementalMigrationStrategyInfos
-// Describe the information of the incremental migration strategy.
+// Query incremental migration policy information.
 //
 // error code that may be returned:
 //  INVALIDPARAMETER = "InvalidParameter"
@@ -375,11 +375,13 @@ func NewDescribeStorageResponse() (response *DescribeStorageResponse) {
 }
 
 // DescribeStorage
-// This API is used to query bucket information in the professional application, and it also supports paginated queries.
+// This API is used to query bucket info in the professional application and simultaneously support paging query.
+//
+// 
 //
 // Note:
 //
-// - This API is exclusively for use in the professional application.
+// -This interface is only used for professional applications.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -391,11 +393,13 @@ func (c *Client) DescribeStorage(request *DescribeStorageRequest) (response *Des
 }
 
 // DescribeStorage
-// This API is used to query bucket information in the professional application, and it also supports paginated queries.
+// This API is used to query bucket info in the professional application and simultaneously support paging query.
+//
+// 
 //
 // Note:
 //
-// - This API is exclusively for use in the professional application.
+// -This interface is only used for professional applications.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -439,7 +443,7 @@ func NewModifyIncrementalMigrationStrategyResponse() (response *ModifyIncrementa
 }
 
 // ModifyIncrementalMigrationStrategy
-// Modify the information of incremental migration strategy.
+// Create an incremental migration policy.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"
@@ -453,7 +457,7 @@ func (c *Client) ModifyIncrementalMigrationStrategy(request *ModifyIncrementalMi
 }
 
 // ModifyIncrementalMigrationStrategy
-// Modify the information of incremental migration strategy.
+// Create an incremental migration policy.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_BUCKETIDNOTMATCH = "FailedOperation.BucketIdNotMatch"

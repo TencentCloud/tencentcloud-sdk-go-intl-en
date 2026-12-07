@@ -241,6 +241,23 @@ type AdvertDataOverview struct {
 	ECPM *string `json:"ECPM,omitnil,omitempty" name:"ECPM"`
 }
 
+type AdvertTrendChart struct {
+	// <p>Number of ad clicks.</p>
+	ClicksNumber []*AnalysisDataData `json:"ClicksNumber,omitnil,omitempty" name:"ClicksNumber"`
+
+	// <p>Effective cost per mille (eCPM), which is the estimated earnings per 1,000 ad impressions.</p>
+	ECPM []*AnalysisDataData `json:"ECPM,omitnil,omitempty" name:"ECPM"`
+
+	// <p>Estimated earnings.</p>
+	EstimatedEarnings []*AnalysisDataData `json:"EstimatedEarnings,omitnil,omitempty" name:"EstimatedEarnings"`
+
+	// <p>Number of ad impressions.</p>
+	Impressions []*AnalysisDataData `json:"Impressions,omitnil,omitempty" name:"Impressions"`
+
+	// <p>Number of ad requests.</p>
+	RequestsNumber []*AnalysisDataData `json:"RequestsNumber,omitnil,omitempty" name:"RequestsNumber"`
+}
+
 type AgeRatingItem struct {
 	// <p>Age rating standard.</p><p>Valid values:</p><ul><li>apple: Apple</li><li>iarc: Android.</li></ul>
 	StandardId *string `json:"StandardId,omitnil,omitempty" name:"StandardId"`
@@ -271,6 +288,14 @@ type AnalysisData struct {
 	DataTime *string `json:"DataTime,omitnil,omitempty" name:"DataTime"`
 
 	// <p>Data value.</p>
+	Number *string `json:"Number,omitnil,omitempty" name:"Number"`
+}
+
+type AnalysisDataData struct {
+	// <p>Date.</p><p>Format: YYYYMMDD.</p>
+	DataTime *string `json:"DataTime,omitnil,omitempty" name:"DataTime"`
+
+	// <p>Value of the metric on the specified date.</p>
 	Number *string `json:"Number,omitnil,omitempty" name:"Number"`
 }
 
@@ -3790,6 +3815,599 @@ func (r *DescribeAdvertisingOverviewResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeAppAdvertChartRequestParams struct {
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeBegin *string `json:"TimeBegin,omitnil,omitempty" name:"TimeBegin"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeEnd *string `json:"TimeEnd,omitnil,omitempty" name:"TimeEnd"`
+
+	// <p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+	AdUnitType *string `json:"AdUnitType,omitnil,omitempty" name:"AdUnitType"`
+
+	// <p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeAppAdvertChartRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeBegin *string `json:"TimeBegin,omitnil,omitempty" name:"TimeBegin"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeEnd *string `json:"TimeEnd,omitnil,omitempty" name:"TimeEnd"`
+
+	// <p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+	AdUnitType *string `json:"AdUnitType,omitnil,omitempty" name:"AdUnitType"`
+
+	// <p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeAppAdvertChartRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppAdvertChartRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "TimeBegin")
+	delete(f, "TimeEnd")
+	delete(f, "AdUnitType")
+	delete(f, "ApplicationIds")
+	delete(f, "MNPEngineType")
+	delete(f, "DataType")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAppAdvertChartRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppAdvertChartResponseParams struct {
+	// <p>Response containing time-series data of ad metrics.</p>
+	Data *AdvertTrendChart `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAppAdvertChartResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAppAdvertChartResponseParams `json:"Response"`
+}
+
+func (r *DescribeAppAdvertChartResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppAdvertChartResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppDeviceRankingRequestParams struct {
+	// <p>Superapp ID.</p>
+	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
+
+	// <p>Start date of the data to query.</p><p>Format is YYYYMMDD</p>
+	TimeBegin *int64 `json:"TimeBegin,omitnil,omitempty" name:"TimeBegin"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeEnd *int64 `json:"TimeEnd,omitnil,omitempty" name:"TimeEnd"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeAppDeviceRankingRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Superapp ID.</p>
+	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
+
+	// <p>Start date of the data to query.</p><p>Format is YYYYMMDD</p>
+	TimeBegin *int64 `json:"TimeBegin,omitnil,omitempty" name:"TimeBegin"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeEnd *int64 `json:"TimeEnd,omitnil,omitempty" name:"TimeEnd"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeAppDeviceRankingRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppDeviceRankingRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ApplicationId")
+	delete(f, "TimeBegin")
+	delete(f, "TimeEnd")
+	delete(f, "MNPEngineType")
+	delete(f, "DataType")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAppDeviceRankingRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppDeviceRankingResponseParams struct {
+	// <p>Response of the query for mini program and mini game rankings by device count.</p>
+	Data *DescribeDeviceRankRes `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAppDeviceRankingResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAppDeviceRankingResponseParams `json:"Response"`
+}
+
+func (r *DescribeAppDeviceRankingResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppDeviceRankingResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeAppReportDetailRes struct {
+	// <p>List of daily report data.</p>
+	DataList []*DescribeAppReportDetailedData `json:"DataList,omitnil,omitempty" name:"DataList"`
+
+	// <p>Total number of entries.</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+}
+
+type DescribeAppReportDetailedData struct {
+	// <p>Number of active devices.</p>
+	ActiveDeviceNum *int64 `json:"ActiveDeviceNum,omitnil,omitempty" name:"ActiveDeviceNum"`
+
+	// <p>Number of valid ad impressions.</p>
+	AdEffectiveShowNum *string `json:"AdEffectiveShowNum,omitnil,omitempty" name:"AdEffectiveShowNum"`
+
+	// <p>Estimated ad earnings.</p>
+	AdEstimatedIncome *string `json:"AdEstimatedIncome,omitnil,omitempty" name:"AdEstimatedIncome"`
+
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	DataTime *string `json:"DataTime,omitnil,omitempty" name:"DataTime"`
+
+	// <p>Average usage duration per user of mini games.</p>
+	MNGAvgDuration *string `json:"MNGAvgDuration,omitnil,omitempty" name:"MNGAvgDuration"`
+
+	// <p>Number of mini game launches.</p>
+	MNGOpenNum *int64 `json:"MNGOpenNum,omitnil,omitempty" name:"MNGOpenNum"`
+
+	// <p>Average usage duration per user of mini programs.</p>
+	MNPAvgDuration *string `json:"MNPAvgDuration,omitnil,omitempty" name:"MNPAvgDuration"`
+
+	// <p>Number of mini program launches.</p>
+	MNPOpenNum *int64 `json:"MNPOpenNum,omitnil,omitempty" name:"MNPOpenNum"`
+
+	// <p>Number of new devices.</p>
+	NewDeviceNum *int64 `json:"NewDeviceNum,omitnil,omitempty" name:"NewDeviceNum"`
+}
+
+// Predefined struct for user
+type DescribeAppReportDetailedDataRequestParams struct {
+	// <p>Superapp ID.</p>
+	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
+
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeBegin *int64 `json:"TimeBegin,omitnil,omitempty" name:"TimeBegin"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeEnd *int64 `json:"TimeEnd,omitnil,omitempty" name:"TimeEnd"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Pagination offset.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Maximum number of entries to return per page.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeAppReportDetailedDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Superapp ID.</p>
+	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
+
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeBegin *int64 `json:"TimeBegin,omitnil,omitempty" name:"TimeBegin"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	TimeEnd *int64 `json:"TimeEnd,omitnil,omitempty" name:"TimeEnd"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Pagination offset.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Maximum number of entries to return per page.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeAppReportDetailedDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppReportDetailedDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ApplicationId")
+	delete(f, "TimeBegin")
+	delete(f, "TimeEnd")
+	delete(f, "MNPEngineType")
+	delete(f, "DataType")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAppReportDetailedDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppReportDetailedDataResponseParams struct {
+	// <p>Response of the detailed superapp report data query.</p>
+	Data *DescribeAppReportDetailRes `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAppReportDetailedDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAppReportDetailedDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeAppReportDetailedDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppReportDetailedDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppReportOverviewDataRequestParams struct {
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>List of superapp IDs. The array can contain only one superapp ID.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeAppReportOverviewDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>List of superapp IDs. The array can contain only one superapp ID.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeAppReportOverviewDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppReportOverviewDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "DataType")
+	delete(f, "MNPEngineType")
+	delete(f, "ApplicationIds")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAppReportOverviewDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeAppReportOverviewDataRes struct {
+	// <p>Number of monthly active users (MAU).</p>
+	MAU *int64 `json:"MAU,omitnil,omitempty" name:"MAU"`
+
+	// <p>Number of created mini programs and mini games.</p>
+	MNPNum *int64 `json:"MNPNum,omitnil,omitempty" name:"MNPNum"`
+
+	// <p>Number of released mini programs and mini games.</p>
+	OnlineMNPNum *int64 `json:"OnlineMNPNum,omitnil,omitempty" name:"OnlineMNPNum"`
+}
+
+// Predefined struct for user
+type DescribeAppReportOverviewDataResponseParams struct {
+	// <p>Response of the superapp overview API.</p>
+	Data *DescribeAppReportOverviewDataRes `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAppReportOverviewDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAppReportOverviewDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeAppReportOverviewDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppReportOverviewDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppReportOverviewTrendChartRequestParams struct {
+	// <p>Report ID.</p><p>Valid value: mnp_data_analysis.</p>
+	ReportId *string `json:"ReportId,omitnil,omitempty" name:"ReportId"`
+
+	// <p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_overview_mau: Number of monthly active users (MAU)</li><li>app_overview_mnp_num: Number of created mini programs and mini games</li><li>app_overview_online_mnp_num: Number of released mini programs and mini games</li></ul><p>You can specify only one value per request.</p>
+	IndexIds []*string `json:"IndexIds,omitnil,omitempty" name:"IndexIds"`
+
+	// <p>Data query parameters. You must Base64-encode this parameter before passing it.</p><p>Example before Base64 encoding: {&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+	QueryData *string `json:"QueryData,omitnil,omitempty" name:"QueryData"`
+
+	// <p>Superapp ID.</p><p>You can specify only one superapp ID per request.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeAppReportOverviewTrendChartRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Report ID.</p><p>Valid value: mnp_data_analysis.</p>
+	ReportId *string `json:"ReportId,omitnil,omitempty" name:"ReportId"`
+
+	// <p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_overview_mau: Number of monthly active users (MAU)</li><li>app_overview_mnp_num: Number of created mini programs and mini games</li><li>app_overview_online_mnp_num: Number of released mini programs and mini games</li></ul><p>You can specify only one value per request.</p>
+	IndexIds []*string `json:"IndexIds,omitnil,omitempty" name:"IndexIds"`
+
+	// <p>Data query parameters. You must Base64-encode this parameter before passing it.</p><p>Example before Base64 encoding: {&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+	QueryData *string `json:"QueryData,omitnil,omitempty" name:"QueryData"`
+
+	// <p>Superapp ID.</p><p>You can specify only one superapp ID per request.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeAppReportOverviewTrendChartRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppReportOverviewTrendChartRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ReportId")
+	delete(f, "IndexIds")
+	delete(f, "QueryData")
+	delete(f, "ApplicationIds")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAppReportOverviewTrendChartRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppReportOverviewTrendChartResponseParams struct {
+	// <p>Common response of data report queries.</p>
+	Data []*ReportDataResult `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAppReportOverviewTrendChartResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAppReportOverviewTrendChartResponseParams `json:"Response"`
+}
+
+func (r *DescribeAppReportOverviewTrendChartResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppReportOverviewTrendChartResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppUsageAnalysisTrendChartRequestParams struct {
+	// <p>Report ID.</p><p>Set this parameter to mnp_data_analysis.</p>
+	ReportId *string `json:"ReportId,omitnil,omitempty" name:"ReportId"`
+
+	// <p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_active_device_num_v2: Number of active devices</li><li>app_new_device_num_v2: Number of new devices</li><li>app_open_num: Number of mini program and mini game launches</li><li>app_avg_user_visit_duration: Average usage duration per user</li></ul><p>You can specify only one metric ID per request.</p>
+	IndexIds []*string `json:"IndexIds,omitnil,omitempty" name:"IndexIds"`
+
+	// <p>Query conditions. Convert the query conditions from JSON format to a Base64-encoded string before you pass them in.</p><p>Example of the query conditions before Base64 encoding: {&quot;BeginDate&quot;:&quot;20261027&quot;,&quot;EndDate&quot;:&quot;20261102&quot;,&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+	QueryData *string `json:"QueryData,omitnil,omitempty" name:"QueryData"`
+
+	// <p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeAppUsageAnalysisTrendChartRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Report ID.</p><p>Set this parameter to mnp_data_analysis.</p>
+	ReportId *string `json:"ReportId,omitnil,omitempty" name:"ReportId"`
+
+	// <p>IDs of the metrics to query.</p><p>Valid values:</p><ul><li>app_active_device_num_v2: Number of active devices</li><li>app_new_device_num_v2: Number of new devices</li><li>app_open_num: Number of mini program and mini game launches</li><li>app_avg_user_visit_duration: Average usage duration per user</li></ul><p>You can specify only one metric ID per request.</p>
+	IndexIds []*string `json:"IndexIds,omitnil,omitempty" name:"IndexIds"`
+
+	// <p>Query conditions. Convert the query conditions from JSON format to a Base64-encoded string before you pass them in.</p><p>Example of the query conditions before Base64 encoding: {&quot;BeginDate&quot;:&quot;20261027&quot;,&quot;EndDate&quot;:&quot;20261102&quot;,&quot;MNPEngineType&quot;:100,&quot;DataType&quot;:1}</p>
+	QueryData *string `json:"QueryData,omitnil,omitempty" name:"QueryData"`
+
+	// <p>Superapp IDs.</p><p>You can specify only one superapp ID per request.</p>
+	ApplicationIds []*string `json:"ApplicationIds,omitnil,omitempty" name:"ApplicationIds"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeAppUsageAnalysisTrendChartRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppUsageAnalysisTrendChartRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ReportId")
+	delete(f, "IndexIds")
+	delete(f, "QueryData")
+	delete(f, "ApplicationIds")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAppUsageAnalysisTrendChartRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAppUsageAnalysisTrendChartResponseParams struct {
+	// <p>Common response of data report queries.</p><p>Base64-encoded result data.</p>
+	Data []*ReportDataResult `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAppUsageAnalysisTrendChartResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAppUsageAnalysisTrendChartResponseParams `json:"Response"`
+}
+
+func (r *DescribeAppUsageAnalysisTrendChartResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAppUsageAnalysisTrendChartResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeApplicationConfigFileRequestParams struct {
 	// Superapp ID.
 	ApplicationId *string `json:"ApplicationId,omitnil,omitempty" name:"ApplicationId"`
@@ -4510,6 +5128,150 @@ func (r *DescribeApplicationSensitiveAPIListResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *DescribeApplicationSensitiveAPIListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeApplicationUsageAnalysisRequestParams struct {
+	// <p>Superapp ID.</p>
+	ApplicationID *string `json:"ApplicationID,omitnil,omitempty" name:"ApplicationID"`
+
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+	AdUnitType *string `json:"AdUnitType,omitnil,omitempty" name:"AdUnitType"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+type DescribeApplicationUsageAnalysisRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Superapp ID.</p>
+	ApplicationID *string `json:"ApplicationID,omitnil,omitempty" name:"ApplicationID"`
+
+	// <p>Start date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	StartDate *string `json:"StartDate,omitnil,omitempty" name:"StartDate"`
+
+	// <p>End date of the data to query.</p><p>Format: YYYYMMDD.</p>
+	EndDate *string `json:"EndDate,omitnil,omitempty" name:"EndDate"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Data type.</p><p>Valid values:</p><ul><li>1: Production data</li><li>0: Non-production data.</li></ul>
+	DataType *int64 `json:"DataType,omitnil,omitempty" name:"DataType"`
+
+	// <p>Type of the ad units to query.</p><p>Valid values:</p><ul><li>1: Banner ad</li><li>2: Rewarded ad</li></ul><p>If you pass an empty string, data of all ad unit types is queried by default.</p>
+	AdUnitType *string `json:"AdUnitType,omitnil,omitempty" name:"AdUnitType"`
+
+	// <p>Platform ID.</p>
+	PlatformId *string `json:"PlatformId,omitnil,omitempty" name:"PlatformId"`
+}
+
+func (r *DescribeApplicationUsageAnalysisRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeApplicationUsageAnalysisRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ApplicationID")
+	delete(f, "StartDate")
+	delete(f, "EndDate")
+	delete(f, "MNPEngineType")
+	delete(f, "DataType")
+	delete(f, "AdUnitType")
+	delete(f, "PlatformId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeApplicationUsageAnalysisRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeApplicationUsageAnalysisRes struct {
+	// <p>Number of active users.</p>
+	ActiveUsers *int64 `json:"ActiveUsers,omitnil,omitempty" name:"ActiveUsers"`
+
+	// <p>Number of new devices.</p>
+	NewUsers *int64 `json:"NewUsers,omitnil,omitempty" name:"NewUsers"`
+
+	// <p>Number of mini program launches.</p>
+	StartsNums *int64 `json:"StartsNums,omitnil,omitempty" name:"StartsNums"`
+
+	// <p>Average usage duration per user.</p>
+	AvgUsageDuration *string `json:"AvgUsageDuration,omitnil,omitempty" name:"AvgUsageDuration"`
+
+	// <p>Number of valid ad impressions.</p>
+	AdvertImpressions *int64 `json:"AdvertImpressions,omitnil,omitempty" name:"AdvertImpressions"`
+
+	// <p>Estimated ad earnings.</p>
+	AdvertEstimatedEarnings *string `json:"AdvertEstimatedEarnings,omitnil,omitempty" name:"AdvertEstimatedEarnings"`
+}
+
+// Predefined struct for user
+type DescribeApplicationUsageAnalysisResponseParams struct {
+	// <p>Response of the superapp usage analytics query.</p>
+	Data *DescribeApplicationUsageAnalysisRes `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeApplicationUsageAnalysisResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeApplicationUsageAnalysisResponseParams `json:"Response"`
+}
+
+func (r *DescribeApplicationUsageAnalysisResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeApplicationUsageAnalysisResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type DescribeDeviceRankData struct {
+	// <p>Number of active devices.</p>
+	DeviceNum *int64 `json:"DeviceNum,omitnil,omitempty" name:"DeviceNum"`
+
+	// <p>Mini program or mini game type.</p><p>Valid values:</p><ul><li>0: Mini program</li><li>1: Mini game</li><li>100: All.</li></ul>
+	MNPEngineType *int64 `json:"MNPEngineType,omitnil,omitempty" name:"MNPEngineType"`
+
+	// <p>Mini program appid.</p>
+	MNPId *string `json:"MNPId,omitnil,omitempty" name:"MNPId"`
+
+	// <p>Mini program name.</p>
+	MNPName *string `json:"MNPName,omitnil,omitempty" name:"MNPName"`
+
+	// <p>Rank.</p>
+	Rank *int64 `json:"Rank,omitnil,omitempty" name:"Rank"`
+}
+
+type DescribeDeviceRankRes struct {
+	// <p>Rankings by number of active devices.</p>
+	ActiveDeviceRank []*DescribeDeviceRankData `json:"ActiveDeviceRank,omitnil,omitempty" name:"ActiveDeviceRank"`
+
+	// <p>Rankings by number of new devices.</p>
+	NewDeviceRank []*DescribeDeviceRankData `json:"NewDeviceRank,omitnil,omitempty" name:"NewDeviceRank"`
 }
 
 type DescribeDomainInfoParam struct {
@@ -14637,19 +15399,16 @@ func (r *RemoveMNPResponse) FromJsonString(s string) error {
 }
 
 type ReportDataResult struct {
-	// Result data in Base64 encoding.
+	// <p>Base64-encoded result data.</p>
 	DataResult *string `json:"DataResult,omitnil,omitempty" name:"DataResult"`
 
-	// Executed SQL.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Executed SQL statement.</p>
 	ExecSql *string `json:"ExecSql,omitnil,omitempty" name:"ExecSql"`
 
-	// Execution time.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Execution duration, in milliseconds.</p>
 	ExecTime *int64 `json:"ExecTime,omitnil,omitempty" name:"ExecTime"`
 
-	// Query index ID.
-	// Note: This field may return null, indicating that no valid values can be obtained.
+	// <p>Metric ID.</p>
 	IndexId *string `json:"IndexId,omitnil,omitempty" name:"IndexId"`
 }
 
