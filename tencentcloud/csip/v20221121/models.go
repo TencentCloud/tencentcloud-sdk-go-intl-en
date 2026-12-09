@@ -1592,6 +1592,9 @@ type AlertInfo struct {
 
 	// Statement retrieval
 	LogSearch *string `json:"LogSearch,omitnil,omitempty" name:"LogSearch"`
+
+	// Alarm name in English (temporarily supported for the English version of the China site).
+	NameEn *string `json:"NameEn,omitnil,omitempty" name:"NameEn"`
 }
 
 type AssetBaseInfoResponse struct {
@@ -2262,22 +2265,22 @@ type AssetRiskItem struct {
 	// <p>Update time.</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// <p>Risk status</p>
+	// <p>Risk status.</p><p>Enumeration values:</p><ul><li>0: Unfixed</li><li>1: Ignored</li><li>2: Fixed</li><li>3: Marked for handling</li><li>4: No risk</li></ul>
 	RiskStatus *int64 `json:"RiskStatus,omitnil,omitempty" name:"RiskStatus"`
 
 	// <p>Risk name</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// <p>Check type</p>
+	// <p>Check type.</p><p>Enumeration values:</p><ul><li>network_security: Network security</li><li>data_security: Data security</li><li>account_security: Account security</li><li>basic_security: Basic security</li><li>security_audit: Security audit</li><li>config_security: Configuration security</li><li>auth_control: Authentication control</li><li>permission_control: Permission control</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// <p>Risk level.</p>
+	// <p>Risk level.</p><p>Enumeration values:</p><ul><li>critical: Critical</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
 	// <p>Risk rule ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
-	// <p>Handling category</p>
+	// <p>Handling category.</p><p>Enumeration values:</p><ul><li>emergency: Emergency risk governance</li><li>expose: Boundary control</li><li>asset_weakness: Cloud asset hardening</li><li>safety_protection: Security protection improvement</li><li>optimize: Deep optimization</li></ul>
 	Classify *string `json:"Classify,omitnil,omitempty" name:"Classify"`
 
 	// <p>Cybersecurity classified protection compliance</p>
@@ -5386,6 +5389,14 @@ type CloudFunctionItem struct {
 
 	// Account
 	AccountInfo *string `json:"AccountInfo,omitnil,omitempty" name:"AccountInfo"`
+}
+
+type CloudMachineInfo struct {
+	// <p>Cloud vendor enumeration.</p>
+	CloudFromEnum *string `json:"CloudFromEnum,omitnil,omitempty" name:"CloudFromEnum"`
+
+	// <p>Number of hosts.</p>
+	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 }
 
 type ClusterBaselinePolicy struct {
@@ -21583,32 +21594,32 @@ func (r *DescribeAgentRunPolicyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAlertListRequestParams struct {
-	// Filter criteria for tag search
+	// <p>Tag search filter.</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// Group Account Member ID
+	// <p>Member id of the organization account.</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// Member ID of the Called Group Account
 	OperatedMemberId []*string `json:"OperatedMemberId,omitnil,omitempty" name:"OperatedMemberId"`
 
-	// 0: Default: All; 1: Asset ID; 2: Domain name
+	// <p>0: all by default; 1: asset ID; 2: domain.</p>
 	AssetType *int64 `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
 type DescribeAlertListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Filter criteria for tag search
+	// <p>Tag search filter.</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 
-	// Group Account Member ID
+	// <p>Member id of the organization account.</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// Member ID of the Called Group Account
 	OperatedMemberId []*string `json:"OperatedMemberId,omitnil,omitempty" name:"OperatedMemberId"`
 
-	// 0: Default: All; 1: Asset ID; 2: Domain name
+	// <p>0: all by default; 1: asset ID; 2: domain.</p>
 	AssetType *int64 `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
@@ -21636,19 +21647,19 @@ func (r *DescribeAlertListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAlertListResponseParams struct {
-	// All Alarm List
+	// <p>Full alarm list</p>
 	AlertList []*AlertInfo `json:"AlertList,omitnil,omitempty" name:"AlertList"`
 
-	// Number of major alarm categories
+	// <p>Number of alarm categories</p>
 	AlertTypeCount []*TagCount `json:"AlertTypeCount,omitnil,omitempty" name:"AlertTypeCount"`
 
-	// Total number of alarms
+	// <p>Total number of alarms</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// 0:succeed 1:timeout
+	// <p>0:succeed 1:timeout</p>
 	ReturnCode *int64 `json:"ReturnCode,omitnil,omitempty" name:"ReturnCode"`
 
-	// Returned status information.
+	// <p>Returned status information</p>
 	ReturnMsg *string `json:"ReturnMsg,omitnil,omitempty" name:"ReturnMsg"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -22430,19 +22441,19 @@ type DescribeAssetRiskListRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -22452,19 +22463,19 @@ type DescribeAssetRiskListRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -22494,16 +22505,16 @@ func (r *DescribeAssetRiskListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAssetRiskListResponseParams struct {
-	// Number of risks from the asset perspective
+	// <p>Number of risks from the asset perspective.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Risk list from the asset perspective
+	// <p>List of risks from the asset perspective.</p>
 	AssetRiskList []*AssetRiskItem `json:"AssetRiskList,omitnil,omitempty" name:"AssetRiskList"`
 
-	// Collection of MLPS standard names
+	// <p>Set of MLPS compliance standard names.</p>
 	StandardNameList []*StandardItem `json:"StandardNameList,omitnil,omitempty" name:"StandardNameList"`
 
-	// Asset type collection
+	// <p>Set of asset types.</p>
 	AssetTypeList []*AttributeOptionSet `json:"AssetTypeList,omitnil,omitempty" name:"AssetTypeList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -22528,7 +22539,7 @@ func (r *DescribeAssetRiskListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAssetSyncTaskStatusRequestParams struct {
-	// ["csip-xsjdjss"]
+	// <p>[&quot;csip-xsjdjss&quot;]</p>
 	TaskIDs []*string `json:"TaskIDs,omitnil,omitempty" name:"TaskIDs"`
 
 	// <p>Group account member id</p>
@@ -22538,7 +22549,7 @@ type DescribeAssetSyncTaskStatusRequestParams struct {
 type DescribeAssetSyncTaskStatusRequest struct {
 	*tchttp.BaseRequest
 	
-	// ["csip-xsjdjss"]
+	// <p>[&quot;csip-xsjdjss&quot;]</p>
 	TaskIDs []*string `json:"TaskIDs,omitnil,omitempty" name:"TaskIDs"`
 
 	// <p>Group account member id</p>
@@ -22567,7 +22578,7 @@ func (r *DescribeAssetSyncTaskStatusRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAssetSyncTaskStatusResponseParams struct {
-	// Asset sync task status
+	// <p>Asset sync task status.</p><p>Valid values:</p><ul><li>completed: Task completed</li><li>failed: Task failed</li><li>running: Task in progress</li></ul>
 	TaskStatus *string `json:"TaskStatus,omitnil,omitempty" name:"TaskStatus"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -26383,6 +26394,228 @@ func (r *DescribeCWPLicenseBindScheduleResponse) FromJsonString(s string) error 
 }
 
 // Predefined struct for user
+type DescribeCWPMachineAppsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineAppsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineAppsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineAppsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineAppsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineAppsResponseParams struct {
+	// <p>Software application list</p>
+	Apps []*MachineApp `json:"Apps,omitnil,omitempty" name:"Apps"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineAppsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineAppsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineAppsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineAppsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineCoreModulesRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineCoreModulesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineCoreModulesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineCoreModulesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineCoreModulesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineCoreModulesResponseParams struct {
+	// <p>Kernel module list.</p>
+	CoreModules []*MachineCoreModule `json:"CoreModules,omitnil,omitempty" name:"CoreModules"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineCoreModulesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineCoreModulesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineCoreModulesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineCoreModulesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineDatabasesRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineDatabasesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineDatabasesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineDatabasesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineDatabasesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineDatabasesResponseParams struct {
+	// <p>Database list.</p>
+	Databases []*MachineDatabase `json:"Databases,omitnil,omitempty" name:"Databases"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineDatabasesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineDatabasesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineDatabasesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineDatabasesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCWPMachineDetailRequestParams struct {
 	// <p>Instance ID.</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -26447,6 +26680,228 @@ func (r *DescribeCWPMachineDetailResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeCWPMachineEnvsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineEnvsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineEnvsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineEnvsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineEnvsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineEnvsResponseParams struct {
+	// <p>Environment variable list.</p>
+	Envs []*MachineEnv `json:"Envs,omitnil,omitempty" name:"Envs"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineEnvsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineEnvsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineEnvsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineEnvsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineInitServicesRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineInitServicesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineInitServicesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineInitServicesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineInitServicesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineInitServicesResponseParams struct {
+	// <p>Start service list</p>
+	InitServices []*MachineInitService `json:"InitServices,omitnil,omitempty" name:"InitServices"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineInitServicesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineInitServicesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineInitServicesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineInitServicesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineJarsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineJarsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineJarsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineJarsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineJarsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineJarsResponseParams struct {
+	// <p>Jar package list</p>
+	Jars []*MachineJar `json:"Jars,omitnil,omitempty" name:"Jars"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineJarsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineJarsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineJarsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineJarsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCWPMachineOsListRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -26500,6 +26955,80 @@ func (r *DescribeCWPMachineOsListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCWPMachineOsListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachinePlanTasksRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachinePlanTasksRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachinePlanTasksRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachinePlanTasksRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachinePlanTasksRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachinePlanTasksResponseParams struct {
+	// <p>Scheduled task list</p>
+	PlanTasks []*MachinePlanTask `json:"PlanTasks,omitnil,omitempty" name:"PlanTasks"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachinePlanTasksResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachinePlanTasksResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachinePlanTasksResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachinePlanTasksResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -26574,6 +27103,664 @@ func (r *DescribeCWPMachinePortsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCWPMachinePortsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineProcessRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineProcessRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineProcessRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineProcessRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineProcessRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineProcessResponseParams struct {
+	// <p>Process list</p>
+	Processes []*MachineProcess `json:"Processes,omitnil,omitempty" name:"Processes"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineProcessResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineProcessResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineProcessResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineProcessResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemPkgsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineSystemPkgsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineSystemPkgsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemPkgsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineSystemPkgsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemPkgsResponseParams struct {
+	// <p>System installation package list.</p>
+	SystemPkgs []*MachineSystemPkg `json:"SystemPkgs,omitnil,omitempty" name:"SystemPkgs"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineSystemPkgsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineSystemPkgsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineSystemPkgsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemPkgsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineSystemsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance id</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineSystemsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineSystemsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineSystemsResponseParams struct {
+	// <p>Resource monitoring list.</p>
+	Systems []*MachineSystem `json:"Systems,omitnil,omitempty" name:"Systems"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineSystemsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineSystemsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineSystemsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineSystemsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineUsersRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineUsersRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineUsersRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineUsersRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineUsersRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineUsersResponseParams struct {
+	// <p>Account list.</p>
+	Users []*MachineUser `json:"Users,omitnil,omitempty" name:"Users"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineUsersResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineUsersResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineUsersResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineUsersResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineVersionStatisticsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeCWPMachineVersionStatisticsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeCWPMachineVersionStatisticsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineVersionStatisticsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineVersionStatisticsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineVersionStatisticsResponseParams struct {
+	// <p>Number of basic edition hosts</p>
+	BasicVersionNum *uint64 `json:"BasicVersionNum,omitnil,omitempty" name:"BasicVersionNum"`
+
+	// <p>Professional edition host count</p>
+	ProVersionNum *uint64 `json:"ProVersionNum,omitnil,omitempty" name:"ProVersionNum"`
+
+	// <p>Number of flagship edition hosts</p>
+	FlagshipNum *uint64 `json:"FlagshipNum,omitnil,omitempty" name:"FlagshipNum"`
+
+	// <p>Number of general discount editions</p>
+	GeneralNum *uint64 `json:"GeneralNum,omitnil,omitempty" name:"GeneralNum"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineVersionStatisticsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineVersionStatisticsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineVersionStatisticsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineVersionStatisticsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebAppsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebAppsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebAppsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebAppsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebAppsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebAppsResponseParams struct {
+	// <p>Web Application List</p>
+	WebApps []*MachineWebApp `json:"WebApps,omitnil,omitempty" name:"WebApps"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebAppsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebAppsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebAppsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebAppsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebFramesRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebFramesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebFramesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebFramesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebFramesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebFramesResponseParams struct {
+	// <p>Web frameworks</p>
+	WebFrames []*MachineWebFrame `json:"WebFrames,omitnil,omitempty" name:"WebFrames"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebFramesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebFramesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebFramesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebFramesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebLocationsRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebLocationsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebLocationsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebLocationsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebLocationsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebLocationsResponseParams struct {
+	// <p>Web Site List</p>
+	WebLocations []*MachineWebLocation `json:"WebLocations,omitnil,omitempty" name:"WebLocations"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebLocationsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebLocationsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebLocationsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebLocationsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebServicesRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+type DescribeCWPMachineWebServicesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Filter</p>
+	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+}
+
+func (r *DescribeCWPMachineWebServicesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebServicesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Filter")
+	delete(f, "InstanceId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPMachineWebServicesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPMachineWebServicesResponseParams struct {
+	// <p>Web Service List</p>
+	WebServices []*MachineWebService `json:"WebServices,omitnil,omitempty" name:"WebServices"`
+
+	// <p>Total.</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPMachineWebServicesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPMachineWebServicesResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPMachineWebServicesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPMachineWebServicesResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -26823,6 +28010,84 @@ func (r *DescribeCWPScanIpInfoResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCWPScanIpInfoResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPSummaryRequestParams struct {
+	// <p>Member id of the organization account.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeCWPSummaryRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Member id of the organization account.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeCWPSummaryRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPSummaryRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCWPSummaryRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCWPSummaryResponseParams struct {
+	// <p>Number of exposed machines.</p>
+	ExposedMachineCount *int64 `json:"ExposedMachineCount,omitnil,omitempty" name:"ExposedMachineCount"`
+
+	// <p>Number of machines without the host security Agent installed.</p>
+	UninstalledAgentCount *int64 `json:"UninstalledAgentCount,omitnil,omitempty" name:"UninstalledAgentCount"`
+
+	// <p>Number of machines with Agent offline.</p>
+	OfflineAgentCount *int64 `json:"OfflineAgentCount,omitnil,omitempty" name:"OfflineAgentCount"`
+
+	// <p>Number of machines for the Basic edition.</p>
+	UnauthorizedAgentCount *int64 `json:"UnauthorizedAgentCount,omitnil,omitempty" name:"UnauthorizedAgentCount"`
+
+	// <p>Number of new machines (in the last 15 days).</p>
+	NewMachineCount *int64 `json:"NewMachineCount,omitnil,omitempty" name:"NewMachineCount"`
+
+	// <p>Number of unprotected machines.</p>
+	NotProtectedCount *int64 `json:"NotProtectedCount,omitnil,omitempty" name:"NotProtectedCount"`
+
+	// <p>Multi-cloud host statistics.</p>
+	CloudMachineInfo []*CloudMachineInfo `json:"CloudMachineInfo,omitnil,omitempty" name:"CloudMachineInfo"`
+
+	// <p>Remaining quota.</p>
+	LeftQuota *uint64 `json:"LeftQuota,omitnil,omitempty" name:"LeftQuota"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCWPSummaryResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCWPSummaryResponseParams `json:"Response"`
+}
+
+func (r *DescribeCWPSummaryResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCWPSummaryResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -29937,19 +31202,19 @@ type DescribeConfigCheckRulesRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sort type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -29959,19 +31224,19 @@ type DescribeConfigCheckRulesRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sort type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -30001,22 +31266,22 @@ func (r *DescribeConfigCheckRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeConfigCheckRulesResponseParams struct {
-	// Number of risk rules
+	// <p>Number of risk rules.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// List of risk rules
+	// <p>List of risk rules.</p>
 	RuleList []*RiskRuleInfo `json:"RuleList,omitnil,omitempty" name:"RuleList"`
 
-	// Cloud vendor type option
+	// <p>Cloud vendor type options.</p>
 	ProviderList []*AttributeOptionSet `json:"ProviderList,omitnil,omitempty" name:"ProviderList"`
 
-	// Risk level type option
+	// <p>Risk level type options.</p>
 	RiskLevelList []*AttributeOptionSet `json:"RiskLevelList,omitnil,omitempty" name:"RiskLevelList"`
 
-	// Disposal category options
+	// <p>Disposal category options.</p>
 	DispositionTypeList []*AttributeOptionSet `json:"DispositionTypeList,omitnil,omitempty" name:"DispositionTypeList"`
 
-	// Check type options
+	// <p>Check type options.</p>
 	CheckTypeList []*AttributeOptionSet `json:"CheckTypeList,omitnil,omitempty" name:"CheckTypeList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -32795,6 +34060,87 @@ func (r *DescribeDspmAccessTopologyIpsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeDspmAccessTopologyIpsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDspmAccessTopologySummaryRequestParams struct {
+	// <p>Member id of the organization account</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeDspmAccessTopologySummaryRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Member id of the organization account</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeDspmAccessTopologySummaryRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDspmAccessTopologySummaryRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDspmAccessTopologySummaryRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeDspmAccessTopologySummaryResponseParams struct {
+	// Number of source IPs
+	SourceIpCount *int64 `json:"SourceIpCount,omitnil,omitempty" name:"SourceIpCount"`
+
+	// Number of accessed accounts
+	AccountCount *int64 `json:"AccountCount,omitnil,omitempty" name:"AccountCount"`
+
+	// Number of accessed databases
+	DbCount *int64 `json:"DbCount,omitnil,omitempty" name:"DbCount"`
+
+	// Number of accessed tables
+	TableCount *int64 `json:"TableCount,omitnil,omitempty" name:"TableCount"`
+
+	// Number of visits in the last 7 days
+	AccessCountLast7Days *int64 `json:"AccessCountLast7Days,omitnil,omitempty" name:"AccessCountLast7Days"`
+
+	// Number of visits in the last 30 days
+	AccessCountLast30Days *int64 `json:"AccessCountLast30Days,omitnil,omitempty" name:"AccessCountLast30Days"`
+
+	// Number of distinct table-level access combinations (distinct combinations of instance + account + source IP + database + schema + table)
+	TableCombinationCount *int64 `json:"TableCombinationCount,omitnil,omitempty" name:"TableCombinationCount"`
+
+	// Indicates whether the number of table-level access combinations has reached the upper limit. If true, the table-level topology data is incomplete: After the limit is reached, newly occurring access combinations will be rejected (existing combinations continue to accumulate). Therefore, the displayed topology may be missing some objects, and which combinations are retained depends on the order of arrival. It is recommended to explicitly indicate that the data is incomplete based on this flag. This field is not returned if the flag cannot be queried.
+	DataIncomplete *bool `json:"DataIncomplete,omitnil,omitempty" name:"DataIncomplete"`
+
+	// Last calculation time of the data. Topology data is generated by background pre-aggregation, which may cause link latency. In a multi-member account scenario, the earliest time among all members is used.
+	LastCalcTime *string `json:"LastCalcTime,omitnil,omitempty" name:"LastCalcTime"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeDspmAccessTopologySummaryResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeDspmAccessTopologySummaryResponseParams `json:"Response"`
+}
+
+func (r *DescribeDspmAccessTopologySummaryResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeDspmAccessTopologySummaryResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -39197,10 +40543,10 @@ type DescribeExposeRisksRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Boundary asset ID
+	// <p>Boundary asset ID.</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
-	// Filter criteria.
+	// <p>Filter conditions.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -39210,10 +40556,10 @@ type DescribeExposeRisksRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Boundary asset ID
+	// <p>Boundary asset ID.</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
-	// Filter criteria.
+	// <p>Filter conditions.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -39240,7 +40586,7 @@ func (r *DescribeExposeRisksRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposeRisksResponseParams struct {
-	// List of pending risks for the boundary
+	// <p>List of pending boundary risks.</p>
 	ExposeRiskList []*ExposeRiskItem `json:"ExposeRiskList,omitnil,omitempty" name:"ExposeRiskList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -39265,14 +40611,14 @@ func (r *DescribeExposeRisksResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposeRulesRequestParams struct {
-	// Filtering items.
+	// <p>Filter item.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
 type DescribeExposeRulesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Filtering items.
+	// <p>Filter item.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 }
 
@@ -39297,7 +40643,7 @@ func (r *DescribeExposeRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposeRulesResponseParams struct {
-	// List of boundary rules
+	// <p>List of boundary rules.</p>
 	ExposeRuleList []*ExposeRuleItem `json:"ExposeRuleList,omitnil,omitempty" name:"ExposeRuleList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -39566,19 +40912,19 @@ type DescribeExposuresRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -39588,19 +40934,19 @@ type DescribeExposuresRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -39630,10 +40976,10 @@ func (r *DescribeExposuresRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposuresResponseParams struct {
-	// Number of assets in cloud boundary analysis
+	// <p>Number of assets in cloud boundary analysis</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Cloud boundary analysis asset list
+	// <p>List of assets in cloud boundary analysis</p>
 	ExposeList []*ExposesItem `json:"ExposeList,omitnil,omitempty" name:"ExposeList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -45241,32 +46587,32 @@ func (r *DescribePolicyHitDataResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePortDetectListRequestParams struct {
-	// Boundary analysis ID
+	// <p>Boundary analysis ID.</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
 type DescribePortDetectListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Boundary analysis ID
+	// <p>Boundary analysis ID.</p>
 	ExposureID *uint64 `json:"ExposureID,omitnil,omitempty" name:"ExposureID"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -45294,10 +46640,10 @@ func (r *DescribePortDetectListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePortDetectListResponseParams struct {
-	// Number of port detections
+	// <p>Number of port probes.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Port detection list
+	// <p>Port probe list.</p>
 	PortDetectList []*PortDetectInfo `json:"PortDetectList,omitnil,omitempty" name:"PortDetectList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -47292,56 +48638,56 @@ func (r *DescribeRiskCenterWebsiteRiskListResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeRiskDetailListRequestParams struct {
-	// Risk rule ID
+	// <p>Risk rule ID.</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// Instance ID.
+	// <p>Instance ID.</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
 type DescribeRiskDetailListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Risk rule ID
+	// <p>Risk rule ID.</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 
-	// Instance ID.
+	// <p>Instance ID.</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 }
 
@@ -47373,10 +48719,10 @@ func (r *DescribeRiskDetailListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRiskDetailListResponseParams struct {
-	// Number of risk details from the asset's perspective
+	// <p>Number of risk details from the asset perspective.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Risk Detail List from Asset's Perspective
+	// <p>List of risk details from the asset perspective.</p>
 	AssetRiskDetailList []*RiskDetailItem `json:"AssetRiskDetailList,omitnil,omitempty" name:"AssetRiskDetailList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -47543,19 +48889,19 @@ type DescribeRiskRulesRequestParams struct {
 	// Group Account Member ID
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -47565,19 +48911,19 @@ type DescribeRiskRulesRequest struct {
 	// Group Account Member ID
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filtered Content
+	// <p>Filter content.</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Pagination size.
+	// <p>Page size.</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// Offset.
+	// <p>Offset.</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Sorting type
+	// <p>Sorting type.</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// Sorting field.
+	// <p>Sorting field.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -47607,13 +48953,13 @@ func (r *DescribeRiskRulesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeRiskRulesResponseParams struct {
-	// Number of risk rules
+	// <p>Number of risk rules.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Risk rule list
+	// <p>List of risk rules.</p>
 	RiskRuleList []*RiskRuleItem `json:"RiskRuleList,omitnil,omitempty" name:"RiskRuleList"`
 
-	// Instance type options
+	// <p>Instance type option.</p>
 	InstanceTypeList []*AttributeOptionSet `json:"InstanceTypeList,omitnil,omitempty" name:"InstanceTypeList"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -50034,36 +51380,26 @@ func (r *DescribeSkillScanPayInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSkillScanResultRequestParams struct {
-	// SHA256 Hash of the ZIP file
-	// Parameter format: sha256:<64-bit hex>
+	// <p>SHA256 Hash of the ZIP file.<br>Parameter format: sha256:&lt;64-bit hex&gt;</p>
 	ContentHash *string `json:"ContentHash,omitnil,omitempty" name:"ContentHash"`
 
-	// Specify the engine version number.
-	// Parameter value for reference: returned by the CreateSkillScan API.
+	// <p>Specifies the engine version number.<br>For valid values, see the response of the CreateSkillScan API.</p>
 	EngineVersion *int64 `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
 
-	// Address validity period of the report signature
-	// Unit: hr
-	// Default value: 8760 (1 year)
-	// Supplementary description: It takes effect on the returned ReportURL.
+	// <p>Validity period of the signed report URL.<br>Unit: hour.<br>Default value: 8760 (1 year).<br>Note: This parameter takes effect on the returned ReportURL.</p>
 	ReportURLExpireHours *int64 `json:"ReportURLExpireHours,omitnil,omitempty" name:"ReportURLExpireHours"`
 }
 
 type DescribeSkillScanResultRequest struct {
 	*tchttp.BaseRequest
 	
-	// SHA256 Hash of the ZIP file
-	// Parameter format: sha256:<64-bit hex>
+	// <p>SHA256 Hash of the ZIP file.<br>Parameter format: sha256:&lt;64-bit hex&gt;</p>
 	ContentHash *string `json:"ContentHash,omitnil,omitempty" name:"ContentHash"`
 
-	// Specify the engine version number.
-	// Parameter value for reference: returned by the CreateSkillScan API.
+	// <p>Specifies the engine version number.<br>For valid values, see the response of the CreateSkillScan API.</p>
 	EngineVersion *int64 `json:"EngineVersion,omitnil,omitempty" name:"EngineVersion"`
 
-	// Address validity period of the report signature
-	// Unit: hr
-	// Default value: 8760 (1 year)
-	// Supplementary description: It takes effect on the returned ReportURL.
+	// <p>Validity period of the signed report URL.<br>Unit: hour.<br>Default value: 8760 (1 year).<br>Note: This parameter takes effect on the returned ReportURL.</p>
 	ReportURLExpireHours *int64 `json:"ReportURLExpireHours,omitnil,omitempty" name:"ReportURLExpireHours"`
 }
 
@@ -50090,15 +51426,10 @@ func (r *DescribeSkillScanResultRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSkillScanResultResponseParams struct {
-	// Detection status
-	// Enumeration value:
-	// SUCCESS: Detection complete, results returned
-	// SCANNING: detection in progress
-	// NOT_FOUND: No detection record
-	// FAILED: Detection failed
+	// <p>Detection status.<br>Valid values:<br>SUCCESS: Detection completed with results.<br>SCANNING: Detection in progress.<br>NOT_FOUND: No detection record.<br>FAILED: Detection failed.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Detection result details. When Status=SUCCESS, most fields have values. When Status=SCANNING, it contains only ContentHash and CreatedAt. When Status=FAILED, it contains only ContentHash, FailedAt, and Message. When Status=NOT_FOUND, it contains only ContentHash.
+	// <p>Detection result details. When Status=SUCCESS, most fields have values. When Status=SCANNING, only ContentHash and CreatedAt are included. When Status=FAILED, only ContentHash, FailedAt, and Message are included. When Status=NOT_FOUND, only ContentHash is included.</p>
 	Data *SkillScanItem `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -51984,6 +53315,106 @@ func (r *DescribeVulComponentRelateHostResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeVulComponentRelateHostResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVulFixRecommendListRequestParams struct {
+	// <p>List of vulnerability IDs to be fixed. Recommendations are provided only when one vulnerability ID is passed in.</p>
+	VulIds []*int64 `json:"VulIds,omitnil,omitempty" name:"VulIds"`
+
+	// <p>List of host instance IDs selected by the user in the fix dialog box.<br>Recommendations are strictly limited to these assets.<br>Value range: [1, 500]. Exceeding this range returns a parameter error.</p>
+	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
+
+	// <p>Member id of the organization account.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Pagination offset.<br>Value range: [0, +∞).<br>Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Number of returned items per page.<br>Value range: [1, 100].<br>Default value: 10.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeVulFixRecommendListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>List of vulnerability IDs to be fixed. Recommendations are provided only when one vulnerability ID is passed in.</p>
+	VulIds []*int64 `json:"VulIds,omitnil,omitempty" name:"VulIds"`
+
+	// <p>List of host instance IDs selected by the user in the fix dialog box.<br>Recommendations are strictly limited to these assets.<br>Value range: [1, 500]. Exceeding this range returns a parameter error.</p>
+	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
+
+	// <p>Member id of the organization account.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Pagination offset.<br>Value range: [0, +∞).<br>Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Number of returned items per page.<br>Value range: [1, 100].<br>Default value: 10.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeVulFixRecommendListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVulFixRecommendListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "VulIds")
+	delete(f, "InstanceIds")
+	delete(f, "MemberId")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeVulFixRecommendListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeVulFixRecommendListResponseParams struct {
+	// <p>Vulnerability list. The first item is always the current vulnerability (IsCurrent=true), and the rest are vulnerabilities recommended for consolidated fixing</p>
+	Data []*VulFixRecommendItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>Total number, including the current vulnerability</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Number of recommended vulnerabilities, excluding the current vulnerability</p>
+	RecommendCount *int64 `json:"RecommendCount,omitnil,omitempty" name:"RecommendCount"`
+
+	// <p>List of component names hit by the current vulnerability on the selected asset, used for displaying the "same asset + same component" prompt on the frontend</p>
+	BaseComponents []*string `json:"BaseComponents,omitnil,omitempty" name:"BaseComponents"`
+
+	// <p>List of all vulnerability IDs (including the current vulnerability). It is used to submit a fix task after selecting all across pages on the frontend, avoiding missing selections caused by pagination</p>
+	AllVulIds []*int64 `json:"AllVulIds,omitnil,omitempty" name:"AllVulIds"`
+
+	// <p>Indicates whether the recommendation result is truncated.<br>true indicates that the number of selected assets exceeds 500, or the number of recommended vulnerabilities exceeds 50, and a complete recommendation is not returned this time</p>
+	Truncated *bool `json:"Truncated,omitnil,omitempty" name:"Truncated"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeVulFixRecommendListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeVulFixRecommendListResponseParams `json:"Response"`
+}
+
+func (r *DescribeVulFixRecommendListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeVulFixRecommendListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -56907,27 +58338,27 @@ type ExposeAssetTypeItem struct {
 }
 
 type ExposeRiskItem struct {
-	// Rule type
+	// <p>Rule type.</p><p>Valid values:</p><ul><li>backendhost_high_baseline_risk: The backend host has weak passwords or unauthorized access.</li><li>all_port_open: All ports are open to the public.</li><li>use_high_risk_port: High-risk port numbers are used.</li><li>port_range_open: A range of ports is open to the public.</li><li>waf_access_no_acl: Waf is connected but no origin-pull ACL is configured.</li><li>use_unstandard_port: Non-standard port numbers are used.</li><li>unknown_asset: Shadow assets are detected.</li><li>unaccess_asset: The asset is currently inaccessible.</li></ul>
 	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// Risk level
+	// <p>Risk level.</p><p>Valid values:</p><ul><li>emergency: Emergency</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// Rule name
+	// <p>rule name</p>
 	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
 }
 
 type ExposeRuleItem struct {
-	// Rule type
+	// <p>Rule type.</p><p>Valid values:</p><ul><li>backendhost_high_baseline_risk: The backend host has weak passwords or unauthorized access.</li><li>all_port_open: All ports are open to the public.</li><li>use_high_risk_port: High-risk port numbers are used.</li><li>port_range_open: A range of ports is open to the public.</li><li>waf_access_no_acl: Waf is connected but no origin-pull ACL is configured.</li><li>use_unstandard_port: Non-standard port numbers are used.</li><li>unknown_asset: Shadow assets are detected.</li><li>unaccess_asset: The asset is currently inaccessible.</li></ul>
 	RuleType *string `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// Risk level
+	// <p>Risk level.</p><p>Valid values:</p><ul><li>emergency: Emergency</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// Rule name
+	// <p>rule name</p>
 	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
 
-	// Fixing suggestion
+	// <p>Fix suggestion.</p>
 	FixAdvice *string `json:"FixAdvice,omitnil,omitempty" name:"FixAdvice"`
 }
 
@@ -56964,10 +58395,10 @@ type ExposesItem struct {
 	// <p>Port or port range</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// <p>Open</p>
+	// <p>Open.</p><p>Valid values:</p><ul><li>close: Inaccessible</li><li>open: Fully open</li><li>acl: Restricted access</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Risk type</p>
+	// <p>Risk type.</p><p>Valid values:</p><ul><li>high_risk_port: High-risk port</li><li>no_standard_port: Non-standard port</li><li>no_waf_protection: No WAF protection</li><li>other: Other</li></ul>
 	RiskType *string `json:"RiskType,omitnil,omitempty" name:"RiskType"`
 
 	// <p>acl type</p>
@@ -57018,7 +58449,7 @@ type ExposesItem struct {
 	// <p>Port status</p>
 	DisplayRiskType *string `json:"DisplayRiskType,omitnil,omitempty" name:"DisplayRiskType"`
 
-	// <p>Scan task status</p>
+	// <p>Scan task status.</p><p>Valid values:</p><ul><li>running: Task running</li><li>finish: Task completed</li><li>fail: Task failed</li><li>stop: Task stopped</li><li>unknown: Unknown</li></ul>
 	ScanTaskStatus *string `json:"ScanTaskStatus,omitnil,omitempty" name:"ScanTaskStatus"`
 
 	// <p>uuid</p>
@@ -57042,7 +58473,7 @@ type ExposesItem struct {
 	// <p>Port exposure result</p>
 	PortDetectResult *string `json:"PortDetectResult,omitnil,omitempty" name:"PortDetectResult"`
 
-	// <p>Tag.</p>
+	// <p>Tag.</p><p>Valid values:</p><ul><li>legit_business: Legitimate business</li><li>to_governance: Governance required</li><li>temporary_open: Temporarily open</li></ul>
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>Remarks.</p>
@@ -59438,6 +60869,58 @@ type Location struct {
 	City *string `json:"City,omitnil,omitempty" name:"City"`
 }
 
+type LogAnalysisDeliveryCategory struct {
+	// <p>Product name.</p>
+	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
+
+	// <p>Log category.</p>
+	LogCategory *string `json:"LogCategory,omitnil,omitempty" name:"LogCategory"`
+
+	// <p>Category-level shipping switch. 0: Disabled; 1: Enabled.</p>
+	Switch *int64 `json:"Switch,omitnil,omitempty" name:"Switch"`
+
+	// <p>Category-level aggregation shipping status. Read-only field, ignored when writing. 0: Not configured; 1: Normal; 2: Abnormal; 4: Disabled.</p>
+	DeliveryStatus *int64 `json:"DeliveryStatus,omitnil,omitempty" name:"DeliveryStatus"`
+
+	// <p>All shipping rule groups under this category. The request is the complete set: Rule groups that exist in the database but are not submitted this time will be deleted.</p>
+	RuleGroups []*LogAnalysisDeliveryRuleGroup `json:"RuleGroups,omitnil,omitempty" name:"RuleGroups"`
+}
+
+type LogAnalysisDeliveryRuleGroup struct {
+	// <p>Log subcategories delivered by this group.</p>
+	LogSubCategory []*string `json:"LogSubCategory,omitnil,omitempty" name:"LogSubCategory"`
+
+	// <p>Whether to deliver all subcategories under this category. 0: No; 1: Yes.</p>
+	IsAllSubCategory *int64 `json:"IsAllSubCategory,omitnil,omitempty" name:"IsAllSubCategory"`
+
+	// <p>Target region.</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>Logset ID.</p>
+	LogsetId *string `json:"LogsetId,omitnil,omitempty" name:"LogsetId"`
+
+	// <p>Logset name.</p>
+	LogsetName *string `json:"LogsetName,omitnil,omitempty" name:"LogsetName"`
+
+	// <p>Kafka TopicId / CLS TopicId</p>
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// <p>Kafka TopicName</p>
+	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
+
+	// <p>CLS delivery task ID. Read-only field, ignored when writing.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>Delivery status of this rule group. Read-only field, ignored when writing.</p>
+	DeliveryStatus *int64 `json:"DeliveryStatus,omitnil,omitempty" name:"DeliveryStatus"`
+
+	// <p>Error message of this rule group. Read-only field, ignored when writing.</p>
+	ErrorInfo *string `json:"ErrorInfo,omitnil,omitempty" name:"ErrorInfo"`
+
+	// <p>Last updated time. Read-only field, ignored when writing.</p>
+	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
 type LogAppCollectPath struct {
 	// <p>Configuration ID.</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
@@ -59964,6 +61447,41 @@ type Machine struct {
 	CanUnbind *bool `json:"CanUnbind,omitnil,omitempty" name:"CanUnbind"`
 }
 
+type MachineApp struct {
+	// <p>Binary path</p>
+	BinPath *string `json:"BinPath,omitnil,omitempty" name:"BinPath"`
+
+	// <p>Configuration path</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>Description.</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>First collection time (Unix timestamp)</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Number of associated processes</p>
+	ProcessCount *int64 `json:"ProcessCount,omitnil,omitempty" name:"ProcessCount"`
+
+	// <p>Type.</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Data update time (Unix timestamp)</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
 type MachineBaseInfo struct {
 	// <p>Account AppID.</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
@@ -60008,6 +61526,91 @@ type MachineClearHistory struct {
 
 	// <p>Creation time.</p>
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+}
+
+type MachineCoreModule struct {
+	// <p>Description.</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>First collection time (Unix timestamp)</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Kernel module ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Number of dependency modules</p>
+	ModuleCount *int64 `json:"ModuleCount,omitnil,omitempty" name:"ModuleCount"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Path</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>Number of dependent processes</p>
+	ProcessCount *int64 `json:"ProcessCount,omitnil,omitempty" name:"ProcessCount"`
+
+	// <p>Size</p>
+	Size *int64 `json:"Size,omitnil,omitempty" name:"Size"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineDatabase struct {
+	// <p>IP binding</p>
+	BindIp *string `json:"BindIp,omitnil,omitempty" name:"BindIp"`
+
+	// <p>Configuration file path</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>Data path</p>
+	DataPath *string `json:"DataPath,omitnil,omitempty" name:"DataPath"`
+
+	// <p>Database ID</p>
+	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Associated group</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Log file path</p>
+	LogPath *string `json:"LogPath,omitnil,omitempty" name:"LogPath"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Port</p>
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>Protocol</p>
+	Proto *string `json:"Proto,omitnil,omitempty" name:"Proto"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Running user</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 }
 
 type MachineDetail struct {
@@ -60165,6 +61768,32 @@ type MachineDetail struct {
 	ClusterName *string `json:"ClusterName,omitnil,omitempty" name:"ClusterName"`
 }
 
+type MachineEnv struct {
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Type.</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>User</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>Value.</p>
+	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
 type MachineExtraInfo struct {
 	// Public IP address
 	WanIP *string `json:"WanIP,omitnil,omitempty" name:"WanIP"`
@@ -60185,6 +61814,70 @@ type MachineExtraInfo struct {
 	HostName *string `json:"HostName,omitnil,omitempty" name:"HostName"`
 }
 
+type MachineInitService struct {
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to start up at boot</p>
+	IsAutoRun *int64 `json:"IsAutoRun,omitnil,omitempty" name:"IsAutoRun"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Path.</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>Status.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Type.</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>User</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+}
+
+type MachineJar struct {
+	// <p>First collection time (Unix timestamp)</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Jar package record ID.</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Path</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>Status.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Type.</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Data update time (Unix timestamp)</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
 type MachineLoginType struct {
 	// <p>Instance ID.</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
@@ -60194,6 +61887,35 @@ type MachineLoginType struct {
 
 	// <p>Login method: 0-original login method, 1-scan code for password-free log-in, 2-enable scan code, 3-disable scan code</p>
 	LoginType *uint64 `json:"LoginType,omitnil,omitempty" name:"LoginType"`
+}
+
+type MachinePlanTask struct {
+	// <p>Command</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>Configuration path</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>Execution cycle</p>
+	Cycle *string `json:"Cycle,omitnil,omitempty" name:"Cycle"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Enablement status. Valid values: 0 (disabled), 1 (enabled).</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>User</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
 }
 
 type MachinePort struct {
@@ -60255,6 +61977,141 @@ type MachinePort struct {
 	User *string `json:"User,omitnil,omitempty" name:"User"`
 }
 
+type MachineProcess struct {
+	// <p>Process description</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Associated group</p>
+	GroupName *string `json:"GroupName,omitnil,omitempty" name:"GroupName"`
+
+	// <p>Digital signature. Parameter value: 0 - none, 1 - present</p>
+	HasSign *int64 `json:"HasSign,omitnil,omitempty" name:"HasSign"`
+
+	// <p>Whether to install via a package. Valid values: 0 (no) and 1 (yes).</p>
+	InstallByPackage *int64 `json:"InstallByPackage,omitnil,omitempty" name:"InstallByPackage"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Process MD5</p>
+	Md5 *string `json:"Md5,omitnil,omitempty" name:"Md5"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Software package name</p>
+	PackageName *string `json:"PackageName,omitnil,omitempty" name:"PackageName"`
+
+	// <p>Startup parameter</p>
+	Param *string `json:"Param,omitnil,omitempty" name:"Param"`
+
+	// <p>Parent process name</p>
+	ParentProcessName *string `json:"ParentProcessName,omitnil,omitempty" name:"ParentProcessName"`
+
+	// <p>Path.</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>Process ID</p>
+	Pid *string `json:"Pid,omitnil,omitempty" name:"Pid"`
+
+	// <p>Parent process PID</p>
+	Ppid *string `json:"Ppid,omitnil,omitempty" name:"Ppid"`
+
+	// <p>Startup time (Unix timestamp).</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>TTY</p>
+	Tty *string `json:"Tty,omitnil,omitempty" name:"Tty"`
+
+	// <p>Process status</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Data update time (Unix timestamp)</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>User</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineSystem struct {
+	// <p>CPU information</p>
+	Cpu *string `json:"Cpu,omitnil,omitempty" name:"Cpu"`
+
+	// <p>CPU usage rate</p>
+	CpuLoad *string `json:"CpuLoad,omitnil,omitempty" name:"CpuLoad"`
+
+	// <p>CPU load metric</p>
+	CpuLoadNum *string `json:"CpuLoadNum,omitnil,omitempty" name:"CpuLoadNum"`
+
+	// <p>CPU cores.</p>
+	CpuSize *uint64 `json:"CpuSize,omitnil,omitempty" name:"CpuSize"`
+
+	// <p>Disk utilization rate</p>
+	DiskLoad *string `json:"DiskLoad,omitnil,omitempty" name:"DiskLoad"`
+
+	// <p>Disk size (MB)</p>
+	DiskSize *uint64 `json:"DiskSize,omitnil,omitempty" name:"DiskSize"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Memory usage rate</p>
+	MemLoad *string `json:"MemLoad,omitnil,omitempty" name:"MemLoad"`
+
+	// <p>Memory size (MB)</p>
+	MemSize *uint64 `json:"MemSize,omitnil,omitempty" name:"MemSize"`
+
+	// <p>Number of partitions</p>
+	PartitionCount *uint64 `json:"PartitionCount,omitnil,omitempty" name:"PartitionCount"`
+
+	// <p>Data update time (Unix timestamp)</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+}
+
+type MachineSystemPkg struct {
+	// <p>Description.</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Installation time (Unix timestamp).</p>
+	InstallTime *int64 `json:"InstallTime,omitnil,omitempty" name:"InstallTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Type.</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
 type MachineTag struct {
 	// <p>Associated tag ID</p>
 	Rid *int64 `json:"Rid,omitnil,omitempty" name:"Rid"`
@@ -60264,6 +62121,232 @@ type MachineTag struct {
 
 	// <p>Tag ID</p>
 	TagId *uint64 `json:"TagId,omitnil,omitempty" name:"TagId"`
+}
+
+type MachineUser struct {
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>GID</p>
+	Gid *string `json:"Gid,omitnil,omitempty" name:"Gid"`
+
+	// <p>Home Directory</p>
+	HomePath *string `json:"HomePath,omitnil,omitempty" name:"HomePath"`
+
+	// <p>Whether it is a domain account</p>
+	IsDomain *int64 `json:"IsDomain,omitnil,omitempty" name:"IsDomain"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Whether it is root</p>
+	IsRoot *int64 `json:"IsRoot,omitnil,omitempty" name:"IsRoot"`
+
+	// <p>Whether SSH remote login is allowed</p>
+	IsSshLogin *int64 `json:"IsSshLogin,omitnil,omitempty" name:"IsSshLogin"`
+
+	// <p>Whether there is sudo permission.</p>
+	IsSudo *int64 `json:"IsSudo,omitnil,omitempty" name:"IsSudo"`
+
+	// <p>Latest login time (Unix timestamp).</p>
+	LastLoginTime *int64 `json:"LastLoginTime,omitnil,omitempty" name:"LastLoginTime"`
+
+	// <p>Login method.</p>
+	LoginType *string `json:"LoginType,omitnil,omitempty" name:"LoginType"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Password modification time.</p>
+	PasswordChangeTime *string `json:"PasswordChangeTime,omitnil,omitempty" name:"PasswordChangeTime"`
+
+	// <p>Password expiration time.</p>
+	PasswordDueTime *string `json:"PasswordDueTime,omitnil,omitempty" name:"PasswordDueTime"`
+
+	// <p>Password lockout time (days).</p>
+	PasswordLockDays *int64 `json:"PasswordLockDays,omitnil,omitempty" name:"PasswordLockDays"`
+
+	// <p>Password status</p>
+	PasswordStatus *int64 `json:"PasswordStatus,omitnil,omitempty" name:"PasswordStatus"`
+
+	// <p>Default shell path</p>
+	Shell *string `json:"Shell,omitnil,omitempty" name:"Shell"`
+
+	// <p>shell logon capability</p>
+	ShellLoginStatus *int64 `json:"ShellLoginStatus,omitnil,omitempty" name:"ShellLoginStatus"`
+
+	// <p>Status.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>UID</p>
+	Uid *string `json:"Uid,omitnil,omitempty" name:"Uid"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Account type. Value: 0: visitor; 1: standard; 2: admin.</p>
+	UserType *int64 `json:"UserType,omitnil,omitempty" name:"UserType"`
+}
+
+type MachineWebApp struct {
+	// <p>Application description.</p>
+	Desc *string `json:"Desc,omitnil,omitempty" name:"Desc"`
+
+	// <p>Domain name.</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Number of plug-ins</p>
+	PluginCount *int64 `json:"PluginCount,omitnil,omitempty" name:"PluginCount"`
+
+	// <p>Root path</p>
+	RootPath *string `json:"RootPath,omitnil,omitempty" name:"RootPath"`
+
+	// <p>Service type</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+
+	// <p>Virtual path</p>
+	VirtualPath *string `json:"VirtualPath,omitnil,omitempty" name:"VirtualPath"`
+}
+
+type MachineWebFrame struct {
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Language.</p>
+	Lang *string `json:"Lang,omitnil,omitempty" name:"Lang"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Path</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>Service type</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
+}
+
+type MachineWebLocation struct {
+	// <p>Startup command.</p>
+	Command *string `json:"Command,omitnil,omitempty" name:"Command"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>IP binding</p>
+	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Main directory</p>
+	MainPath *string `json:"MainPath,omitnil,omitempty" name:"MainPath"`
+
+	// <p>Home directory owner</p>
+	MainPathOwner *string `json:"MainPathOwner,omitnil,omitempty" name:"MainPathOwner"`
+
+	// <p>Domain name</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Number of paths</p>
+	PathCount *int64 `json:"PathCount,omitnil,omitempty" name:"PathCount"`
+
+	// <p>Owner permissions</p>
+	Permission *string `json:"Permission,omitnil,omitempty" name:"Permission"`
+
+	// <p>Port.</p>
+	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
+
+	// <p>Protocol</p>
+	Proto *string `json:"Proto,omitnil,omitempty" name:"Proto"`
+
+	// <p>Security module status. Value: 0: not enabled; 1: enabled; 999: null (nginx only)</p>
+	SafeStatus *int64 `json:"SafeStatus,omitnil,omitempty" name:"SafeStatus"`
+
+	// <p>Service type</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>Running user.</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>Web site ID</p>
+	WebId *string `json:"WebId,omitnil,omitempty" name:"WebId"`
+}
+
+type MachineWebService struct {
+	// <p>Binary path</p>
+	BinPath *string `json:"BinPath,omitnil,omitempty" name:"BinPath"`
+
+	// <p>Configuration path</p>
+	ConfigPath *string `json:"ConfigPath,omitnil,omitempty" name:"ConfigPath"`
+
+	// <p>First collection time (Unix timestamp).</p>
+	FirstTime *int64 `json:"FirstTime,omitnil,omitempty" name:"FirstTime"`
+
+	// <p>Web service ID</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
+
+	// <p>Installation path.</p>
+	InstallPath *string `json:"InstallPath,omitnil,omitempty" name:"InstallPath"`
+
+	// <p>Whether to add</p>
+	IsNew *int64 `json:"IsNew,omitnil,omitempty" name:"IsNew"`
+
+	// <p>Host basic information</p>
+	MachineInfo *MachineBaseInfo `json:"MachineInfo,omitnil,omitempty" name:"MachineInfo"`
+
+	// <p>Name.</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Number of associated processes</p>
+	ProcessCount *int64 `json:"ProcessCount,omitnil,omitempty" name:"ProcessCount"`
+
+	// <p>Data update time (Unix timestamp).</p>
+	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
+
+	// <p>User</p>
+	User *string `json:"User,omitnil,omitempty" name:"User"`
+
+	// <p>Version.</p>
+	Version *string `json:"Version,omitnil,omitempty" name:"Version"`
 }
 
 type MiniTagItem struct {
@@ -62231,6 +64314,88 @@ func (r *ModifyCSIPRaspLicenseUnBindsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyCSIPRaspLicenseUnBindsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyClusterAuditLogStatusRequestParams struct {
+	// Audit log switch
+	AuditLogSwitch *bool `json:"AuditLogSwitch,omitnil,omitempty" name:"AuditLogSwitch"`
+
+	// Cluster asset id
+	ClusterAssetId *string `json:"ClusterAssetId,omitnil,omitempty" name:"ClusterAssetId"`
+
+	// Group Account Member ID
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Member ID of the Called Group Account
+	OperatedMemberId []*string `json:"OperatedMemberId,omitnil,omitempty" name:"OperatedMemberId"`
+
+	// List of cluster CA certificate MD5 values, which uniquely identify a cluster. Supports modification of one or more clusters at a time.
+	ClusterCaMD5List []*string `json:"ClusterCaMD5List,omitnil,omitempty" name:"ClusterCaMD5List"`
+}
+
+type ModifyClusterAuditLogStatusRequest struct {
+	*tchttp.BaseRequest
+	
+	// Audit log switch
+	AuditLogSwitch *bool `json:"AuditLogSwitch,omitnil,omitempty" name:"AuditLogSwitch"`
+
+	// Cluster asset id
+	ClusterAssetId *string `json:"ClusterAssetId,omitnil,omitempty" name:"ClusterAssetId"`
+
+	// Group Account Member ID
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Member ID of the Called Group Account
+	OperatedMemberId []*string `json:"OperatedMemberId,omitnil,omitempty" name:"OperatedMemberId"`
+
+	// List of cluster CA certificate MD5 values, which uniquely identify a cluster. Supports modification of one or more clusters at a time.
+	ClusterCaMD5List []*string `json:"ClusterCaMD5List,omitnil,omitempty" name:"ClusterCaMD5List"`
+}
+
+func (r *ModifyClusterAuditLogStatusRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyClusterAuditLogStatusRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "AuditLogSwitch")
+	delete(f, "ClusterAssetId")
+	delete(f, "MemberId")
+	delete(f, "OperatedMemberId")
+	delete(f, "ClusterCaMD5List")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyClusterAuditLogStatusRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyClusterAuditLogStatusResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyClusterAuditLogStatusResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyClusterAuditLogStatusResponseParams `json:"Response"`
+}
+
+func (r *ModifyClusterAuditLogStatusResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyClusterAuditLogStatusResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -65976,7 +68141,7 @@ func (r *ModifyExposureAutoTagRuleRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyExposureAutoTagRuleResponseParams struct {
-	// <p>Operation result</p>
+	// <p>Operation result.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// <p>Whether there is currently a running tagging task</p>
@@ -66075,32 +68240,32 @@ func (r *ModifyExposureAutoTagRuleStatusResponse) FromJsonString(s string) error
 
 // Predefined struct for user
 type ModifyExposureTagRequestParams struct {
-	// Boundary analysis ID set
+	// <p>Set of cloud boundary analysis IDs.</p>
 	ExposureIDs []*uint64 `json:"ExposureIDs,omitnil,omitempty" name:"ExposureIDs"`
 
-	// Tag.
+	// <p>Tag.</p>
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Remarks
+	// <p>Remarks.</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 }
 
 type ModifyExposureTagRequest struct {
 	*tchttp.BaseRequest
 	
-	// Boundary analysis ID set
+	// <p>Set of cloud boundary analysis IDs.</p>
 	ExposureIDs []*uint64 `json:"ExposureIDs,omitnil,omitempty" name:"ExposureIDs"`
 
-	// Tag.
+	// <p>Tag.</p>
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Remarks
+	// <p>Remarks.</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 }
 
@@ -66128,7 +68293,7 @@ func (r *ModifyExposureTagRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyExposureTagResponseParams struct {
-	// Information returned by tag update operation
+	// <p>Return information of the tag update operation.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -66776,6 +68941,67 @@ func (r *ModifyImageVulWhitelistResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyImageVulWhitelistResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisCLSDeliveryDetailRequestParams struct {
+	// <p>Member id of the organization account.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Delivery configuration aggregated by log category.</p>
+	DeliveryCategories []*LogAnalysisDeliveryCategory `json:"DeliveryCategories,omitnil,omitempty" name:"DeliveryCategories"`
+}
+
+type ModifyLogAnalysisCLSDeliveryDetailRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Member id of the organization account.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Delivery configuration aggregated by log category.</p>
+	DeliveryCategories []*LogAnalysisDeliveryCategory `json:"DeliveryCategories,omitnil,omitempty" name:"DeliveryCategories"`
+}
+
+func (r *ModifyLogAnalysisCLSDeliveryDetailRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisCLSDeliveryDetailRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "DeliveryCategories")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLogAnalysisCLSDeliveryDetailRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisCLSDeliveryDetailResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLogAnalysisCLSDeliveryDetailResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLogAnalysisCLSDeliveryDetailResponseParams `json:"Response"`
+}
+
+func (r *ModifyLogAnalysisCLSDeliveryDetailResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisCLSDeliveryDetailResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -69184,7 +71410,7 @@ func (r *ModifyRiskScanCronConfigRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyRiskScanCronConfigResponseParams struct {
-	// <p>Operation return</p>
+	// <p>Operation return.</p><p>Valid values:</p><ul><li>Success: The operation succeeded.</li><li>Failed: The operation failed.</li></ul>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -71751,19 +73977,19 @@ type Place struct {
 }
 
 type PortDetectInfo struct {
-	// Host address (ip or domain name)
+	// <p>Host address (ip or domain name)</p>
 	Host *string `json:"Host,omitnil,omitempty" name:"Host"`
 
-	// Port.
+	// <p>Port</p>
 	Port *uint64 `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// Protocol
+	// <p>Protocol.</p>
 	Protocol *string `json:"Protocol,omitnil,omitempty" name:"Protocol"`
 
-	// Status.
+	// <p>Status.</p><p>Valid values:</p><ul><li>open: Open</li><li>acl: Restricted access</li><li>close: Inaccessible</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Last discovery time
+	// <p>Last discovery time</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 }
 
@@ -72552,7 +74778,7 @@ type RiskDetailItem struct {
 	// <p>Update time.</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// <p>Risk status</p>
+	// <p>Risk status.</p><p>Valid values:</p><ul><li>0: Unfixed</li><li>1: Ignored</li><li>2: Fixed</li><li>3: Marked as handled</li><li>4: No risk</li></ul>
 	RiskStatus *int64 `json:"RiskStatus,omitnil,omitempty" name:"RiskStatus"`
 
 	// <p>Risk content</p>
@@ -72582,7 +74808,7 @@ type RiskDetailItem struct {
 	// <p>Risk rule ID</p>
 	RiskRuleId *string `json:"RiskRuleId,omitnil,omitempty" name:"RiskRuleId"`
 
-	// <p>Risk verification status</p>
+	// <p>Risk verification status.</p><p>Valid values:</p><ul><li>completed: Completed</li><li>failed: Failed</li><li>running: In progress</li></ul>
 	CheckStatus *string `json:"CheckStatus,omitnil,omitempty" name:"CheckStatus"`
 
 	// <p>User AppID.</p>
@@ -72596,57 +74822,57 @@ type RiskDetailItem struct {
 }
 
 type RiskRuleInfo struct {
-	// Risk check item ID
+	// <p>Risk check item ID</p>
 	RuleID *string `json:"RuleID,omitnil,omitempty" name:"RuleID"`
 
-	// Vendor name
+	// <p>Cloud vendor name</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// Instance type
+	// <p>Instance type</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// Risk name
+	// <p>Risk name</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// Check type
+	// <p>Check type.</p><p>Valid values:</p><ul><li>network_security: Network security</li><li>data_security: Data security</li><li>account_security: Account security</li><li>basic_security: Basic security</li><li>security_audit: Security audit</li><li>config_security: Configuration security</li><li>auth_control: Authentication control</li><li>permission_control: Permission control</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// Risk level
+	// <p>Risk level.</p><p>Valid values:</p><ul><li>critical: Critical</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>
 	RiskLevel *string `json:"RiskLevel,omitnil,omitempty" name:"RiskLevel"`
 
-	// Risk damage
+	// <p>Risk impact</p>
 	RiskInfluence *string `json:"RiskInfluence,omitnil,omitempty" name:"RiskInfluence"`
 
-	// Risk remediation guide report link
+	// <p>Link to the risk remediation guide report</p>
 	RiskFixAdvance *string `json:"RiskFixAdvance,omitnil,omitempty" name:"RiskFixAdvance"`
 
-	// Boundary management and control
+	// <p>Boundary control.</p><p>Valid values:</p><ul><li>emergency: Emergency risk governance</li><li>expose: Boundary control</li><li>asset_weakness: Cloud asset hardening</li><li>safety_protection: Security protection improvement</li><li>optimize: Deep optimization</li></ul>
 	DispositionType *string `json:"DispositionType,omitnil,omitempty" name:"DispositionType"`
 }
 
 type RiskRuleItem struct {
-	// Risk check item ID
+	// <p>Risk check item ID</p>
 	ItemId *string `json:"ItemId,omitnil,omitempty" name:"ItemId"`
 
-	// Vendor name
+	// <p>Cloud vendor name</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// Instance type
+	// <p>Instance type</p>
 	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
 
-	// Instance Type Name
+	// <p>Instance type name</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// Risk name
+	// <p>Risk name</p>
 	RiskTitle *string `json:"RiskTitle,omitnil,omitempty" name:"RiskTitle"`
 
-	// Check type
+	// <p>Check type.</p><p>Valid values:</p><ul><li>network_security: Network security</li><li>data_security: Data security</li><li>account_security: Account security</li><li>basic_security: Basic security</li><li>security_audit: Security audit</li><li>config_security: Configuration security</li><li>auth_control: Authentication control</li><li>permission_control: Authentication control</li></ul>
 	CheckType *string `json:"CheckType,omitnil,omitempty" name:"CheckType"`
 
-	// Risk level
+	// <p>Risk level.</p><p>Valid values:</p><ul><li>critical: Critical</li><li>high: High</li><li>medium: Medium</li><li>low: Low</li></ul>
 	Severity *string `json:"Severity,omitnil,omitempty" name:"Severity"`
 
-	// Risk damage
+	// <p>Risk impact</p>
 	RiskInfluence *string `json:"RiskInfluence,omitnil,omitempty" name:"RiskInfluence"`
 }
 
@@ -73578,7 +75804,7 @@ type ScanTaskRecordItem struct {
 	// <p>Task ID.</p>
 	TaskID *string `json:"TaskID,omitnil,omitempty" name:"TaskID"`
 
-	// <p>Task status.</p>
+	// <p>Task status.</p><p>Valid values:</p><ul><li>completed: The task is completed.</li><li>failed: The task failed.</li><li>running: The task is running.</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>Task progress</p>
@@ -73593,7 +75819,7 @@ type ScanTaskRecordItem struct {
 	// <p>Task end time.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Task source</p>
+	// <p>Task source.</p><p>Valid values:</p><ul><li>cspm_cron: Scheduled detection task</li><li>cspm_manual: Manual detection task</li><li>cspm_increment_asset: Incremental asset detection task</li></ul>
 	TaskSource *string `json:"TaskSource,omitnil,omitempty" name:"TaskSource"`
 }
 
@@ -77690,6 +79916,36 @@ type VulFixItem struct {
 
 	// <p>KB patch ID. Either VulId or KBId is required.</p>
 	KBId *int64 `json:"KBId,omitnil,omitempty" name:"KBId"`
+}
+
+type VulFixRecommendItem struct {
+	// Vulnerability ID
+	VulId *int64 `json:"VulId,omitnil,omitempty" name:"VulId"`
+
+	// Vulnerability name
+	VulName *string `json:"VulName,omitnil,omitempty" name:"VulName"`
+
+	// CVE ID
+	CveId *string `json:"CveId,omitnil,omitempty" name:"CveId"`
+
+	// Indicates whether it is the current vulnerability to be fixed.
+	// When true, the frontend displays the "current vulnerability" label, and this row cannot be deselected
+	IsCurrent *bool `json:"IsCurrent,omitnil,omitempty" name:"IsCurrent"`
+
+	// Number of affected hosts, intersected with the request parameter InstanceIds
+	AffectedHostCount *int64 `json:"AffectedHostCount,omitnil,omitempty" name:"AffectedHostCount"`
+
+	// Number of affected components, limited to the component scope of the current vulnerability
+	AffectedComponentCount *int64 `json:"AffectedComponentCount,omitnil,omitempty" name:"AffectedComponentCount"`
+
+	// List of affected host instance IDs, intersected with the request parameter InstanceIds. It can be directly used as the fix asset scope for this vulnerability when calling CreateVulFixTask
+	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
+
+	// List of affected component names, limited to the component scope of the current vulnerability
+	Components []*string `json:"Components,omitnil,omitempty" name:"Components"`
+
+	// Indicates whether a system restart is required after the fix
+	NeedReboot *bool `json:"NeedReboot,omitnil,omitempty" name:"NeedReboot"`
 }
 
 type VulFixStatusItem struct {

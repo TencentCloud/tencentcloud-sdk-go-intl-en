@@ -603,6 +603,25 @@ type DescribeSignListStatus struct {
 
 	// Application submission time in the format of UNIX timestamp in seconds.
 	CreateTime *uint64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// Qualification ID for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+	// Note: Not applicable to Global SMS. The default value is 0.
+	QualificationId *uint64 `json:"QualificationId,omitnil,omitempty" name:"QualificationId"`
+
+	// Qualification name for Mainland China SMS. This field is not currently supported by this API and can be ignored.
+	// Note: Not applicable to Global SMS. The default value is an empty string.
+	QualificationName *string `json:"QualificationName,omitnil,omitempty" name:"QualificationName"`
+
+	// Qualification status for Mainland China SMS. Valid values:
+	// 0: under review;
+	// 1: approved;
+	// 2: rejected;
+	// 3: pending resubmission after supplementation;
+	// 4: under review after modification;
+	// 5: rejected after modification.
+	// This field is not currently supported by this API and can be ignored.
+	// Note: Not applicable to Global SMS. The default value is 0.
+	QualificationStatusCode *int64 `json:"QualificationStatusCode,omitnil,omitempty" name:"QualificationStatusCode"`
 }
 
 // Predefined struct for user
@@ -1109,10 +1128,10 @@ type PhoneNumberInfo struct {
 	// The standardized mobile number in E.164 format after parsing, which is consistent with the parsed number for SMS message delivery. If the parsing fails, the original number will be returned.
 	PhoneNumber *string `json:"PhoneNumber,omitnil,omitempty" name:"PhoneNumber"`
 
-	// Country or region code such as CN and US. If the country or region code cannot be identified, `DEF` will be returned by default.
+	// Country or region code such as SG and US. If the country or region code cannot be identified, `DEF` will be returned by default.
 	IsoCode *string `json:"IsoCode,omitnil,omitempty" name:"IsoCode"`
 
-	// Country code or region name such as China. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
+	// Country code or region name such as Singapore. For more information, see [Global SMS Price Overview](https://www.tencentcloud.com/document/product/382/8414?pg=#3c47bbea-5699-48a6-83d3-6b97cf2a23bc)
 	IsoName *string `json:"IsoName,omitnil,omitempty" name:"IsoName"`
 }
 

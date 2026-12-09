@@ -134,10 +134,10 @@ const (
 	// Insufficient log analysis capacity
 	RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 
-	// The resource does not exist.
+	// Resources do not exist.
 	RESOURCENOTFOUND = "ResourceNotFound"
 
-	// Resources are unavailable.
+	// The resource is unavailable.
 	RESOURCEUNAVAILABLE = "ResourceUnavailable"
 
 	// Resources are sold out.

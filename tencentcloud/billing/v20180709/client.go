@@ -3277,7 +3277,7 @@ func NewDescribeVoucherInfoResponse() (response *DescribeVoucherInfoResponse) {
 }
 
 // DescribeVoucherInfo
-// This API is used to query vouchers.
+// This API is used to query voucher information for the past two years.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_INVALIDAPPID = "FailedOperation.InvalidAppId"
@@ -3290,7 +3290,7 @@ func (c *Client) DescribeVoucherInfo(request *DescribeVoucherInfoRequest) (respo
 }
 
 // DescribeVoucherInfo
-// This API is used to query vouchers.
+// This API is used to query voucher information for the past two years.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_INVALIDAPPID = "FailedOperation.InvalidAppId"
@@ -3335,7 +3335,7 @@ func NewDescribeVoucherUsageDetailsResponse() (response *DescribeVoucherUsageDet
 }
 
 // DescribeVoucherUsageDetails
-// This API is used to query voucher usage details.
+// This API is used to query voucher usage records for the past two years.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_INVALIDAPPID = "FailedOperation.InvalidAppId"
@@ -3348,7 +3348,7 @@ func (c *Client) DescribeVoucherUsageDetails(request *DescribeVoucherUsageDetail
 }
 
 // DescribeVoucherUsageDetails
-// This API is used to query voucher usage details.
+// This API is used to query voucher usage records for the past two years.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_INVALIDAPPID = "FailedOperation.InvalidAppId"

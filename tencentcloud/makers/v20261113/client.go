@@ -45,6 +45,256 @@ func NewClient(credential common.CredentialIface, region string, clientProfile *
 }
 
 
+func NewBindDatabaseRequest() (request *BindDatabaseRequest) {
+    request = &BindDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "BindDatabase")
+    
+    
+    return
+}
+
+func NewBindDatabaseResponse() (response *BindDatabaseResponse) {
+    response = &BindDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BindDatabase
+// This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) BindDatabase(request *BindDatabaseRequest) (response *BindDatabaseResponse, err error) {
+    return c.BindDatabaseWithContext(context.Background(), request)
+}
+
+// BindDatabase
+// This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) BindDatabaseWithContext(ctx context.Context, request *BindDatabaseRequest) (response *BindDatabaseResponse, err error) {
+    if request == nil {
+        request = NewBindDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "BindDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BindDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBindDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBlockProjectRequest() (request *BlockProjectRequest) {
+    request = &BlockProjectRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "BlockProject")
+    
+    
+    return
+}
+
+func NewBlockProjectResponse() (response *BlockProjectResponse) {
+    response = &BlockProjectResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BlockProject
+// This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) BlockProject(request *BlockProjectRequest) (response *BlockProjectResponse, err error) {
+    return c.BlockProjectWithContext(context.Background(), request)
+}
+
+// BlockProject
+// This API is used to ban or unban projects and domains under the specified site of the current account. Status supports Ban or Normal.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) BlockProjectWithContext(ctx context.Context, request *BlockProjectRequest) (response *BlockProjectResponse, err error) {
+    if request == nil {
+        request = NewBlockProjectRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "BlockProject")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BlockProject require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBlockProjectResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCancelDeploymentRequest() (request *CancelDeploymentRequest) {
+    request = &CancelDeploymentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CancelDeployment")
+    
+    
+    return
+}
+
+func NewCancelDeploymentResponse() (response *CancelDeploymentResponse) {
+    response = &CancelDeploymentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CancelDeployment
+// This API is used to cancel a deployment in the Pending or Process state.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CancelDeployment(request *CancelDeploymentRequest) (response *CancelDeploymentResponse, err error) {
+    return c.CancelDeploymentWithContext(context.Background(), request)
+}
+
+// CancelDeployment
+// This API is used to cancel a deployment in the Pending or Process state.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CancelDeploymentWithContext(ctx context.Context, request *CancelDeploymentRequest) (response *CancelDeploymentResponse, err error) {
+    if request == nil {
+        request = NewCancelDeploymentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CancelDeployment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CancelDeployment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCancelDeploymentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateDatabaseRequest() (request *CreateDatabaseRequest) {
+    request = &CreateDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateDatabase")
+    
+    
+    return
+}
+
+func NewCreateDatabaseResponse() (response *CreateDatabaseResponse) {
+    response = &CreateDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateDatabase
+// This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASECREATING = "FailedOperation.DatabaseCreating"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  FAILEDOPERATION_ZONENOTREADY = "FailedOperation.ZoneNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCEINUSE_DATABASENAME = "ResourceInUse.DatabaseName"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateDatabase(request *CreateDatabaseRequest) (response *CreateDatabaseResponse, err error) {
+    return c.CreateDatabaseWithContext(context.Background(), request)
+}
+
+// CreateDatabase
+// This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DATABASECREATING = "FailedOperation.DatabaseCreating"
+//  FAILEDOPERATION_DATABASENOTREADY = "FailedOperation.DatabaseNotReady"
+//  FAILEDOPERATION_ZONENOTREADY = "FailedOperation.ZoneNotReady"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  OPERATIONDENIED_DATABASEACCESSNOTAPPROVED = "OperationDenied.DatabaseAccessNotApproved"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCEINUSE_BINDING = "ResourceInUse.Binding"
+//  RESOURCEINUSE_DATABASENAME = "ResourceInUse.DatabaseName"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateDatabaseWithContext(ctx context.Context, request *CreateDatabaseRequest) (response *CreateDatabaseResponse, err error) {
+    if request == nil {
+        request = NewCreateDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateDeploymentRequest() (request *CreateDeploymentRequest) {
     request = &CreateDeploymentRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -129,7 +379,7 @@ func NewCreateProjectResponse() (response *CreateProjectResponse) {
 }
 
 // CreateProject
-// This API is used to create a project. When uploading an artifact, pass Upload for Provider and Custom for Channel.
+// This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -144,7 +394,7 @@ func (c *Client) CreateProject(request *CreateProjectRequest) (response *CreateP
 }
 
 // CreateProject
-// This API is used to create a project. When uploading an artifact, pass Upload for Provider and Custom for Channel.
+// This API is used to create a project. When uploading artifacts, pass `Upload` for `Provider` and `Custom` for `Channel`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -167,6 +417,66 @@ func (c *Client) CreateProjectWithContext(ctx context.Context, request *CreatePr
     request.SetContext(ctx)
     
     response = NewCreateProjectResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateTenantTokenRequest() (request *CreateTenantTokenRequest) {
+    request = &CreateTenantTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateTenantToken")
+    
+    
+    return
+}
+
+func NewCreateTenantTokenResponse() (response *CreateTenantTokenResponse) {
+    response = &CreateTenantTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateTenantToken
+// This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateTenantToken(request *CreateTenantTokenRequest) (response *CreateTenantTokenResponse, err error) {
+    return c.CreateTenantTokenWithContext(context.Background(), request)
+}
+
+// CreateTenantToken
+// This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateTenantTokenWithContext(ctx context.Context, request *CreateTenantTokenRequest) (response *CreateTenantTokenResponse, err error) {
+    if request == nil {
+        request = NewCreateTenantTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateTenantToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateTenantToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateTenantTokenResponse()
     err = c.Send(request, response)
     return
 }
@@ -229,6 +539,64 @@ func (c *Client) CreateZoneCustomDomainWithContext(ctx context.Context, request 
     request.SetContext(ctx)
     
     response = NewCreateZoneCustomDomainResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteDatabaseRequest() (request *DeleteDatabaseRequest) {
+    request = &DeleteDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteDatabase")
+    
+    
+    return
+}
+
+func NewDeleteDatabaseResponse() (response *DeleteDatabaseResponse) {
+    response = &DeleteDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteDatabase
+// This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteDatabase(request *DeleteDatabaseRequest) (response *DeleteDatabaseResponse, err error) {
+    return c.DeleteDatabaseWithContext(context.Background(), request)
+}
+
+// DeleteDatabase
+// This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteDatabaseWithContext(ctx context.Context, request *DeleteDatabaseRequest) (response *DeleteDatabaseResponse, err error) {
+    if request == nil {
+        request = NewDeleteDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteDatabaseResponse()
     err = c.Send(request, response)
     return
 }
@@ -407,6 +775,64 @@ func (c *Client) DeleteProjectEnvsWithContext(ctx context.Context, request *Dele
     return
 }
 
+func NewDeleteTokensRequest() (request *DeleteTokensRequest) {
+    request = &DeleteTokensRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteTokens")
+    
+    
+    return
+}
+
+func NewDeleteTokensResponse() (response *DeleteTokensResponse) {
+    response = &DeleteTokensResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteTokens
+// This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteTokens(request *DeleteTokensRequest) (response *DeleteTokensResponse, err error) {
+    return c.DeleteTokensWithContext(context.Background(), request)
+}
+
+// DeleteTokens
+// This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteTokensWithContext(ctx context.Context, request *DeleteTokensRequest) (response *DeleteTokensResponse, err error) {
+    if request == nil {
+        request = NewDeleteTokensRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteTokens")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteTokens require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteTokensResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCosTempTokenRequest() (request *DescribeCosTempTokenRequest) {
     request = &DescribeCosTempTokenRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -461,6 +887,296 @@ func (c *Client) DescribeCosTempTokenWithContext(ctx context.Context, request *D
     request.SetContext(ctx)
     
     response = NewDescribeCosTempTokenResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseBindingsRequest() (request *DescribeDatabaseBindingsRequest) {
+    request = &DescribeDatabaseBindingsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseBindings")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseBindingsResponse() (response *DescribeDatabaseBindingsResponse) {
+    response = &DescribeDatabaseBindingsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseBindings
+// This API is used to list the projects bound to a database in descending order by binding time.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseBindings(request *DescribeDatabaseBindingsRequest) (response *DescribeDatabaseBindingsResponse, err error) {
+    return c.DescribeDatabaseBindingsWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseBindings
+// This API is used to list the projects bound to a database in descending order by binding time.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseBindingsWithContext(ctx context.Context, request *DescribeDatabaseBindingsRequest) (response *DescribeDatabaseBindingsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseBindingsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseBindings")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseBindings require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseBindingsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseDetailRequest() (request *DescribeDatabaseDetailRequest) {
+    request = &DescribeDatabaseDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseDetail")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseDetailResponse() (response *DescribeDatabaseDetailResponse) {
+    response = &DescribeDatabaseDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseDetail
+// This API is used to query a single platform-managed PostgreSQL. If it does not exist or does not belong to the current account, InvalidParameter is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseDetail(request *DescribeDatabaseDetailRequest) (response *DescribeDatabaseDetailResponse, err error) {
+    return c.DescribeDatabaseDetailWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseDetail
+// This API is used to query a single platform-managed PostgreSQL. If it does not exist or does not belong to the current account, InvalidParameter is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseDetailWithContext(ctx context.Context, request *DescribeDatabaseDetailRequest) (response *DescribeDatabaseDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseObjectsRequest() (request *DescribeDatabaseObjectsRequest) {
+    request = &DescribeDatabaseObjectsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseObjects")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseObjectsResponse() (response *DescribeDatabaseObjectsResponse) {
+    response = &DescribeDatabaseObjectsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseObjects
+// This API is used to list tables and views under the public schema. The database must be in the READY state.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseObjects(request *DescribeDatabaseObjectsRequest) (response *DescribeDatabaseObjectsResponse, err error) {
+    return c.DescribeDatabaseObjectsWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseObjects
+// This API is used to list tables and views under the public schema. The database must be in the READY state.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseObjectsWithContext(ctx context.Context, request *DescribeDatabaseObjectsRequest) (response *DescribeDatabaseObjectsResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseObjectsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseObjects")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseObjects require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseObjectsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabaseQuotaRequest() (request *DescribeDatabaseQuotaRequest) {
+    request = &DescribeDatabaseQuotaRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabaseQuota")
+    
+    
+    return
+}
+
+func NewDescribeDatabaseQuotaResponse() (response *DescribeDatabaseQuotaResponse) {
+    response = &DescribeDatabaseQuotaResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabaseQuota
+// This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseQuota(request *DescribeDatabaseQuotaRequest) (response *DescribeDatabaseQuotaResponse, err error) {
+    return c.DescribeDatabaseQuotaWithContext(context.Background(), request)
+}
+
+// DescribeDatabaseQuota
+// This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabaseQuotaWithContext(ctx context.Context, request *DescribeDatabaseQuotaRequest) (response *DescribeDatabaseQuotaResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabaseQuotaRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabaseQuota")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabaseQuota require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabaseQuotaResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDatabasesRequest() (request *DescribeDatabasesRequest) {
+    request = &DescribeDatabasesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeDatabases")
+    
+    
+    return
+}
+
+func NewDescribeDatabasesResponse() (response *DescribeDatabasesResponse) {
+    response = &DescribeDatabasesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDatabases
+// This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabases(request *DescribeDatabasesRequest) (response *DescribeDatabasesResponse, err error) {
+    return c.DescribeDatabasesWithContext(context.Background(), request)
+}
+
+// DescribeDatabases
+// This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDatabasesWithContext(ctx context.Context, request *DescribeDatabasesRequest) (response *DescribeDatabasesResponse, err error) {
+    if request == nil {
+        request = NewDescribeDatabasesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeDatabases")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDatabases require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDatabasesResponse()
     err = c.Send(request, response)
     return
 }
@@ -639,6 +1355,64 @@ func (c *Client) DescribeEnvironmentsWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
+    request = &DescribeProjectDatabasesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeProjectDatabases")
+    
+    
+    return
+}
+
+func NewDescribeProjectDatabasesResponse() (response *DescribeProjectDatabasesResponse) {
+    response = &DescribeProjectDatabasesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeProjectDatabases
+// This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeProjectDatabases(request *DescribeProjectDatabasesRequest) (response *DescribeProjectDatabasesResponse, err error) {
+    return c.DescribeProjectDatabasesWithContext(context.Background(), request)
+}
+
+// DescribeProjectDatabases
+// This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeProjectDatabasesWithContext(ctx context.Context, request *DescribeProjectDatabasesRequest) (response *DescribeProjectDatabasesResponse, err error) {
+    if request == nil {
+        request = NewDescribeProjectDatabasesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeProjectDatabases")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeProjectDatabases require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeProjectDatabasesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectEnvsRequest() (request *DescribeProjectEnvsRequest) {
     request = &DescribeProjectEnvsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -813,6 +1587,124 @@ func (c *Client) DescribeZoneCustomDomainsWithContext(ctx context.Context, reque
     return
 }
 
+func NewExecuteDatabaseStatementRequest() (request *ExecuteDatabaseStatementRequest) {
+    request = &ExecuteDatabaseStatementRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ExecuteDatabaseStatement")
+    
+    
+    return
+}
+
+func NewExecuteDatabaseStatementResponse() (response *ExecuteDatabaseStatementResponse) {
+    response = &ExecuteDatabaseStatementResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ExecuteDatabaseStatement
+// This API is used to perform PostgreSQL database management operations through the customer's own admin account.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ExecuteDatabaseStatement(request *ExecuteDatabaseStatementRequest) (response *ExecuteDatabaseStatementResponse, err error) {
+    return c.ExecuteDatabaseStatementWithContext(context.Background(), request)
+}
+
+// ExecuteDatabaseStatement
+// This API is used to perform PostgreSQL database management operations through the customer's own admin account.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ExecuteDatabaseStatementWithContext(ctx context.Context, request *ExecuteDatabaseStatementRequest) (response *ExecuteDatabaseStatementResponse, err error) {
+    if request == nil {
+        request = NewExecuteDatabaseStatementRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ExecuteDatabaseStatement")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ExecuteDatabaseStatement require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewExecuteDatabaseStatementResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyDatabaseBindingRequest() (request *ModifyDatabaseBindingRequest) {
+    request = &ModifyDatabaseBindingRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyDatabaseBinding")
+    
+    
+    return
+}
+
+func NewModifyDatabaseBindingResponse() (response *ModifyDatabaseBindingResponse) {
+    response = &ModifyDatabaseBindingResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDatabaseBinding
+// This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDatabaseBinding(request *ModifyDatabaseBindingRequest) (response *ModifyDatabaseBindingResponse, err error) {
+    return c.ModifyDatabaseBindingWithContext(context.Background(), request)
+}
+
+// ModifyDatabaseBinding
+// This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCEINUSE_ALIAS = "ResourceInUse.Alias"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDatabaseBindingWithContext(ctx context.Context, request *ModifyDatabaseBindingRequest) (response *ModifyDatabaseBindingResponse, err error) {
+    if request == nil {
+        request = NewModifyDatabaseBindingRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyDatabaseBinding")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDatabaseBinding require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDatabaseBindingResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyProjectRequest() (request *ModifyProjectRequest) {
     request = &ModifyProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -833,7 +1725,7 @@ func NewModifyProjectResponse() (response *ModifyProjectResponse) {
 }
 
 // ModifyProject
-// Modify the project name and build configuration. Fields not passed retain their original values.
+// This API is used to modify the project name and build configuration. Fields that are not passed retain their original values.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -846,7 +1738,7 @@ func (c *Client) ModifyProject(request *ModifyProjectRequest) (response *ModifyP
 }
 
 // ModifyProject
-// Modify the project name and build configuration. Fields not passed retain their original values.
+// This API is used to modify the project name and build configuration. Fields that are not passed retain their original values.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -991,6 +1883,238 @@ func (c *Client) ModifyZoneCustomDomainEnvWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewModifyZoneCustomDomainEnvResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewRevealDatabaseCredentialRequest() (request *RevealDatabaseCredentialRequest) {
+    request = &RevealDatabaseCredentialRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "RevealDatabaseCredential")
+    
+    
+    return
+}
+
+func NewRevealDatabaseCredentialResponse() (response *RevealDatabaseCredentialResponse) {
+    response = &RevealDatabaseCredentialResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RevealDatabaseCredential
+// This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevealDatabaseCredential(request *RevealDatabaseCredentialRequest) (response *RevealDatabaseCredentialResponse, err error) {
+    return c.RevealDatabaseCredentialWithContext(context.Background(), request)
+}
+
+// RevealDatabaseCredential
+// This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevealDatabaseCredentialWithContext(ctx context.Context, request *RevealDatabaseCredentialRequest) (response *RevealDatabaseCredentialResponse, err error) {
+    if request == nil {
+        request = NewRevealDatabaseCredentialRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "RevealDatabaseCredential")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RevealDatabaseCredential require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRevealDatabaseCredentialResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewRevertDeploymentRequest() (request *RevertDeploymentRequest) {
+    request = &RevertDeploymentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "RevertDeployment")
+    
+    
+    return
+}
+
+func NewRevertDeploymentResponse() (response *RevertDeploymentResponse) {
+    response = &RevertDeploymentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RevertDeployment
+// This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevertDeployment(request *RevertDeploymentRequest) (response *RevertDeploymentResponse, err error) {
+    return c.RevertDeploymentWithContext(context.Background(), request)
+}
+
+// RevertDeployment
+// This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RevertDeploymentWithContext(ctx context.Context, request *RevertDeploymentRequest) (response *RevertDeploymentResponse, err error) {
+    if request == nil {
+        request = NewRevertDeploymentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "RevertDeployment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RevertDeployment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRevertDeploymentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewRotateDatabaseCredentialRequest() (request *RotateDatabaseCredentialRequest) {
+    request = &RotateDatabaseCredentialRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "RotateDatabaseCredential")
+    
+    
+    return
+}
+
+func NewRotateDatabaseCredentialResponse() (response *RotateDatabaseCredentialResponse) {
+    response = &RotateDatabaseCredentialResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// RotateDatabaseCredential
+// This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RotateDatabaseCredential(request *RotateDatabaseCredentialRequest) (response *RotateDatabaseCredentialResponse, err error) {
+    return c.RotateDatabaseCredentialWithContext(context.Background(), request)
+}
+
+// RotateDatabaseCredential
+// This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) RotateDatabaseCredentialWithContext(ctx context.Context, request *RotateDatabaseCredentialRequest) (response *RotateDatabaseCredentialResponse, err error) {
+    if request == nil {
+        request = NewRotateDatabaseCredentialRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "RotateDatabaseCredential")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("RotateDatabaseCredential require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewRotateDatabaseCredentialResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUnbindDatabaseRequest() (request *UnbindDatabaseRequest) {
+    request = &UnbindDatabaseRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "UnbindDatabase")
+    
+    
+    return
+}
+
+func NewUnbindDatabaseResponse() (response *UnbindDatabaseResponse) {
+    response = &UnbindDatabaseResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UnbindDatabase
+// This API is used to delete a binding between a database and a project. It does not delete the database or the project. If the binding does not exist, ResourceNotFound is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) UnbindDatabase(request *UnbindDatabaseRequest) (response *UnbindDatabaseResponse, err error) {
+    return c.UnbindDatabaseWithContext(context.Background(), request)
+}
+
+// UnbindDatabase
+// This API is used to delete a binding between a database and a project. It does not delete the database or the project. If the binding does not exist, ResourceNotFound is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) UnbindDatabaseWithContext(ctx context.Context, request *UnbindDatabaseRequest) (response *UnbindDatabaseResponse, err error) {
+    if request == nil {
+        request = NewUnbindDatabaseRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "UnbindDatabase")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UnbindDatabase require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUnbindDatabaseResponse()
     err = c.Send(request, response)
     return
 }

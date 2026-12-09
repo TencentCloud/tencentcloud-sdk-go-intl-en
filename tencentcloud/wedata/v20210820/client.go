@@ -172,6 +172,8 @@ func NewBatchCreateTaskVersionAsyncResponse() (response *BatchCreateTaskVersionA
 //  AUTHFAILURE_SIGNATUREEXPIRE = "AuthFailure.SignatureExpire"
 //  FAILEDOPERATION = "FailedOperation"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) BatchCreateTaskVersionAsync(request *BatchCreateTaskVersionAsyncRequest) (response *BatchCreateTaskVersionAsyncResponse, err error) {
     return c.BatchCreateTaskVersionAsyncWithContext(context.Background(), request)
@@ -185,6 +187,8 @@ func (c *Client) BatchCreateTaskVersionAsync(request *BatchCreateTaskVersionAsyn
 //  AUTHFAILURE_SIGNATUREEXPIRE = "AuthFailure.SignatureExpire"
 //  FAILEDOPERATION = "FailedOperation"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) BatchCreateTaskVersionAsyncWithContext(ctx context.Context, request *BatchCreateTaskVersionAsyncRequest) (response *BatchCreateTaskVersionAsyncResponse, err error) {
     if request == nil {
@@ -1375,6 +1379,9 @@ func NewCreateCustomFunctionResponse() (response *CreateCustomFunctionResponse) 
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) CreateCustomFunction(request *CreateCustomFunctionRequest) (response *CreateCustomFunctionResponse, err error) {
     return c.CreateCustomFunctionWithContext(context.Background(), request)
 }
@@ -1384,6 +1391,9 @@ func (c *Client) CreateCustomFunction(request *CreateCustomFunctionRequest) (res
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) CreateCustomFunctionWithContext(ctx context.Context, request *CreateCustomFunctionRequest) (response *CreateCustomFunctionResponse, err error) {
     if request == nil {
         request = NewCreateCustomFunctionRequest()
@@ -2101,6 +2111,9 @@ func NewCreateTaskFolderResponse() (response *CreateTaskFolderResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) CreateTaskFolder(request *CreateTaskFolderRequest) (response *CreateTaskFolderResponse, err error) {
     return c.CreateTaskFolderWithContext(context.Background(), request)
 }
@@ -2110,6 +2123,9 @@ func (c *Client) CreateTaskFolder(request *CreateTaskFolderRequest) (response *C
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) CreateTaskFolderWithContext(ctx context.Context, request *CreateTaskFolderRequest) (response *CreateTaskFolderResponse, err error) {
     if request == nil {
         request = NewCreateTaskFolderRequest()
@@ -2151,6 +2167,9 @@ func NewCreateTaskNewResponse() (response *CreateTaskNewResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) CreateTaskNew(request *CreateTaskNewRequest) (response *CreateTaskNewResponse, err error) {
     return c.CreateTaskNewWithContext(context.Background(), request)
 }
@@ -2160,6 +2179,9 @@ func (c *Client) CreateTaskNew(request *CreateTaskNewRequest) (response *CreateT
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) CreateTaskNewWithContext(ctx context.Context, request *CreateTaskNewRequest) (response *CreateTaskNewResponse, err error) {
     if request == nil {
         request = NewCreateTaskNewRequest()
@@ -2205,6 +2227,8 @@ func NewCreateTaskVersionDsResponse() (response *CreateTaskVersionDsResponse) {
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_NOLOCK = "FailedOperation.NoLock"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) CreateTaskVersionDs(request *CreateTaskVersionDsRequest) (response *CreateTaskVersionDsResponse, err error) {
     return c.CreateTaskVersionDsWithContext(context.Background(), request)
@@ -2219,6 +2243,8 @@ func (c *Client) CreateTaskVersionDs(request *CreateTaskVersionDsRequest) (respo
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_NOLOCK = "FailedOperation.NoLock"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 func (c *Client) CreateTaskVersionDsWithContext(ctx context.Context, request *CreateTaskVersionDsRequest) (response *CreateTaskVersionDsResponse, err error) {
     if request == nil {
@@ -2361,6 +2387,9 @@ func NewDeleteCustomFunctionResponse() (response *DeleteCustomFunctionResponse) 
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteCustomFunction(request *DeleteCustomFunctionRequest) (response *DeleteCustomFunctionResponse, err error) {
     return c.DeleteCustomFunctionWithContext(context.Background(), request)
 }
@@ -2370,6 +2399,9 @@ func (c *Client) DeleteCustomFunction(request *DeleteCustomFunctionRequest) (res
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteCustomFunctionWithContext(ctx context.Context, request *DeleteCustomFunctionRequest) (response *DeleteCustomFunctionResponse, err error) {
     if request == nil {
         request = NewDeleteCustomFunctionRequest()
@@ -2461,6 +2493,9 @@ func NewDeleteDsFolderResponse() (response *DeleteDsFolderResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteDsFolder(request *DeleteDsFolderRequest) (response *DeleteDsFolderResponse, err error) {
     return c.DeleteDsFolderWithContext(context.Background(), request)
 }
@@ -2470,6 +2505,9 @@ func (c *Client) DeleteDsFolder(request *DeleteDsFolderRequest) (response *Delet
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteDsFolderWithContext(ctx context.Context, request *DeleteDsFolderRequest) (response *DeleteDsFolderResponse, err error) {
     if request == nil {
         request = NewDeleteDsFolderRequest()
@@ -2515,6 +2553,7 @@ func NewDeleteFileResponse() (response *DeleteFileResponse) {
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_DATAENGINEINSTANCENOTEXISTS = "InvalidParameter.DataEngineInstanceNotExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteFile(request *DeleteFileRequest) (response *DeleteFileResponse, err error) {
     return c.DeleteFileWithContext(context.Background(), request)
@@ -2529,6 +2568,7 @@ func (c *Client) DeleteFile(request *DeleteFileRequest) (response *DeleteFileRes
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETER_DATAENGINEINSTANCENOTEXISTS = "InvalidParameter.DataEngineInstanceNotExists"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
 //  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteFileWithContext(ctx context.Context, request *DeleteFileRequest) (response *DeleteFileResponse, err error) {
     if request == nil {
@@ -2571,6 +2611,9 @@ func NewDeleteFilePathResponse() (response *DeleteFilePathResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteFilePath(request *DeleteFilePathRequest) (response *DeleteFilePathResponse, err error) {
     return c.DeleteFilePathWithContext(context.Background(), request)
 }
@@ -2580,6 +2623,9 @@ func (c *Client) DeleteFilePath(request *DeleteFilePathRequest) (response *Delet
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteFilePathWithContext(ctx context.Context, request *DeleteFilePathRequest) (response *DeleteFilePathResponse, err error) {
     if request == nil {
         request = NewDeleteFilePathRequest()
@@ -2993,6 +3039,9 @@ func NewDeleteResourceFileResponse() (response *DeleteResourceFileResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteResourceFile(request *DeleteResourceFileRequest) (response *DeleteResourceFileResponse, err error) {
     return c.DeleteResourceFileWithContext(context.Background(), request)
 }
@@ -3002,6 +3051,9 @@ func (c *Client) DeleteResourceFile(request *DeleteResourceFileRequest) (respons
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteResourceFileWithContext(ctx context.Context, request *DeleteResourceFileRequest) (response *DeleteResourceFileResponse, err error) {
     if request == nil {
         request = NewDeleteResourceFileRequest()
@@ -3043,6 +3095,9 @@ func NewDeleteResourceFilesResponse() (response *DeleteResourceFilesResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteResourceFiles(request *DeleteResourceFilesRequest) (response *DeleteResourceFilesResponse, err error) {
     return c.DeleteResourceFilesWithContext(context.Background(), request)
 }
@@ -3052,6 +3107,9 @@ func (c *Client) DeleteResourceFiles(request *DeleteResourceFilesRequest) (respo
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteResourceFilesWithContext(ctx context.Context, request *DeleteResourceFilesRequest) (response *DeleteResourceFilesResponse, err error) {
     if request == nil {
         request = NewDeleteResourceFilesRequest()
@@ -3271,6 +3329,9 @@ func NewDeleteTaskDsResponse() (response *DeleteTaskDsResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteTaskDs(request *DeleteTaskDsRequest) (response *DeleteTaskDsResponse, err error) {
     return c.DeleteTaskDsWithContext(context.Background(), request)
 }
@@ -3280,6 +3341,9 @@ func (c *Client) DeleteTaskDs(request *DeleteTaskDsRequest) (response *DeleteTas
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DeleteTaskDsWithContext(ctx context.Context, request *DeleteTaskDsRequest) (response *DeleteTaskDsResponse, err error) {
     if request == nil {
         request = NewDeleteTaskDsRequest()
@@ -3646,6 +3710,9 @@ func NewDescribeBatchOperateTaskResponse() (response *DescribeBatchOperateTaskRe
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBatchOperateTask(request *DescribeBatchOperateTaskRequest) (response *DescribeBatchOperateTaskResponse, err error) {
     return c.DescribeBatchOperateTaskWithContext(context.Background(), request)
 }
@@ -3656,6 +3723,9 @@ func (c *Client) DescribeBatchOperateTask(request *DescribeBatchOperateTaskReque
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeBatchOperateTaskWithContext(ctx context.Context, request *DescribeBatchOperateTaskRequest) (response *DescribeBatchOperateTaskResponse, err error) {
     if request == nil {
         request = NewDescribeBatchOperateTaskRequest()
@@ -4273,72 +4343,6 @@ func (c *Client) DescribeDimensionScoreWithContext(ctx context.Context, request 
     return
 }
 
-func NewDescribeDrInstancePageRequest() (request *DescribeDrInstancePageRequest) {
-    request = &DescribeDrInstancePageRequest{
-        BaseRequest: &tchttp.BaseRequest{},
-    }
-    
-    request.Init().WithApiInfo("wedata", APIVersion, "DescribeDrInstancePage")
-    
-    
-    return
-}
-
-func NewDescribeDrInstancePageResponse() (response *DescribeDrInstancePageResponse) {
-    response = &DescribeDrInstancePageResponse{
-        BaseResponse: &tchttp.BaseResponse{},
-    } 
-    return
-
-}
-
-// DescribeDrInstancePage
-// Paginated Query of Trial Run Instance List
-//
-// error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
-//  FAILEDOPERATION = "FailedOperation"
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_INVALIDFILTERPARAMETER = "InvalidParameter.InvalidFilterParameter"
-//  MISSINGPARAMETER = "MissingParameter"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
-func (c *Client) DescribeDrInstancePage(request *DescribeDrInstancePageRequest) (response *DescribeDrInstancePageResponse, err error) {
-    return c.DescribeDrInstancePageWithContext(context.Background(), request)
-}
-
-// DescribeDrInstancePage
-// Paginated Query of Trial Run Instance List
-//
-// error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_UNAUTHORIZEDOPERATION = "AuthFailure.UnauthorizedOperation"
-//  FAILEDOPERATION = "FailedOperation"
-//  INTERNALERROR = "InternalError"
-//  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETER_INVALIDFILTERPARAMETER = "InvalidParameter.InvalidFilterParameter"
-//  MISSINGPARAMETER = "MissingParameter"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
-func (c *Client) DescribeDrInstancePageWithContext(ctx context.Context, request *DescribeDrInstancePageRequest) (response *DescribeDrInstancePageResponse, err error) {
-    if request == nil {
-        request = NewDescribeDrInstancePageRequest()
-    }
-    c.InitBaseRequest(&request.BaseRequest, "wedata", APIVersion, "DescribeDrInstancePage")
-    
-    if c.GetCredential() == nil {
-        return nil, errors.New("DescribeDrInstancePage require credential")
-    }
-
-    request.SetContext(ctx)
-    
-    response = NewDescribeDrInstancePageResponse()
-    err = c.Send(request, response)
-    return
-}
-
 func NewDescribeDsFolderTreeRequest() (request *DescribeDsFolderTreeRequest) {
     request = &DescribeDsFolderTreeRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -4413,6 +4417,9 @@ func NewDescribeDsParentFolderTreeResponse() (response *DescribeDsParentFolderTr
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeDsParentFolderTree(request *DescribeDsParentFolderTreeRequest) (response *DescribeDsParentFolderTreeResponse, err error) {
     return c.DescribeDsParentFolderTreeWithContext(context.Background(), request)
 }
@@ -4422,6 +4429,9 @@ func (c *Client) DescribeDsParentFolderTree(request *DescribeDsParentFolderTreeR
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeDsParentFolderTreeWithContext(ctx context.Context, request *DescribeDsParentFolderTreeRequest) (response *DescribeDsParentFolderTreeResponse, err error) {
     if request == nil {
         request = NewDescribeDsParentFolderTreeRequest()
@@ -4818,6 +4828,10 @@ func NewDescribeFunctionTypesResponse() (response *DescribeFunctionTypesResponse
 // Query Function Type
 //
 // error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED_USERNOTINWHITELISTERROR = "OperationDenied.UserNotInWhitelistError"
 func (c *Client) DescribeFunctionTypes(request *DescribeFunctionTypesRequest) (response *DescribeFunctionTypesResponse, err error) {
     return c.DescribeFunctionTypesWithContext(context.Background(), request)
@@ -4827,6 +4841,10 @@ func (c *Client) DescribeFunctionTypes(request *DescribeFunctionTypesRequest) (r
 // Query Function Type
 //
 // error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED_USERNOTINWHITELISTERROR = "OperationDenied.UserNotInWhitelistError"
 func (c *Client) DescribeFunctionTypesWithContext(ctx context.Context, request *DescribeFunctionTypesRequest) (response *DescribeFunctionTypesResponse, err error) {
     if request == nil {
@@ -4868,6 +4886,10 @@ func NewDescribeInstanceByCycleResponse() (response *DescribeInstanceByCycleResp
 // Query all instances by cycle type
 //
 // error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED_USERNOTINWHITELISTERROR = "OperationDenied.UserNotInWhitelistError"
 func (c *Client) DescribeInstanceByCycle(request *DescribeInstanceByCycleRequest) (response *DescribeInstanceByCycleResponse, err error) {
     return c.DescribeInstanceByCycleWithContext(context.Background(), request)
@@ -4877,6 +4899,10 @@ func (c *Client) DescribeInstanceByCycle(request *DescribeInstanceByCycleRequest
 // Query all instances by cycle type
 //
 // error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED_USERNOTINWHITELISTERROR = "OperationDenied.UserNotInWhitelistError"
 func (c *Client) DescribeInstanceByCycleWithContext(ctx context.Context, request *DescribeInstanceByCycleRequest) (response *DescribeInstanceByCycleResponse, err error) {
     if request == nil {
@@ -6663,6 +6689,9 @@ func NewDescribeResourceManagePathTreesResponse() (response *DescribeResourceMan
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeResourceManagePathTrees(request *DescribeResourceManagePathTreesRequest) (response *DescribeResourceManagePathTreesResponse, err error) {
     return c.DescribeResourceManagePathTreesWithContext(context.Background(), request)
 }
@@ -6672,6 +6701,9 @@ func (c *Client) DescribeResourceManagePathTrees(request *DescribeResourceManage
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) DescribeResourceManagePathTreesWithContext(ctx context.Context, request *DescribeResourceManagePathTreesRequest) (response *DescribeResourceManagePathTreesResponse, err error) {
     if request == nil {
         request = NewDescribeResourceManagePathTreesRequest()
@@ -8117,6 +8149,9 @@ func NewDescribeTableInfoListResponse() (response *DescribeTableInfoListResponse
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 func (c *Client) DescribeTableInfoList(request *DescribeTableInfoListRequest) (response *DescribeTableInfoListResponse, err error) {
     return c.DescribeTableInfoListWithContext(context.Background(), request)
 }
@@ -8126,6 +8161,9 @@ func (c *Client) DescribeTableInfoList(request *DescribeTableInfoListRequest) (r
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 func (c *Client) DescribeTableInfoListWithContext(ctx context.Context, request *DescribeTableInfoListRequest) (response *DescribeTableInfoListResponse, err error) {
     if request == nil {
         request = NewDescribeTableInfoListRequest()
@@ -8665,56 +8703,6 @@ func (c *Client) DescribeTaskByCycleWithContext(ctx context.Context, request *De
     request.SetContext(ctx)
     
     response = NewDescribeTaskByCycleResponse()
-    err = c.Send(request, response)
-    return
-}
-
-func NewDescribeTaskByCycleReportRequest() (request *DescribeTaskByCycleReportRequest) {
-    request = &DescribeTaskByCycleReportRequest{
-        BaseRequest: &tchttp.BaseRequest{},
-    }
-    
-    request.Init().WithApiInfo("wedata", APIVersion, "DescribeTaskByCycleReport")
-    
-    
-    return
-}
-
-func NewDescribeTaskByCycleReportResponse() (response *DescribeTaskByCycleReportResponse) {
-    response = &DescribeTaskByCycleReportResponse{
-        BaseResponse: &tchttp.BaseResponse{},
-    } 
-    return
-
-}
-
-// DescribeTaskByCycleReport
-// Task Status Cycle Growth Trend
-//
-// error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
-func (c *Client) DescribeTaskByCycleReport(request *DescribeTaskByCycleReportRequest) (response *DescribeTaskByCycleReportResponse, err error) {
-    return c.DescribeTaskByCycleReportWithContext(context.Background(), request)
-}
-
-// DescribeTaskByCycleReport
-// Task Status Cycle Growth Trend
-//
-// error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
-func (c *Client) DescribeTaskByCycleReportWithContext(ctx context.Context, request *DescribeTaskByCycleReportRequest) (response *DescribeTaskByCycleReportResponse, err error) {
-    if request == nil {
-        request = NewDescribeTaskByCycleReportRequest()
-    }
-    c.InitBaseRequest(&request.BaseRequest, "wedata", APIVersion, "DescribeTaskByCycleReport")
-    
-    if c.GetCredential() == nil {
-        return nil, errors.New("DescribeTaskByCycleReport require credential")
-    }
-
-    request.SetContext(ctx)
-    
-    response = NewDescribeTaskByCycleReportResponse()
     err = c.Send(request, response)
     return
 }
@@ -9533,6 +9521,9 @@ func NewFindAllFolderResponse() (response *FindAllFolderResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) FindAllFolder(request *FindAllFolderRequest) (response *FindAllFolderResponse, err error) {
     return c.FindAllFolderWithContext(context.Background(), request)
 }
@@ -9542,6 +9533,9 @@ func (c *Client) FindAllFolder(request *FindAllFolderRequest) (response *FindAll
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) FindAllFolderWithContext(ctx context.Context, request *FindAllFolderRequest) (response *FindAllFolderResponse, err error) {
     if request == nil {
         request = NewFindAllFolderRequest()
@@ -9733,6 +9727,9 @@ func NewGetFileInfoResponse() (response *GetFileInfoResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) GetFileInfo(request *GetFileInfoRequest) (response *GetFileInfoResponse, err error) {
     return c.GetFileInfoWithContext(context.Background(), request)
 }
@@ -9742,6 +9739,9 @@ func (c *Client) GetFileInfo(request *GetFileInfoRequest) (response *GetFileInfo
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) GetFileInfoWithContext(ctx context.Context, request *GetFileInfoRequest) (response *GetFileInfoResponse, err error) {
     if request == nil {
         request = NewGetFileInfoRequest()
@@ -10489,6 +10489,9 @@ func NewModifyDsFolderResponse() (response *ModifyDsFolderResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) ModifyDsFolder(request *ModifyDsFolderRequest) (response *ModifyDsFolderResponse, err error) {
     return c.ModifyDsFolderWithContext(context.Background(), request)
 }
@@ -10498,6 +10501,9 @@ func (c *Client) ModifyDsFolder(request *ModifyDsFolderRequest) (response *Modif
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) ModifyDsFolderWithContext(ctx context.Context, request *ModifyDsFolderRequest) (response *ModifyDsFolderResponse, err error) {
     if request == nil {
         request = NewModifyDsFolderRequest()
@@ -11035,6 +11041,7 @@ func NewModifyTaskInfoResponse() (response *ModifyTaskInfoResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) ModifyTaskInfo(request *ModifyTaskInfoRequest) (response *ModifyTaskInfoResponse, err error) {
     return c.ModifyTaskInfoWithContext(context.Background(), request)
 }
@@ -11046,6 +11053,7 @@ func (c *Client) ModifyTaskInfo(request *ModifyTaskInfoRequest) (response *Modif
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) ModifyTaskInfoWithContext(ctx context.Context, request *ModifyTaskInfoRequest) (response *ModifyTaskInfoResponse, err error) {
     if request == nil {
         request = NewModifyTaskInfoRequest()
@@ -11089,6 +11097,7 @@ func NewModifyTaskLinksResponse() (response *ModifyTaskLinksResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) ModifyTaskLinks(request *ModifyTaskLinksRequest) (response *ModifyTaskLinksResponse, err error) {
     return c.ModifyTaskLinksWithContext(context.Background(), request)
 }
@@ -11100,6 +11109,7 @@ func (c *Client) ModifyTaskLinks(request *ModifyTaskLinksRequest) (response *Mod
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) ModifyTaskLinksWithContext(ctx context.Context, request *ModifyTaskLinksRequest) (response *ModifyTaskLinksResponse, err error) {
     if request == nil {
         request = NewModifyTaskLinksRequest()
@@ -11142,6 +11152,9 @@ func NewModifyTaskLinksDsResponse() (response *ModifyTaskLinksDsResponse) {
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_NOLOCK = "FailedOperation.NoLock"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) ModifyTaskLinksDs(request *ModifyTaskLinksDsRequest) (response *ModifyTaskLinksDsResponse, err error) {
     return c.ModifyTaskLinksDsWithContext(context.Background(), request)
 }
@@ -11152,6 +11165,9 @@ func (c *Client) ModifyTaskLinksDs(request *ModifyTaskLinksDsRequest) (response 
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
 //  FAILEDOPERATION_NOLOCK = "FailedOperation.NoLock"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) ModifyTaskLinksDsWithContext(ctx context.Context, request *ModifyTaskLinksDsRequest) (response *ModifyTaskLinksDsResponse, err error) {
     if request == nil {
         request = NewModifyTaskLinksDsRequest()
@@ -11447,6 +11463,9 @@ func NewRegisterDsEventResponse() (response *RegisterDsEventResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RegisterDsEvent(request *RegisterDsEventRequest) (response *RegisterDsEventResponse, err error) {
     return c.RegisterDsEventWithContext(context.Background(), request)
 }
@@ -11456,6 +11475,9 @@ func (c *Client) RegisterDsEvent(request *RegisterDsEventRequest) (response *Reg
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RegisterDsEventWithContext(ctx context.Context, request *RegisterDsEventRequest) (response *RegisterDsEventResponse, err error) {
     if request == nil {
         request = NewRegisterDsEventRequest()
@@ -11605,6 +11627,9 @@ func NewRemoveWorkflowDsResponse() (response *RemoveWorkflowDsResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RemoveWorkflowDs(request *RemoveWorkflowDsRequest) (response *RemoveWorkflowDsResponse, err error) {
     return c.RemoveWorkflowDsWithContext(context.Background(), request)
 }
@@ -11614,6 +11639,9 @@ func (c *Client) RemoveWorkflowDs(request *RemoveWorkflowDsRequest) (response *R
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RemoveWorkflowDsWithContext(ctx context.Context, request *RemoveWorkflowDsRequest) (response *RemoveWorkflowDsResponse, err error) {
     if request == nil {
         request = NewRemoveWorkflowDsRequest()
@@ -11655,6 +11683,9 @@ func NewRenewWorkflowOwnerDsResponse() (response *RenewWorkflowOwnerDsResponse) 
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RenewWorkflowOwnerDs(request *RenewWorkflowOwnerDsRequest) (response *RenewWorkflowOwnerDsResponse, err error) {
     return c.RenewWorkflowOwnerDsWithContext(context.Background(), request)
 }
@@ -11664,6 +11695,9 @@ func (c *Client) RenewWorkflowOwnerDs(request *RenewWorkflowOwnerDsRequest) (res
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RenewWorkflowOwnerDsWithContext(ctx context.Context, request *RenewWorkflowOwnerDsRequest) (response *RenewWorkflowOwnerDsResponse, err error) {
     if request == nil {
         request = NewRenewWorkflowOwnerDsRequest()
@@ -11705,6 +11739,9 @@ func NewRenewWorkflowSchedulerInfoDsResponse() (response *RenewWorkflowScheduler
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RenewWorkflowSchedulerInfoDs(request *RenewWorkflowSchedulerInfoDsRequest) (response *RenewWorkflowSchedulerInfoDsResponse, err error) {
     return c.RenewWorkflowSchedulerInfoDsWithContext(context.Background(), request)
 }
@@ -11714,6 +11751,9 @@ func (c *Client) RenewWorkflowSchedulerInfoDs(request *RenewWorkflowSchedulerInf
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) RenewWorkflowSchedulerInfoDsWithContext(ctx context.Context, request *RenewWorkflowSchedulerInfoDsRequest) (response *RenewWorkflowSchedulerInfoDsResponse, err error) {
     if request == nil {
         request = NewRenewWorkflowSchedulerInfoDsRequest()
@@ -12039,6 +12079,9 @@ func NewSaveCustomFunctionResponse() (response *SaveCustomFunctionResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SaveCustomFunction(request *SaveCustomFunctionRequest) (response *SaveCustomFunctionResponse, err error) {
     return c.SaveCustomFunctionWithContext(context.Background(), request)
 }
@@ -12048,6 +12091,9 @@ func (c *Client) SaveCustomFunction(request *SaveCustomFunctionRequest) (respons
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SaveCustomFunctionWithContext(ctx context.Context, request *SaveCustomFunctionRequest) (response *SaveCustomFunctionResponse, err error) {
     if request == nil {
         request = NewSaveCustomFunctionRequest()
@@ -12091,6 +12137,9 @@ func NewSetTaskAlarmNewResponse() (response *SetTaskAlarmNewResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SetTaskAlarmNew(request *SetTaskAlarmNewRequest) (response *SetTaskAlarmNewResponse, err error) {
     return c.SetTaskAlarmNewWithContext(context.Background(), request)
 }
@@ -12102,6 +12151,9 @@ func (c *Client) SetTaskAlarmNew(request *SetTaskAlarmNewRequest) (response *Set
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SetTaskAlarmNewWithContext(ctx context.Context, request *SetTaskAlarmNewRequest) (response *SetTaskAlarmNewResponse, err error) {
     if request == nil {
         request = NewSetTaskAlarmNewRequest()
@@ -12306,23 +12358,10 @@ func NewSubmitCustomFunctionResponse() (response *SubmitCustomFunctionResponse) 
 // Submit Custom Definition Function
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_SIGNATUREEXPIRE = "AuthFailure.SignatureExpire"
 //  FAILEDOPERATION = "FailedOperation"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) SubmitCustomFunction(request *SubmitCustomFunctionRequest) (response *SubmitCustomFunctionResponse, err error) {
     return c.SubmitCustomFunctionWithContext(context.Background(), request)
 }
@@ -12331,23 +12370,10 @@ func (c *Client) SubmitCustomFunction(request *SubmitCustomFunctionRequest) (res
 // Submit Custom Definition Function
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  AUTHFAILURE_SIGNATUREEXPIRE = "AuthFailure.SignatureExpire"
 //  FAILEDOPERATION = "FailedOperation"
-//  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) SubmitCustomFunctionWithContext(ctx context.Context, request *SubmitCustomFunctionRequest) (response *SubmitCustomFunctionResponse, err error) {
     if request == nil {
         request = NewSubmitCustomFunctionRequest()
@@ -12585,6 +12611,9 @@ func NewSubmitTaskTestRunResponse() (response *SubmitTaskTestRunResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SubmitTaskTestRun(request *SubmitTaskTestRunRequest) (response *SubmitTaskTestRunResponse, err error) {
     return c.SubmitTaskTestRunWithContext(context.Background(), request)
 }
@@ -12594,6 +12623,9 @@ func (c *Client) SubmitTaskTestRun(request *SubmitTaskTestRunRequest) (response 
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SubmitTaskTestRunWithContext(ctx context.Context, request *SubmitTaskTestRunRequest) (response *SubmitTaskTestRunResponse, err error) {
     if request == nil {
         request = NewSubmitTaskTestRunRequest()
@@ -12635,6 +12667,9 @@ func NewSubmitWorkflowResponse() (response *SubmitWorkflowResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SubmitWorkflow(request *SubmitWorkflowRequest) (response *SubmitWorkflowResponse, err error) {
     return c.SubmitWorkflowWithContext(context.Background(), request)
 }
@@ -12644,6 +12679,9 @@ func (c *Client) SubmitWorkflow(request *SubmitWorkflowRequest) (response *Submi
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) SubmitWorkflowWithContext(ctx context.Context, request *SubmitWorkflowRequest) (response *SubmitWorkflowResponse, err error) {
     if request == nil {
         request = NewSubmitWorkflowRequest()
@@ -12823,6 +12861,9 @@ func NewTriggerDsEventResponse() (response *TriggerDsEventResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) TriggerDsEvent(request *TriggerDsEventRequest) (response *TriggerDsEventResponse, err error) {
     return c.TriggerDsEventWithContext(context.Background(), request)
 }
@@ -12832,6 +12873,9 @@ func (c *Client) TriggerDsEvent(request *TriggerDsEventRequest) (response *Trigg
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) TriggerDsEventWithContext(ctx context.Context, request *TriggerDsEventRequest) (response *TriggerDsEventResponse, err error) {
     if request == nil {
         request = NewTriggerDsEventRequest()
@@ -13061,6 +13105,9 @@ func NewUpdateWorkflowInfoResponse() (response *UpdateWorkflowInfoResponse) {
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) UpdateWorkflowInfo(request *UpdateWorkflowInfoRequest) (response *UpdateWorkflowInfoResponse, err error) {
     return c.UpdateWorkflowInfoWithContext(context.Background(), request)
 }
@@ -13072,6 +13119,9 @@ func (c *Client) UpdateWorkflowInfo(request *UpdateWorkflowInfoRequest) (respons
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
 func (c *Client) UpdateWorkflowInfoWithContext(ctx context.Context, request *UpdateWorkflowInfoRequest) (response *UpdateWorkflowInfoResponse, err error) {
     if request == nil {
         request = NewUpdateWorkflowInfoRequest()

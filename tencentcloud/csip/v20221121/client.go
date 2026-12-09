@@ -17267,6 +17267,174 @@ func (c *Client) DescribeCWPLicenseBindScheduleWithContext(ctx context.Context, 
     return
 }
 
+func NewDescribeCWPMachineAppsRequest() (request *DescribeCWPMachineAppsRequest) {
+    request = &DescribeCWPMachineAppsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineApps")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineAppsResponse() (response *DescribeCWPMachineAppsResponse) {
+    response = &DescribeCWPMachineAppsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineApps
+// Host asset fingerprint - software application list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineApps(request *DescribeCWPMachineAppsRequest) (response *DescribeCWPMachineAppsResponse, err error) {
+    return c.DescribeCWPMachineAppsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineApps
+// Host asset fingerprint - software application list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineAppsWithContext(ctx context.Context, request *DescribeCWPMachineAppsRequest) (response *DescribeCWPMachineAppsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineAppsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineApps")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineApps require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineAppsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineCoreModulesRequest() (request *DescribeCWPMachineCoreModulesRequest) {
+    request = &DescribeCWPMachineCoreModulesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineCoreModules")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineCoreModulesResponse() (response *DescribeCWPMachineCoreModulesResponse) {
+    response = &DescribeCWPMachineCoreModulesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineCoreModules
+// Host asset fingerprint - kernel module list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineCoreModules(request *DescribeCWPMachineCoreModulesRequest) (response *DescribeCWPMachineCoreModulesResponse, err error) {
+    return c.DescribeCWPMachineCoreModulesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineCoreModules
+// Host asset fingerprint - kernel module list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineCoreModulesWithContext(ctx context.Context, request *DescribeCWPMachineCoreModulesRequest) (response *DescribeCWPMachineCoreModulesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineCoreModulesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineCoreModules")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineCoreModules require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineCoreModulesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineDatabasesRequest() (request *DescribeCWPMachineDatabasesRequest) {
+    request = &DescribeCWPMachineDatabasesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineDatabases")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineDatabasesResponse() (response *DescribeCWPMachineDatabasesResponse) {
+    response = &DescribeCWPMachineDatabasesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineDatabases
+// Host asset fingerprint - database list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineDatabases(request *DescribeCWPMachineDatabasesRequest) (response *DescribeCWPMachineDatabasesResponse, err error) {
+    return c.DescribeCWPMachineDatabasesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineDatabases
+// Host asset fingerprint - database list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineDatabasesWithContext(ctx context.Context, request *DescribeCWPMachineDatabasesRequest) (response *DescribeCWPMachineDatabasesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineDatabasesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineDatabases")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineDatabases require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineDatabasesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPMachineDetailRequest() (request *DescribeCWPMachineDetailRequest) {
     request = &DescribeCWPMachineDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -17323,6 +17491,174 @@ func (c *Client) DescribeCWPMachineDetailWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeCWPMachineEnvsRequest() (request *DescribeCWPMachineEnvsRequest) {
+    request = &DescribeCWPMachineEnvsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineEnvs")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineEnvsResponse() (response *DescribeCWPMachineEnvsResponse) {
+    response = &DescribeCWPMachineEnvsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineEnvs
+// Host asset fingerprint - environment variable list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineEnvs(request *DescribeCWPMachineEnvsRequest) (response *DescribeCWPMachineEnvsResponse, err error) {
+    return c.DescribeCWPMachineEnvsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineEnvs
+// Host asset fingerprint - environment variable list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineEnvsWithContext(ctx context.Context, request *DescribeCWPMachineEnvsRequest) (response *DescribeCWPMachineEnvsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineEnvsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineEnvs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineEnvs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineInitServicesRequest() (request *DescribeCWPMachineInitServicesRequest) {
+    request = &DescribeCWPMachineInitServicesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineInitServices")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineInitServicesResponse() (response *DescribeCWPMachineInitServicesResponse) {
+    response = &DescribeCWPMachineInitServicesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineInitServices
+// Host asset fingerprint - start service list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineInitServices(request *DescribeCWPMachineInitServicesRequest) (response *DescribeCWPMachineInitServicesResponse, err error) {
+    return c.DescribeCWPMachineInitServicesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineInitServices
+// Host asset fingerprint - start service list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineInitServicesWithContext(ctx context.Context, request *DescribeCWPMachineInitServicesRequest) (response *DescribeCWPMachineInitServicesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineInitServicesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineInitServices")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineInitServices require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineInitServicesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineJarsRequest() (request *DescribeCWPMachineJarsRequest) {
+    request = &DescribeCWPMachineJarsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineJars")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineJarsResponse() (response *DescribeCWPMachineJarsResponse) {
+    response = &DescribeCWPMachineJarsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineJars
+// Host asset fingerprint - Jar package list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineJars(request *DescribeCWPMachineJarsRequest) (response *DescribeCWPMachineJarsResponse, err error) {
+    return c.DescribeCWPMachineJarsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineJars
+// Host asset fingerprint - Jar package list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeCWPMachineJarsWithContext(ctx context.Context, request *DescribeCWPMachineJarsRequest) (response *DescribeCWPMachineJarsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineJarsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineJars")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineJars require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineJarsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPMachineOsListRequest() (request *DescribeCWPMachineOsListRequest) {
     request = &DescribeCWPMachineOsListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -17373,6 +17709,56 @@ func (c *Client) DescribeCWPMachineOsListWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeCWPMachinePlanTasksRequest() (request *DescribeCWPMachinePlanTasksRequest) {
+    request = &DescribeCWPMachinePlanTasksRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachinePlanTasks")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachinePlanTasksResponse() (response *DescribeCWPMachinePlanTasksResponse) {
+    response = &DescribeCWPMachinePlanTasksResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachinePlanTasks
+// Host asset fingerprint - Scheduled task list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePlanTasks(request *DescribeCWPMachinePlanTasksRequest) (response *DescribeCWPMachinePlanTasksResponse, err error) {
+    return c.DescribeCWPMachinePlanTasksWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachinePlanTasks
+// Host asset fingerprint - Scheduled task list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachinePlanTasksWithContext(ctx context.Context, request *DescribeCWPMachinePlanTasksRequest) (response *DescribeCWPMachinePlanTasksResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachinePlanTasksRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachinePlanTasks")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachinePlanTasks require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachinePlanTasksResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCWPMachinePortsRequest() (request *DescribeCWPMachinePortsRequest) {
     request = &DescribeCWPMachinePortsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -17419,6 +17805,456 @@ func (c *Client) DescribeCWPMachinePortsWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewDescribeCWPMachinePortsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineProcessRequest() (request *DescribeCWPMachineProcessRequest) {
+    request = &DescribeCWPMachineProcessRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineProcess")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineProcessResponse() (response *DescribeCWPMachineProcessResponse) {
+    response = &DescribeCWPMachineProcessResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineProcess
+// Host asset fingerprint - Process list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineProcess(request *DescribeCWPMachineProcessRequest) (response *DescribeCWPMachineProcessResponse, err error) {
+    return c.DescribeCWPMachineProcessWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineProcess
+// Host asset fingerprint - Process list.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineProcessWithContext(ctx context.Context, request *DescribeCWPMachineProcessRequest) (response *DescribeCWPMachineProcessResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineProcessRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineProcess")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineProcess require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineProcessResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineSystemPkgsRequest() (request *DescribeCWPMachineSystemPkgsRequest) {
+    request = &DescribeCWPMachineSystemPkgsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineSystemPkgs")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineSystemPkgsResponse() (response *DescribeCWPMachineSystemPkgsResponse) {
+    response = &DescribeCWPMachineSystemPkgsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineSystemPkgs
+// Host asset fingerprint - system installation package list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystemPkgs(request *DescribeCWPMachineSystemPkgsRequest) (response *DescribeCWPMachineSystemPkgsResponse, err error) {
+    return c.DescribeCWPMachineSystemPkgsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineSystemPkgs
+// Host asset fingerprint - system installation package list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystemPkgsWithContext(ctx context.Context, request *DescribeCWPMachineSystemPkgsRequest) (response *DescribeCWPMachineSystemPkgsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineSystemPkgsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineSystemPkgs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineSystemPkgs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineSystemPkgsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineSystemsRequest() (request *DescribeCWPMachineSystemsRequest) {
+    request = &DescribeCWPMachineSystemsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineSystems")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineSystemsResponse() (response *DescribeCWPMachineSystemsResponse) {
+    response = &DescribeCWPMachineSystemsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineSystems
+// Host asset fingerprint - resource monitoring list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystems(request *DescribeCWPMachineSystemsRequest) (response *DescribeCWPMachineSystemsResponse, err error) {
+    return c.DescribeCWPMachineSystemsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineSystems
+// Host asset fingerprint - resource monitoring list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineSystemsWithContext(ctx context.Context, request *DescribeCWPMachineSystemsRequest) (response *DescribeCWPMachineSystemsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineSystemsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineSystems")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineSystems require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineSystemsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineUsersRequest() (request *DescribeCWPMachineUsersRequest) {
+    request = &DescribeCWPMachineUsersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineUsers")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineUsersResponse() (response *DescribeCWPMachineUsersResponse) {
+    response = &DescribeCWPMachineUsersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineUsers
+// Host list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineUsers(request *DescribeCWPMachineUsersRequest) (response *DescribeCWPMachineUsersResponse, err error) {
+    return c.DescribeCWPMachineUsersWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineUsers
+// Host list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineUsersWithContext(ctx context.Context, request *DescribeCWPMachineUsersRequest) (response *DescribeCWPMachineUsersResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineUsersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineUsers")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineUsers require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineUsersResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineVersionStatisticsRequest() (request *DescribeCWPMachineVersionStatisticsRequest) {
+    request = &DescribeCWPMachineVersionStatisticsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineVersionStatistics")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineVersionStatisticsResponse() (response *DescribeCWPMachineVersionStatisticsResponse) {
+    response = &DescribeCWPMachineVersionStatisticsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineVersionStatistics
+// This API is used to collect statistics on the number of host protection versions.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineVersionStatistics(request *DescribeCWPMachineVersionStatisticsRequest) (response *DescribeCWPMachineVersionStatisticsResponse, err error) {
+    return c.DescribeCWPMachineVersionStatisticsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineVersionStatistics
+// This API is used to collect statistics on the number of host protection versions.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineVersionStatisticsWithContext(ctx context.Context, request *DescribeCWPMachineVersionStatisticsRequest) (response *DescribeCWPMachineVersionStatisticsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineVersionStatisticsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineVersionStatistics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineVersionStatistics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineVersionStatisticsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebAppsRequest() (request *DescribeCWPMachineWebAppsRequest) {
+    request = &DescribeCWPMachineWebAppsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebApps")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebAppsResponse() (response *DescribeCWPMachineWebAppsResponse) {
+    response = &DescribeCWPMachineWebAppsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebApps
+// Host asset fingerprint - Web application list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebApps(request *DescribeCWPMachineWebAppsRequest) (response *DescribeCWPMachineWebAppsResponse, err error) {
+    return c.DescribeCWPMachineWebAppsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebApps
+// Host asset fingerprint - Web application list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebAppsWithContext(ctx context.Context, request *DescribeCWPMachineWebAppsRequest) (response *DescribeCWPMachineWebAppsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebAppsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebApps")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebApps require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebAppsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebFramesRequest() (request *DescribeCWPMachineWebFramesRequest) {
+    request = &DescribeCWPMachineWebFramesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebFrames")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebFramesResponse() (response *DescribeCWPMachineWebFramesResponse) {
+    response = &DescribeCWPMachineWebFramesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebFrames
+// Host asset fingerprint - Web framework list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebFrames(request *DescribeCWPMachineWebFramesRequest) (response *DescribeCWPMachineWebFramesResponse, err error) {
+    return c.DescribeCWPMachineWebFramesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebFrames
+// Host asset fingerprint - Web framework list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebFramesWithContext(ctx context.Context, request *DescribeCWPMachineWebFramesRequest) (response *DescribeCWPMachineWebFramesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebFramesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebFrames")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebFrames require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebFramesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebLocationsRequest() (request *DescribeCWPMachineWebLocationsRequest) {
+    request = &DescribeCWPMachineWebLocationsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebLocations")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebLocationsResponse() (response *DescribeCWPMachineWebLocationsResponse) {
+    response = &DescribeCWPMachineWebLocationsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebLocations
+// Host asset fingerprint - Web site list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebLocations(request *DescribeCWPMachineWebLocationsRequest) (response *DescribeCWPMachineWebLocationsResponse, err error) {
+    return c.DescribeCWPMachineWebLocationsWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebLocations
+// Host asset fingerprint - Web site list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebLocationsWithContext(ctx context.Context, request *DescribeCWPMachineWebLocationsRequest) (response *DescribeCWPMachineWebLocationsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebLocationsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebLocations")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebLocations require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebLocationsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPMachineWebServicesRequest() (request *DescribeCWPMachineWebServicesRequest) {
+    request = &DescribeCWPMachineWebServicesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPMachineWebServices")
+    
+    
+    return
+}
+
+func NewDescribeCWPMachineWebServicesResponse() (response *DescribeCWPMachineWebServicesResponse) {
+    response = &DescribeCWPMachineWebServicesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPMachineWebServices
+// Host asset fingerprint - Web application list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebServices(request *DescribeCWPMachineWebServicesRequest) (response *DescribeCWPMachineWebServicesResponse, err error) {
+    return c.DescribeCWPMachineWebServicesWithContext(context.Background(), request)
+}
+
+// DescribeCWPMachineWebServices
+// Host asset fingerprint - Web application list
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeCWPMachineWebServicesWithContext(ctx context.Context, request *DescribeCWPMachineWebServicesRequest) (response *DescribeCWPMachineWebServicesResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPMachineWebServicesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPMachineWebServices")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPMachineWebServices require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPMachineWebServicesResponse()
     err = c.Send(request, response)
     return
 }
@@ -17603,6 +18439,90 @@ func (c *Client) DescribeCWPScanIpInfoWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDescribeCWPScanIpInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCWPSummaryRequest() (request *DescribeCWPSummaryRequest) {
+    request = &DescribeCWPSummaryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCWPSummary")
+    
+    
+    return
+}
+
+func NewDescribeCWPSummaryResponse() (response *DescribeCWPSummaryResponse) {
+    response = &DescribeCWPSummaryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCWPSummary
+// This API is used to provide an overview of host data.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCWPSummary(request *DescribeCWPSummaryRequest) (response *DescribeCWPSummaryResponse, err error) {
+    return c.DescribeCWPSummaryWithContext(context.Background(), request)
+}
+
+// DescribeCWPSummary
+// This API is used to provide an overview of host data.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCWPSummaryWithContext(ctx context.Context, request *DescribeCWPSummaryRequest) (response *DescribeCWPSummaryResponse, err error) {
+    if request == nil {
+        request = NewDescribeCWPSummaryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCWPSummary")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCWPSummary require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCWPSummaryResponse()
     err = c.Send(request, response)
     return
 }
@@ -22311,6 +23231,68 @@ func (c *Client) DescribeDspmAccessTopologyIpsWithContext(ctx context.Context, r
     request.SetContext(ctx)
     
     response = NewDescribeDspmAccessTopologyIpsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeDspmAccessTopologySummaryRequest() (request *DescribeDspmAccessTopologySummaryRequest) {
+    request = &DescribeDspmAccessTopologySummaryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeDspmAccessTopologySummary")
+    
+    
+    return
+}
+
+func NewDescribeDspmAccessTopologySummaryResponse() (response *DescribeDspmAccessTopologySummaryResponse) {
+    response = &DescribeDspmAccessTopologySummaryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeDspmAccessTopologySummary
+// This API is used to query the overview card data of database access topology (database-level/table-level), including the number of source IPs, access accounts, accessed databases/tables, and access counts in the last 7 days and last 30 days.
+//
+// The data is pre-aggregated in the backend, so there is no aggregation overhead on the query side. The output parameter LastCalcTime indicates the last calculation time of the data, which can be used to determine data freshness.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDspmAccessTopologySummary(request *DescribeDspmAccessTopologySummaryRequest) (response *DescribeDspmAccessTopologySummaryResponse, err error) {
+    return c.DescribeDspmAccessTopologySummaryWithContext(context.Background(), request)
+}
+
+// DescribeDspmAccessTopologySummary
+// This API is used to query the overview card data of database access topology (database-level/table-level), including the number of source IPs, access accounts, accessed databases/tables, and access counts in the last 7 days and last 30 days.
+//
+// The data is pre-aggregated in the backend, so there is no aggregation overhead on the query side. The output parameter LastCalcTime indicates the last calculation time of the data, which can be used to determine data freshness.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeDspmAccessTopologySummaryWithContext(ctx context.Context, request *DescribeDspmAccessTopologySummaryRequest) (response *DescribeDspmAccessTopologySummaryResponse, err error) {
+    if request == nil {
+        request = NewDescribeDspmAccessTopologySummaryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeDspmAccessTopologySummary")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeDspmAccessTopologySummary require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeDspmAccessTopologySummaryResponse()
     err = c.Send(request, response)
     return
 }
@@ -38819,6 +39801,56 @@ func (c *Client) DescribeVulComponentRelateHostWithContext(ctx context.Context, 
     return
 }
 
+func NewDescribeVulFixRecommendListRequest() (request *DescribeVulFixRecommendListRequest) {
+    request = &DescribeVulFixRecommendListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeVulFixRecommendList")
+    
+    
+    return
+}
+
+func NewDescribeVulFixRecommendListResponse() (response *DescribeVulFixRecommendListResponse) {
+    response = &DescribeVulFixRecommendListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeVulFixRecommendList
+// This API is used to query other vulnerabilities that are within the same "asset + component" scope as the current vulnerability to be fixed and support one-click fixing. It is used to guide users to consolidate and deliver fixes before submitting a fix task, reducing duplicate snapshot creation and fix task queuing for the same asset.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixRecommendList(request *DescribeVulFixRecommendListRequest) (response *DescribeVulFixRecommendListResponse, err error) {
+    return c.DescribeVulFixRecommendListWithContext(context.Background(), request)
+}
+
+// DescribeVulFixRecommendList
+// This API is used to query other vulnerabilities that are within the same "asset + component" scope as the current vulnerability to be fixed and support one-click fixing. It is used to guide users to consolidate and deliver fixes before submitting a fix task, reducing duplicate snapshot creation and fix task queuing for the same asset.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixRecommendListWithContext(ctx context.Context, request *DescribeVulFixRecommendListRequest) (response *DescribeVulFixRecommendListResponse, err error) {
+    if request == nil {
+        request = NewDescribeVulFixRecommendListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeVulFixRecommendList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeVulFixRecommendList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeVulFixRecommendListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeVulFixTaskDetailRequest() (request *DescribeVulFixTaskDetailRequest) {
     request = &DescribeVulFixTaskDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -41997,6 +43029,58 @@ func (c *Client) ModifyCSIPRaspLicenseUnBindsWithContext(ctx context.Context, re
     request.SetContext(ctx)
     
     response = NewModifyCSIPRaspLicenseUnBindsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyClusterAuditLogStatusRequest() (request *ModifyClusterAuditLogStatusRequest) {
+    request = &ModifyClusterAuditLogStatusRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyClusterAuditLogStatus")
+    
+    
+    return
+}
+
+func NewModifyClusterAuditLogStatusResponse() (response *ModifyClusterAuditLogStatusResponse) {
+    response = &ModifyClusterAuditLogStatusResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyClusterAuditLogStatus
+// This API is used to modify the cluster audit log status.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyClusterAuditLogStatus(request *ModifyClusterAuditLogStatusRequest) (response *ModifyClusterAuditLogStatusResponse, err error) {
+    return c.ModifyClusterAuditLogStatusWithContext(context.Background(), request)
+}
+
+// ModifyClusterAuditLogStatus
+// This API is used to modify the cluster audit log status.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyClusterAuditLogStatusWithContext(ctx context.Context, request *ModifyClusterAuditLogStatusRequest) (response *ModifyClusterAuditLogStatusResponse, err error) {
+    if request == nil {
+        request = NewModifyClusterAuditLogStatusRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyClusterAuditLogStatus")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyClusterAuditLogStatus require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyClusterAuditLogStatusResponse()
     err = c.Send(request, response)
     return
 }
@@ -45649,6 +46733,60 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     request.SetContext(ctx)
     
     response = NewModifyImageVulWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisCLSDeliveryDetailRequest() (request *ModifyLogAnalysisCLSDeliveryDetailRequest) {
+    request = &ModifyLogAnalysisCLSDeliveryDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisCLSDeliveryDetail")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisCLSDeliveryDetailResponse() (response *ModifyLogAnalysisCLSDeliveryDetailResponse) {
+    response = &ModifyLogAnalysisCLSDeliveryDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisCLSDeliveryDetail
+// This API is used to save a CLS shipping rule.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisCLSDeliveryDetail(request *ModifyLogAnalysisCLSDeliveryDetailRequest) (response *ModifyLogAnalysisCLSDeliveryDetailResponse, err error) {
+    return c.ModifyLogAnalysisCLSDeliveryDetailWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisCLSDeliveryDetail
+// This API is used to save a CLS shipping rule.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisCLSDeliveryDetailWithContext(ctx context.Context, request *ModifyLogAnalysisCLSDeliveryDetailRequest) (response *ModifyLogAnalysisCLSDeliveryDetailResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisCLSDeliveryDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisCLSDeliveryDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisCLSDeliveryDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisCLSDeliveryDetailResponse()
     err = c.Send(request, response)
     return
 }
