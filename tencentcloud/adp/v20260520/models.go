@@ -11033,25 +11033,34 @@ type ModelStatus struct {
 }
 
 type ModelUsageDetail struct {
-	// <p>Invocation type, originating from billing scene_billing (corresponding to filter.call_type)</p>
+	// <p>API Key alias or masked value; returning the plaintext key is prohibited</p>
+	ApiKeyDisplay *string `json:"ApiKeyDisplay,omitnil,omitempty" name:"ApiKeyDisplay"`
+
+	// <p>Billing mode; Can be unspecified for non-model APIs or historical data; Postpaid billing does not generate PU</p>
+	BillingType *int64 `json:"BillingType,omitnil,omitempty" name:"BillingType"`
+
+	// <p>Call type, sourced from billing scene_billing (corresponding to filter.call_type)</p>
 	CallType *string `json:"CallType,omitnil,omitempty" name:"CallType"`
 
-	// <p>Whether it is the default knowledge base. It is only meaningful for the business where ResourceType=5 (knowledge base capacity)</p>
+	// <p>PU consumed by this call</p>
+	ConsumptionPU *float64 `json:"ConsumptionPU,omitnil,omitempty" name:"ConsumptionPU"`
+
+	// <p>Whether it is the default knowledge base. This is meaningful only when ResourceType=5 (knowledge base capacity)</p>
 	IsDefaultKB *bool `json:"IsDefaultKB,omitnil,omitempty" name:"IsDefaultKB"`
 
 	// <p>Model name</p>
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// <p>List of consumption measurements for a single call in the MODEL field (authoritative field): lists each measurement type by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), and being empty indicates total_tokens; unit=PAGE_COUNT refers to the number of pages consumed by the model</p>
+	// <p>Consumption metering list for a single call in the MODEL domain (authoritative field): Lists each metering category by unit + label. When unit=TOKEN, label distinguishes token subcategories (input, output, avg, cache), and an empty label indicates total_tokens; unit=PAGE_COUNT indicates the number of pages consumed by the model</p>
 	ResourceConsumptionList []*ResourceConsumption `json:"ResourceConsumptionList,omitnil,omitempty" name:"ResourceConsumptionList"`
-
-	// <p>PU consumption of this call</p>
-	ConsumptionPU *float64 `json:"ConsumptionPU,omitnil,omitempty" name:"ConsumptionPU"`
 }
 
 type ModelUsageSummary struct {
 	// <p>Number of calls (top-level count of API calls)</p>
 	CallCount *float64 `json:"CallCount,omitnil,omitempty" name:"CallCount"`
+
+	// <p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
+	ConsumptionPU *float64 `json:"ConsumptionPU,omitnil,omitempty" name:"ConsumptionPU"`
 
 	// <p>Whether it is the default knowledge base</p>
 	IsDefaultKB *bool `json:"IsDefaultKB,omitnil,omitempty" name:"IsDefaultKB"`
@@ -11059,11 +11068,8 @@ type ModelUsageSummary struct {
 	// <p>Model name, flag indicating the AI model used</p>
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// <p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input/output/avg_*/cache_*), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
+	// <p>MODEL domain consumption measurement list (authoritative field): lists each measurement category by unit + label. When unit=TOKEN, label is case-sensitive for Token subcategories (input, output, avg, cache), with an empty label indicating total_tokens; unit=PAGE_COUNT refers to the model's consumed page count</p>
 	ResourceConsumptionList []*ResourceConsumption `json:"ResourceConsumptionList,omitnil,omitempty" name:"ResourceConsumptionList"`
-
-	// <p>Total model PU consumption (sum of PU consumption within the aggregate dimension)</p>
-	ConsumptionPU *float64 `json:"ConsumptionPU,omitnil,omitempty" name:"ConsumptionPU"`
 }
 
 // Predefined struct for user

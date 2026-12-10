@@ -265,7 +265,7 @@ func CompleteCommonParams(request Request, region string, requestClient string) 
 	params["Action"] = request.GetAction()
 	params["Timestamp"] = strconv.FormatInt(time.Now().Unix(), 10)
 	params["Nonce"] = strconv.Itoa(rand.Int())
-	params["RequestClient"] = "SDK_GO_3.0.1541"
+	params["RequestClient"] = "SDK_GO_3.0.1542"
 	if requestClient != "" {
 		params["RequestClient"] += ": " + requestClient
 	}

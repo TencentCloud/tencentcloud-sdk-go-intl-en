@@ -20,6 +20,79 @@ import (
     "github.com/tencentcloud/tencentcloud-sdk-go-intl-en/tencentcloud/common/json"
 )
 
+type AgentMetricChart struct {
+	// <p>Chart ID</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>Chart title</p>
+	Title *string `json:"Title,omitnil,omitempty" name:"Title"`
+
+	// <p>Unit</p>
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>Whether multiple curves are displayed</p>
+	IsMultiLine *bool `json:"IsMultiLine,omitnil,omitempty" name:"IsMultiLine"`
+
+	// <p>List of time series data points</p>
+	Series []*AgentMetricPoint `json:"Series,omitnil,omitempty" name:"Series"`
+}
+
+type AgentMetricPoint struct {
+	// <p>Unix timestamp in seconds</p>
+	Name *int64 `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Metric value</p>
+	Data *float64 `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// <p>Series name in multi-curve scenarios</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+}
+
+type AgentOverviewItem struct {
+	// <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>Metric display name</p>
+	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
+
+	// <p>Metric value</p>
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
+
+	// <p>Unit, such as % and s</p>
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// <p>Percentage change compared to the previous period or the same period last year</p>
+	Yoy *float64 `json:"Yoy,omitnil,omitempty" name:"Yoy"`
+
+	// <p>Change semantics: higherIsBetter or lowerIsBetter</p>
+	DeltaSemantic *string `json:"DeltaSemantic,omitnil,omitempty" name:"DeltaSemantic"`
+}
+
+type AgentZoneProjectMetric struct {
+	// <p>Project ID.</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Project name.</p>
+	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
+
+	// <p>Number of Agent invocations</p>
+	AgentCall *int64 `json:"AgentCall,omitnil,omitempty" name:"AgentCall"`
+
+	// <p>Number of model invocations</p>
+	ModelCall *int64 `json:"ModelCall,omitnil,omitempty" name:"ModelCall"`
+}
+
+type AnalysisFilter struct {
+	// <p>Filter field name, such as domain, host, and functionName</p>
+	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
+
+	// <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
+
+	// <p>List of filter values</p>
+	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
 // Predefined struct for user
 type BindDatabaseRequestParams struct {
 	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
@@ -108,6 +181,34 @@ func (r *BindDatabaseResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *BindDatabaseResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type BlobStoragePoint struct {
+	// <p>Snapshot time</p>
+	SnapshotTime *string `json:"SnapshotTime,omitnil,omitempty" name:"SnapshotTime"`
+
+	// <p>Total storage size (in bytes)</p>
+	TotalSizeBytes *int64 `json:"TotalSizeBytes,omitnil,omitempty" name:"TotalSizeBytes"`
+
+	// <p>Total number of objects</p>
+	ObjectCount *int64 `json:"ObjectCount,omitnil,omitempty" name:"ObjectCount"`
+}
+
+type BlobTimeSeriesItem struct {
+	// <p>Time bucket ID</p>
+	TimeBucket *string `json:"TimeBucket,omitnil,omitempty" name:"TimeBucket"`
+
+	// <p>Number of simple operations (reads)</p>
+	SimpleOps *int64 `json:"SimpleOps,omitnil,omitempty" name:"SimpleOps"`
+
+	// <p>Number of complex operations (writes)</p>
+	ComplexOps *int64 `json:"ComplexOps,omitnil,omitempty" name:"ComplexOps"`
+
+	// <p>Outbound public traffic (bytes)</p>
+	EgressBytes *int64 `json:"EgressBytes,omitnil,omitempty" name:"EgressBytes"`
+
+	// <p>Inbound traffic (bytes)</p>
+	IngressBytes *int64 `json:"IngressBytes,omitnil,omitempty" name:"IngressBytes"`
 }
 
 // Predefined struct for user
@@ -247,6 +348,168 @@ func (r *CancelDeploymentResponse) ToJsonString() string {
 // because it has no param check, nor strict type check
 func (r *CancelDeploymentResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
+}
+
+type CloudFunctionErrorRatePoint struct {
+	// <p>Bucket start UTC millisecond timestamp</p>
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>Number of error requests</p>
+	ErrorCount *int64 `json:"ErrorCount,omitnil,omitempty" name:"ErrorCount"`
+
+	// <p>Total number of requests</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Error rate (0–1)</p>
+	ErrorRate *float64 `json:"ErrorRate,omitnil,omitempty" name:"ErrorRate"`
+}
+
+type CloudFunctionMaxAvgPoint struct {
+	// <p>Bucket start UTC timestamp in milliseconds</p>
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>Peak value in the interval</p>
+	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
+
+	// <p>Average value in the interval. If there is no invocation, the value is null.</p>
+	Avg *float64 `json:"Avg,omitnil,omitempty" name:"Avg"`
+}
+
+type CloudFunctionMemDurationPoint struct {
+	// <p>Bucket start UTC millisecond timestamp</p>
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>Resource usage (MB·ms)</p>
+	Sum *float64 `json:"Sum,omitnil,omitempty" name:"Sum"`
+
+	// <p>Billing metric GB·s</p>
+	GbSeconds *float64 `json:"GbSeconds,omitnil,omitempty" name:"GbSeconds"`
+}
+
+type CloudFunctionMetricsData struct {
+	// <p>Aggregation granularity: 5min, hour, and day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>Site region: mainland or intl</p>
+	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
+
+	// <p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+
+	// <p>Query scope</p>
+	Scope *CloudFunctionMetricsScope `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Aligned query start UTC millisecond timestamp</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>Aligned query end UTC millisecond timestamp</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time series data of each metric</p>
+	Series *CloudFunctionMetricsSeries `json:"Series,omitnil,omitempty" name:"Series"`
+}
+
+type CloudFunctionMetricsScope struct {
+	// <p>Account AppId</p>
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>Site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Project ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+}
+
+type CloudFunctionMetricsSeries struct {
+	// <p>Invocation count time series</p>
+	RequestCount []*CloudFunctionRequestCountPoint `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
+
+	// <p>Execution duration (ms) time series</p>
+	Duration []*CloudFunctionMaxAvgPoint `json:"Duration,omitnil,omitempty" name:"Duration"`
+
+	// <p>Memory usage time series</p>
+	MemUsage []*CloudFunctionMaxAvgPoint `json:"MemUsage,omitnil,omitempty" name:"MemUsage"`
+
+	// <p>Resource usage time series</p>
+	MemDuration []*CloudFunctionMemDurationPoint `json:"MemDuration,omitnil,omitempty" name:"MemDuration"`
+
+	// <p>Status code distribution time series</p>
+	StatusCode []*CloudFunctionStatusCodePoint `json:"StatusCode,omitnil,omitempty" name:"StatusCode"`
+
+	// <p>Top list of request paths</p>
+	PathTop []*CloudFunctionPathTopItem `json:"PathTop,omitnil,omitempty" name:"PathTop"`
+
+	// <p>Error rate time series</p>
+	ErrorRate []*CloudFunctionErrorRatePoint `json:"ErrorRate,omitnil,omitempty" name:"ErrorRate"`
+}
+
+type CloudFunctionPathTopItem struct {
+	// <p>Request path</p>
+	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
+
+	// <p>Number of invocations</p>
+	Calls *int64 `json:"Calls,omitnil,omitempty" name:"Calls"`
+}
+
+type CloudFunctionProjectRequestCountData struct {
+	// <p>Site region: mainland or intl</p>
+	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
+
+	// <p>Query scope</p>
+	Scope *CloudFunctionProjectRequestCountScope `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Aligned query start UTC millisecond timestamp</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>Aligned query end UTC millisecond timestamp</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+	Items []*CloudFunctionProjectRequestCountItem `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+type CloudFunctionProjectRequestCountItem struct {
+	// <p>Project ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Total number of requests within the time range</p>
+	RequestCount *int64 `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
+}
+
+type CloudFunctionProjectRequestCountScope struct {
+	// <p>Account AppId</p>
+	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>Site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Project type: cloud_function or agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+}
+
+type CloudFunctionRequestCountPoint struct {
+	// <p>Bucket start UTC millisecond timestamp</p>
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>Number of calls</p>
+	Value *int64 `json:"Value,omitnil,omitempty" name:"Value"`
+}
+
+type CloudFunctionStatusCodePoint struct {
+	// <p>Bucket start UTC timestamp in milliseconds</p>
+	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
+
+	// <p>Number of 2xx responses</p>
+	Code2xx *int64 `json:"Code2xx,omitnil,omitempty" name:"Code2xx"`
+
+	// <p>Number of 3xx responses</p>
+	Code3xx *int64 `json:"Code3xx,omitnil,omitempty" name:"Code3xx"`
+
+	// <p>Number of 4xx responses</p>
+	Code4xx *int64 `json:"Code4xx,omitnil,omitempty" name:"Code4xx"`
+
+	// <p>Number of 5xx responses</p>
+	Code5xx *int64 `json:"Code5xx,omitnil,omitempty" name:"Code5xx"`
 }
 
 type CosCredentials struct {
@@ -1399,6 +1662,396 @@ type DeploymentFilter struct {
 }
 
 // Predefined struct for user
+type DescribeAgentMetricsByZoneRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in Unix seconds</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+	TimeRange *string `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>Environment filter: all, production, preview. Default: all</p>
+	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+type DescribeAgentMetricsByZoneRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in Unix seconds</p>
+	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+	TimeRange *string `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>Environment filter: all, production, preview. Default: all</p>
+	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
+
+	// <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+}
+
+func (r *DescribeAgentMetricsByZoneRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMetricsByZoneRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "TimeRange")
+	delete(f, "Environment")
+	delete(f, "Offset")
+	delete(f, "Limit")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeAgentMetricsByZoneRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeAgentMetricsByZoneResponseParams struct {
+	// <p>Overview KPI metric list</p>
+	Overview []*AgentOverviewItem `json:"Overview,omitnil,omitempty" name:"Overview"`
+
+	// <p>Time series chart list</p>
+	Charts []*AgentMetricChart `json:"Charts,omitnil,omitempty" name:"Charts"`
+
+	// <p>Total number of Agent projects under the site</p>
+	Total *int64 `json:"Total,omitnil,omitempty" name:"Total"`
+
+	// <p>Detailed list of the current page grouped by project</p>
+	Projects []*AgentZoneProjectMetric `json:"Projects,omitnil,omitempty" name:"Projects"`
+
+	// <p>Whether the APM single-return limit is reached</p>
+	HitLimit *bool `json:"HitLimit,omitnil,omitempty" name:"HitLimit"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeAgentMetricsByZoneResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeAgentMetricsByZoneResponseParams `json:"Response"`
+}
+
+func (r *DescribeAgentMetricsByZoneResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeAgentMetricsByZoneResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBlobStatsRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+	Granularity *string `json:"Granularity,omitnil,omitempty" name:"Granularity"`
+
+	// <p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>UTC end time in the format of YYYY-MM-DD HH:mm:ss</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Project ID. If not specified, data is aggregated by site.</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Timezone offset in minutes. Positive values indicate east of UTC. For example, the offset for UTC+8 is 480.</p>
+	TimezoneOffset *int64 `json:"TimezoneOffset,omitnil,omitempty" name:"TimezoneOffset"`
+}
+
+type DescribeBlobStatsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+	Granularity *string `json:"Granularity,omitnil,omitempty" name:"Granularity"`
+
+	// <p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>UTC end time in the format of YYYY-MM-DD HH:mm:ss</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Project ID. If not specified, data is aggregated by site.</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Timezone offset in minutes. Positive values indicate east of UTC. For example, the offset for UTC+8 is 480.</p>
+	TimezoneOffset *int64 `json:"TimezoneOffset,omitnil,omitempty" name:"TimezoneOffset"`
+}
+
+func (r *DescribeBlobStatsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBlobStatsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Granularity")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "ProjectId")
+	delete(f, "TimezoneOffset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBlobStatsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBlobStatsResponseParams struct {
+	// <p>Request and traffic time series list</p>
+	TimeSeries []*BlobTimeSeriesItem `json:"TimeSeries,omitnil,omitempty" name:"TimeSeries"`
+
+	// <p>Storage capacity snapshot curve</p>
+	Storage []*BlobStoragePoint `json:"Storage,omitnil,omitempty" name:"Storage"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBlobStatsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBlobStatsResponseParams `json:"Response"`
+}
+
+func (r *DescribeBlobStatsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBlobStatsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionMetricsRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in the same format as StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+	Metrics []*string `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+
+	// <p>Project ID, filter by single project</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Project type: cloud_function, agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+
+	// <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+}
+
+type DescribeCloudFunctionMetricsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in the same format as StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+	Metrics []*string `json:"Metrics,omitnil,omitempty" name:"Metrics"`
+
+	// <p>Project ID, filter by single project</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Project type: cloud_function, agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+
+	// <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+}
+
+func (r *DescribeCloudFunctionMetricsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionMetricsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "Metrics")
+	delete(f, "ProjectId")
+	delete(f, "ProjectType")
+	delete(f, "Env")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudFunctionMetricsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionMetricsResponseParams struct {
+	// <p>Time series metric data</p>
+	Data *CloudFunctionMetricsData `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudFunctionMetricsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudFunctionMetricsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudFunctionMetricsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionMetricsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionProjectRequestCountRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in the same format as StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Project type: cloud_function, agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+}
+
+type DescribeCloudFunctionProjectRequestCountRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in the same format as StartTime</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Project type: cloud_function, agent</p>
+	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
+}
+
+func (r *DescribeCloudFunctionProjectRequestCountRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionProjectRequestCountRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "ProjectType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCloudFunctionProjectRequestCountRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCloudFunctionProjectRequestCountResponseParams struct {
+	// <p>Aggregated request count result by project</p>
+	Data *CloudFunctionProjectRequestCountData `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCloudFunctionProjectRequestCountResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCloudFunctionProjectRequestCountResponseParams `json:"Response"`
+}
+
+func (r *DescribeCloudFunctionProjectRequestCountResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCloudFunctionProjectRequestCountResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeCosTempTokenRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -2387,6 +3040,345 @@ func (r *DescribeProjectsResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeTimingFunctionAnalysisDataRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 with a time zone</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 with a time zone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+
+	// <p>List of filter conditions</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>Statistical region: global, mainland, overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>Project ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Deployment environment slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>List of specified domain names</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+type DescribeTimingFunctionAnalysisDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 with a time zone</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 with a time zone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+
+	// <p>List of filter conditions</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>Statistical region: global, mainland, overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>Project ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Deployment environment slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>List of specified domain names</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+func (r *DescribeTimingFunctionAnalysisDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionAnalysisDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "MetricNames")
+	delete(f, "Filters")
+	delete(f, "Area")
+	delete(f, "ProjectId")
+	delete(f, "Env")
+	delete(f, "Hosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTimingFunctionAnalysisDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingFunctionAnalysisDataResponseParams struct {
+	// <p>List of edge function time series data</p>
+	Data []*L7AnalysisDataItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTimingFunctionAnalysisDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTimingFunctionAnalysisDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeTimingFunctionAnalysisDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionAnalysisDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingFunctionRequestCountDataRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 format with timezone</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 format with timezone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>Statistical region: global, mainland, overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>Project ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Deployment environment slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>Specified domain list</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+type DescribeTimingFunctionRequestCountDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 format with timezone</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 format with timezone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>Statistical region: global, mainland, overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>Project ID</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Deployment environment slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>Specified domain list</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+func (r *DescribeTimingFunctionRequestCountDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionRequestCountDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "Area")
+	delete(f, "ProjectId")
+	delete(f, "Env")
+	delete(f, "Hosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTimingFunctionRequestCountDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingFunctionRequestCountDataResponseParams struct {
+	// <p>Three curves: Total requests/successful executions/failed executions</p>
+	Data []*GroupedTypeValueItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTimingFunctionRequestCountDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTimingFunctionRequestCountDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeTimingFunctionRequestCountDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingFunctionRequestCountDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingL7StatusCategoryDataRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 format with a time zone</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 format with a time zone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, and day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>List of filter conditions</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>Statistical region: global, mainland, and overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>Project ID, used to filter by a single project</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Deployment environment slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+type DescribeTimingL7StatusCategoryDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 format with a time zone</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 format with a time zone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, and day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>List of filter conditions</p>
+	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>Statistical region: global, mainland, and overseas</p>
+	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
+
+	// <p>Project ID, used to filter by a single project</p>
+	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
+
+	// <p>Deployment environment slug</p>
+	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
+
+	// <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
+}
+
+func (r *DescribeTimingL7StatusCategoryDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingL7StatusCategoryDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "Filters")
+	delete(f, "Area")
+	delete(f, "ProjectId")
+	delete(f, "Env")
+	delete(f, "Hosts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTimingL7StatusCategoryDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTimingL7StatusCategoryDataResponseParams struct {
+	// <p>Five time series curves categorized by status code</p>
+	Data []*GroupedTypeValueItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTimingL7StatusCategoryDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTimingL7StatusCategoryDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeTimingL7StatusCategoryDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTimingL7StatusCategoryDataResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeZoneCustomDomainsRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
@@ -2457,6 +3449,91 @@ func (r *DescribeZoneCustomDomainsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeZoneCustomDomainsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeZoneL7AnalysisDataRequestParams struct {
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 format with a time zone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, and day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+}
+
+type DescribeZoneL7AnalysisDataRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time in ISO 8601 format with a time zone</p>
+	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
+
+	// <p>Time granularity: min, 5min, hour, and day</p>
+	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
+
+	// <p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
+	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
+}
+
+func (r *DescribeZoneL7AnalysisDataRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeZoneL7AnalysisDataRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "StartTime")
+	delete(f, "EndTime")
+	delete(f, "Interval")
+	delete(f, "MetricNames")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeZoneL7AnalysisDataRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeZoneL7AnalysisDataResponseParams struct {
+	// <p>List of L7 access time series data</p>
+	Data []*L7AnalysisDataItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeZoneL7AnalysisDataResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeZoneL7AnalysisDataResponseParams `json:"Response"`
+}
+
+func (r *DescribeZoneL7AnalysisDataResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeZoneL7AnalysisDataResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -2653,6 +3730,17 @@ type ForceRedirectConfig struct {
 	RedirectStatusCode *int64 `json:"RedirectStatusCode,omitnil,omitempty" name:"RedirectStatusCode"`
 }
 
+type GroupedTypeValueItem struct {
+	// <p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// <p>Curve legend name</p>
+	Legend *string `json:"Legend,omitnil,omitempty" name:"Legend"`
+
+	// <p>List of metric time series in this group</p>
+	TypeValue []*MetricTypeValue `json:"TypeValue,omitnil,omitempty" name:"TypeValue"`
+}
+
 type HstsConfig struct {
 	// <p>on or off</p>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
@@ -2665,6 +3753,28 @@ type HstsConfig struct {
 
 	// <p>on or off</p>
 	Preload *string `json:"Preload,omitnil,omitempty" name:"Preload"`
+}
+
+type L7AnalysisDataItem struct {
+	// <p>List of time series data for each metric</p>
+	TypeValue []*MetricTypeValue `json:"TypeValue,omitnil,omitempty" name:"TypeValue"`
+}
+
+type MetricTypeValue struct {
+	// <p>Metric name.</p>
+	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
+
+	// <p>Cumulative value over the interval</p>
+	Sum *float64 `json:"Sum,omitnil,omitempty" name:"Sum"`
+
+	// <p>Maximum value over the interval</p>
+	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
+
+	// <p>Average value over the interval</p>
+	Avg *float64 `json:"Avg,omitnil,omitempty" name:"Avg"`
+
+	// <p>Time series detail points</p>
+	Detail []*TimingDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
 }
 
 // Predefined struct for user
@@ -3483,6 +4593,14 @@ type TenantTokenData struct {
 
 	// <p>Creation time.</p>
 	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
+}
+
+type TimingDetail struct {
+	// <p>Unix timestamp in seconds</p>
+	Timestamp *int64 `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
+
+	// <p>Metric value at this time point</p>
+	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
 // Predefined struct for user

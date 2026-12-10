@@ -833,6 +833,238 @@ func (c *Client) DeleteTokensWithContext(ctx context.Context, request *DeleteTok
     return
 }
 
+func NewDescribeAgentMetricsByZoneRequest() (request *DescribeAgentMetricsByZoneRequest) {
+    request = &DescribeAgentMetricsByZoneRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeAgentMetricsByZone")
+    
+    
+    return
+}
+
+func NewDescribeAgentMetricsByZoneResponse() (response *DescribeAgentMetricsByZoneResponse) {
+    response = &DescribeAgentMetricsByZoneResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentMetricsByZone
+// This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeAgentMetricsByZone(request *DescribeAgentMetricsByZoneRequest) (response *DescribeAgentMetricsByZoneResponse, err error) {
+    return c.DescribeAgentMetricsByZoneWithContext(context.Background(), request)
+}
+
+// DescribeAgentMetricsByZone
+// This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeAgentMetricsByZoneWithContext(ctx context.Context, request *DescribeAgentMetricsByZoneRequest) (response *DescribeAgentMetricsByZoneResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentMetricsByZoneRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeAgentMetricsByZone")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentMetricsByZone require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentMetricsByZoneResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeBlobStatsRequest() (request *DescribeBlobStatsRequest) {
+    request = &DescribeBlobStatsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeBlobStats")
+    
+    
+    return
+}
+
+func NewDescribeBlobStatsResponse() (response *DescribeBlobStatsResponse) {
+    response = &DescribeBlobStatsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBlobStats
+// This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeBlobStats(request *DescribeBlobStatsRequest) (response *DescribeBlobStatsResponse, err error) {
+    return c.DescribeBlobStatsWithContext(context.Background(), request)
+}
+
+// DescribeBlobStats
+// This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeBlobStatsWithContext(ctx context.Context, request *DescribeBlobStatsRequest) (response *DescribeBlobStatsResponse, err error) {
+    if request == nil {
+        request = NewDescribeBlobStatsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeBlobStats")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBlobStats require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBlobStatsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCloudFunctionMetricsRequest() (request *DescribeCloudFunctionMetricsRequest) {
+    request = &DescribeCloudFunctionMetricsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeCloudFunctionMetrics")
+    
+    
+    return
+}
+
+func NewDescribeCloudFunctionMetricsResponse() (response *DescribeCloudFunctionMetricsResponse) {
+    response = &DescribeCloudFunctionMetricsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCloudFunctionMetrics
+// This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionMetrics(request *DescribeCloudFunctionMetricsRequest) (response *DescribeCloudFunctionMetricsResponse, err error) {
+    return c.DescribeCloudFunctionMetricsWithContext(context.Background(), request)
+}
+
+// DescribeCloudFunctionMetrics
+// This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionMetricsWithContext(ctx context.Context, request *DescribeCloudFunctionMetricsRequest) (response *DescribeCloudFunctionMetricsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCloudFunctionMetricsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeCloudFunctionMetrics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCloudFunctionMetrics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCloudFunctionMetricsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCloudFunctionProjectRequestCountRequest() (request *DescribeCloudFunctionProjectRequestCountRequest) {
+    request = &DescribeCloudFunctionProjectRequestCountRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeCloudFunctionProjectRequestCount")
+    
+    
+    return
+}
+
+func NewDescribeCloudFunctionProjectRequestCountResponse() (response *DescribeCloudFunctionProjectRequestCountResponse) {
+    response = &DescribeCloudFunctionProjectRequestCountResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCloudFunctionProjectRequestCount
+// This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionProjectRequestCount(request *DescribeCloudFunctionProjectRequestCountRequest) (response *DescribeCloudFunctionProjectRequestCountResponse, err error) {
+    return c.DescribeCloudFunctionProjectRequestCountWithContext(context.Background(), request)
+}
+
+// DescribeCloudFunctionProjectRequestCount
+// This API is used to query the total number of cloud function or Agent requests for each project under a site within a specified time range, and return up to 1,000 projects in descending order by request count.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeCloudFunctionProjectRequestCountWithContext(ctx context.Context, request *DescribeCloudFunctionProjectRequestCountRequest) (response *DescribeCloudFunctionProjectRequestCountResponse, err error) {
+    if request == nil {
+        request = NewDescribeCloudFunctionProjectRequestCountRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeCloudFunctionProjectRequestCount")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCloudFunctionProjectRequestCount require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCloudFunctionProjectRequestCountResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeCosTempTokenRequest() (request *DescribeCosTempTokenRequest) {
     request = &DescribeCosTempTokenRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1529,6 +1761,180 @@ func (c *Client) DescribeProjectsWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribeTimingFunctionAnalysisDataRequest() (request *DescribeTimingFunctionAnalysisDataRequest) {
+    request = &DescribeTimingFunctionAnalysisDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeTimingFunctionAnalysisData")
+    
+    
+    return
+}
+
+func NewDescribeTimingFunctionAnalysisDataResponse() (response *DescribeTimingFunctionAnalysisDataResponse) {
+    response = &DescribeTimingFunctionAnalysisDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTimingFunctionAnalysisData
+// This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionAnalysisData(request *DescribeTimingFunctionAnalysisDataRequest) (response *DescribeTimingFunctionAnalysisDataResponse, err error) {
+    return c.DescribeTimingFunctionAnalysisDataWithContext(context.Background(), request)
+}
+
+// DescribeTimingFunctionAnalysisData
+// This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionAnalysisDataWithContext(ctx context.Context, request *DescribeTimingFunctionAnalysisDataRequest) (response *DescribeTimingFunctionAnalysisDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeTimingFunctionAnalysisDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeTimingFunctionAnalysisData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTimingFunctionAnalysisData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTimingFunctionAnalysisDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeTimingFunctionRequestCountDataRequest() (request *DescribeTimingFunctionRequestCountDataRequest) {
+    request = &DescribeTimingFunctionRequestCountDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeTimingFunctionRequestCountData")
+    
+    
+    return
+}
+
+func NewDescribeTimingFunctionRequestCountDataResponse() (response *DescribeTimingFunctionRequestCountDataResponse) {
+    response = &DescribeTimingFunctionRequestCountDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTimingFunctionRequestCountData
+// This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionRequestCountData(request *DescribeTimingFunctionRequestCountDataRequest) (response *DescribeTimingFunctionRequestCountDataResponse, err error) {
+    return c.DescribeTimingFunctionRequestCountDataWithContext(context.Background(), request)
+}
+
+// DescribeTimingFunctionRequestCountData
+// This API is used to query the three time series curves of total requests, successful executions, and abnormal executions of edge functions under a site or project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingFunctionRequestCountDataWithContext(ctx context.Context, request *DescribeTimingFunctionRequestCountDataRequest) (response *DescribeTimingFunctionRequestCountDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeTimingFunctionRequestCountDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeTimingFunctionRequestCountData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTimingFunctionRequestCountData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTimingFunctionRequestCountDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeTimingL7StatusCategoryDataRequest() (request *DescribeTimingL7StatusCategoryDataRequest) {
+    request = &DescribeTimingL7StatusCategoryDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeTimingL7StatusCategoryData")
+    
+    
+    return
+}
+
+func NewDescribeTimingL7StatusCategoryDataResponse() (response *DescribeTimingL7StatusCategoryDataResponse) {
+    response = &DescribeTimingL7StatusCategoryDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeTimingL7StatusCategoryData
+// This API is used to query the time series curves of L7 status code request counts for the five categories 1XX, 2XX, 3XX, 4XX, and 5XX under a site or a specified project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingL7StatusCategoryData(request *DescribeTimingL7StatusCategoryDataRequest) (response *DescribeTimingL7StatusCategoryDataResponse, err error) {
+    return c.DescribeTimingL7StatusCategoryDataWithContext(context.Background(), request)
+}
+
+// DescribeTimingL7StatusCategoryData
+// This API is used to query the time series curves of L7 status code request counts for the five categories 1XX, 2XX, 3XX, 4XX, and 5XX under a site or a specified project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeTimingL7StatusCategoryDataWithContext(ctx context.Context, request *DescribeTimingL7StatusCategoryDataRequest) (response *DescribeTimingL7StatusCategoryDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeTimingL7StatusCategoryDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeTimingL7StatusCategoryData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeTimingL7StatusCategoryData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeTimingL7StatusCategoryDataResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeZoneCustomDomainsRequest() (request *DescribeZoneCustomDomainsRequest) {
     request = &DescribeZoneCustomDomainsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -1583,6 +1989,64 @@ func (c *Client) DescribeZoneCustomDomainsWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeZoneCustomDomainsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeZoneL7AnalysisDataRequest() (request *DescribeZoneL7AnalysisDataRequest) {
+    request = &DescribeZoneL7AnalysisDataRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeZoneL7AnalysisData")
+    
+    
+    return
+}
+
+func NewDescribeZoneL7AnalysisDataResponse() (response *DescribeZoneL7AnalysisDataResponse) {
+    response = &DescribeZoneL7AnalysisDataResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeZoneL7AnalysisData
+// This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeZoneL7AnalysisData(request *DescribeZoneL7AnalysisDataRequest) (response *DescribeZoneL7AnalysisDataResponse, err error) {
+    return c.DescribeZoneL7AnalysisDataWithContext(context.Background(), request)
+}
+
+// DescribeZoneL7AnalysisData
+// This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeZoneL7AnalysisDataWithContext(ctx context.Context, request *DescribeZoneL7AnalysisDataRequest) (response *DescribeZoneL7AnalysisDataResponse, err error) {
+    if request == nil {
+        request = NewDescribeZoneL7AnalysisDataRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeZoneL7AnalysisData")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeZoneL7AnalysisData require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeZoneL7AnalysisDataResponse()
     err = c.Send(request, response)
     return
 }
