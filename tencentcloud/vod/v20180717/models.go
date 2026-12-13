@@ -196,6 +196,10 @@ type AdaptiveDynamicStreamingTaskInput struct {
 
 	// <p>Third-party DRM encryption information. It is not currently supported to initiate tasks using third-party DRM information via task flow.</p>
 	DrmInfo *ThirdPartyDrmInfo `json:"DrmInfo,omitnil,omitempty" name:"DrmInfo"`
+
+	// <p>The save path of the output file.</p>
+	// <p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+	OutputObjectPath *string `json:"OutputObjectPath,omitnil,omitempty" name:"OutputObjectPath"`
 }
 
 type AdaptiveDynamicStreamingTemplate struct {
@@ -2415,6 +2419,12 @@ type AigcImageTaskInputFileInfo struct {
 type AigcImageTaskOutput struct {
 	// <p>Information of the output file of an AIGC image generation task.</p>
 	FileInfos []*AigcImageTaskOutputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
+
+	// <p>Usage of AIGC image generation tasks.</p>
+	Usage *AigcImageTaskUsage `json:"Usage,omitnil,omitempty" name:"Usage"`
+
+	// <p>Average usage of AIGC image generation tasks.</p>
+	SvgUsage *AigcImageTaskSvgUsage `json:"SvgUsage,omitnil,omitempty" name:"SvgUsage"`
 }
 
 type AigcImageTaskOutputFileInfo struct {
@@ -2441,6 +2451,34 @@ type AigcImageTaskOutputFileInfo struct {
 
 	// <p>Meta-information of the output image.</p>
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
+}
+
+type AigcImageTaskSvgUsage struct {
+	// <p>Number of input tokens for this task.</p>
+	InputTokens *int64 `json:"InputTokens,omitnil,omitempty" name:"InputTokens"`
+
+	// <p>Name of the model used for this task.</p>
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+	// <p>Number of output tokens for this task.</p>
+	OutputTokens *int64 `json:"OutputTokens,omitnil,omitempty" name:"OutputTokens"`
+
+	// <p>Number of reasoning tokens for this task.</p>
+	ReasoningTokens *int64 `json:"ReasoningTokens,omitnil,omitempty" name:"ReasoningTokens"`
+
+	// <p>Total number of tokens for this task.</p>
+	TotalTokens *int64 `json:"TotalTokens,omitnil,omitempty" name:"TotalTokens"`
+}
+
+type AigcImageTaskUsage struct {
+	// <p>Number of tokens in the input text.</p>
+	InputTextTokens *int64 `json:"InputTextTokens,omitnil,omitempty" name:"InputTextTokens"`
+
+	// <p>Number of tokens in the input image.</p>
+	InputImageTokens *int64 `json:"InputImageTokens,omitnil,omitempty" name:"InputImageTokens"`
+
+	// <p>Number of tokens in the output image.</p>
+	OutputImageTokens *int64 `json:"OutputImageTokens,omitnil,omitempty" name:"OutputImageTokens"`
 }
 
 type AigcModelQuota struct {
@@ -35306,6 +35344,10 @@ type TranscodeTaskInput struct {
 
 	// <p>Subtitle suppression information list. Up to 2 supported.</p>
 	SubtitleInfoSet []*SubtitleInfoInput `json:"SubtitleInfoSet,omitnil,omitempty" name:"SubtitleInfoSet"`
+
+	// <p>The save path of the output file.</p>
+	// <p>OutputAsIndependentMedia must be set to ON.<br>It must be used together with an application in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a>.</p>
+	OutputObjectPath *string `json:"OutputObjectPath,omitnil,omitempty" name:"OutputObjectPath"`
 }
 
 type TranscodeTemplate struct {

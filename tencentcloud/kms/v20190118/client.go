@@ -3673,7 +3673,7 @@ func NewPostQuantumCryptoSignResponse() (response *PostQuantumCryptoSignResponse
 }
 
 // PostQuantumCryptoSign
-// This API is used to sign using PQC.
+// This API is used to sign with Dilithium post-quantum cryptography algorithm signature verification keys implemented based on open-source PQC code. For ML-DSA signature verification implemented based on NIST-standard cryptographic modules, see the SignByAsymmetricKey API.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -3688,7 +3688,7 @@ func (c *Client) PostQuantumCryptoSign(request *PostQuantumCryptoSignRequest) (r
 }
 
 // PostQuantumCryptoSign
-// This API is used to sign using PQC.
+// This API is used to sign with Dilithium post-quantum cryptography algorithm signature verification keys implemented based on open-source PQC code. For ML-DSA signature verification implemented based on NIST-standard cryptographic modules, see the SignByAsymmetricKey API.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -3735,7 +3735,7 @@ func NewPostQuantumCryptoVerifyResponse() (response *PostQuantumCryptoVerifyResp
 }
 
 // PostQuantumCryptoVerify
-// This API is used to verify a signature using PQC.
+// This API is used to verify signatures with Dilithium post-quantum cryptography algorithm signature verification keys implemented based on open-source PQC code. For ML-DSA signatures implemented based on NIST-standard cryptographic modules, see the VerifyByAsymmetricKey API.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -3749,7 +3749,7 @@ func (c *Client) PostQuantumCryptoVerify(request *PostQuantumCryptoVerifyRequest
 }
 
 // PostQuantumCryptoVerify
-// This API is used to verify a signature using PQC.
+// This API is used to verify signatures with Dilithium post-quantum cryptography algorithm signature verification keys implemented based on open-source PQC code. For ML-DSA signatures implemented based on NIST-standard cryptographic modules, see the VerifyByAsymmetricKey API.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -4055,9 +4055,11 @@ func NewSignByAsymmetricKeyResponse() (response *SignByAsymmetricKeyResponse) {
 }
 
 // SignByAsymmetricKey
-// This API is used to generate a signature with an asymmetric key.
+// This API is used to sign with an asymmetric key.
 //
-// Note that only when KeyUsage is `ASYMMETRIC_SIGN_VERIFY_${ALGORITHM}` (e.g., `ASYMMETRIC_SIGN_VERIFY_SM2` and `ASYMMETRIC_SIGN_VERIFY_ECC`), the key can be used for signing.
+// Note: Only keys with KeyUsage set to ASYMMETRIC_SIGN_VERIFY_SM2, ASYMMETRIC_SIGN_VERIFY_ECC, or other supported ASYMMETRIC_SIGN_VERIFY_${ALGORITHM} can use the signing feature.
+//
+// Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, ECC_SECG_P256K1, ECC_NIST_P521, ED25519, ML_DSA_SHAKE_256 (signature and verification algorithm for ML-DSA), etc.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -4074,9 +4076,11 @@ func (c *Client) SignByAsymmetricKey(request *SignByAsymmetricKeyRequest) (respo
 }
 
 // SignByAsymmetricKey
-// This API is used to generate a signature with an asymmetric key.
+// This API is used to sign with an asymmetric key.
 //
-// Note that only when KeyUsage is `ASYMMETRIC_SIGN_VERIFY_${ALGORITHM}` (e.g., `ASYMMETRIC_SIGN_VERIFY_SM2` and `ASYMMETRIC_SIGN_VERIFY_ECC`), the key can be used for signing.
+// Note: Only keys with KeyUsage set to ASYMMETRIC_SIGN_VERIFY_SM2, ASYMMETRIC_SIGN_VERIFY_ECC, or other supported ASYMMETRIC_SIGN_VERIFY_${ALGORITHM} can use the signing feature.
+//
+// Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, ECC_SECG_P256K1, ECC_NIST_P521, ED25519, ML_DSA_SHAKE_256 (signature and verification algorithm for ML-DSA), etc.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -4437,6 +4441,8 @@ func NewVerifyByAsymmetricKeyResponse() (response *VerifyByAsymmetricKeyResponse
 // VerifyByAsymmetricKey
 // This API is used to verify a signature with an asymmetric key.
 //
+// Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, ECC_SECG_P256K1, ECC_NIST_P521, ED25519, ML_DSA_SHAKE_256 (ML-DSA signature algorithm), etc.
+//
 // error code that may be returned:
 //  FAILEDOPERATION_VERIFYERROR = "FailedOperation.VerifyError"
 //  INTERNALERROR = "InternalError"
@@ -4452,6 +4458,8 @@ func (c *Client) VerifyByAsymmetricKey(request *VerifyByAsymmetricKeyRequest) (r
 
 // VerifyByAsymmetricKey
 // This API is used to verify a signature with an asymmetric key.
+//
+// Supported algorithms: SM2DSA, ECC_P256_R1, ECDSA384_SHA384, RSA_PSS_SHA_256, RSA_PKCS1_SHA_256, RSA_PSS_SHA_384, RSA_PKCS1_SHA_384, RSA_PSS_SHA_512, RSA_PKCS1_SHA_512, ECC_SECG_P256K1, ECC_NIST_P521, ED25519, ML_DSA_SHAKE_256 (ML-DSA signature algorithm), etc.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_VERIFYERROR = "FailedOperation.VerifyError"

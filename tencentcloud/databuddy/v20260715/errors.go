@@ -116,7 +116,7 @@ const (
 	// Business logic error.
 	INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
 
-	// Operation failed
+	// The operation failed.
 	INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
 
 	// The API is busy. Try again later.
@@ -152,7 +152,7 @@ const (
 	// Invalid experiment type.
 	INVALIDPARAMETER_EXPERIMENTTYPEINVALID = "InvalidParameter.ExperimentTypeInvalid"
 
-	// Incorrect parameter.
+	// Invalid parameter.
 	INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
 
 	// Invalid parameter.
