@@ -44,7 +44,7 @@ const (
 	// The quota limit is exceeded.
 	LIMITEXCEEDED = "LimitExceeded"
 
-	// The current plan does not support this operation, or the plan quota limit has been reached.
+	// The current plan does not support this operation, or the plan quota has been reached.
 	LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 
 	// OperationDenied.DatabaseAccessNotApproved

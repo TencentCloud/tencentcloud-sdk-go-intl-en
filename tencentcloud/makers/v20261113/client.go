@@ -359,6 +359,120 @@ func (c *Client) CreateDeploymentWithContext(ctx context.Context, request *Creat
     return
 }
 
+func NewCreateEnvironmentRequest() (request *CreateEnvironmentRequest) {
+    request = &CreateEnvironmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateEnvironment")
+    
+    
+    return
+}
+
+func NewCreateEnvironmentResponse() (response *CreateEnvironmentResponse) {
+    response = &CreateEnvironmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEnvironment
+// This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateEnvironment(request *CreateEnvironmentRequest) (response *CreateEnvironmentResponse, err error) {
+    return c.CreateEnvironmentWithContext(context.Background(), request)
+}
+
+// CreateEnvironment
+// This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) CreateEnvironmentWithContext(ctx context.Context, request *CreateEnvironmentRequest) (response *CreateEnvironmentResponse, err error) {
+    if request == nil {
+        request = NewCreateEnvironmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateEnvironment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEnvironment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEnvironmentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateEventSubscriptionsRequest() (request *CreateEventSubscriptionsRequest) {
+    request = &CreateEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateEventSubscriptions")
+    
+    
+    return
+}
+
+func NewCreateEventSubscriptionsResponse() (response *CreateEventSubscriptionsResponse) {
+    response = &CreateEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateEventSubscriptions
+// This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) CreateEventSubscriptions(request *CreateEventSubscriptionsRequest) (response *CreateEventSubscriptionsResponse, err error) {
+    return c.CreateEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// CreateEventSubscriptions
+// This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) CreateEventSubscriptionsWithContext(ctx context.Context, request *CreateEventSubscriptionsRequest) (response *CreateEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewCreateEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateProjectRequest() (request *CreateProjectRequest) {
     request = &CreateProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -597,6 +711,120 @@ func (c *Client) DeleteDatabaseWithContext(ctx context.Context, request *DeleteD
     request.SetContext(ctx)
     
     response = NewDeleteDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEnvironmentRequest() (request *DeleteEnvironmentRequest) {
+    request = &DeleteEnvironmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteEnvironment")
+    
+    
+    return
+}
+
+func NewDeleteEnvironmentResponse() (response *DeleteEnvironmentResponse) {
+    response = &DeleteEnvironmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEnvironment
+// This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteEnvironment(request *DeleteEnvironmentRequest) (response *DeleteEnvironmentResponse, err error) {
+    return c.DeleteEnvironmentWithContext(context.Background(), request)
+}
+
+// DeleteEnvironment
+// This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DeleteEnvironmentWithContext(ctx context.Context, request *DeleteEnvironmentRequest) (response *DeleteEnvironmentResponse, err error) {
+    if request == nil {
+        request = NewDeleteEnvironmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteEnvironment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEnvironment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEnvironmentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteEventSubscriptionsRequest() (request *DeleteEventSubscriptionsRequest) {
+    request = &DeleteEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteEventSubscriptions")
+    
+    
+    return
+}
+
+func NewDeleteEventSubscriptionsResponse() (response *DeleteEventSubscriptionsResponse) {
+    response = &DeleteEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteEventSubscriptions
+// This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteEventSubscriptions(request *DeleteEventSubscriptionsRequest) (response *DeleteEventSubscriptionsResponse, err error) {
+    return c.DeleteEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// DeleteEventSubscriptions
+// This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DeleteEventSubscriptionsWithContext(ctx context.Context, request *DeleteEventSubscriptionsRequest) (response *DeleteEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewDeleteEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteEventSubscriptionsResponse()
     err = c.Send(request, response)
     return
 }
@@ -1587,6 +1815,60 @@ func (c *Client) DescribeEnvironmentsWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeEventSubscriptionsRequest() (request *DescribeEventSubscriptionsRequest) {
+    request = &DescribeEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeEventSubscriptions")
+    
+    
+    return
+}
+
+func NewDescribeEventSubscriptionsResponse() (response *DescribeEventSubscriptionsResponse) {
+    response = &DescribeEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeEventSubscriptions
+// This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) DescribeEventSubscriptions(request *DescribeEventSubscriptionsRequest) (response *DescribeEventSubscriptionsResponse, err error) {
+    return c.DescribeEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// DescribeEventSubscriptions
+// This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+func (c *Client) DescribeEventSubscriptionsWithContext(ctx context.Context, request *DescribeEventSubscriptionsRequest) (response *DescribeEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
     request = &DescribeProjectDatabasesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2165,6 +2447,122 @@ func (c *Client) ModifyDatabaseBindingWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewModifyDatabaseBindingResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEnvironmentRequest() (request *ModifyEnvironmentRequest) {
+    request = &ModifyEnvironmentRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyEnvironment")
+    
+    
+    return
+}
+
+func NewModifyEnvironmentResponse() (response *ModifyEnvironmentResponse) {
+    response = &ModifyEnvironmentResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEnvironment
+// This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyEnvironment(request *ModifyEnvironmentRequest) (response *ModifyEnvironmentResponse, err error) {
+    return c.ModifyEnvironmentWithContext(context.Background(), request)
+}
+
+// ModifyEnvironment
+// This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyEnvironmentWithContext(ctx context.Context, request *ModifyEnvironmentRequest) (response *ModifyEnvironmentResponse, err error) {
+    if request == nil {
+        request = NewModifyEnvironmentRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyEnvironment")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEnvironment require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEnvironmentResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyEventSubscriptionsRequest() (request *ModifyEventSubscriptionsRequest) {
+    request = &ModifyEventSubscriptionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyEventSubscriptions")
+    
+    
+    return
+}
+
+func NewModifyEventSubscriptionsResponse() (response *ModifyEventSubscriptionsResponse) {
+    response = &ModifyEventSubscriptionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEventSubscriptions
+// This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEventSubscriptions(request *ModifyEventSubscriptionsRequest) (response *ModifyEventSubscriptionsResponse, err error) {
+    return c.ModifyEventSubscriptionsWithContext(context.Background(), request)
+}
+
+// ModifyEventSubscriptions
+// This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyEventSubscriptionsWithContext(ctx context.Context, request *ModifyEventSubscriptionsRequest) (response *ModifyEventSubscriptionsResponse, err error) {
+    if request == nil {
+        request = NewModifyEventSubscriptionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyEventSubscriptions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEventSubscriptions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEventSubscriptionsResponse()
     err = c.Send(request, response)
     return
 }

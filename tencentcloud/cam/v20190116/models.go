@@ -5809,39 +5809,45 @@ func (r *UpdateGroupResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UpdateOIDCConfigRequestParams struct {
-	// IdP URL.
+	// <p>Identity provider URL</p>
 	IdentityUrl *string `json:"IdentityUrl,omitnil,omitempty" name:"IdentityUrl"`
 
-	// Public key for signature, which must be Base64-encoded.
-	IdentityKey *string `json:"IdentityKey,omitnil,omitempty" name:"IdentityKey"`
-
-	// Client ID.
+	// <p>Client ID</p>
 	ClientId []*string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// Name.
+	// <p>Name.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Description.
+	// <p>Signature public key, base64 required</p>
+	IdentityKey *string `json:"IdentityKey,omitnil,omitempty" name:"IdentityKey"`
+
+	// <p>Description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>OIDC public key automatic rotation switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul><p>Default value: 0</p>
+	AutoRotateKey *uint64 `json:"AutoRotateKey,omitnil,omitempty" name:"AutoRotateKey"`
 }
 
 type UpdateOIDCConfigRequest struct {
 	*tchttp.BaseRequest
 	
-	// IdP URL.
+	// <p>Identity provider URL</p>
 	IdentityUrl *string `json:"IdentityUrl,omitnil,omitempty" name:"IdentityUrl"`
 
-	// Public key for signature, which must be Base64-encoded.
-	IdentityKey *string `json:"IdentityKey,omitnil,omitempty" name:"IdentityKey"`
-
-	// Client ID.
+	// <p>Client ID</p>
 	ClientId []*string `json:"ClientId,omitnil,omitempty" name:"ClientId"`
 
-	// Name.
+	// <p>Name.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Description.
+	// <p>Signature public key, base64 required</p>
+	IdentityKey *string `json:"IdentityKey,omitnil,omitempty" name:"IdentityKey"`
+
+	// <p>Description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>OIDC public key automatic rotation switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul><p>Default value: 0</p>
+	AutoRotateKey *uint64 `json:"AutoRotateKey,omitnil,omitempty" name:"AutoRotateKey"`
 }
 
 func (r *UpdateOIDCConfigRequest) ToJsonString() string {
@@ -5857,10 +5863,11 @@ func (r *UpdateOIDCConfigRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "IdentityUrl")
-	delete(f, "IdentityKey")
 	delete(f, "ClientId")
 	delete(f, "Name")
+	delete(f, "IdentityKey")
 	delete(f, "Description")
+	delete(f, "AutoRotateKey")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateOIDCConfigRequest has unknown keys!", "")
 	}

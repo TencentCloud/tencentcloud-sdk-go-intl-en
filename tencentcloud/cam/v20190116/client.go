@@ -4757,7 +4757,7 @@ func NewUpdateOIDCConfigResponse() (response *UpdateOIDCConfigResponse) {
 }
 
 // UpdateOIDCConfig
-// This API is used to modify role OIDC configurations.
+// This API is used to modify the OIDC configuration of a role.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -4773,7 +4773,7 @@ func (c *Client) UpdateOIDCConfig(request *UpdateOIDCConfigRequest) (response *U
 }
 
 // UpdateOIDCConfig
-// This API is used to modify role OIDC configurations.
+// This API is used to modify the OIDC configuration of a role.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"

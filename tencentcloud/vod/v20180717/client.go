@@ -1485,7 +1485,7 @@ func NewCreateAigcVideoRedrawTaskResponse() (response *CreateAigcVideoRedrawTask
 }
 
 // CreateAigcVideoRedrawTask
-// This API is used to generate AIGC videos. API calls incur actual fees. Refer to the VOD AIGC video generation billing documentation. The feature uses postpaid settlement. For daily billing customers, usage on the day is billed on the second day. For monthly billing customers, the previous month's usage fees are billed on the 1st of the next month.
+// This API is used to [generate AIGC videos](https://www.tencentcloud.com/document/product/266/124474?from_cn_redirect=1). API calls incur actual fees. For details, see [AIGC Video Generation Billing](https://www.tencentcloud.com/document/product/266/95125?from_cn_redirect=1#96b3b59a-f9e1-49e9-966a-bedb70a4bf12). This feature uses the [postpaid](https://www.tencentcloud.com/document/product/266/2838?from_cn_redirect=1) billing mode. Daily settlement customers are billed the next day for usage on the current day, while monthly settlement customers are billed on the 1st of the following month for the previous month's usage.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1498,12 +1498,13 @@ func NewCreateAigcVideoRedrawTaskResponse() (response *CreateAigcVideoRedrawTask
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoRedrawTask(request *CreateAigcVideoRedrawTaskRequest) (response *CreateAigcVideoRedrawTaskResponse, err error) {
     return c.CreateAigcVideoRedrawTaskWithContext(context.Background(), request)
 }
 
 // CreateAigcVideoRedrawTask
-// This API is used to generate AIGC videos. API calls incur actual fees. Refer to the VOD AIGC video generation billing documentation. The feature uses postpaid settlement. For daily billing customers, usage on the day is billed on the second day. For monthly billing customers, the previous month's usage fees are billed on the 1st of the next month.
+// This API is used to [generate AIGC videos](https://www.tencentcloud.com/document/product/266/124474?from_cn_redirect=1). API calls incur actual fees. For details, see [AIGC Video Generation Billing](https://www.tencentcloud.com/document/product/266/95125?from_cn_redirect=1#96b3b59a-f9e1-49e9-966a-bedb70a4bf12). This feature uses the [postpaid](https://www.tencentcloud.com/document/product/266/2838?from_cn_redirect=1) billing mode. Daily settlement customers are billed the next day for usage on the current day, while monthly settlement customers are billed on the 1st of the following month for the previous month's usage.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1516,6 +1517,7 @@ func (c *Client) CreateAigcVideoRedrawTask(request *CreateAigcVideoRedrawTaskReq
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoRedrawTaskWithContext(ctx context.Context, request *CreateAigcVideoRedrawTaskRequest) (response *CreateAigcVideoRedrawTaskResponse, err error) {
     if request == nil {
         request = NewCreateAigcVideoRedrawTaskRequest()
@@ -1566,6 +1568,7 @@ func NewCreateAigcVideoTaskResponse() (response *CreateAigcVideoTaskResponse) {
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoTask(request *CreateAigcVideoTaskRequest) (response *CreateAigcVideoTaskResponse, err error) {
     return c.CreateAigcVideoTaskWithContext(context.Background(), request)
 }
@@ -1584,6 +1587,7 @@ func (c *Client) CreateAigcVideoTask(request *CreateAigcVideoTaskRequest) (respo
 //  INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 //  LIMITEXCEEDED_QUOTA = "LimitExceeded.Quota"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 func (c *Client) CreateAigcVideoTaskWithContext(ctx context.Context, request *CreateAigcVideoTaskRequest) (response *CreateAigcVideoTaskResponse, err error) {
     if request == nil {
         request = NewCreateAigcVideoTaskRequest()
@@ -2571,7 +2575,7 @@ func NewCreateKnowledgeBaseResponse() (response *CreateKnowledgeBaseResponse) {
 }
 
 // CreateKnowledgeBase
-// Create a knowledge base. This API is used to create a new knowledge base for Intelligent Media Assets. Each user can create up to 20 knowledge bases.
+// This API is used to create a knowledge base for the smart media asset feature. Each user can create up to 20 knowledge bases.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
@@ -2583,7 +2587,7 @@ func (c *Client) CreateKnowledgeBase(request *CreateKnowledgeBaseRequest) (respo
 }
 
 // CreateKnowledgeBase
-// Create a knowledge base. This API is used to create a new knowledge base for Intelligent Media Assets. Each user can create up to 20 knowledge bases.
+// This API is used to create a knowledge base for the smart media asset feature. Each user can create up to 20 knowledge bases.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"

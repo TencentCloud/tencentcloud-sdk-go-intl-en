@@ -44,7 +44,7 @@ const (
 	// User account exception.
 	FAILEDOPERATION_INVALIDACCOUNT = "FailedOperation.InvalidAccount"
 
-	// VOD service is not enabled.
+	// VOD service is not activated.
 	FAILEDOPERATION_INVALIDVODUSER = "FailedOperation.InvalidVodUser"
 
 	// Media is banned by the system.
@@ -566,7 +566,7 @@ const (
 	// Invalid stream ID parameter.
 	INVALIDPARAMETERVALUE_STREAMIDS = "InvalidParameterValue.StreamIds"
 
-	// Parameter value error: app ID.
+	// Invalid parameter value: application ID.
 	INVALIDPARAMETERVALUE_SUBAPPID = "InvalidParameterValue.SubAppId"
 
 	// Parameter value error: Invalid SubtitleFormat parameter.
@@ -736,6 +736,9 @@ const (
 
 	// Domain resolution verification failed
 	UNAUTHORIZEDOPERATION_DOMAINRECORDNOTVERIFIED = "UnauthorizedOperation.DomainRecordNotVerified"
+
+	// Not in the allowlist.
+	UNAUTHORIZEDOPERATION_NOTINWHITELIST = "UnauthorizedOperation.NotInWhiteList"
 
 	// Unknown parameter error.
 	UNKNOWNPARAMETER = "UnknownParameter"

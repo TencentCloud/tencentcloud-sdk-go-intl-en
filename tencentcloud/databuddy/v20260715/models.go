@@ -284,6 +284,76 @@ type AlarmGroup struct {
 	ChannelType *int64 `json:"ChannelType,omitnil,omitempty" name:"ChannelType"`
 }
 
+type AnalysisAgentHealth struct {
+	// Health status. Valid values: NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED
+	HealthStatus *string `json:"HealthStatus,omitnil,omitempty" name:"HealthStatus"`
+
+	// The agent configuration or bound assets have changed after the check, and the result is outdated.
+	Stale *bool `json:"Stale,omitnil,omitempty" name:"Stale"`
+
+	// Number of BLOCKER-level conclusions
+	BlockerCount *int64 `json:"BlockerCount,omitnil,omitempty" name:"BlockerCount"`
+
+	// Number of SUGGESTION-level conclusions
+	SuggestionCount *int64 `json:"SuggestionCount,omitnil,omitempty" name:"SuggestionCount"`
+
+	// Number of HINT-level conclusions
+	HintCount *int64 `json:"HintCount,omitnil,omitempty" name:"HintCount"`
+
+	// Completion time of the last successful check, in milliseconds timestamp; 0 if no check has ever succeeded.
+	LastCheckTime *string `json:"LastCheckTime,omitnil,omitempty" name:"LastCheckTime"`
+
+	// ID of the check in progress; An empty string indicates no check is in progress.
+	RunningCheckId *string `json:"RunningCheckId,omitnil,omitempty" name:"RunningCheckId"`
+}
+
+type AnalysisSpaceListItem struct {
+	// <p>Unique identifier of the analysis space. Returned after successful creation by CreateAnalysisSpace. It can also be obtained from the list items of ListAnalysisSpaces or the return value of GetAnalysisSpace.</p>
+	AnalysisSpaceId *string `json:"AnalysisSpaceId,omitnil,omitempty" name:"AnalysisSpaceId"`
+
+	// <p>Analysis space name</p>
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// <p>Analysis space description</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Creator UIN</p>
+	CreateUserUin *string `json:"CreateUserUin,omitnil,omitempty" name:"CreateUserUin"`
+
+	// <p>Creation time, Unix timestamp in milliseconds</p>
+	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
+
+	// <p>Analysis space type. Valid values: 1=normal space (default), 2=temporary analysis space (for temporary scenarios such as one-time DataBuddy sessions)</p>
+	SpaceType *int64 `json:"SpaceType,omitnil,omitempty" name:"SpaceType"`
+
+	// <p>id of the compute resource bound to the analysis space</p>
+	ComputeResourceId *string `json:"ComputeResourceId,omitnil,omitempty" name:"ComputeResourceId"`
+
+	// <p>Type label of the compute resource bound to the analysis space</p>
+	ClusterType *string `json:"ClusterType,omitnil,omitempty" name:"ClusterType"`
+
+	// <p>Owner name</p>
+	OwnerName *string `json:"OwnerName,omitnil,omitempty" name:"OwnerName"`
+
+	// <p>User avatar</p>
+	Avatar *string `json:"Avatar,omitnil,omitempty" name:"Avatar"`
+
+	// <p>uin of the latest updater</p>
+	UpdateUserUin *string `json:"UpdateUserUin,omitnil,omitempty" name:"UpdateUserUin"`
+
+	// <p>Latest update time</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// Health summary (2026-11), used for the health status label on the list page.
+	Health *AnalysisAgentHealth `json:"Health,omitnil,omitempty" name:"Health"`
+
+	// <p>Data asset preparation status: READY / PREPARING / FAILED. When the status is PREPARING, the frontend should disable entry points such as conversation.</p>
+	PrepareStatus *string `json:"PrepareStatus,omitnil,omitempty" name:"PrepareStatus"`
+
+	// <p>Reason for the last preparation failure. This field has a value only when the status is FAILED.</p>
+	PrepareError *string `json:"PrepareError,omitnil,omitempty" name:"PrepareError"`
+}
+
 type AnalysisSpacePermissionInfo struct {
 	// Coarse-grained permission. Valid values: USE=use permission, EDIT=edit permission, MANAGE=manage permission.
 	Permission *string `json:"Permission,omitnil,omitempty" name:"Permission"`
@@ -477,22 +547,22 @@ type AttachTagInfo struct {
 }
 
 type Audit struct {
-	// Creator. Note: This field may return null, indicating that no valid values can be obtained.
+	// Creator. Note: This field may return null, indicating that no valid value can be obtained.
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
 	// Creation Timestamp
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// Last modifier. Note: This field may return null, indicating that no valid value can be obtained.
+	// Last modified by. Note: This field may return null, indicating that no valid value can be obtained.
 	LastModifier *string `json:"LastModifier,omitnil,omitempty" name:"LastModifier"`
 
-	// Last modification timestamp
+	// Last modified timestamp.
 	LastModifiedAt *string `json:"LastModifiedAt,omitnil,omitempty" name:"LastModifiedAt"`
 
 	// Creator name.
 	CreatorName *string `json:"CreatorName,omitnil,omitempty" name:"CreatorName"`
 
-	// Name of the last modifier
+	// Last modified by name.
 	LastModifierName *string `json:"LastModifierName,omitnil,omitempty" name:"LastModifierName"`
 }
 
@@ -858,16 +928,16 @@ type ConsoleUserInfo struct {
 }
 
 type CosEventSubscription struct {
-	// CKafka instance ID, for example, ckafka-xxxxxxxx (required for subscription)
+	// CKafka instance ID, for example, ckafka-xxxxxxxx (required when subscribing)
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// CKafka topic name (required for subscription)
+	// CKafka topic name (required when subscribing)
 	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 
-	// Service role name, for example, COSNotifyRole (required for subscription; the server concatenates the full ARN based on the current tenant)
+	// Service role name, for example, COSNotifyRole (required when subscribing; the server concatenates the full ARN based on the current tenant)
 	RoleArn *string `json:"RoleArn,omitnil,omitempty" name:"RoleArn"`
 
-	// Region where the COS bucket resides, for example, ap-guangzhou (required for subscription; transitional solution, which may be replaced by automatic server-side resolution and removal in the future)
+	// Region where the COS bucket is located, for example, ap-guangzhou (required when subscribing; transitional solution, may be changed to server-side automatic resolution and removal later)
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 }
 
@@ -1529,6 +1599,60 @@ func (r *CreateFolderResponse) FromJsonString(s string) error {
 type CreateFolderRsp struct {
 	// <p>Folder ID</p>
 	FolderId *string `json:"FolderId,omitnil,omitempty" name:"FolderId"`
+}
+
+// Predefined struct for user
+type CreateLocationRequestParams struct {
+	// COS file event subscription configuration. Optional. If not set, no subscription is made (only effective for COS-type locations). If set, subscribe to COS bucket events delivered to CKafka before creating the Location. If creation fails, the subscription is automatically rolled back.
+	FileEventSubscription *CosEventSubscription `json:"FileEventSubscription,omitnil,omitempty" name:"FileEventSubscription"`
+}
+
+type CreateLocationRequest struct {
+	*tchttp.BaseRequest
+	
+	// COS file event subscription configuration. Optional. If not set, no subscription is made (only effective for COS-type locations). If set, subscribe to COS bucket events delivered to CKafka before creating the Location. If creation fails, the subscription is automatically rolled back.
+	FileEventSubscription *CosEventSubscription `json:"FileEventSubscription,omitnil,omitempty" name:"FileEventSubscription"`
+}
+
+func (r *CreateLocationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "FileEventSubscription")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateLocationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateLocationResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateLocationResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateLocationResponseParams `json:"Response"`
+}
+
+func (r *CreateLocationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateLocationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -7063,6 +7187,122 @@ type LabelBrief struct {
 }
 
 // Predefined struct for user
+type ListAnalysisSpacesRequestParams struct {
+	// <p>Workspace ID, which can be obtained from the current DataBuddy workspace context.</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>Filter by analysis space type. Valid values: 1 (regular space, default) and 2 (temporary analysis space). null or 0 is treated as 1.</p>
+	SpaceType *int64 `json:"SpaceType,omitnil,omitempty" name:"SpaceType"`
+
+	// <p>Page number, starting from 1. If not specified, the default value is 1. If explicitly specified, the value must be greater than or equal to 1.</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>Number of items per page. If not specified, the default value is 10. If explicitly specified, the value must be between 10 and 200.</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>Name keyword.</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>List of analysis space IDs, which can be obtained through the ListAnalysisSpaces API.</p>
+	AnalysisSpaceIds []*string `json:"AnalysisSpaceIds,omitnil,omitempty" name:"AnalysisSpaceIds"`
+
+	// <p>Start update time, in milliseconds timestamp.</p>
+	StartUpdateTime *int64 `json:"StartUpdateTime,omitnil,omitempty" name:"StartUpdateTime"`
+}
+
+type ListAnalysisSpacesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Workspace ID, which can be obtained from the current DataBuddy workspace context.</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>Filter by analysis space type. Valid values: 1 (regular space, default) and 2 (temporary analysis space). null or 0 is treated as 1.</p>
+	SpaceType *int64 `json:"SpaceType,omitnil,omitempty" name:"SpaceType"`
+
+	// <p>Page number, starting from 1. If not specified, the default value is 1. If explicitly specified, the value must be greater than or equal to 1.</p>
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// <p>Number of items per page. If not specified, the default value is 10. If explicitly specified, the value must be between 10 and 200.</p>
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>Name keyword.</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
+
+	// <p>List of analysis space IDs, which can be obtained through the ListAnalysisSpaces API.</p>
+	AnalysisSpaceIds []*string `json:"AnalysisSpaceIds,omitnil,omitempty" name:"AnalysisSpaceIds"`
+
+	// <p>Start update time, in milliseconds timestamp.</p>
+	StartUpdateTime *int64 `json:"StartUpdateTime,omitnil,omitempty" name:"StartUpdateTime"`
+}
+
+func (r *ListAnalysisSpacesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ListAnalysisSpacesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "WorkspaceId")
+	delete(f, "SpaceType")
+	delete(f, "PageNumber")
+	delete(f, "PageSize")
+	delete(f, "Keyword")
+	delete(f, "AnalysisSpaceIds")
+	delete(f, "StartUpdateTime")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListAnalysisSpacesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ListAnalysisSpacesResponseParams struct {
+	// <p>Response result.</p>
+	Data *ListAnalysisSpacesRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ListAnalysisSpacesResponse struct {
+	*tchttp.BaseResponse
+	Response *ListAnalysisSpacesResponseParams `json:"Response"`
+}
+
+func (r *ListAnalysisSpacesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ListAnalysisSpacesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type ListAnalysisSpacesRsp struct {
+	// Current page
+	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
+
+	// Current page size
+	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// Total number of entries that meet the condition.
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// Total pages
+	TotalPageNumber *int64 `json:"TotalPageNumber,omitnil,omitempty" name:"TotalPageNumber"`
+
+	// Analysis space list
+	Items []*AnalysisSpaceListItem `json:"Items,omitnil,omitempty" name:"Items"`
+}
+
+// Predefined struct for user
 type ListCatalogNamesRequestParams struct {
 	// <p>Unique workspace id. Required.</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
@@ -9470,7 +9710,7 @@ type ListTagsRequestParams struct {
 	// <p>Workspace ID (required)</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
-	// <p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)</p><p>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>
+	// <p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)<br>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>
 	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
 
 	// <p>List of tag names (optional, exact query, pass multiple names in an array; KeyWord takes precedence)</p>
@@ -9479,16 +9719,16 @@ type ListTagsRequestParams struct {
 	// <p>Management status filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: UNCONTROLLED: Unmanaged</li><li>2: SYSTEM_CONTROLLED: System-defined and managed</li><li>3: CUSTOMER_CONTROLLED: User-defined and managed</li></ul>
 	Control *int64 `json:"Control,omitnil,omitempty" name:"Control"`
 
-	// <p>List of tag types (optional, multiple selections, defaults to types 1 and 2 if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>
+	// <p>List of tag types (optional, multiple selection, types 1 and 2 are queried by default if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>
 	Types []*int64 `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// <p>Keyword (optional, fuzzy query on tag names, takes precedence over TagNames)</p>
+	// <p>Deprecated. Use Keyword instead. Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 
-	// <p>List of sorting methods (optional), defaults to descending order by ID if not passed; Each item is in the format of "field name direction"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending), desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>
+	// <p>List of sorting methods (optional). By default, sorted by ID in descending order. Each item is in the format of "FieldName Direction"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending) and desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>
 	OrderBy []*string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected by system initialization)</li><li>2: Custom tag (created by users)</li></ul>
+	// <p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected during system initialization)</li><li>2: Custom tag (created by users)</li></ul>
 	SourceTypes []*int64 `json:"SourceTypes,omitnil,omitempty" name:"SourceTypes"`
 
 	// <p>Security compliance filter (optional, only valid for Type=4 desensitization tags, no filtering if not passed, case-sensitive)</p><p>Enum values:</p><ul><li>PII: Personally identifiable information</li><li>GDPR: EU General Data Protection Regulation</li><li>HIPAA: U.S. Health Insurance Portability and Accountability Act</li><li>PCI-DSS: Payment Card Industry Data Security Standard</li><li>CCPA: California Consumer Privacy Act</li><li>PDPA: Personal Data Protection Act</li></ul>
@@ -9497,14 +9737,17 @@ type ListTagsRequestParams struct {
 	// <p>Policy association status filter (optional, only valid for Type=4 desensitization tags)</p><p>Enum values:</p><ul><li>0: No filtering (default)</li><li>1: Associated with a desensitization policy</li><li>2: Not associated with a desensitization policy</li></ul>
 	PolicyBindStatus *int64 `json:"PolicyBindStatus,omitnil,omitempty" name:"PolicyBindStatus"`
 
-	// <p>Whether to query tenant shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>
+	// <p>Whether to query tenant-shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>
 	Shared *bool `json:"Shared,omitnil,omitempty" name:"Shared"`
 
-	// <p>Page number (optional), starting from 1, defaults to 1</p>
+	// <p>Page number (optional), starting from 1. Default value: 1</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// <p>Number of items returned per page (optional), defaults to 10, minimum 10, maximum 200</p>
+	// <p>Number of returned items per page (optional). Default value: 10. Minimum value: 10. Maximum value: 200</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 type ListTagsRequest struct {
@@ -9513,7 +9756,7 @@ type ListTagsRequest struct {
 	// <p>Workspace ID (required)</p>
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
-	// <p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)</p><p>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>
+	// <p>List of tag IDs (optional, exact filter, pass multiple IDs in an array)<br>Source: Items[].TagId returned by ListTags or TagIds[] returned by CreateTags</p>
 	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
 
 	// <p>List of tag names (optional, exact query, pass multiple names in an array; KeyWord takes precedence)</p>
@@ -9522,16 +9765,16 @@ type ListTagsRequest struct {
 	// <p>Management status filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: UNCONTROLLED: Unmanaged</li><li>2: SYSTEM_CONTROLLED: System-defined and managed</li><li>3: CUSTOMER_CONTROLLED: User-defined and managed</li></ul>
 	Control *int64 `json:"Control,omitnil,omitempty" name:"Control"`
 
-	// <p>List of tag types (optional, multiple selections, defaults to types 1 and 2 if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>
+	// <p>List of tag types (optional, multiple selection, types 1 and 2 are queried by default if not passed)</p><p>Enum values:</p><ul><li>1: GOVERNANCE_LABEL: Governance tag</li><li>2: CUSTOM_LABEL: Custom tag</li><li>3: PROPERTY_LABEL: Property tag</li><li>4: DESENSITIZATION_LABEL: Desensitization tag</li></ul>
 	Types []*int64 `json:"Types,omitnil,omitempty" name:"Types"`
 
-	// <p>Keyword (optional, fuzzy query on tag names, takes precedence over TagNames)</p>
+	// <p>Deprecated. Use Keyword instead. Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>
 	KeyWord *string `json:"KeyWord,omitnil,omitempty" name:"KeyWord"`
 
-	// <p>List of sorting methods (optional), defaults to descending order by ID if not passed; Each item is in the format of "field name direction"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending), desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>
+	// <p>List of sorting methods (optional). By default, sorted by ID in descending order. Each item is in the format of "FieldName Direction"</p><p>Supported fields:</p><ul><li>CreateTime: Creation time</li><li>Id: Tag ID</li></ul><p>Supported directions: asc (ascending) and desc (descending), case-insensitive</p><p>⚠️ A parameter error is returned if the field name or direction is invalid</p>
 	OrderBy []*string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected by system initialization)</li><li>2: Custom tag (created by users)</li></ul>
+	// <p>Source type filter (optional, no filtering if not passed)</p><p>Enum values:</p><ul><li>1: System tag (injected during system initialization)</li><li>2: Custom tag (created by users)</li></ul>
 	SourceTypes []*int64 `json:"SourceTypes,omitnil,omitempty" name:"SourceTypes"`
 
 	// <p>Security compliance filter (optional, only valid for Type=4 desensitization tags, no filtering if not passed, case-sensitive)</p><p>Enum values:</p><ul><li>PII: Personally identifiable information</li><li>GDPR: EU General Data Protection Regulation</li><li>HIPAA: U.S. Health Insurance Portability and Accountability Act</li><li>PCI-DSS: Payment Card Industry Data Security Standard</li><li>CCPA: California Consumer Privacy Act</li><li>PDPA: Personal Data Protection Act</li></ul>
@@ -9540,14 +9783,17 @@ type ListTagsRequest struct {
 	// <p>Policy association status filter (optional, only valid for Type=4 desensitization tags)</p><p>Enum values:</p><ul><li>0: No filtering (default)</li><li>1: Associated with a desensitization policy</li><li>2: Not associated with a desensitization policy</li></ul>
 	PolicyBindStatus *int64 `json:"PolicyBindStatus,omitnil,omitempty" name:"PolicyBindStatus"`
 
-	// <p>Whether to query tenant shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>
+	// <p>Whether to query tenant-shared tags (optional): true - tags shared across workspaces, false - tags in the current workspace</p>
 	Shared *bool `json:"Shared,omitnil,omitempty" name:"Shared"`
 
-	// <p>Page number (optional), starting from 1, defaults to 1</p>
+	// <p>Page number (optional), starting from 1. Default value: 1</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// <p>Number of items returned per page (optional), defaults to 10, minimum 10, maximum 200</p>
+	// <p>Number of returned items per page (optional). Default value: 10. Minimum value: 10. Maximum value: 200</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
+
+	// <p>Keyword (optional, fuzzy query by tag name, takes precedence over TagNames)</p>
+	Keyword *string `json:"Keyword,omitnil,omitempty" name:"Keyword"`
 }
 
 func (r *ListTagsRequest) ToJsonString() string {
@@ -9575,6 +9821,7 @@ func (r *ListTagsRequest) FromJsonString(s string) error {
 	delete(f, "Shared")
 	delete(f, "PageNumber")
 	delete(f, "PageSize")
+	delete(f, "Keyword")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ListTagsRequest has unknown keys!", "")
 	}
@@ -9613,16 +9860,16 @@ type ListTagsRsp struct {
 	// Tag list.
 	Items []*TagItem `json:"Items,omitnil,omitempty" name:"Items"`
 
-	// Total number of data entries that meet the query criteria.
+	// Total number of entries that meet the query conditions.
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Number of data pages in the current request.
+	// Page number of the current request.
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// Number of data entries per page in the current request.
+	// Number of entries per page in the current request.
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// Total number of data pages that meet the query criteria.
+	// Total number of pages that meet the query conditions.
 	TotalPageNumber *int64 `json:"TotalPageNumber,omitnil,omitempty" name:"TotalPageNumber"`
 }
 
@@ -10957,20 +11204,37 @@ type Literal struct {
 }
 
 type LocationInfo struct {
-	// Storage location name
+	// Storage location name.
 	LocationName *string `json:"LocationName,omitnil,omitempty" name:"LocationName"`
 
-	// Storage location URI
+	// Storage location URI.
 	LocationUri *string `json:"LocationUri,omitnil,omitempty" name:"LocationUri"`
 
-	// Storage location description
+	// Storage location description.
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// Storage location properties
+	// Storage location attributes.
 	Properties []*KVPair `json:"Properties,omitnil,omitempty" name:"Properties"`
 
-	// Audit information
+	// Audit information.
 	Audit *Audit `json:"Audit,omitnil,omitempty" name:"Audit"`
+}
+
+type LocationUpdate struct {
+	// Update type. Valid values: modify_location_name, modify_location_comment, and modify_location_properties.
+	UpdateType *string `json:"UpdateType,omitnil,omitempty" name:"UpdateType"`
+
+	// New note. This parameter is optional and is used when UpdateType is modify_location_comment.
+	NewComment *string `json:"NewComment,omitnil,omitempty" name:"NewComment"`
+
+	// List of property key-value pairs to add or modify. This parameter is optional and is used when UpdateType is modify_location_properties.
+	SetProperties []*KVPair `json:"SetProperties,omitnil,omitempty" name:"SetProperties"`
+
+	// List of property keys to remove. This parameter is optional and is used when UpdateType is modify_location_properties.
+	RemoveProperties []*string `json:"RemoveProperties,omitnil,omitempty" name:"RemoveProperties"`
+
+	// New name. This parameter is optional and is used when UpdateType is modify_location_name.
+	NewName *string `json:"NewName,omitnil,omitempty" name:"NewName"`
 }
 
 type MetaCollectTriggerConfig struct {
@@ -13137,7 +13401,7 @@ type TagItem struct {
 	// Workspace: all - across workspaces; other values - workspace isolation.
 	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
 
-	// Management status. Valid values: 1-UNCONTROLLED: Unmanaged; 2-SYSTEM_CONTROLLED: System-defined and managed; 3-CUSTOMER_CONTROLLED: User-defined and managed.
+	// Management status. Valid values: 1 - UNCONTROLLED: unmanaged; 2 - SYSTEM_CONTROLLED: system-defined and managed; 3 - CUSTOMER_CONTROLLED: user-defined and managed.
 	Control *int64 `json:"Control,omitnil,omitempty" name:"Control"`
 
 	// UIN of the Tencent Cloud sub-account that created the tag.
@@ -13152,13 +13416,13 @@ type TagItem struct {
 	// Update time (a millisecond timestamp).
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// List of tag values. It can be empty when TagType=4 (desensitized tag).
+	// List of tag values. This parameter can be empty when TagType=4 (desensitized tag).
 	TagValues []*TagValueItem `json:"TagValues,omitnil,omitempty" name:"TagValues"`
 
-	// Tag type. Valid values: 1-GOVERNANCE_LABEL: Governance tag; 2-CUSTOM_LABEL: Custom tag; 3-PROPERTY_LABEL: Property tag; 4-DESENSITIZATION_LABEL: Desensitization tag.
+	// Tag type. Valid values: 1 - GOVERNANCE_LABEL: Governance tag; 2 - CUSTOM_LABEL: Custom tag; 3 - PROPERTY_LABEL: Property tag; 4 - DESENSITIZATION_LABEL: Desensitized tag.
 	Type *int64 `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Tag source type. Valid values: 1-System; 2-Custom.
+	// Tag source type. Valid values: 1 - system; 2 - custom.
 	SourceType *int64 `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
 	// Security compliance type (valid only when Type=4). Valid values: PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA.
@@ -13169,13 +13433,13 @@ type TagItem struct {
 }
 
 type TagMaskPolicyBrief struct {
-	// Masking policy ID (used by the frontend to navigate to the masking policy details page)
+	// Masking policy ID (used by the frontend to redirect to the masking policy details page).
 	PolicyId *string `json:"PolicyId,omitnil,omitempty" name:"PolicyId"`
 
 	// Masking policy name.
 	PolicyName *string `json:"PolicyName,omitnil,omitempty" name:"PolicyName"`
 
-	// Time when the association was established (13-digit timestamp).
+	// Time when the association was established (a 13-digit timestamp).
 	BindTime *string `json:"BindTime,omitnil,omitempty" name:"BindTime"`
 }
 
@@ -13220,13 +13484,13 @@ type TagValueItem struct {
 	// Tag value content.
 	TagValue *string `json:"TagValue,omitnil,omitempty" name:"TagValue"`
 
-	// Tag value weight, a positive integer. A smaller value indicates a higher ranking. Default value: 1.
+	// Weight of the tag value, a positive integer. A smaller value indicates a higher ranking. Default value: 1.
 	Weight *int64 `json:"Weight,omitnil,omitempty" name:"Weight"`
 
-	// UIN of the Tencent Cloud sub-account that created the tag value.
+	// UIN of the Tencent Cloud sub-account that created the tag.
 	CreateUserUin *string `json:"CreateUserUin,omitnil,omitempty" name:"CreateUserUin"`
 
-	// UIN of the Tencent Cloud sub-account that last modified the tag value.
+	// UIN of the Tencent Cloud sub-account that last modified the tag.
 	UpdateUserUin *string `json:"UpdateUserUin,omitnil,omitempty" name:"UpdateUserUin"`
 
 	// Creation time (a millisecond timestamp).
@@ -14135,6 +14399,92 @@ func (r *UpdateFolderResponse) FromJsonString(s string) error {
 type UpdateFolderRsp struct {
 	// <p>Result of updating the folder. true: Success</p>
 	Status *bool `json:"Status,omitnil,omitempty" name:"Status"`
+}
+
+// Predefined struct for user
+type UpdateLocationRequestParams struct {
+	// Storage location name. Required.
+	LocationName *string `json:"LocationName,omitnil,omitempty" name:"LocationName"`
+
+	// List of operations for updating the location. Required.
+	Updates []*LocationUpdate `json:"Updates,omitnil,omitempty" name:"Updates"`
+
+	// Unique id of the workspace where the call is made. Required.
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// COS file event subscription configuration. Optional. If not set, the existing subscription remains unchanged (only effective for COS-type locations). If set, the system first resubscribes with the new configuration (overwrites for the same bucket, idempotent), and then updates the Location metadata. Used together with modify_file_event_subscription in Updates to express the on/off operation: if Updates contains this type and this field has a value, the subscription is enabled or edited; if Updates contains this type and this field is not set, the subscription is disabled; if Updates does not contain this type, the default semantics apply (not set means no change, set means overwrite).
+	FileEventSubscription *CosEventSubscription `json:"FileEventSubscription,omitnil,omitempty" name:"FileEventSubscription"`
+}
+
+type UpdateLocationRequest struct {
+	*tchttp.BaseRequest
+	
+	// Storage location name. Required.
+	LocationName *string `json:"LocationName,omitnil,omitempty" name:"LocationName"`
+
+	// List of operations for updating the location. Required.
+	Updates []*LocationUpdate `json:"Updates,omitnil,omitempty" name:"Updates"`
+
+	// Unique id of the workspace where the call is made. Required.
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// COS file event subscription configuration. Optional. If not set, the existing subscription remains unchanged (only effective for COS-type locations). If set, the system first resubscribes with the new configuration (overwrites for the same bucket, idempotent), and then updates the Location metadata. Used together with modify_file_event_subscription in Updates to express the on/off operation: if Updates contains this type and this field has a value, the subscription is enabled or edited; if Updates contains this type and this field is not set, the subscription is disabled; if Updates does not contain this type, the default semantics apply (not set means no change, set means overwrite).
+	FileEventSubscription *CosEventSubscription `json:"FileEventSubscription,omitnil,omitempty" name:"FileEventSubscription"`
+}
+
+func (r *UpdateLocationRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateLocationRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "LocationName")
+	delete(f, "Updates")
+	delete(f, "WorkspaceId")
+	delete(f, "FileEventSubscription")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "UpdateLocationRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type UpdateLocationResponseParams struct {
+	// Response result.
+	Data *UpdateLocationRsp `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type UpdateLocationResponse struct {
+	*tchttp.BaseResponse
+	Response *UpdateLocationResponseParams `json:"Response"`
+}
+
+func (r *UpdateLocationResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *UpdateLocationResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+type UpdateLocationRsp struct {
+	// Details of the modified storage location.
+	Location *LocationInfo `json:"Location,omitnil,omitempty" name:"Location"`
+
+	// COS file event subscription details (empty if not subscribed).
+	FileEventSubscription *CosEventSubscription `json:"FileEventSubscription,omitnil,omitempty" name:"FileEventSubscription"`
 }
 
 // Predefined struct for user

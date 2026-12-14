@@ -134,7 +134,7 @@ const (
 	// Limit on number of sub-users in the user group reached.
 	INVALIDPARAMETER_GROUPUSERFULL = "InvalidParameter.GroupUserFull"
 
-	// Identity provider name already in use.
+	// The IdP name is already in use.
 	INVALIDPARAMETER_IDENTITYNAMEINUSE = "InvalidParameter.IdentityNameInUse"
 
 	// `Keyword` field invalid.
@@ -290,13 +290,13 @@ const (
 	// The IdP URL is incorrect.
 	INVALIDPARAMETERVALUE_IDENTITYURLERROR = "InvalidParameterValue.IdentityUrlError"
 
-	// Identity provider metadata document error.
+	// IdP metadata document error.
 	INVALIDPARAMETERVALUE_METADATAERROR = "InvalidParameterValue.MetadataError"
 
-	// Identity provider name error.
+	// IdP name error.
 	INVALIDPARAMETERVALUE_NAMEERROR = "InvalidParameterValue.NameError"
 
-	// Limit on number of identity providers reached. 
+	// The upper limit on the number of IdPs has been reached.
 	LIMITEXCEEDED_IDENTITYFULL = "LimitExceeded.IdentityFull"
 
 	// Each account can have up to two `AccessKey`.
@@ -326,7 +326,7 @@ const (
 	// User group does not exist.
 	RESOURCENOTFOUND_GROUPNOTEXIST = "ResourceNotFound.GroupNotExist"
 
-	// Identity provider does not exist.
+	// The IdP does not exist.
 	RESOURCENOTFOUND_IDENTITYNOTEXIST = "ResourceNotFound.IdentityNotExist"
 
 	// Resource does not exist.

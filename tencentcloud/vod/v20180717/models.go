@@ -579,46 +579,46 @@ type AiAnalysisTaskTagResult struct {
 
 type AiContentReviewResult struct {
 	// Task type. Valid values:
-	// <li>Porn: whether image recognition involves offensive content</li>
-	// <li>Terrorism: image recognition for unsafe information</li>
-	// <li>Political: Whether image recognition involves inappropriate information</li>
-	// <li>Porn.Asr: ASR text (text in audio) authentication for whether it involves offensive content</li>
-	// <li>Porn.Ocr: whether Ocr text identification involves offensive content</li>
-	// <li>Political.Asr: ASR text (text in audio) authentication whether it involves inappropriate information</li>
-	// <li>Political.Ocr: whether Ocr text identification involves inappropriate information</li>
-	// <li>Terrorism.Ocr: whether Ocr text identification involves unsafe information</li>
-	// <li>Prohibited.Asr: Prohibited information recognition for ASR text (text in audio)</li>
-	// <li>Prohibited.Ocr: OCR text prohibited information recognition</li>
+	// <li>Porn: Detects whether the image contains offensive information.</li>
+	// <li>Terrorism: Detects whether the image contains unsafe information.</li>
+	// <li>Political: Detects whether the image contains inappropriate information.</li>
+	// <li>Porn.Asr: Detects whether the Asr text (text in the audio) contains offensive information.</li>
+	// <li>Porn.Ocr: Detects whether the Ocr text contains offensive information.</li>
+	// <li>Political.Asr: Detects whether the Asr text (text in the audio) contains inappropriate information.</li>
+	// <li>Political.Ocr: Detects whether the Ocr text contains inappropriate information.</li>
+	// <li>Terrorism.Ocr: Detects whether the Ocr text contains unsafe information.</li>
+	// <li>Prohibited.Asr: Detects prohibited content in the Asr text (text in the audio).</li>
+	// <li>Prohibited.Ocr: Detects prohibited content in the Ocr text.</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Query result of a video audio/video moderation task (visual contains offensive content). Valid when the task type is Porn.
+	// Query result of the video and audio moderation task (frames containing offensive information). This parameter is valid only when the task type is Porn.
 	PornTask *AiReviewTaskPornResult `json:"PornTask,omitnil,omitempty" name:"PornTask"`
 
-	// Query result of a video audio/video moderation task (frames involving unsafe information). Valid when the task type is Terrorism.
+	// Query result of the video and audio moderation task (frames containing unsafe information). This parameter is valid only when the task type is Terrorism.
 	TerrorismTask *AiReviewTaskTerrorismResult `json:"TerrorismTask,omitnil,omitempty" name:"TerrorismTask"`
 
-	// Query result of the video audio/video moderation task (visuals involving inappropriate information). Valid when the task type is Political.
+	// Query result of the video and audio moderation task (frames containing inappropriate information). This parameter is valid only when the task type is Political.
 	PoliticalTask *AiReviewTaskPoliticalResult `json:"PoliticalTask,omitnil,omitempty" name:"PoliticalTask"`
 
-	// Query result of a video audio/video moderation task (ASR text involves offensive content). Valid when the task type is Porn.Asr.
+	// Query result of the video and audio moderation task (Asr text containing offensive information). This parameter is valid only when the task type is Porn.Asr.
 	PornAsrTask *AiReviewTaskPornAsrResult `json:"PornAsrTask,omitnil,omitempty" name:"PornAsrTask"`
 
-	// Query result of a video audio/video moderation task (OCR text contains offensive content). Valid when the task type is Porn.Ocr.
+	// Query result of the video and audio moderation task (Ocr text containing offensive information). This parameter is valid only when the task type is Porn.Ocr.
 	PornOcrTask *AiReviewTaskPornOcrResult `json:"PornOcrTask,omitnil,omitempty" name:"PornOcrTask"`
 
-	// Query result of the video audio/video moderation task (ASR text involving inappropriate information). Valid when the task type is Political.Asr.
+	// Query result of the video and audio moderation task (Asr text containing inappropriate information). This parameter is valid only when the task type is Political.Asr.
 	PoliticalAsrTask *AiReviewTaskPoliticalAsrResult `json:"PoliticalAsrTask,omitnil,omitempty" name:"PoliticalAsrTask"`
 
-	// Query result of a video/audio moderation task (OCR text involving inappropriate information). Valid when the task type is Political.Ocr.
+	// Query result of the video and audio moderation task (Ocr text containing inappropriate information). This parameter is valid only when the task type is Political.Ocr.
 	PoliticalOcrTask *AiReviewTaskPoliticalOcrResult `json:"PoliticalOcrTask,omitnil,omitempty" name:"PoliticalOcrTask"`
 
-	// Query result of a video/audio moderation task (OCR text involving unsafe information). Valid when the task type is Terrorism.Ocr.
+	// Query result of the video and audio moderation task (Ocr text containing unsafe information). This parameter is valid only when the task type is Terrorism.Ocr.
 	TerrorismOcrTask *AiReviewTaskTerrorismOcrResult `json:"TerrorismOcrTask,omitnil,omitempty" name:"TerrorismOcrTask"`
 
-	// Query result of a video audio/video moderation OCR text prohibited task. Valid when the task type is Prohibited.Ocr.
+	// Query result of the video and audio moderation task for detecting prohibited content in Ocr text. This parameter is valid only when the task type is Prohibited.Ocr.
 	ProhibitedOcrTask *AiReviewTaskProhibitedOcrResult `json:"ProhibitedOcrTask,omitnil,omitempty" name:"ProhibitedOcrTask"`
 
-	// Query result of the ASR text prohibited task in video moderation. Valid when the task type is Prohibited.Asr.
+	// Query result of the video and audio moderation task for detecting prohibited content in Asr text. This parameter is valid only when the task type is Prohibited.Asr.
 	ProhibitedAsrTask *AiReviewTaskProhibitedAsrResult `json:"ProhibitedAsrTask,omitnil,omitempty" name:"ProhibitedAsrTask"`
 }
 
@@ -643,49 +643,49 @@ type AiCutOutConfig struct {
 
 type AiRecognitionResult struct {
 	// Task type. Valid values:
-	// <li>FaceRecognition: face recognition.</li>
-	// <li>AsrWordsRecognition: speech keyword recognition.</li>
-	// <li>OcrWordsRecognition: text keyword recognition.</li>
-	// <li>AsrFullTextRecognition: full speech recognition.</li>
-	// <li>AsrTranslateRecognition: voice translation recognition,</li>
-	// <li>OcrFullTextRecognition: full text recognition,</li>
-	// <li>HeadTailRecognition: video start and end recognition,</li>
+	// <li>FaceRecognition: face recognition,</li>
+	// <li>AsrWordsRecognition: ASR keyword recognition,</li>
+	// <li>OcrWordsRecognition: text keyword recognition,</li>
+	// <li>AsrFullTextRecognition: ASR full-text recognition,</li>
+	// <li>AsrTranslateRecognition: ASR translation recognition,</li>
+	// <li>OcrFullTextRecognition: text full-text recognition,</li>
+	// <li>HeadTailRecognition: video opening and ending recognition,</li>
 	// <li>ObjectRecognition: object recognition.</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Video start and end recognition result when Type is
-	// Valid when HeadTailRecognition is used.
+	// Video opening and ending recognition result, when Type is
+	//  Valid when Type is HeadTailRecognition.
 	HeadTailTask *AiRecognitionTaskHeadTailResult `json:"HeadTailTask,omitnil,omitempty" name:"HeadTailTask"`
 
-	// Video splitting recognition result, which is valid when Type is
-	// Valid when set to SegmentRecognition.
+	// Video splitting recognition result, when Type is
+	//  Valid when Type is SegmentRecognition.
 	SegmentTask *AiRecognitionTaskSegmentResult `json:"SegmentTask,omitnil,omitempty" name:"SegmentTask"`
 
-	// Face recognition result, which is valid when Type is 
-	// Valid for FaceRecognition.
+	// Face recognition result, when Type is 
+	//  Valid when Type is FaceRecognition.
 	FaceTask *AiRecognitionTaskFaceResult `json:"FaceTask,omitnil,omitempty" name:"FaceTask"`
 
-	// Speech keyword recognition result. When Type is
-	// Valid when set to AsrWordsRecognition.
+	// Speech keyword recognition result, when Type is
+	//  Valid when Type is AsrWordsRecognition.
 	AsrWordsTask *AiRecognitionTaskAsrWordsResult `json:"AsrWordsTask,omitnil,omitempty" name:"AsrWordsTask"`
 
-	// Full speech recognition result. When Type is
-	// Valid when set to AsrFullTextRecognition.
+	// Full speech recognition result, when Type is
+	//  Valid when Type is AsrFullTextRecognition.
 	AsrFullTextTask *AiRecognitionTaskAsrFullTextResult `json:"AsrFullTextTask,omitnil,omitempty" name:"AsrFullTextTask"`
 
-	// Voice translation result. Valid when Type is AsrTranslateRecognition.
+	// Speech translation result, valid when Type is AsrTranslateRecognition.
 	AsrTranslateTask *AiRecognitionTaskAsrTranslateResult `json:"AsrTranslateTask,omitnil,omitempty" name:"AsrTranslateTask"`
 
-	// Text keyword recognition result. When Type is
-	// Valid when set to OcrWordsRecognition.
+	// Text keyword recognition result, when Type is
+	//  Valid when Type is OcrWordsRecognition.
 	OcrWordsTask *AiRecognitionTaskOcrWordsResult `json:"OcrWordsTask,omitnil,omitempty" name:"OcrWordsTask"`
 
-	// Full text recognition result. When Type is
-	// Valid when set to OcrFullTextRecognition.
+	// Full text recognition result, when Type is
+	//  Valid when Type is OcrFullTextRecognition.
 	OcrFullTextTask *AiRecognitionTaskOcrFullTextResult `json:"OcrFullTextTask,omitnil,omitempty" name:"OcrFullTextTask"`
 
-	// Object recognition result, which is valid when Type is
-	// Valid when set to ObjectRecognition.
+	// Object recognition result, when Type is
+	//  Valid when Type is ObjectRecognition.
 	ObjectTask *AiRecognitionTaskObjectResult `json:"ObjectTask,omitnil,omitempty" name:"ObjectTask"`
 }
 
@@ -742,12 +742,12 @@ type AiRecognitionTaskAsrFullTextResultOutput struct {
 }
 
 type AiRecognitionTaskAsrFullTextResultOutputSubtitleItem struct {
-	// Media asset subtitle ID, used for media asset subtitle management. Valid only when Format is vtt.
-	// <font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+	// Media asset subtitle ID, used for media asset subtitle management. It is valid only when Format is vtt.
+	// <font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// Media asset subtitle name for player display. Valid only when Format is vtt.
-	// <font color=red>Note:</font> For tasks earlier than 2024-11-01T10:00:00Z, this field is invalid.
+	// Media asset subtitle name, used for player display. It is valid only when Format is vtt.
+	// <font color=red>Note:</font> This field is invalid for tasks before 2024-11-01T10:00:00Z.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// Subtitle language.
@@ -755,7 +755,7 @@ type AiRecognitionTaskAsrFullTextResultOutputSubtitleItem struct {
 
 	// Subtitle file format. Valid values:
 	// <li>vtt: WebVTT subtitle file;</li>
-	// <li>srt: SRT Subtitle File.</li>
+	// <li>srt: SRT subtitle file.</li>
 	Format *string `json:"Format,omitnil,omitempty" name:"Format"`
 
 	// Subtitle file Url.
@@ -942,30 +942,30 @@ type AiRecognitionTaskFaceResultInput struct {
 }
 
 type AiRecognitionTaskFaceResultItem struct {
-	// Unique identification ID of a person.
+	// Unique ID of the person.
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// Library type, which indicates the figure library that the recognized figure comes from:
-	// <li>Default: default figure library;</li>
+	// Type of the person library, indicating which person library the recognized person comes from:
+	// <li>Default: default person library;</li>
 	// <li>UserDefine: user-defined character library.</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Figure name.
+	// Character name.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Result set of segments where the person appears.
+	// Result set of segments where the character appears.
 	SegmentSet []*AiRecognitionTaskFaceSegmentItem `json:"SegmentSet,omitnil,omitempty" name:"SegmentSet"`
 }
 
 type AiRecognitionTaskFaceResultOutput struct {
 	// Intelligent face recognition result set.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+	// <font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to ResultSetFileUrl.
 	ResultSet []*AiRecognitionTaskFaceResultItem `json:"ResultSet,omitnil,omitempty" name:"ResultSet"`
 
-	// URL of the intelligent face recognition result set file. The content of the file is in JSON format, and its data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+	// URL of the intelligent face recognition result set file. The file content is in JSON format, and its data structure is the same as that of the ResultSet field. (The file is not stored permanently and will be deleted after the time specified by ResultSetFileUrlExpireTime.)
 	ResultSetFileUrl *string `json:"ResultSetFileUrl,omitnil,omitempty" name:"ResultSetFileUrl"`
 
-	// Expiration time of the intelligent face recognition result set file URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the intelligent face recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ResultSetFileUrlExpireTime *string `json:"ResultSetFileUrlExpireTime,omitnil,omitempty" name:"ResultSetFileUrlExpireTime"`
 }
 
@@ -1084,14 +1084,14 @@ type AiRecognitionTaskObjectResultItem struct {
 }
 
 type AiRecognitionTaskObjectResultOutput struct {
-	// Intelligent object recognition result set.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to ResultSetFileUrl.
+	// Result set of intelligent object recognition.
+	// <font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to ResultSetFileUrl.
 	ResultSet []*AiRecognitionTaskObjectResultItem `json:"ResultSet,omitnil,omitempty" name:"ResultSet"`
 
-	// Intelligent object recognition result set file URL. The content of the file is in JSON format, and the data structure is consistent with the fields of ResultSet. (The file is not retained permanently. It will be deleted after reaching the ResultSetFileUrlExpireTime time point.)
+	// URL of the result set file for intelligent object recognition. The file content is in JSON format, and its data structure is consistent with the ResultSet field. (The file is not stored permanently and will be deleted after the ResultSetFileUrlExpireTime is reached.)
 	ResultSetFileUrl *string `json:"ResultSetFileUrl,omitnil,omitempty" name:"ResultSetFileUrl"`
 
-	// Expiration time of the intelligent object recognition result set file URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the URL of the result set file for intelligent object recognition, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ResultSetFileUrlExpireTime *string `json:"ResultSetFileUrlExpireTime,omitnil,omitempty" name:"ResultSetFileUrlExpireTime"`
 }
 
@@ -1334,23 +1334,23 @@ type AiReviewPoliticalAsrTaskInput struct {
 }
 
 type AiReviewPoliticalAsrTaskOutput struct {
-	// Asr text involves inappropriate information and rule violation score. The score ranges from 0 to 100.
+	// Asr text containing inappropriate information, violation score. The score ranges from 0 to 100.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Asr text involves inappropriate information and rule violation result suggestions, with a permissible range of:
+	// Asr text containing inappropriate information, violation result suggestion. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// List of video segments where the Asr text involves inappropriate information or suspected rule violations.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+	// List of video segments suspected of containing Asr text with inappropriate information or violations.
+	// <font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
 	SegmentSet []*MediaContentReviewAsrTextSegmentItem `json:"SegmentSet,omitnil,omitempty" name:"SegmentSet"`
 
-	// URL of the Segment List File for videos where the Asr text involves suspected inappropriate information or rule violations. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after reaching the SegmentSetFileUrlExpireTime time point.)
+	// URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
 	SegmentSetFileUrl *string `json:"SegmentSetFileUrl,omitnil,omitempty" name:"SegmentSetFileUrl"`
 
-	// Expiration time of the file URL for the video segment list where the Asr text involves inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the URL of the file containing the list of video segments suspected of having Asr text with inappropriate information or violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	SegmentSetFileUrlExpireTime *string `json:"SegmentSetFileUrlExpireTime,omitnil,omitempty" name:"SegmentSetFileUrlExpireTime"`
 }
 
@@ -1360,23 +1360,23 @@ type AiReviewPoliticalOcrTaskInput struct {
 }
 
 type AiReviewPoliticalOcrTaskOutput struct {
-	// Ocr text involving inappropriate information and rule violation score. The score ranges from 0 to 100.
+	// Ocr text contains inappropriate information. Violation score, ranging from 0 to 100.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Ocr text involving inappropriate information and violation result recommendations. Value ranges from...to...
+	// Ocr text contains inappropriate information. Recommended violation handling result. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// List of video segments whose Ocr text involves inappropriate information or is suspected of rule violations.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+	// List of video segments suspected of containing inappropriate information in Ocr text.
+	// <font color=red>Note</font>: This list displays only the first 100 elements. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
 	SegmentSet []*MediaContentReviewOcrTextSegmentItem `json:"SegmentSet,omitnil,omitempty" name:"SegmentSet"`
 
-	// URL of the segment list file for videos where the Ocr text involves inappropriate information or suspected rule violations. The content of the file is in JSON format, and the data structure is consistent with the fields of SegmentSet. (The file will not be retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+	// URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
 	SegmentSetFileUrl *string `json:"SegmentSetFileUrl,omitnil,omitempty" name:"SegmentSetFileUrl"`
 
-	// Expiration time of the Segment List File URL for video segments with Ocr text involving inappropriate information or suspected rule violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information in Ocr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	SegmentSetFileUrlExpireTime *string `json:"SegmentSetFileUrlExpireTime,omitnil,omitempty" name:"SegmentSetFileUrlExpireTime"`
 }
 
@@ -1386,30 +1386,30 @@ type AiReviewPoliticalTaskInput struct {
 }
 
 type AiReviewPoliticalTaskOutput struct {
-	// Score of inappropriate information in the video. Value range: 0-100.
+	// Score for videos involving inappropriate information. The score ranges from 0 to 100.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Result suggestions involving inappropriate information. Value range:
+	// Suggestion for results involving inappropriate information. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// Result tag for videos involving inappropriate information. Mapping between the LabelSet parameter in the screen image authentication task control parameter (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) of the audio/video moderation template and the value range of this parameter:
+	// Result label for videos involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [political image moderation task control parameters](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 	// violation_photo:
 	// <li>violation_photo: Violation icon.</li>
-	// Other (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
-	// <li>politician: relevant people.</li>
+	// Others (politician/entertainment/sport/entrepreneur/scholar/celebrity/military):
+	// <li>politician: Related person.</li>
 	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
 
 	// List of video segments suspected of involving inappropriate information.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+	// <font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
 	SegmentSet []*MediaContentReviewPoliticalSegmentItem `json:"SegmentSet,omitnil,omitempty" name:"SegmentSet"`
 
-	// URL of the segment list file that may contain inappropriate information. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file will not be retained permanently. It will be deleted after the SegmentSetFileUrlExpireTime is reached.)
+	// URL of the file containing the list of video segments suspected of involving inappropriate information. The file content is in JSON format, and its data structure is the same as the SegmentSet field. (The file will not be stored permanently and will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
 	SegmentSetFileUrl *string `json:"SegmentSetFileUrl,omitnil,omitempty" name:"SegmentSetFileUrl"`
 
-	// Expiration time of the URL of the Segment List File of the video suspected of involving inappropriate information in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the URL of the file containing the list of video segments suspected of involving inappropriate information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	SegmentSetFileUrlExpireTime *string `json:"SegmentSetFileUrlExpireTime,omitnil,omitempty" name:"SegmentSetFileUrlExpireTime"`
 }
 
@@ -1471,30 +1471,30 @@ type AiReviewPornTaskInput struct {
 }
 
 type AiReviewPornTaskOutput struct {
-	// Video identification involves scoring offensive content, with a score from 0 to 100.
+	// Score of the video identified as involving objectionable information. The score ranges from 0 to 100.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Result suggestions for authentication involving offensive content. Value range:
+	// Suggestion for the result of identifying objectionable information. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// Result tag of video identification involving offensive content. Value range:
-	// <li>porn: Pornography.</li>
+	// Result label of the video identified as involving objectionable information. Valid values:
+	// <li>porn: Pornographic.</li>
 	// <li>sexy: Sexy.</li>
 	// <li>vulgar: Vulgar.</li>
-	// <li>intimacy: intimate behavior.</li>
+	// <li>intimacy: Intimate behavior.</li>
 	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
 
-	// List of video segments suspected of involving offensive content.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+	// List of video segments suspected of involving objectionable information.
+	// <font color=red>Note</font>: This list displays only the first 100 elements at most. To get the complete result, obtain it from the file corresponding to SegmentSetFileUrl.
 	SegmentSet []*MediaContentReviewSegmentItem `json:"SegmentSet,omitnil,omitempty" name:"SegmentSet"`
 
-	// URL of the Segment List File that may involve offensive content. The file content is in JSON format, and its data structure is consistent with the SegmentSet fields. (The file is not retained permanently. It will be deleted after the time point specified by SegmentSetFileUrlExpireTime is reached.)
+	// URL of the file that contains the list of video segments suspected of involving objectionable information. The file content is in JSON format, and its data structure is the same as that of the SegmentSet field. (The file is not stored permanently. It will be deleted after the time specified by SegmentSetFileUrlExpireTime.)
 	SegmentSetFileUrl *string `json:"SegmentSetFileUrl,omitnil,omitempty" name:"SegmentSetFileUrl"`
 
-	// Expiration time of the file URL for the video segment list where the video involves suspected offensive content, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the URL of the file that contains the list of video segments suspected of involving objectionable information, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	SegmentSetFileUrlExpireTime *string `json:"SegmentSetFileUrlExpireTime,omitnil,omitempty" name:"SegmentSetFileUrlExpireTime"`
 }
 
@@ -1504,23 +1504,23 @@ type AiReviewProhibitedAsrTaskInput struct {
 }
 
 type AiReviewProhibitedAsrTaskOutput struct {
-	// Asr text violation score. Value range: 0-100.
+	// Score of Asr text involving prohibited information. The score ranges from 0 to 100.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Asr text violation result suggestion. Value range:
+	// Suggestion for Asr text involving prohibited information. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// List of video segments whose Asr text is suspected of prohibition violations.
-	// <font color=red>Note</font>: This list can only display up to the first 100 elements. To obtain the complete result, get it from the file corresponding to SegmentSetFileUrl.
+	// List of video segments suspected of containing prohibited Asr text.
+	// <font color=red>Note</font>: This list displays only the first 100 elements at most. To obtain the complete results, get them from the file corresponding to SegmentSetFileUrl.
 	SegmentSet []*MediaContentReviewAsrTextSegmentItem `json:"SegmentSet,omitnil,omitempty" name:"SegmentSet"`
 
-	// URL of the video segment list file where the Asr text is suspected of prohibition violations. The content of the file is in JSON, and the data structure is consistent with the SegmentSet fields. (The file is not retained permanently and will be deleted after reaching SegmentSetFileUrlExpireTime.)
+	// URL of the file containing the list of video segments suspected of having prohibited Asr text. The file content is in JSON format, and its data structure is consistent with the SegmentSet field. (The file is not stored permanently and will be deleted after the SegmentSetFileUrlExpireTime is reached.)
 	SegmentSetFileUrl *string `json:"SegmentSetFileUrl,omitnil,omitempty" name:"SegmentSetFileUrl"`
 
-	// Expiration time of the file URL for the video segment list where the Asr text is suspected of prohibition violations, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the URL of the file containing the list of video segments suspected of having prohibited Asr text, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	SegmentSetFileUrlExpireTime *string `json:"SegmentSetFileUrlExpireTime,omitnil,omitempty" name:"SegmentSetFileUrlExpireTime"`
 }
 
@@ -2083,31 +2083,31 @@ type AigcAudioTaskOutput struct {
 }
 
 type AigcAudioTaskOutputFileInfo struct {
-	// <p>Storage mode. Valid values: <li>Permanent: permanent storage;</li> <li>Temporary: temporary storage;</li><br>Default value: Temporary</p>
+	// <p>Storage mode. Valid values: <li>Permanent: Permanent storage;</li> <li>Temporary: Temporary storage;</li><br>Default value: Temporary</p>
 	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
 
-	// <p>Output filename, up to 64 characters. By default, the system specifies the generated filename. Valid when StorageMode is Permanent.</p>
+	// <p>Output file name, up to 64 characters. If not specified, the system generates a file name. This parameter is valid only when StorageMode is Permanent.</p>
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// <p>Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. Valid when StorageMode is Permanent.</p>
+	// <p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API. This parameter is valid only when StorageMode is Permanent.</p>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// <p>Expiry date of the output file. The file will be deleted after this time. It is permanent with no expiration by default. The format is based on ISO 8601. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+	// <p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// <p>File type, for example, mp4 and flv.</p>
+	// <p>File type, such as mp4 and flv.</p>
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
-	// <p>Media file playback address.</p>
+	// <p>Playback URL of the media file.</p>
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
 
-	// <p>Media file ID. Valid when StorageMode is Permanent.</p>
+	// <p>Media file ID. This parameter is valid only when StorageMode is Permanent.</p>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// <p>Meta-information of the output audio.</p>
+	// <p>Metadata of the output audio.</p>
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 
-	// <p>Duration</p><p>Unit: second</p>
+	// <p>Duration</p><p>Unit: Seconds</p>
 	Duration *float64 `json:"Duration,omitnil,omitempty" name:"Duration"`
 }
 
@@ -2397,23 +2397,26 @@ type AigcImageTaskInput struct {
 }
 
 type AigcImageTaskInputFileInfo struct {
-	// <p>Input file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li> <li>Base64: Base64 string of an image or video for transcoding;</li></p>
+	// <p>Type of the input file. Valid values: <li>File: VOD media file.</li> <li>Url: Accessible Url.</li> <li>Base64: Base64 string converted from an image or video.</li></p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Media file ID of the image file, which is the globally unique identifier of the file on VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File.<br>Description:</p><ol><li>Images less than 7M are recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+	// <p>Media file ID of the image file, which is the globally unique identifier of the file in VOD and is assigned by the VOD backend after successful upload. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid only when Type is File.<br>Note:</p><ol><li>Images smaller than 7 MB are recommended.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li></ol>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// <p>Accessible file URL. This parameter is valid when Type is Url.<br>Description:</p><ol><li>An image less than 7M is recommended.</li><li>Image format values: jpeg, jpg, png, webp.</li></ol>
+	// <p>Accessible file URL. This parameter is valid only when Type is Url. Note: 1. Images smaller than 7 MB are recommended. 2. Valid image formats: jpeg, jpg, png, and webp.</p>
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// <p>Accessible file Base64. This parameter is valid when Type is Base64. Details:</p><ol><li>The total size of all files must not exceed 7 MB to avoid exceeding the 10 MB upper limit of message size for cloud APIs after conversion to Base64;</li><li>Image format should be: jpeg, jpg, png, webp;</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
+	// <p>Accessible file Base64. This parameter is valid only when Type is Base64. Note:</p><ol><li>The total size of all files cannot exceed 7 MB to avoid exceeding the 10 MB packet size limit of cloud APIs after conversion to Base64.</li><li>Valid image formats: jpeg, jpg, png, and webp.</li><li>Do not include prefixes such as data:image/jpeg;base64,.</li></ol>
 	Base64 *string `json:"Base64,omitnil,omitempty" name:"Base64"`
 
-	// <p>Description of the input image, used to help the model understand the image. Only valid for GEM 2.5 and GEM 3.0.</p>
+	// <p>Description of the input image, which helps the model understand the image. This parameter is valid only for GEM 2.5 and GEM 3.0.</p>
 	Text *string `json:"Text,omitnil,omitempty" name:"Text"`
 
-	// <p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Enumeration values:</p><ul><li>mask: Image mask.</li></ul>
+	// <p><strong>Valid only when ModelName is OG</strong>. Image type.</p><p>Valid values:</p><ul><li>mask: Image mask.</li></ul>
 	ReferenceType *string `json:"ReferenceType,omitnil,omitempty" name:"ReferenceType"`
+
+	// <p>Custom Id, generally used to reference a reference image in the Prompt.</p>
+	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 }
 
 type AigcImageTaskOutput struct {
@@ -2485,25 +2488,51 @@ type AigcModelQuota struct {
 	// <p>Model name.</p>
 	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// <p>Quota quantity of tasks.</p><p>Unit: frames/second.</p><ul><li>When QuotaType is Image, the unit is frames;</li><li>When QuotaType is Video, the unit is seconds;</li></ul>
+	// <p>Quota of the task.</p><p>The unit varies by QuotaType:</p><ul><li>If QuotaType is Image, the unit is image.</li><li>If QuotaType is Video, the unit is second.</li></ul>
 	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
 
 	// <p>Model version.</p>
 	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 }
 
-type AigcQuotaItem struct {
-	// <p>Quota type</p><p>Enumeration values:</p><ul><li>Image: AIGC image task</li><li>Video: AIGC video task</li><li>Text: AIGC text task</li></ul>
-	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+type AigcModelQuotaWithUsage struct {
 
-	// <p>Valid only when QuotaLimit is Text. It is used to select the ApiToken that needs a quota limit.</p>
-	ApiToken *string `json:"ApiToken,omitnil,omitempty" name:"ApiToken"`
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
-	// <p>Number of task quotas</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+
+	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
+
+
 	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
 
-	// <p>Already used amount</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+
 	Usage *uint64 `json:"Usage,omitnil,omitempty" name:"Usage"`
+}
+
+type AigcQuotaItem struct {
+	// <p>Quota type</p><p>Valid values:</p><ul><li>Image: AIGC image generation task</li><li>Video: AIGC video generation task</li><li>Text: AIGC text generation task</li></ul>
+	QuotaType *string `json:"QuotaType,omitnil,omitempty" name:"QuotaType"`
+
+	// <p>This parameter is valid only when QuotaLimit=Text. It is used to select the ApiToken for quota limiting.</p>
+	ApiToken *string `json:"ApiToken,omitnil,omitempty" name:"ApiToken"`
+
+	// <p>Task quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+	QuotaLimit *uint64 `json:"QuotaLimit,omitnil,omitempty" name:"QuotaLimit"`
+
+	// <p>Used quota</p><p>Unit:</p><ul><li>When QuotaLimit=Image, the unit is images</li><li>When QuotaLimit=Video, the unit is seconds</li><li>When QuotaLimit=Text, the unit is tokens</li></ul>
+	Usage *uint64 `json:"Usage,omitnil,omitempty" name:"Usage"`
+
+	// <p>Quota reset cycle.</p><p>Valid values:</p><ul><li>Day: Reset daily.</li><li>Month: Reset on a specified day each month.</li><li>Total: Never reset. The QuotaLimit parameter is the total quota.</li></ul>
+	QuotaPeriod *string `json:"QuotaPeriod,omitnil,omitempty" name:"QuotaPeriod"`
+
+	// <p>Reset date of the monthly quota. This parameter is valid only when QuotaPeriod=Month.</p><p>If the selected date does not exist in the current month, the quota is reset at 00:00 on the 1st day of the next month.</p>
+	ResetDay *uint64 `json:"ResetDay,omitnil,omitempty" name:"ResetDay"`
+
+	// <p>Whether to enable quota setting by model</p><p>Valid values:</p><ul><li>ON: Enable</li><li>OFF: Disable</li></ul><p>Default value: OFF</p>
+	ModelQuotaSwitch *string `json:"ModelQuotaSwitch,omitnil,omitempty" name:"ModelQuotaSwitch"`
+
+	// <p>Quota set by model. This parameter is valid only when ModelQuotaSwitch=ON.</p>
+	ModelQuotas []*AigcModelQuotaWithUsage `json:"ModelQuotas,omitnil,omitempty" name:"ModelQuotas"`
 }
 
 type AigcTextDetail struct {
@@ -2626,16 +2655,16 @@ type AigcVideoOutputConfig struct {
 }
 
 type AigcVideoRedrawOutputConfig struct {
-	// <p>Storage mode. Valid values: <li>Permanent: The generated video file will be stored in VOD, and the FileId can be obtained in the event notification;</li> <li>Temporary: The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
+	// <p>Storage mode. Valid values: <li>Permanent: Permanent storage. The generated video file will be stored in VOD, and FileId can be obtained in the event notification;</li> <li>Temporary: Temporary storage. The generated video file will not be stored in VOD, and a temporary access URL can be obtained in the event notification;</li>Default value: Temporary</p>
 	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
 
-	// <p>Output media file name, up to 64 characters. By default, the system specifies the generated file name.</p>
+	// <p>Output media file name, up to 64 characters. If not specified, the system generates a file name.</p>
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// <p>Category ID, used to categorize and manage media. You can call the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to create a category and obtain the category ID.<li>Default value: 0, indicating other categories.</li></p>
+	// <p>Category ID, used for category management of media. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.<li>Default value: 0, indicating other categories.</li></p>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// <p>Expiry date of the output file. Files will be deleted after this time. By default, files never expire. Format according to the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z.</p>
+	// <p>Expiration time of the output file. The file will be deleted after this time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p><p>Parameter format: 2025-12-28T00:35:00Z</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 }
 
@@ -2698,7 +2727,7 @@ type AigcVideoRedrawTask struct {
 }
 
 type AigcVideoRedrawTaskInfo struct {
-	// <p>For description of the style. Limited to 50 characters.</p>
+	// <p>Used to describe the stylization style. Maximum length: 50 characters.</p>
 	Style *string `json:"Style,omitnil,omitempty" name:"Style"`
 }
 
@@ -2714,13 +2743,13 @@ type AigcVideoRedrawTaskInput struct {
 }
 
 type AigcVideoRedrawTaskInputFileInfo struct {
-	// <p>Input video file type. Valid values: <li>File: on-demand media file;</li> <li>Url: accessible URL;</li></p>
+	// <p>Type of the input video file. Valid values: <li>File: VOD media file;</li> <li>Url: Accessible Url;</li></p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Media file ID, the globally unique identifier of the file in VOD, assigned by the VOD backend after successful upload. You can obtain this field in the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">video upload completion event notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD console</a>. This parameter is valid when Type is File. Notes: 1. Images less than 10M are recommended. 2. Image format values: jpeg, jpg, png.</p>
+	// <p>Media file ID, which is the globally unique identifier of the file in VOD. It is assigned by the VOD backend after the upload succeeds. You can obtain this field from the <a href="https://www.tencentcloud.com/document/product/266/7830?from_cn_redirect=1">Video Upload Completion Event Notification</a> or the <a href="https://console.cloud.tencent.com/vod/media">VOD Console</a>. This parameter is valid when Type is File. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// <p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images less than 10 MB are recommended; 2. Supported image formats: jpeg, jpg, png.</p>
+	// <p>Accessible file URL. This parameter is valid when Type is Url. Note: 1. Images smaller than 10 MB are recommended; 2. Valid image formats: jpeg, jpg, and png.</p>
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 }
 
@@ -2730,12 +2759,15 @@ type AigcVideoRedrawTaskOutput struct {
 }
 
 type AigcVideoSceneInfo struct {
-	// AI video generation scenario type. Optional values:
+	// AI video generation scenario type. Valid values:
 	// - product_showcase: 360-degree product showcase.
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Product display parameters
+	// Product showcase parameters.
 	ProductShowcaseConfig *ProductShowcaseConfig `json:"ProductShowcaseConfig,omitnil,omitempty" name:"ProductShowcaseConfig"`
+
+	// <p>Character scenario parameter configuration.</p>
+	CharacterSceneConfig *CharacterSceneConfig `json:"CharacterSceneConfig,omitnil,omitempty" name:"CharacterSceneConfig"`
 }
 
 type AigcVideoTask struct {
@@ -2873,13 +2905,13 @@ type AigcVideoTaskOutput struct {
 	// <p>Output file information of the AIGC video generation task.</p>
 	FileInfos []*AigcVideoTaskOutputFileInfo `json:"FileInfos,omitnil,omitempty" name:"FileInfos"`
 
-	// <p>Task ID of the task whose task type is Procedure. If a task flow template (Procedure) is specified when initiating an <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">AIGC video generation task</a>, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
+	// <p>Task ID of the task whose type is Procedure. This task is initiated if a task flow template (Procedure) is specified when initiating <a href="https://www.tencentcloud.com/document/product/266/126239?from_cn_redirect=1">Create AIGC Video Generation Task</a>, and the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.</p>
 	ProcedureTaskIds []*string `json:"ProcedureTaskIds,omitnil,omitempty" name:"ProcedureTaskIds"`
 
-	// <p>Input video duration.</p>
+	// <p>Duration of the input video, in seconds.</p>
 	TotalInputVideoDuration *uint64 `json:"TotalInputVideoDuration,omitnil,omitempty" name:"TotalInputVideoDuration"`
 
-	// <p>Usage information of AIGC video tasks.</p>
+	// <p>Usage information of the AIGC video generation task.</p>
 	Usage *AigcVideoTaskUsage `json:"Usage,omitnil,omitempty" name:"Usage"`
 }
 
@@ -2916,22 +2948,22 @@ type AigcVideoTaskOutputFileInfo struct {
 }
 
 type AigcVideoTaskUsage struct {
-	// <p>Input the number of tokens.</p><p>Valid only when using the omni version of GV.</p>
+	// <p>Number of input tokens.</p><p>This value is valid only when the omni version of GV is used.</p>
 	InputTokens *int64 `json:"InputTokens,omitnil,omitempty" name:"InputTokens"`
 
-	// <p>Number of tokens generated by thinking.</p><p>Valid only when using the omni version of GV.</p>
+	// <p>Number of tokens generated during thinking.</p><p>This value is valid only when the omni version of GV is used.</p>
 	ThoughtTokens *int64 `json:"ThoughtTokens,omitnil,omitempty" name:"ThoughtTokens"`
 
-	// <p>Number of input images.</p><p>Valid only when using the H3 version of Hailuo.</p>
+	// <p>Number of input images.</p><p>This value is valid only when Hailuo (H3/H3-Max) or wand-vega-video (1.0-lite) is used.</p>
 	InputImageCount *int64 `json:"InputImageCount,omitnil,omitempty" name:"InputImageCount"`
 
-	// <p>Duration of the input video.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+	// <p>Duration of the input video.</p><p>Unit: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
 	InputSeconds *int64 `json:"InputSeconds,omitnil,omitempty" name:"InputSeconds"`
 
-	// <p>Output video duration.</p><p>Unit: seconds.</p><p>Valid only when using the H3 version of Hailuo.</p>
+	// <p>Duration of the output video.</p><p>Unit: seconds.</p><p>This value is valid for all model versions.</p>
 	OutputSeconds *int64 `json:"OutputSeconds,omitnil,omitempty" name:"OutputSeconds"`
 
-	// <p>Total input and output duration.</p><p>Default value: seconds.</p><p>Valid only when using Hailuo H3 version.</p>
+	// <p>Total duration of input and output, in seconds.</p><p>Default value: seconds.</p><p>This value is valid only when Hailuo (H3/H3-Max), wand-vega-video (1.0-lite/1.0-pro/1.5-pro), or Wan (3.0/3.0-prime) is used.</p>
 	TotalSeconds *int64 `json:"TotalSeconds,omitnil,omitempty" name:"TotalSeconds"`
 }
 
@@ -3607,13 +3639,13 @@ type AudioBeautifyInfo struct {
 }
 
 type AudioDenoiseInfo struct {
-	// Audio noise reduction control switch. Available values:
-	// <li>ON: turn on audio noise reduction;</li>
-	// <li>OFF: disable audio noise reduction.</li>
+	// Switch for audio noise reduction control. Valid values:
+	// <li>ON: Enables audio noise reduction.</li>
+	// <li>OFF: Disables audio noise reduction.</li>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// Audio noise reduction type. It is valid only when the audio noise reduction control switch is ON. Available values:
-	// <li>normal: Normal audio noise reduction;</li>
+	// Audio noise reduction type. This parameter is valid only when the audio noise reduction control switch is set to ON. Valid values:
+	// <li>normal: Normal audio noise reduction.</li>
 	// Default value: normal.
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
@@ -3757,16 +3789,16 @@ type AudioVolumeBalanceInfo struct {
 }
 
 type AudioVolumeParam struct {
-	// Whether to mute. Value range: 0 or 1.
-	// <li>0 means unmuted.</li>
-	// <li>1 means mute.</li>
+	// Whether to mute. Valid values: 0 and 1.
+	// <li>0: Not muted.</li>
+	// <li>1: Muted.</li>
 	// Default value: 0.
 	Mute *int64 `json:"Mute,omitnil,omitempty" name:"Mute"`
 
-	// Audio gain. Value range: 0-10.
-	// <li>A value greater than 1 means volume increase.</li>
-	// <li>Less than 1 means low volume.</li>
-	// <li>0 and 1: means do not change.</li>
+	// Audio gain. Valid range: 0–10.
+	// <li>Greater than 1: Increase the volume.</li>
+	// <li>Less than 1: Decrease the volume.</li>
+	// <li>0 and 1: No change.</li>
 	// Default value: 0.
 	Gain *float64 `json:"Gain,omitnil,omitempty" name:"Gain"`
 }
@@ -4271,6 +4303,14 @@ type ChangeClothesConfig struct {
 	Prompt *string `json:"Prompt,omitnil,omitempty" name:"Prompt"`
 }
 
+type CharacterSceneConfig struct {
+
+	Model *string `json:"Model,omitnil,omitempty" name:"Model"`
+
+
+	PromptMode *string `json:"PromptMode,omitnil,omitempty" name:"PromptMode"`
+}
+
 type ClassificationConfigureInfo struct {
 	// Intelligent classification task switch. Valid values:
 	// <li>ON: enable the intelligent classification task;</li>
@@ -4305,13 +4345,13 @@ type ClipFileInfo2017 struct {
 }
 
 type ClipTask2017 struct {
-	// Video clipping task ID.
+	// Video editing task ID.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Video editing task source file ID.
+	// Source file ID of the video editing task.
 	SrcFileId *string `json:"SrcFileId,omitnil,omitempty" name:"SrcFileId"`
 
-	// Video editing output file information.
+	// File information of the video editing output.
 	FileInfo *ClipFileInfo2017 `json:"FileInfo,omitnil,omitempty" name:"FileInfo"`
 }
 
@@ -4413,6 +4453,9 @@ type CloneVoiceAsyncRequestParams struct {
 	// <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
 	// <p>Base64-encoded audio for cloning.</p>
 	AudioData *string `json:"AudioData,omitnil,omitempty" name:"AudioData"`
 
@@ -4440,6 +4483,9 @@ type CloneVoiceAsyncRequest struct {
 	
 	// <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
 	// <p>Base64-encoded audio for cloning.</p>
 	AudioData *string `json:"AudioData,omitnil,omitempty" name:"AudioData"`
@@ -4476,6 +4522,7 @@ func (r *CloneVoiceAsyncRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "SubAppId")
+	delete(f, "ModelName")
 	delete(f, "AudioData")
 	delete(f, "AudioUrl")
 	delete(f, "AudioFileId")
@@ -4551,6 +4598,9 @@ type CloneVoiceSyncRequestParams struct {
 	// <p>VOD app ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
 	// <p>Base64-encoded audio for cloning.</p>
 	AudioData *string `json:"AudioData,omitnil,omitempty" name:"AudioData"`
 
@@ -4572,6 +4622,9 @@ type CloneVoiceSyncRequest struct {
 	
 	// <p>VOD app ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li>MiniMax</li><li>ElevenLabs</li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
 	// <p>Base64-encoded audio for cloning.</p>
 	AudioData *string `json:"AudioData,omitnil,omitempty" name:"AudioData"`
@@ -4602,6 +4655,7 @@ func (r *CloneVoiceSyncRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "SubAppId")
+	delete(f, "ModelName")
 	delete(f, "AudioData")
 	delete(f, "AudioUrl")
 	delete(f, "AudioFileId")
@@ -4816,36 +4870,36 @@ type ComplexAdaptiveDynamicStreamingTaskSubtitleInput struct {
 }
 
 type ComposeMediaOutput struct {
-	// Filename, up to 64 characters.
+	// File name, up to 64 characters.
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// Description. The maximum length is 128 characters.
+	// Description, up to 128 characters.
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-	// <li>Default value: 0, indicate other categories.</li>
+	// Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+	// <li>Default value: 0, indicating other categories.</li>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in the ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// Muxing format. Available values: mp4 and mp3. Among them, mp3 is for audio-only files.
+	// Container format. Valid values: mp4 and mp3. mp3 is a pure audio file.
 	Container *string `json:"Container,omitnil,omitempty" name:"Container"`
 
-	// Output video information.
+	// Information about the output video.
 	VideoStream *OutputVideoStream `json:"VideoStream,omitnil,omitempty" name:"VideoStream"`
 
-	// Output audio content.
+	// Information about the output audio.
 	AudioStream *OutputAudioStream `json:"AudioStream,omitnil,omitempty" name:"AudioStream"`
 
-	// Indicates whether to remove video data. Available values:
-	// <li>`0`: reserved</li>
+	// Indicates whether to remove video data. Valid values:
+	// <li>0: Keep</li>
 	// <li>1: Remove</li>
 	// Default value: 0.
 	RemoveVideo *int64 `json:"RemoveVideo,omitnil,omitempty" name:"RemoveVideo"`
 
-	// Indicates whether to remove audio data. Available values:
-	// <li>`0`: reserved</li>
+	// Indicates whether to remove audio data. Valid values:
+	// <li>0: Keep</li>
 	// <li>1: Remove</li>
 	// Default value: 0.
 	RemoveAudio *int64 `json:"RemoveAudio,omitnil,omitempty" name:"RemoveAudio"`
@@ -4991,23 +5045,23 @@ type ComposeMediaTaskInput struct {
 }
 
 type ComposeMediaTaskOutput struct {
-	// File type, for example, mp4 and mp3.
+	// File type, such as mp4 and mp3.
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
 	// Media file ID.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// Media file playback address.
+	// Playback URL of the media file.
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
 
 	// File name, up to 64 characters.
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-	// <li>Default value: 0, indicate other categories.</li>
+	// Category ID for media category management. You can create a category and get the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+	// <li>Default value: 0, indicating other categories.</li>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format is based on the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the output file. The file will be deleted after the specified time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 }
 
@@ -5034,7 +5088,7 @@ type ConcatTask2017 struct {
 	// Video splicing task ID.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Source file information for video splicing.
+	// Video splicing source file information.
 	FileInfoSet []*ConcatFileInfo2017 `json:"FileInfoSet,omitnil,omitempty" name:"FileInfoSet"`
 }
 
@@ -5677,10 +5731,10 @@ type CreateAigcAdvancedCustomElementRequestParams struct {
 	// <p>Entity timbre, bindable to existing timbres in the timbre library.</p><ul><li>If the current parameter is empty, the current entity is not bound to a timbre.</li><li>Only entities customized for video support binding timbres.</li></ul>
 	ElementVoiceId *string `json:"ElementVoiceId,omitnil,omitempty" name:"ElementVoiceId"`
 
-	// <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre>● video format supports only MP4/MOV<br>● Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br>● Up to 1 video can be uploaded, with a video size no more than 200MB<br>● The video_url parameter value cannot be empty</li></ul>
+	// <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre> video format supports only MP4/MOV<br> Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br> Up to 1 video can be uploaded, with a video size no more than 200MB<br> The video_url parameter value cannot be empty</li></ul>
 	ElementVideoList *string `json:"ElementVideoList,omitnil,omitempty" name:"ElementVideoList"`
 
-	// <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1–3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
+	// <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1-3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
 	ElementImageList *string `json:"ElementImageList,omitnil,omitempty" name:"ElementImageList"`
 
 	// <p>Configure tags for a principal. A principal can be configured with multiple tags.</p><ul><li>Use key:value to carry them. Details are given below:</li></ul><p><pre><code>[  {        &quot;tag_id&quot;: &quot;o_101&quot;  }, {        &quot;tag_id&quot;: &quot;o_102&quot;    }]</code></pre></p>
@@ -5717,10 +5771,10 @@ type CreateAigcAdvancedCustomElementRequest struct {
 	// <p>Entity timbre, bindable to existing timbres in the timbre library.</p><ul><li>If the current parameter is empty, the current entity is not bound to a timbre.</li><li>Only entities customized for video support binding timbres.</li></ul>
 	ElementVoiceId *string `json:"ElementVoiceId,omitnil,omitempty" name:"ElementVoiceId"`
 
-	// <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre>● video format supports only MP4/MOV<br>● Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br>● Up to 1 video can be uploaded, with a video size no more than 200MB<br>● The video_url parameter value cannot be empty</li></ul>
+	// <p>Entity reference video, used to set the entity and its details via video.</p><ul><li>videos with audio can be uploaded. If the video contains voice, it triggers timbre customization (customize + add to timbre library + bind with entity).</li><li>The current parameter is required when referencing a video, and invalid when referencing an image.</li><li>Carried in key:value format, as follows:<br><pre><code>{  "refer_videos":[    {      "video_url":"video_url_1"    }  ]}</code></pre> video format supports only MP4/MOV<br> Only 1080p videos with duration between 3s and 8s and an aspect ratio of 16:9 or 9:16 are supported<br> Up to 1 video can be uploaded, with a video size no more than 200MB<br> The video_url parameter value cannot be empty</li></ul>
 	ElementVideoList *string `json:"ElementVideoList,omitnil,omitempty" name:"ElementVideoList"`
 
-	// <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1–3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
+	// <p>Subject reference image. You can set the subject and its details through multiple images.</p><ul><li>Including a front reference image and other angle or close-up reference images, where:<ul><li>At least 1 front reference image is required, defined by the frontal_image parameter.</li><li>1-3 other reference images are required. They must have differences from the front reference image and are defined by the image_url parameter.</li></ul></li><li>Carried in key:value format as follows:<br><pre><code>{  "frontal_image":"image_url_0",  "refer_images":[    {      "image_url":"image_url_1"    },    {      "image_url":"image_url_2"    },    {      "image_url":"image_url_3"    }  ]}</code></pre></li></ul>
 	ElementImageList *string `json:"ElementImageList,omitnil,omitempty" name:"ElementImageList"`
 
 	// <p>Configure tags for a principal. A principal can be configured with multiple tags.</p><ul><li>Use key:value to carry them. Details are given below:</li></ul><p><pre><code>[  {        &quot;tag_id&quot;: &quot;o_101&quot;  }, {        &quot;tag_id&quot;: &quot;o_102&quot;    }]</code></pre></p>
@@ -7016,56 +7070,56 @@ type CreateAigcSubjectTask struct {
 
 // Predefined struct for user
 type CreateAigcVideoRedrawTaskRequestParams struct {
-	// <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, this field must be filled in as the app ID when accessing resources in on-demand applications (whether default or newly created).</b></p>
+	// <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// <p>File information of the input video for the AIGC video conversion task. The input video duration must be less than 90 seconds, and the size must be within 2 GB.</p>
+	// <p>Input video file information of the AIGC video stylization task. The input video must be shorter than 90 seconds and smaller than 2 GB.</p>
 	FileInfo *AigcVideoRedrawTaskInputFileInfo `json:"FileInfo,omitnil,omitempty" name:"FileInfo"`
 
-	// <p>AIGC video redrawing task parameter information.</p>
+	// <p>Parameter information of the AIGC video stylization task.</p>
 	TaskInfo *AigcVideoRedrawTaskInfo `json:"TaskInfo,omitnil,omitempty" name:"TaskInfo"`
 
-	// <p>Configuration of the output media file for an AIGC video conversion task.</p>
+	// <p>Output media file configuration of the AIGC video stylization task.</p>
 	OutputConfig *AigcVideoRedrawOutputConfig `json:"OutputConfig,omitnil,omitempty" name:"OutputConfig"`
 
 	// <p>Identifier for deduplication. If a request with the same identifier has been sent within the past three days, an error is returned for the current request. The maximum length is 50 characters. If this is not specified or left empty, deduplication is not performed.</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// <p>Source context. This is used to pass user request information. The audio and video quality revival complete callback returns the value of this field. The maximum length is 1000 characters.</p>
+	// <p>Source context, used to pass through user request information. The value of this field will be returned in the audio/video remastering completion callback. Maximum length: 1,000 characters.</p>
 	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
 
-	// <p>Task priority. The higher the value, the higher the priority. The value range is from -10 to 10. If this is not specified, the default value is 0.</p>
+	// <p>Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.</p>
 	TasksPriority *int64 `json:"TasksPriority,omitnil,omitempty" name:"TasksPriority"`
 
-	// <p>Reserved field, used for special purpose.</p>
+	// <p>Reserved field for special use.</p>
 	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
 }
 
 type CreateAigcVideoRedrawTaskRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p><b>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate on-demand services from December 25, 2023, this field must be filled in as the app ID when accessing resources in on-demand applications (whether default or newly created).</b></p>
+	// <p><b>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</b></p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
-	// <p>File information of the input video for the AIGC video conversion task. The input video duration must be less than 90 seconds, and the size must be within 2 GB.</p>
+	// <p>Input video file information of the AIGC video stylization task. The input video must be shorter than 90 seconds and smaller than 2 GB.</p>
 	FileInfo *AigcVideoRedrawTaskInputFileInfo `json:"FileInfo,omitnil,omitempty" name:"FileInfo"`
 
-	// <p>AIGC video redrawing task parameter information.</p>
+	// <p>Parameter information of the AIGC video stylization task.</p>
 	TaskInfo *AigcVideoRedrawTaskInfo `json:"TaskInfo,omitnil,omitempty" name:"TaskInfo"`
 
-	// <p>Configuration of the output media file for an AIGC video conversion task.</p>
+	// <p>Output media file configuration of the AIGC video stylization task.</p>
 	OutputConfig *AigcVideoRedrawOutputConfig `json:"OutputConfig,omitnil,omitempty" name:"OutputConfig"`
 
 	// <p>Identifier for deduplication. If a request with the same identifier has been sent within the past three days, an error is returned for the current request. The maximum length is 50 characters. If this is not specified or left empty, deduplication is not performed.</p>
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// <p>Source context. This is used to pass user request information. The audio and video quality revival complete callback returns the value of this field. The maximum length is 1000 characters.</p>
+	// <p>Source context, used to pass through user request information. The value of this field will be returned in the audio/video remastering completion callback. Maximum length: 1,000 characters.</p>
 	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
 
-	// <p>Task priority. The higher the value, the higher the priority. The value range is from -10 to 10. If this is not specified, the default value is 0.</p>
+	// <p>Task priority. A larger value indicates a higher priority. The value range is -10 to 10. If not specified, the default value is 0.</p>
 	TasksPriority *int64 `json:"TasksPriority,omitnil,omitempty" name:"TasksPriority"`
 
-	// <p>Reserved field, used for special purpose.</p>
+	// <p>Reserved field for special use.</p>
 	ExtInfo *string `json:"ExtInfo,omitnil,omitempty" name:"ExtInfo"`
 }
 
@@ -8396,28 +8450,28 @@ func (r *CreateImageProcessingTemplateResponse) FromJsonString(s string) error {
 }
 
 type CreateImageSpriteTask2017 struct {
-	// <p>Screenshot image sprite task ID.</p>
+	// <p>Sprite capture task ID.</p>
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// <p>Error code</p><li>0: Successful;</li><li>Other values: Failed.</li>
+	// <p>Error code</p><li>0: Success;</li><li>Other values: Failure.</li>
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
 	// <p>Error message.</p>
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// <p>Capture the file ID of CSS sprites.</p>
+	// <p>Sprite capture file ID.</p>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// <p>Image sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">image sprite screenshot template</a>.</p>
+	// <p>Sprite specification. See <a href="https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E9.9B.AA.E7.A2.A7.E5.9B.BE.E6.A8.A1.E6.9D.BF">sprite capture template</a>.</p>
 	Definition *int64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// <p>Total number of small images in the sprite sheet.</p>
+	// <p>Total number of sprite sub-images.</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// <p>Capture the domain names or IP addresses output by CSS sprites.</p>
+	// <p>Address of the sprite capture output.</p>
 	ImageSpriteUrlSet []*string `json:"ImageSpriteUrlSet,omitnil,omitempty" name:"ImageSpriteUrlSet"`
 
-	// <p>Sprite sheet sub-image position and temporal relationship WebVtt file address.</p>
+	// <p>Address of the WebVtt file that describes the relationship between sprite sub-image positions and time.</p>
 	WebVttUrl *string `json:"WebVttUrl,omitnil,omitempty" name:"WebVttUrl"`
 }
 
@@ -8665,7 +8719,7 @@ func (r *CreateJustInTimeTranscodeTemplateResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type CreateKnowledgeBaseRequestParams struct {
-	// <p>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD services from December 25, 2023, this field must be filled in with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
+	// <p>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
 	// <p>Knowledge base name. Length limit: 1-64 characters.</p>
@@ -8673,12 +8727,18 @@ type CreateKnowledgeBaseRequestParams struct {
 
 	// <p>Knowledge base description. Length limit: up to 256 characters.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Index type of the knowledge base.</p><p>Valid values:</p><ul><li>Semantic: Semantic index</li><li>DNA: DNA index</li></ul><p>Default value: Semantic</p>
+	IndexType *string `json:"IndexType,omitnil,omitempty" name:"IndexType"`
+
+	// <p>Media types allowed for ingestion.</p><p>Valid values:</p><ul><li>Video: Video</li><li>Image: Image</li></ul><p>Default value: Video</p>
+	MediaType *string `json:"MediaType,omitnil,omitempty" name:"MediaType"`
 }
 
 type CreateKnowledgeBaseRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Video-on-demand (VOD) <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activate VOD services from December 25, 2023, this field must be filled in with the app ID when accessing resources in VOD applications (whether the default application or a newly created application).</p>
+	// <p>VOD <a href="https://www.tencentcloud.com/document/product/266/14574?from_cn_redirect=1">application</a> ID. For customers who activated VOD on or after December 25, 2023, this field must be set to the application ID when accessing resources in a VOD application (whether the default application or a newly created application).</p>
 	SubAppId *uint64 `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
 	// <p>Knowledge base name. Length limit: 1-64 characters.</p>
@@ -8686,6 +8746,12 @@ type CreateKnowledgeBaseRequest struct {
 
 	// <p>Knowledge base description. Length limit: up to 256 characters.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Index type of the knowledge base.</p><p>Valid values:</p><ul><li>Semantic: Semantic index</li><li>DNA: DNA index</li></ul><p>Default value: Semantic</p>
+	IndexType *string `json:"IndexType,omitnil,omitempty" name:"IndexType"`
+
+	// <p>Media types allowed for ingestion.</p><p>Valid values:</p><ul><li>Video: Video</li><li>Image: Image</li></ul><p>Default value: Video</p>
+	MediaType *string `json:"MediaType,omitnil,omitempty" name:"MediaType"`
 }
 
 func (r *CreateKnowledgeBaseRequest) ToJsonString() string {
@@ -8703,6 +8769,8 @@ func (r *CreateKnowledgeBaseRequest) FromJsonString(s string) error {
 	delete(f, "SubAppId")
 	delete(f, "Name")
 	delete(f, "Description")
+	delete(f, "IndexType")
+	delete(f, "MediaType")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateKnowledgeBaseRequest has unknown keys!", "")
 	}
@@ -8711,7 +8779,7 @@ func (r *CreateKnowledgeBaseRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateKnowledgeBaseResponseParams struct {
-	// <p>ID of the knowledge base after successful creation.</p>
+	// <p>ID of the created knowledge base.</p>
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitnil,omitempty" name:"KnowledgeBaseId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -13046,6 +13114,9 @@ type DeleteVoiceRequestParams struct {
 	// <p>Voice ID.</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
 
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
 	// <p>VOD application ID. For customers who activate VOD services on or after December 25, 2023, when accessing resources in VOD applications (whether the default application or a newly created application), this field must be filled with the app ID.</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 }
@@ -13055,6 +13126,9 @@ type DeleteVoiceRequest struct {
 	
 	// <p>Voice ID.</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
 	// <p>VOD application ID. For customers who activate VOD services on or after December 25, 2023, when accessing resources in VOD applications (whether the default application or a newly created application), this field must be filled with the app ID.</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
@@ -13073,6 +13147,7 @@ func (r *DeleteVoiceRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "VoiceId")
+	delete(f, "ModelName")
 	delete(f, "SubAppId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteVoiceRequest has unknown keys!", "")
@@ -18928,6 +19003,9 @@ type DescribeVoicesRequestParams struct {
 	// <p>VOD application ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID to access resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
 	// <p>Voice ID.</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
 
@@ -18965,6 +19043,9 @@ type DescribeVoicesRequest struct {
 	
 	// <p>VOD application ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID to access resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
 	// <p>Voice ID.</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
@@ -19011,6 +19092,7 @@ func (r *DescribeVoicesRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "SubAppId")
+	delete(f, "ModelName")
 	delete(f, "VoiceId")
 	delete(f, "VoiceType")
 	delete(f, "VoiceName")
@@ -19034,6 +19116,9 @@ type DescribeVoicesResponseParams struct {
 
 	// <p>Total number of available voices</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Available voice slot information</p>
+	VoiceSlot *VoiceSlotInfo `json:"VoiceSlot,omitnil,omitempty" name:"VoiceSlot"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -19294,6 +19379,9 @@ type DesignVoiceAsyncRequestParams struct {
 	// <p>VOD app ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
 	// <p>Voice settings</p>
 	VoiceSettings *VoiceSettings `json:"VoiceSettings,omitnil,omitempty" name:"VoiceSettings"`
 
@@ -19318,6 +19406,9 @@ type DesignVoiceAsyncRequest struct {
 
 	// <p>VOD app ID. For customers who activate on-demand services after December 25, 2023, this field must be filled with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
 	// <p>Voice settings</p>
 	VoiceSettings *VoiceSettings `json:"VoiceSettings,omitnil,omitempty" name:"VoiceSettings"`
@@ -19349,6 +19440,7 @@ func (r *DesignVoiceAsyncRequest) FromJsonString(s string) error {
 	}
 	delete(f, "Prompt")
 	delete(f, "SubAppId")
+	delete(f, "ModelName")
 	delete(f, "VoiceSettings")
 	delete(f, "PreviewText")
 	delete(f, "ExtParam")
@@ -19707,26 +19799,26 @@ type EditMediaTask struct {
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// Task flow status. Valid values:
-	// <li>PROCESSING: Processing;</li>
+	// <li>PROCESSING: in progress;</li>
 	// <li>FINISH: completed</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Error code. 0 indicates success. Other values indicate failure:
-	// <li>40000: invalid parameters. Check the input parameters;</li>
-	// <li>60000: Source file error (for example, video data corruption). Confirm whether the source file is normal;</li>
-	// <li>70000: internal service error. Retry is recommended.</li>
+	// Error code. 0 indicates success, and other values indicate failure:
+	// <li>40000: Invalid input parameter. Check the input parameter;</li>
+	// <li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal;</li>
+	// <li>70000: Internal service error. Retry is recommended.</li>
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
-	// Error code. An empty string indicates that the task is successful, and other values indicate that the task has failed. For specific values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+	// Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
 	ErrCodeExt *string `json:"ErrCodeExt,omitnil,omitempty" name:"ErrCodeExt"`
 
 	// Error message.
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// Video editing task progress, in the range of [0,100].
+	// Editing video task progress. Value range: [0-100].
 	Progress *int64 `json:"Progress,omitnil,omitempty" name:"Progress"`
 
-	// Input for a video editing task.
+	// Input of the video editing task.
 	Input *EditMediaTaskInput `json:"Input,omitnil,omitempty" name:"Input"`
 
 	// Output of the video editing task.
@@ -19735,13 +19827,13 @@ type EditMediaTask struct {
 	// Metadata of the output video.
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 
-	// Task ID of the task type Procedure. If a task flow template (ProcedureName) is specified when initiating a video editing (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, the task is initiated when the task flow template specifies one or more of MediaProcessTask, AiAnalysisTask, and AiRecognitionTask.
+	// Task ID of a task whose task type is `Procedure`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies one or more of `MediaProcessTask`, `AiAnalysisTask`, and `AiRecognitionTask`.
 	ProcedureTaskId *string `json:"ProcedureTaskId,omitnil,omitempty" name:"ProcedureTaskId"`
 
-	// Task ID of the `ReviewAudioVideo` task type. If a task flow template (`ProcedureName`) is specified when initiating a video editing task (https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1), the task is initiated when the task flow template specifies `ReviewAudioVideoTask`.
+	// Task ID of a task whose task type is `ReviewAudioVideo`. This task is initiated if a task flow template (`ProcedureName`) is specified when initiating the [EditVideo](https://www.tencentcloud.com/document/api/266/34783?from_cn_redirect=1) task, and the task flow template specifies `ReviewAudioVideoTask`.
 	ReviewAudioVideoTaskId *string `json:"ReviewAudioVideoTaskId,omitnil,omitempty" name:"ReviewAudioVideoTaskId"`
 
-	// An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+	// Deduplication identifier. If a request with the same identifier was made within the last seven days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
 	// Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
@@ -19763,20 +19855,20 @@ type EditMediaTaskOutput struct {
 	// File type, for example, mp4 and flv.
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
-	// Media file playback address.
+	// Playback URL of the media file.
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
 
 	// Media file ID.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// Output filename, up to 64 characters. By default, the system generates a filename.
+	// Output file name, up to 64 characters. By default, the system generates a file name.
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-	// <li>Default value: 0, indicate other categories.</li>
+	// Category ID, used to manage media by category. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+	// <li>Default value: 0, indicating other categories.</li>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For more information, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 }
 
@@ -21135,18 +21227,18 @@ type FrameTagConfigureInfoForUpdate struct {
 }
 
 type HDRInfo struct {
-	// HDR type control switch. Available values:
-	// <li>ON: enable high dynamic range type conversion;</li>
-	// <li>OFF: Disable high dynamic range type switch.</li>
+	// HDR type control switch. Valid values:
+	// <li>ON: enables HDR type conversion;</li>
+	// <li>OFF: disables HDR type conversion.</li>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// High dynamic range type. Valid values:
-	// <li>hdr10: refers to the hdr10 standard;</li>
-	// <li>hlg: refers to the hlg standard.</li>
+	// HDR type. Valid values:
+	// <li>hdr10: hdr10 standard;</li>
+	// <li>hlg: hlg standard.</li>
 	// 
 	// Note:
-	// <li> Valid only when the high dynamic range type control switch is ON;</li>
-	// <li>Valid when the video stream encoding format Codec of the video output parameter is specified as libx264 or libx265 in the target parameter.</li>
+	// <li> Valid only when the HDR type control switch is ON;</li>
+	// <li>Valid only when the video stream encoding format Codec in the target parameter is set to libx264 or libx265.</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
@@ -21496,6 +21588,20 @@ type ImageEnhanceConfig struct {
 	LowLightEnhance *LowLightEnhanceInfo `json:"LowLightEnhance,omitnil,omitempty" name:"LowLightEnhance"`
 }
 
+type ImageMaskInfo struct {
+
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+
+	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
+
+
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+
+
+	Base64 *string `json:"Base64,omitnil,omitempty" name:"Base64"`
+}
+
 type ImageOperation struct {
 	// Image processing type. Optional types:
 	// <li>Scale: Image thumbnail processing;</li>
@@ -21664,13 +21770,13 @@ type ImageTransform struct {
 	// <li> Flip: image flipping.</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Angle to rotate the image around the center point. Value range: 0-360. Valid when Type is Rotate.
+	// Angle by which the image is rotated around its center point. Value range: 0–360. This parameter is valid only when Type = Rotate.
 	RotateAngle *float64 `json:"RotateAngle,omitnil,omitempty" name:"RotateAngle"`
 
 	// Image flipping action. Valid values:
-	// <li>Horizental: Flip horizontally, i.e., left and right mirroring.</li>
-	// <li>Vertical: Flip vertically, that is, vertically mirrored.</li>
-	// Valid when Type is set to Flip.
+	// <li>Horizental: horizontal flipping, that is, left-right mirroring.</li>
+	// <li>Vertical: vertical flipping, that is, top-bottom mirroring.</li>
+	// This parameter is valid only when Type = Flip.
 	Flip *string `json:"Flip,omitnil,omitempty" name:"Flip"`
 }
 
@@ -22503,8 +22609,8 @@ type LiveRealTimeClipStreamInfo struct {
 	// <li>Transcoding (transcoding stream).</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Live streaming transcoding template ID.
-	// <b>Required when Type is "Transcoding".</b>
+	// Live transcoding template ID.
+	// <b>Required when `Type` is `Transcoding`.</b>
 	TemplateId *uint64 `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 }
 
@@ -22722,27 +22828,22 @@ type MPSEraseTimeArea struct {
 }
 
 type MPSOutputFile struct {
-	// File type. Used to identify the specific return file in the execution results of MPS video processing tasks.
-	// Parameter Value: <li>AiAnalysis.DeLogo.Video: video file generated after erasure in an intelligent erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: subtitle file extracted from video in an intelligent erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: translation file of the subtitle extracted from video in an intelligent erasure task.</li><li>MediaProcess.Transcode.Video: enhanced audio/video file in an audio and video enhancement task, stored as a transcoded file type by default.</li>
-	// <li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in a horizontal to vertical task. It is stored as an intelligent media type by default.</li>
-	// <li>AiAnalysis.VideoRemakeTaskk.Video: Video file generated in the intelligent deduplication task, stored as an intelligent media type by default.</li>
-	// <li>AiAnalysis.SegmentTask.Video: Video file generated in the intelligent splitting task, stored as an intelligent media type by default.</li>
-	// <li>SmartErase.Video: Video file generated in the intelligent erasure task, stored as an intelligent media type by default.</li>
+	// <p>File type, used to identify the specific returned file in the MPS video processing task execution result.<br>Valid values:<li>AiAnalysis.DeLogo.Video: Video file generated in the smart erasure task, stored in the original file type by default;</li><li>AiAnalysis.DeLogo.OriginSubtitle: Subtitle file extracted from frames in the smart erasure task;</li><li>AiAnalysis.DeLogo.TranslateSubtitle: Translated subtitle file extracted from frames in the smart erasure task.</li><li>MediaProcess.Transcode.Video: Enhanced audio/video file in the audio/video enhancement task, stored in the transcoded file type by default.</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: Video file generated in the horizontal-to-vertical task, stored in the smart media file type by default.</li><li>AiAnalysis.VideoRemakeTask.Video: Video file generated in the smart deduplication task, stored in the smart media file type by default.</li><li>AiAnalysis.SegmentTask.Video: Video file generated in the smart segmentation task, stored in the smart media file type by default.</li><li>SmartErase.Video: Video file generated in the smart erasure task, stored in the smart media file type by default.</li>
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
-	// Storage format. Used to represent the storage format of the result file. Valid values: <li> Permanent: retained permanently;</li><li> Temporary: temporary storage.</li>
+	// Storage type, indicating the storage type of the result file. Valid values:<li>Permanent: Permanent storage;</li><li>Temporary: Temporary storage.</li>
 	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
 
-	// Media file ID. Valid when `Type` is `Permanent`. It indicates that the result file is stored as a media asset on the VOD platform, and the field value is the `FileId` of the media asset.
+	// Media file ID, valid when Type is Permanent, indicating that the result file is stored as a video asset in the VOD platform. The field value is the FileId of the video asset.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
 	// Downloadable Url of the result file.
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// Transcoding specification ID. Valid when FileType is equal to MediaProcess.Transcode.Video. A value of 0 represents the original file.
+	// Transcoding specification ID, valid when FileType is MediaProcess.Transcode.Video. A value of 0 indicates the original file. 
 	Definition *string `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// Expiration time. Valid when StorageMode is Temporary. It indicates the expiration time of the Url in seconds.
+	// Expiration time, valid when StorageMode is Temporary, indicating the expiration time of the Url, in seconds.
 	ExpiredTime *uint64 `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
 }
 
@@ -23434,14 +23535,14 @@ type MediaAiAnalysisCoverItem struct {
 }
 
 type MediaAiAnalysisFrameTagItem struct {
-	// By frame tag name.
+	// Frame-by-frame label name.
 	Tag *string `json:"Tag,omitnil,omitempty" name:"Tag"`
 
-	// Classification list by frame tag name. CategorySet.N indicates the (N+1)-th level category.
-	// For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scenario" and CategorySet.1 is "building", indicating the frame tag is "tower", with "scenario" as the level-1 category and "building" as the level-2 category.
+	// List of categories for the frame-by-frame label name. CategorySet.N represents the (N+1)th level category.
+	// For example, if Tag is "tower", CategorySet contains two elements: CategorySet.0 is "scene", and CategorySet.1 is "building", indicating that the frame-by-frame label is "tower", with the level-1 category being "scene" and the level-2 category being "building".
 	CategorySet []*string `json:"CategorySet,omitnil,omitempty" name:"CategorySet"`
 
-	// Confidence of the frame tagging, with a value range from 0 to 100.
+	// Confidence score of the frame-by-frame label. Valid values: 0–100.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 }
 
@@ -23678,95 +23779,95 @@ type MediaContentReviewOcrTextSegmentItem struct {
 }
 
 type MediaContentReviewPoliticalSegmentItem struct {
-	// Time offset of the start of the suspected segment. Unit: second.
+	// Offset time of the start of the suspect segment, in seconds.
 	StartTimeOffset *float64 `json:"StartTimeOffset,omitnil,omitempty" name:"StartTimeOffset"`
 
-	// End time offset of the suspected segment, in seconds.
+	// Offset time of the end of the suspect segment, in seconds.
 	EndTimeOffset *float64 `json:"EndTimeOffset,omitnil,omitempty" name:"EndTimeOffset"`
 
-	// Suspected segment score.
+	// Score of the suspect segment.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Result suggestions for suspected segments involving inappropriate information. Value range:
+	// Suggested result for the suspect segment involving inappropriate information. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// Involves inappropriate information and violative icon names.
+	// Name of the icon involving inappropriate information or violations.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Result tag for suspected segments involving inappropriate information. Mapping between the LabelSet parameter in the task control parameter for frames involving inappropriate information in the audio/video moderation template (https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the value range of this parameter:
+	// Result label for the suspect segment involving inappropriate information. Mapping between the LabelSet parameter in the audio/video moderation template [task control parameters for frames involving inappropriate information](https://www.tencentcloud.com/document/api/266/31773?from_cn_redirect=1#PoliticalImgReviewTemplateInfo) and the valid values of this parameter:
 	// violation_photo:
-	// <li>violation_photo: Violation icon.</li>
+	// <li>violation_photo: Violating icon.</li>
 	// politician:
-	// <li>nation_politician: State leaders;</li>
-	// <li>province_politician: provincial and ministerial leaders;</li>
-	// <li>bureau_politician: bureau-level official;</li>
-	// <li>county_politician: county-level official;</li>
-	// <li>rural_politician: township-level official;</li>
-	// <li>sensitive_politician: relevant people involved in rule violations;</li>
-	// <li>foreign_politician: state leaders of other countries.</li>
+	// <li>nation_politician: National leader.</li>
+	// <li>province_politician: Provincial or ministerial leader.</li>
+	// <li>bureau_politician: Bureau-level leader.</li>
+	// <li>county_politician: County-level leader.</li>
+	// <li>rural_politician: Township-level leader.</li>
+	// <li>sensitive_politician: Person related to violations.</li>
+	// <li>foreign_politician: Foreign leader.</li>
 	// entertainment:
-	// <li>sensitive_entertainment: banned people in the entertainment industry.</li>
+	// <li>sensitive_entertainment: Entertainment celebrity related to violations.</li>
 	// sport:
-	// <li>sensitive_sport: sports celebrity involved in rule violations.</li>
+	// <li>sensitive_sport: Sports figure related to violations.</li>
 	// entrepreneur:
-	// <li>sensitive_entrepreneur: commercial figure involved in rule violation.</li>
+	// <li>sensitive_entrepreneur: Business figure related to violations.</li>
 	// scholar:
-	// <li>sensitive_scholar: Educational scholar with rule violation.</li>
+	// <li>sensitive_scholar: Education scholar related to violations.</li>
 	// celebrity:
-	// <li>sensitive_celebrity: rule-violating celebrity;</li>
-	// <li>historical_celebrity: historic celebrity.</li>
+	// <li>sensitive_celebrity: Celebrity related to violations.</li>
+	// <li>historical_celebrity: Historical celebrity.</li>
 	// military:
-	// <li>sensitive_military: relevant people involved in rule violation.</li>
+	// <li>sensitive_military: Person related to violations.</li>
 	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
 
-	// Suspected image URL (images are not retained permanently and will reach
-	// Images will be deleted after the PicUrlExpireTime time point).
+	// URL of the suspicious image. (Images are not stored permanently.
+	//  The image will be deleted after PicUrlExpireTime.)
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// Coordinates of the area where inappropriate information or violation icons appear (pixel-level), [x1, y1, x2, y2], i.e., coordinates of the top-left corner and bottom-right corner.
+	// Coordinates of the area where inappropriate information or violation icons appear, in pixels. [x1, y1, x2, y2] represents the coordinates of the upper-left corner and lower-right corner.
 	AreaCoordSet []*int64 `json:"AreaCoordSet,omitnil,omitempty" name:"AreaCoordSet"`
 
-	// Deprecated. Please use PicUrlExpireTime.
+	// This field is deprecated. Use PicUrlExpireTime instead.
 	//
 	// Deprecated: PicUrlExpireTimeStamp is deprecated.
 	PicUrlExpireTimeStamp *int64 `json:"PicUrlExpireTimeStamp,omitnil,omitempty" name:"PicUrlExpireTimeStamp"`
 
-	// Expiration time of the suspected image URL in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the suspicious image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	PicUrlExpireTime *string `json:"PicUrlExpireTime,omitnil,omitempty" name:"PicUrlExpireTime"`
 }
 
 type MediaContentReviewSegmentItem struct {
-	// Start time offset of a suspected segment, in seconds.
+	// Offset time of the start of the suspected segment, in seconds.
 	StartTimeOffset *float64 `json:"StartTimeOffset,omitnil,omitempty" name:"StartTimeOffset"`
 
-	// End time offset of a suspected segment, in seconds.
+	// Offset time of the end of the suspected segment, in seconds.
 	EndTimeOffset *float64 `json:"EndTimeOffset,omitnil,omitempty" name:"EndTimeOffset"`
 
-	// Score of offensive information involved in suspected clips.
+	// Score of the suspected segment involving objectionable information.
 	Confidence *float64 `json:"Confidence,omitnil,omitempty" name:"Confidence"`
 
-	// Tag of the result that the suspected segment involves offensive content.
+	// Result label of the suspected segment involving objectionable information.
 	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
 
-	// Result suggestions for identifying offensive content in suspected segments. Value range:
+	// Suggestion for the suspected segment identified as involving objectionable information. Valid values:
 	// <li>pass.</li>
 	// <li>review.</li>
 	// <li>block.</li>
 	Suggestion *string `json:"Suggestion,omitnil,omitempty" name:"Suggestion"`
 
-	// Suspected image URL (images are not retained permanently and will reach
-	// Images will be deleted after the PicUrlExpireTime time point).
+	// URL of the suspected image (the image will not be stored permanently. It will be deleted at
+	//  The image will be deleted after PicUrlExpireTime).
 	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
 
-	// Deprecated. Please use PicUrlExpireTime.
+	// This field is deprecated. Use PicUrlExpireTime instead.
 	//
 	// Deprecated: PicUrlExpireTimeStamp is deprecated.
 	PicUrlExpireTimeStamp *int64 `json:"PicUrlExpireTimeStamp,omitnil,omitempty" name:"PicUrlExpireTimeStamp"`
 
-	// Expiration time of the suspected image URL in ISO date format (https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the suspected image URL, in [ISO date format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	PicUrlExpireTime *string `json:"PicUrlExpireTime,omitnil,omitempty" name:"PicUrlExpireTime"`
 }
 
@@ -23881,25 +23982,25 @@ type MediaKeyFrameDescItem struct {
 }
 
 type MediaMetaData struct {
-	// Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), unit: byte.
+	// Size of the uploaded media file (for HLS videos, the size is the sum of the m3u8 and ts file sizes), in bytes.
 	Size *int64 `json:"Size,omitnil,omitempty" name:"Size"`
 
-	// Container type, such as m4a, mp4.
+	// Container type, such as m4a and mp4.
 	Container *string `json:"Container,omitnil,omitempty" name:"Container"`
 
-	// Sum of the average video stream bitrate and average audio stream bitrate, in bps.
+	// Sum of the average video bitrate and average audio bitrate, in bps.
 	Bitrate *int64 `json:"Bitrate,omitnil,omitempty" name:"Bitrate"`
 
-	// Maximum value of the video stream height in px.
+	// Maximum video height, in px.
 	Height *int64 `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Maximum value of the video stream width in px.
+	// Maximum video width, in px.
 	Width *int64 `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Video duration, unit: seconds.
+	// Video duration, in seconds.
 	Duration *float64 `json:"Duration,omitnil,omitempty" name:"Duration"`
 
-	// Selection angle during video shooting. Unit: degree.
+	// Angle selected when shooting the video, in degrees.
 	Rotate *int64 `json:"Rotate,omitnil,omitempty" name:"Rotate"`
 
 	// Video stream information.
@@ -23908,14 +24009,14 @@ type MediaMetaData struct {
 	// Audio stream information.
 	AudioStreamSet []*MediaAudioStreamItem `json:"AudioStreamSet,omitnil,omitempty" name:"AudioStreamSet"`
 
-	// Video duration, unit: seconds.
+	// Video duration, in seconds.
 	VideoDuration *float64 `json:"VideoDuration,omitnil,omitempty" name:"VideoDuration"`
 
 	// Audio duration, in seconds.
 	AudioDuration *float64 `json:"AudioDuration,omitnil,omitempty" name:"AudioDuration"`
 
 	// Md5 value of the media file.
-	// <li><font color=red>Note</font>: To get the Md5 of a media file, call the DescribeFileAttributes API and get it after the task is completed.</li>
+	// <li><font color=red>Note</font>: To get the Md5 value of a media file, call the DescribeFileAttributes API after the task is completed.</li>
 	Md5 *string `json:"Md5,omitnil,omitempty" name:"Md5"`
 }
 
@@ -24116,34 +24217,34 @@ type MediaProcessTaskInput struct {
 
 type MediaProcessTaskResult struct {
 	// Task type. Valid values:
-	// <li>Transcode: transcode</li>
+	// <li>Transcode: transcoding</li>
 	// <li>AnimatedGraphics: animated image</li>
-	// <li>SnapshotByTimeOffset: time point screenshot.</li>
-	// <li>SampleSnapshot: sampled screenshot.</li>
-	// <li>ImageSprites: sprite sheet</li>
-	// <li>CoverBySnapshot: screencapturing for cover image</li>
+	// <li>SnapshotByTimeOffset: time point screenshot</li>
+	// <li>SampleSnapshot: sampled screenshot</li>
+	// <li>ImageSprites: image sprite</li>
+	// <li>CoverBySnapshot: cover by screenshot</li>
 	// <li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Query result of a video transcoding task. Valid when the task type is Transcode.
+	// Query result of a video transcoding task. This parameter is valid only when the task type is `Transcode`.
 	TranscodeTask *MediaProcessTaskTranscodeResult `json:"TranscodeTask,omitnil,omitempty" name:"TranscodeTask"`
 
-	// Query result of a video-to-GIF task. Valid when the task type is AnimatedGraphics.
+	// Query result of an animated image task. This parameter is valid only when the task type is `AnimatedGraphics`.
 	AnimatedGraphicTask *MediaProcessTaskAnimatedGraphicResult `json:"AnimatedGraphicTask,omitnil,omitempty" name:"AnimatedGraphicTask"`
 
-	// Query result of a video time point screenshot task. Valid when the task type is `SnapshotByTimeOffset`.
+	// Query result of a time point screenshot task. This parameter is valid only when the task type is `SnapshotByTimeOffset`.
 	SnapshotByTimeOffsetTask *MediaProcessTaskSnapshotByTimeOffsetResult `json:"SnapshotByTimeOffsetTask,omitnil,omitempty" name:"SnapshotByTimeOffsetTask"`
 
-	// Query result of the video sampling screenshot task. Valid when the task type is `SampleSnapshot`.
+	// Query result of a sampled screenshot task. This parameter is valid only when the task type is `SampleSnapshot`.
 	SampleSnapshotTask *MediaProcessTaskSampleSnapshotResult `json:"SampleSnapshotTask,omitnil,omitempty" name:"SampleSnapshotTask"`
 
-	// Query result of the image sprite task for a video. Valid when the task type is `ImageSprite`.
+	// Query result of an image sprite task. This parameter is valid only when the task type is `ImageSprite`.
 	ImageSpriteTask *MediaProcessTaskImageSpriteResult `json:"ImageSpriteTask,omitnil,omitempty" name:"ImageSpriteTask"`
 
-	// Query result of the video screencapturing for cover image task. Valid when the task type is `CoverBySnapshot`.
+	// Query result of a cover by snapshot task. This parameter is valid only when the task type is `CoverBySnapshot`.
 	CoverBySnapshotTask *MediaProcessTaskCoverBySnapshotResult `json:"CoverBySnapshotTask,omitnil,omitempty" name:"CoverBySnapshotTask"`
 
-	// Query result of the video to adaptive streaming task. Valid when the task type is AdaptiveDynamicStreaming.
+	// Query result of an adaptive bitrate streaming task. This parameter is valid only when the task type is `AdaptiveDynamicStreaming`.
 	AdaptiveDynamicStreamingTask *MediaProcessTaskAdaptiveDynamicStreamingResult `json:"AdaptiveDynamicStreamingTask,omitnil,omitempty" name:"AdaptiveDynamicStreamingTask"`
 }
 
@@ -24285,25 +24386,25 @@ type MediaSnapshotByTimePicInfoItem struct {
 }
 
 type MediaSourceData struct {
-	// Media file source category:
-	// <li>Record: comes from recording, for example, live recording and live streaming time shift recording.</li>
-	// <li>Upload: comes from upload, such as pull upload, server-side upload, and client UGC upload.</li>
-	// <li>VideoProcessing: comes from video processing, such as video splicing and video editing.</li>
-	// <li>TrtcRecord: comes from TRTC simultaneous recording.</li>
-	// <li>WebPageRecord: comes from panoramic recording.</li>
+	// Source type of the media file:
+	// <li>Record: From recording, such as live recording and live time-shift recording.</li>
+	// <li>Upload: From upload, such as pull-based upload, server-side upload, and client UGC upload.</li>
+	// <li>VideoProcessing: From video processing, such as video concatenation and video clipping.</li>
+	// <li>TrtcRecord: From TRTC companion recording.</li>
+	// <li>WebPageRecord: From panoramic recording.</li>
 	// <li>Unknown: Unknown source.</li>
 	SourceType *string `json:"SourceType,omitnil,omitempty" name:"SourceType"`
 
-	// Field passed through when the user creates a file.
+	// Field passed through when the user creates the file.
 	SourceContext *string `json:"SourceContext,omitnil,omitempty" name:"SourceContext"`
 
-	// Live recording information is valid when the file source is Record.
+	// Live recording information. This parameter is valid only when the file source is Record.
 	LiveRecordInfo *LiveRecordInfo `json:"LiveRecordInfo,omitnil,omitempty" name:"LiveRecordInfo"`
 
-	// TRTC Companion Recording Information. Valid when the file source is TrtcRecord.
+	// TRTC companion recording information. This parameter is valid only when the file source is TrtcRecord.
 	TrtcRecordInfo *TrtcRecordInfo `json:"TrtcRecordInfo,omitnil,omitempty" name:"TrtcRecordInfo"`
 
-	// Panoramic recording information. Valid when the file source is WebPageRecord.
+	// Panoramic recording information. This parameter is valid only when the file source is WebPageRecord.
 	WebPageRecordInfo *WebPageRecordInfo `json:"WebPageRecordInfo,omitnil,omitempty" name:"WebPageRecordInfo"`
 }
 
@@ -24401,13 +24502,13 @@ type MediaSubtitleItem struct {
 type MediaTrack struct {
 	// Track type. Valid values:
 	// <ul>
-	// <li>Video: video track. A video track consists of the following items: <ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
-	// <li>Audio: Audio track. An audio track consists of the following items: <ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
-	// <li>Sticker: Texture track. The texture track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
+	// <li>Video: video track. A video track consists of the following items:<ul><li>VideoTrackItem</li><li>MediaTransitionItem</li> <li>EmptyTrackItem</li></ul> </li>
+	// <li>Audio: audio track. An audio track consists of the following items:<ul><li>AudioTrackItem</li><li>MediaTransitionItem</li><li>EmptyTrackItem</li></ul></li>
+	// <li>Sticker: sticker track. A sticker track consists of the following items:<ul><li> StickerTrackItem</li><li>EmptyTrackItem</li></ul></li>	
 	// </ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// List of media segments on track.
+	// List of media segments on the track.
 	TrackItems []*MediaTrackItem `json:"TrackItems,omitnil,omitempty" name:"TrackItems"`
 }
 
@@ -29186,75 +29287,75 @@ type ProcedureReviewAudioVideoTaskInput struct {
 }
 
 type ProcedureTask struct {
-	// Media processing task ID.
+	// Audio/video processing task ID.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// Task flow status. Valid values:
-	// <li>PROCESSING: Processing;</li>
+	// <li>PROCESSING: processing;</li>
 	// <li>FINISH: completed</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Deprecated. Please use the ErrCode of each specific task.
+	// Deprecated. Use ErrCode of each specific task instead.
 	//
 	// Deprecated: ErrCode is deprecated.
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
-	// Deprecated. Please use the Message of each specific task.
+	// Deprecated. Use Message of each specific task instead.
 	//
 	// Deprecated: Message is deprecated.
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
 	// Media file ID
-	// <li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-	// <li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+	// <li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the FileId of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+	// <li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Id of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
 	// Media file name
-	// <li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-	// <li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+	// <li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.Name of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+	// <li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Name of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// Media file address
-	// <li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field represents BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
-	// <li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field represents the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
+	// Media file URL
+	// <li>If the process is initiated by [ProcessMedia](https://www.tencentcloud.com/document/product/266/33427?from_cn_redirect=1), this field indicates the BasicInfo.MediaUrl of [MediaInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInfo);</li>
+	// <li>If the process is initiated by [ProcessMediaByUrl](https://www.tencentcloud.com/document/product/266/33426?from_cn_redirect=1), this field indicates the Url of [MediaInputInfo](https://www.tencentcloud.com/document/product/266/31773?from_cn_redirect=1#MediaInputInfo).</li>
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
 
 	// Metadata of the original audio/video.
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 
-	// Execution status and results of the audio/video processing task.
+	// Execution status and result of the audio/video processing task.
 	MediaProcessResultSet []*MediaProcessTaskResult `json:"MediaProcessResultSet,omitnil,omitempty" name:"MediaProcessResultSet"`
 
-	// Execution status and results of a video moderation task.
+	// Execution status and result of the audio/video moderation task.
 	AiContentReviewResultSet []*AiContentReviewResult `json:"AiContentReviewResultSet,omitnil,omitempty" name:"AiContentReviewResultSet"`
 
-	// Execution status and results of an audio/video content analysis task.
+	// Execution status and result of the audio/video content analysis task.
 	AiAnalysisResultSet []*AiAnalysisResult `json:"AiAnalysisResultSet,omitnil,omitempty" name:"AiAnalysisResultSet"`
 
-	// Execution status and results of an audio/video content recognition task.
+	// Execution status and result of the audio/video content recognition task.
 	AiRecognitionResultSet []*AiRecognitionResult `json:"AiRecognitionResultSet,omitnil,omitempty" name:"AiRecognitionResultSet"`
 
 	// Priority of the task flow, with a value range of [-10, 10].
 	TasksPriority *int64 `json:"TasksPriority,omitnil,omitempty" name:"TasksPriority"`
 
-	// Task flow status change notification mode.
-	// <li>Finish: Initiate an event notification only when all task flows are completed;</li>
-	// <li>Change: As long as the state of each subtask in the task flow changes, an event notification will be sent;</li>
-	// <li>None: non-acceptance of the task flow callback.</li>
+	// Notification mode for task flow status changes.
+	// <li>Finish: An event notification is sent only when the entire task flow is completed;</li>
+	// <li>Change: An event notification is sent whenever the status of any subtask in the task flow changes;</li>
+	// <li>None: Do not accept callbacks for this task flow.</li>
 	TasksNotifyMode *string `json:"TasksNotifyMode,omitnil,omitempty" name:"TasksNotifyMode"`
 
 	// Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
 	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
 
-	// An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+	// Deduplication identifier. If a request with the same identifier was made within the last seven days, this request will return an error. The maximum length is 50 characters. An empty or null value indicates that no deduplication is performed.
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// Operator. Value range:
-	// <li>System: indicates a system trigger.</li>
+	// Operator. Valid values:
+	// <li>System: Indicates that the task is triggered by the system.</li>
 	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
 
 	// Operation type. Valid values:
-	// <li>TSC: indicates usage of top speed Codec for smart bitrate reduction.</li>
+	// <li>TSC: Indicates that the top speed codec is used for intelligent bitrate reduction.</li>
 	OperationType *string `json:"OperationType,omitnil,omitempty" name:"OperationType"`
 }
 
@@ -29345,8 +29446,11 @@ type ProcessImageAsyncInput struct {
 }
 
 type ProcessImageAsyncInputExtendedParameter struct {
-	// Prompt input to the model.
+	// <p>Prompt for the input model.</p>
 	Prompts []*string `json:"Prompts,omitnil,omitempty" name:"Prompts"`
+
+	// <p>Erase mask. White areas are erased, and black areas are retained.<br>Valid only in the general object and person erasure template.</p>
+	MaskInfo *ImageMaskInfo `json:"MaskInfo,omitnil,omitempty" name:"MaskInfo"`
 }
 
 type ProcessImageAsyncOutput struct {
@@ -29527,10 +29631,10 @@ type ProcessImageAsyncTask struct {
 }
 
 type ProcessImageAsyncTaskInput struct {
-	// Image async processing template ID.
+	// <p>ID of the asynchronous image processing template.</p>
 	Definition *int64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// Extended parameters for asynchronous image processing.
+	// <p>Extended parameters for asynchronous image processing.</p>
 	ExtendedParameter *ProcessImageAsyncInputExtendedParameter `json:"ExtendedParameter,omitnil,omitempty" name:"ExtendedParameter"`
 }
 
@@ -30260,6 +30364,9 @@ type PullUploadRequestParams struct {
 
 	// <p>Media storage path, starting with /.<br>Only sub-apps in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> can specify a storage path.</p>
 	MediaStoragePath *string `json:"MediaStoragePath,omitnil,omitempty" name:"MediaStoragePath"`
+
+	// <p>Tag.</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 type PullUploadRequest struct {
@@ -30309,6 +30416,9 @@ type PullUploadRequest struct {
 
 	// <p>Media storage path, starting with /.<br>Only sub-apps in <a href="https://www.tencentcloud.com/document/product/266/126825?from_cn_redirect=1">FileID + Path mode</a> can specify a storage path.</p>
 	MediaStoragePath *string `json:"MediaStoragePath,omitnil,omitempty" name:"MediaStoragePath"`
+
+	// <p>Tag.</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 }
 
 func (r *PullUploadRequest) ToJsonString() string {
@@ -30338,6 +30448,7 @@ func (r *PullUploadRequest) FromJsonString(s string) error {
 	delete(f, "ExtInfo")
 	delete(f, "SourceContext")
 	delete(f, "MediaStoragePath")
+	delete(f, "Tags")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "PullUploadRequest has unknown keys!", "")
 	}
@@ -31320,35 +31431,35 @@ type RebuildMediaTask struct {
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// Task flow status. Valid values:
-	// <li>PROCESSING: Processing;</li>
+	// <li>PROCESSING: processing</li>
 	// <li>FINISH: completed</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Error code. 0 indicates success, and additional values indicate failure:
-	// <li>40000: Invalid input parameter. Check the input parameter;</li>
-	// <li>60000: Source file error (for example, video data damage). Confirm whether the source file is normal;</li>
-	// <li>70000: internal service error. Retry is recommended.</li>
+	// Error code. 0 indicates success, and other values indicate failure:
+	// <li>40000: Invalid input parameter. Check the input parameter.</li>
+	// <li>60000: Source file error (for example, video data is corrupted). Check whether the source file is normal.</li>
+	// <li>70000: Internal service error. Retry is recommended.</li>
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
 	// Error message.
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+	// Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
 	ErrCodeExt *string `json:"ErrCodeExt,omitnil,omitempty" name:"ErrCodeExt"`
 
-	// Progress of the audio and video quality regeneration task, in the range of [0,100].
+	// Progress of the audio/video remastering task. Value range: [0-100].
 	Progress *int64 `json:"Progress,omitnil,omitempty" name:"Progress"`
 
-	// Input of the audio and video quality regeneration task.
+	// Input of the audio/video remastering task.
 	Input *RebuildMediaTaskInput `json:"Input,omitnil,omitempty" name:"Input"`
 
-	// Output of the audio and video quality regeneration task.
+	// Output of the audio/video remastering task.
 	Output *RebuildMediaTaskOutput `json:"Output,omitnil,omitempty" name:"Output"`
 
-	// Meta-information of the output video after audio and video quality revival.
+	// Metadata of the output video of audio/video remastering.
 	MetaData *MediaMetaData `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 
-	// An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+	// Deduplication identifier. If a request with the same identifier was made within the last 7 days, the current request will return an error. The maximum length is 50 characters. An empty string or no value indicates that deduplication is not performed.
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
 	// Source context, which is used to pass through the user request information. The callback for task flow status changes will return the value of this field. The maximum length is 1,000 characters.
@@ -31412,20 +31523,20 @@ type RebuildMediaTaskOutput struct {
 	// File type, for example, mp4 and flv.
 	FileType *string `json:"FileType,omitnil,omitempty" name:"FileType"`
 
-	// Media file playback address.
+	// Playback URL of the media file.
 	FileUrl *string `json:"FileUrl,omitnil,omitempty" name:"FileUrl"`
 
 	// Media file ID.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// Output filename, up to 64 characters. By default, the system assigns a generated filename.
+	// Output file name, up to 64 characters. By default, the system generates a file name.
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [create category](https://www.tencentcloud.com/document/product/266/7812) API.
-	// <li>Default value: 0, indicate other categories.</li>
+	// Category ID, used for media category management. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+	// <li>Default value: 0, indicating other categories.</li>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 }
 
@@ -31485,13 +31596,13 @@ type RebuildVideoInfo struct {
 	// Intelligent frame interpolation control parameters.
 	VideoFrameInterpolationInfo *VideoFrameInterpolationInfo `json:"VideoFrameInterpolationInfo,omitnil,omitempty" name:"VideoFrameInterpolationInfo"`
 
-	// Image super-resolution control parameters.
+	// Frame super-resolution control parameters.
 	SuperResolutionInfo *SuperResolutionInfo `json:"SuperResolutionInfo,omitnil,omitempty" name:"SuperResolutionInfo"`
 
-	// High dynamic range type control parameter.
+	// HDR type control parameters.
 	HDRInfo *HDRInfo `json:"HDRInfo,omitnil,omitempty" name:"HDRInfo"`
 
-	// Video noise reduction control parameters.
+	// Video denoising control parameters.
 	VideoDenoiseInfo *VideoDenoiseInfo `json:"VideoDenoiseInfo,omitnil,omitempty" name:"VideoDenoiseInfo"`
 
 	// Color enhancement control parameters.
@@ -31503,13 +31614,13 @@ type RebuildVideoInfo struct {
 	// Face enhancement control parameters.
 	FaceInfo *FaceEnhanceInfo `json:"FaceInfo,omitnil,omitempty" name:"FaceInfo"`
 
-	// Low-light control parameters.
+	// Low-light enhancement control parameters.
 	LowLightInfo *LowLightEnhanceInfo `json:"LowLightInfo,omitnil,omitempty" name:"LowLightInfo"`
 
-	// Scratch removal control parameter.
+	// Scratch removal control parameters.
 	ScratchRepairInfo *ScratchRepairInfo `json:"ScratchRepairInfo,omitnil,omitempty" name:"ScratchRepairInfo"`
 
-	// Artifact removal control parameter.
+	// Artifact removal control parameters.
 	ArtifactRepairInfo *ArtifactRepairInfo `json:"ArtifactRepairInfo,omitnil,omitempty" name:"ArtifactRepairInfo"`
 }
 
@@ -31532,14 +31643,14 @@ type ReduceMediaBitrateAdaptiveDynamicStreamingResult struct {
 
 type ReduceMediaBitrateMediaProcessTaskResult struct {
 	// Task type. Valid values:
-	// <li>Transcode: transcode</li>
-	// <li>AdaptiveDynamicStreaming: adaptive bitrate streaming</li>
+	// <li>Transcode: Transcoding</li>
+	// <li>AdaptiveDynamicStreaming: Adaptive bitrate streaming</li>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Query result of the video transcoding task in the bitrate reduction task. Valid when the task type is `Transcode`.
+	// Query result of the video transcoding task in the bitrate reduction task. This parameter is valid only when the task type is Transcode.
 	TranscodeTask *ReduceMediaBitrateTranscodeResult `json:"TranscodeTask,omitnil,omitempty" name:"TranscodeTask"`
 
-	// Query result of the video to adaptive streaming task in a bitrate reduction task. Valid when the task type is `AdaptiveDynamicStreaming`.
+	// Query result of the adaptive bitrate streaming task in the bitrate reduction task. This parameter is valid only when the task type is AdaptiveDynamicStreaming.
 	AdaptiveDynamicStreamingTask *ReduceMediaBitrateAdaptiveDynamicStreamingResult `json:"AdaptiveDynamicStreamingTask,omitnil,omitempty" name:"AdaptiveDynamicStreamingTask"`
 }
 
@@ -32348,26 +32459,26 @@ type ReviewAudioVideoTask struct {
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// Task status. Valid values:
-	// <li>PROCESSING: Processing;</li>
+	// <li>PROCESSING: processing</li>
 	// <li>FINISH: completed</li>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Error code. An empty string indicates success, and other values indicate failure. For values, see [Video Processing Error Codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
+	// Error code. An empty string indicates success, and other values indicate failure. For valid values, see [Video processing error codes](https://www.tencentcloud.com/document/product/266/50368?from_cn_redirect=1#.E8.A7.86.E9.A2.91.E5.A4.84.E7.90.86.E7.B1.BB.E9.94.99.E8.AF.AF.E7.A0.81).
 	ErrCodeExt *string `json:"ErrCodeExt,omitnil,omitempty" name:"ErrCodeExt"`
 
 	// Error message.
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// Input of an audio/video moderation task.
+	// Input of the audio/video moderation task.
 	Input *ReviewAudioVideoTaskInput `json:"Input,omitnil,omitempty" name:"Input"`
 
 	// Output of the audio/video moderation task.
 	Output *ReviewAudioVideoTaskOutput `json:"Output,omitnil,omitempty" name:"Output"`
 
-	// An identifier for deduplication. If there has been a request with the same identifier within the past seven days, an error will be returned for the current request. The maximum length is 50 characters. Leaving it blank or using a null string indicates no deduplication is required.
+	// Deduplication identifier. If a request with the same identifier was made within the last 7 days, an error is returned for this request. The maximum length is 50 characters. An empty string or no value indicates no deduplication.
 	SessionId *string `json:"SessionId,omitnil,omitempty" name:"SessionId"`
 
-	// Source context, used to pass through user request information. The audio/video moderation completed callback will return the value of this field. Maximum length: 1000 characters.
+	// Source context, used to pass through user request information. The audio/video moderation completion callback returns the value of this field. The maximum length is 1,000 characters.
 	SessionContext *string `json:"SessionContext,omitnil,omitempty" name:"SessionContext"`
 }
 
@@ -32846,31 +32957,31 @@ type SampleSnapshotTemplate struct {
 }
 
 type SceneAigcImageOutputConfig struct {
-	// <p>Storage mode</p><p>Enumeration values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. You can obtain a temporary access URL in the event notification, with a valid period of 7 days.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. You can obtain the FileId in the event notification.</li></ul><p>Default value: Temporary</p>
+	// <p>Storage mode</p><p>Valid values:</p><ul><li>Temporary: Temporary storage. The generated video file will not be stored in VOD. A temporary access URL valid for 7 days can be obtained in the event notification.</li><li>Permanent: Permanent storage. The generated video file will be stored in VOD. The FileId can be obtained in the event notification.</li></ul><p>Default value: Temporary</p>
 	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
 
-	// <p>Output filename, up to 64 characters. By default, the system specifies the generated filename.</p>
+	// <p>Output file name, up to 64 characters. If not specified, the system will generate a file name.</p>
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// <p>Category ID, used to categorize and manage media. You can create a category via the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API to obtain the category ID.</p><li>Default value: 0, indicating other categories.</li>
+	// <p>Category ID for media category management. You can create a category and obtain the category ID through the <a href="https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1">Create Category</a> API.</p><li>Default value: 0, which indicates Other.</li>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// <p>Expiry date of the output file. The file will be deleted after this time. It never expires by default. The format follows the ISO 8601 standard. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO date format description</a>.</p>
+	// <p>Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The time is in ISO 8601 format. For details, see <a href="https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I">ISO Date Format</a>.</p>
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// <p>Specify the aspect ratio of the generated image. Input format: W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, 21:9</li><li>AI image expansion scenario. Available values are: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9. It can be used in conjunction with ImageWidth and ImageHeight. The rules are as follows: <ol><li>When only AspectRatio is specified, it adaptively adjusts based on the original image.</li><li>When AspectRatio and ImageWidth are specified, ImageHeight is calculated from both, and vice versa.</li><li>When AspectRatio, ImageWidth, and ImageHeight are specified simultaneously, ImageWidth and ImageHeight are prioritized.</li></ol></li></ul>
+	// <p>Specifies the aspect ratio of the generated image. The input format is W:H.<br>This field is valid in the following scenarios:</p><ul><li>Product image generation. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 16:9, 9:16, and 21:9.</li><li>AI image expansion. Valid values: 1:1, 3:2, 2:3, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, and 21:9. This parameter can be used together with ImageWidth and ImageHeight. The rules are as follows: <ol><li>If only AspectRatio is specified, adaptive adjustment is performed based on the input image.</li><li>If AspectRatio and ImageWidth are specified, ImageHeight is calculated from the two, and vice versa.</li><li>If AspectRatio, ImageWidth, and ImageHeight are all specified, ImageWidth and ImageHeight take precedence.</li></ol></li></ul>
 	AspectRatio *string `json:"AspectRatio,omitnil,omitempty" name:"AspectRatio"`
 
-	// <p>Output image encoding format parameters.</p>
+	// <p>Output image encoding format parameter.</p>
 	EncodeConfig *ImageSceneAigcEncodeConfig `json:"EncodeConfig,omitnil,omitempty" name:"EncodeConfig"`
 
-	// <p>Output image width. <strong>Only valid for AI image expansion scenarios</strong>.</p>
+	// <p>Output image width. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
 	ImageWidth *uint64 `json:"ImageWidth,omitnil,omitempty" name:"ImageWidth"`
 
-	// <p>Output image height. <strong>Only valid in AI image expansion scenarios</strong>.</p>
+	// <p>Output image height. <strong>This field is valid only for <code>outpainting (AI image expansion)</code> and <code>ai_try_on (AI outfit change)</code> scenarios</strong>.</p>
 	ImageHeight *uint64 `json:"ImageHeight,omitnil,omitempty" name:"ImageHeight"`
 
-	// <p>Output resolution. Only valid for the <code>ai_try_on</code> scenario. Available values: 1K, 2K, 4K.</p>
+	// <p>Output resolution. This field is valid only for the <code>ai_try_on</code> scenario. Valid values: 1K, 2K, and 4K.</p>
 	Resolution *string `json:"Resolution,omitnil,omitempty" name:"Resolution"`
 }
 
@@ -32963,25 +33074,28 @@ type SceneAigcImageTaskOutputFileInfo struct {
 }
 
 type SceneAigcVideoOutputConfig struct {
-	// Storage mode. Valid values: <li>Permanent: retained permanently. The generated image file will be stored in VOD, and the FileId can be obtained from the event notification;</li> <li>Temporary: temporary storage. The generated image file will not be stored in VOD, and a temporary access URL can be obtained from the event notification;</li>
+	// Storage mode. Valid values: <li>Permanent: Permanent storage. The generated image files will be stored in VOD, and the FileId can be obtained in the event notification.</li> <li>Temporary: Temporary storage. The generated image files will not be stored in VOD, and the temporary access URL can be obtained in the event notification.</li>
 	// Default value: Temporary
 	StorageMode *string `json:"StorageMode,omitnil,omitempty" name:"StorageMode"`
 
-	// Output filename. It can contain up to 64 characters. By default, the system specifies the filename.
+	// Output file name, up to 64 characters. By default, the system generates the file name.
 	MediaName *string `json:"MediaName,omitnil,omitempty" name:"MediaName"`
 
-	// Category ID, used to categorize and manage media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
-	// <li>Default value: 0, indicate other categories.</li>
+	// Category ID, used for category management of media. You can create a category and obtain the category ID through the [Create Category](https://www.tencentcloud.com/document/product/266/7812?from_cn_redirect=1) API.
+	// <li>Default value: 0, which indicates other categories.</li>
 	ClassId *int64 `json:"ClassId,omitnil,omitempty" name:"ClassId"`
 
-	// Expiry date of the output file. The file will be deleted after this time. The default is permanent with no expiration. The format follows the ISO 8601 standard. For details, see [ISO date format description](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
+	// Expiration time of the output file. The file will be deleted after the expiration time. By default, the file never expires. The format follows the ISO 8601 standard. For details, see [ISO Date Format](https://www.tencentcloud.com/document/product/266/11732?from_cn_redirect=1#I).
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 
-	// Aspect ratio of the generated video. Input format: W:H. Only valid for product image scenarios. Options: 16:9, 9:16.
+	// Specifies the aspect ratio of the generated video. The input format is W:H. This parameter is only valid for the product image generation scenario. Valid values: 16:9 and 9:16.
 	AspectRatio *string `json:"AspectRatio,omitnil,omitempty" name:"AspectRatio"`
 
-	// Duration of the generated video. Available values: 4, 6, 8 seconds.
+	// Duration of the generated video. Valid values: 4, 6, and 8 seconds.
 	Duration *float64 `json:"Duration,omitnil,omitempty" name:"Duration"`
+
+	// <p>Resolution. This parameter is only valid for character scenarios. Valid values:</p><ul><li>When Model is character_scene_standard, 480P, 720P, 1080P, and 4K are supported.</li><li>When Model is character_scene_mini, 480P and 720P are supported.</li><li>When Model is character_scene_fast, 720P is supported.</li></ul>
+	Resolution *string `json:"Resolution,omitnil,omitempty" name:"Resolution"`
 }
 
 type SceneAigcVideoTask struct {
@@ -33968,12 +34082,12 @@ func (r *SimpleHlsClipResponse) FromJsonString(s string) error {
 }
 
 type SnapshotByTimeOffset2017 struct {
-	// Error code.
-	// <li>0: success;</li>
-	// <li>Other value: failure.</li>
+	// Error code
+	// <li>0: Success;</li>
+	// <li>Other values: Failure.</li>
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
-	// Screenshot time, in ms.
+	// The specific time point of the screenshot, in milliseconds.
 	TimeOffset *uint64 `json:"TimeOffset,omitnil,omitempty" name:"TimeOffset"`
 
 	// Screenshot output file address.
@@ -33981,16 +34095,16 @@ type SnapshotByTimeOffset2017 struct {
 }
 
 type SnapshotByTimeOffsetTask2017 struct {
-	// Screenshot job ID.
+	// Screenshot task ID.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// Screenshot file ID.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// Screenshot specification. See [SnapshotByTimeOffset parameter template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
+	// Screenshot specifications. See [Screenshot at a specified time point template](https://www.tencentcloud.com/document/product/266/33480?from_cn_redirect=1#.E6.97.B6.E9.97.B4.E7.82.B9.E6.88.AA.E5.9B.BE.E6.A8.A1.E6.9D.BF).
 	Definition *int64 `json:"Definition,omitnil,omitempty" name:"Definition"`
 
-	// Screenshot result info.
+	// Screenshot result information.
 	SnapshotInfoSet []*SnapshotByTimeOffset2017 `json:"SnapshotInfoSet,omitnil,omitempty" name:"SnapshotInfoSet"`
 }
 
@@ -34241,22 +34355,22 @@ type SplitMediaTaskInput struct {
 	// Video ID.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
-	// Start time offset of video splitting, in seconds.
-	// <li>Leave it empty or set it to 0, indicating that the transcoded video starts from the start position of the original video;</li>
+	// Offset time of the start of video splitting, in seconds.
+	// <li>If not specified or set to 0, the transcoded video starts from the beginning of the original video;</li>
 	// <li>When the value is greater than 0 (assuming n), the transcoded video starts from the nth second of the original video;</li>
-	// <li>When the value is less than 0 (assuming -n), the transcoded video starts n seconds before the end of the original video.</li>
+	// <li>When the value is less than 0 (assuming -n), the transcoded video starts from n seconds before the end of the original video.</li>
 	StartTimeOffset *float64 `json:"StartTimeOffset,omitnil,omitempty" name:"StartTimeOffset"`
 
-	// End time offset of video splitting, in seconds.
-	// <li>If not set or set to 0, the transcoded video will last until the end of the original video.</li>
-	// <li>When the value is greater than 0 (assuming n), the transcoded video lasts until the nth second of the original video.</li>
-	// <li>When the value is less than 0 (assuming -n), it means the transcoded video lasts until n seconds before the original video ends.</li>
+	// Offset time of the end of video splitting, in seconds.
+	// <li>If not specified or set to 0, the transcoded video continues to the end of the original video;</li>
+	// <li>When the value is greater than 0 (assuming n), the transcoded video ends at the nth second of the original video;</li>
+	// <li>When the value is less than 0 (assuming -n), the transcoded video ends n seconds before the end of the original video.</li>
 	EndTimeOffset *float64 `json:"EndTimeOffset,omitnil,omitempty" name:"EndTimeOffset"`
 
-	// [Task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81) name. Fill in if you want to execute a task flow on the generated new video.
+	// Name of the [task flow](https://www.tencentcloud.com/document/product/266/33475?from_cn_redirect=1#.E4.BB.BB.E5.8A.A1.E6.B5.81), which is required if you want to execute a task flow on the generated new video.
 	ProcedureName *string `json:"ProcedureName,omitnil,omitempty" name:"ProcedureName"`
 
-	// Output information of video splitting.
+	// Video splitting output information.
 	OutputConfig *SplitMediaOutputConfig `json:"OutputConfig,omitnil,omitempty" name:"OutputConfig"`
 }
 
@@ -34651,7 +34765,7 @@ type TEHDConfigForUpdate struct {
 	// Top speed Codec type. Available values: <li>TEHD-100 means top speed Codec-100;</li> <li>OFF means disabling top speed Codec.</li> If not specified, no modification is made.
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// Maximum video bitrate. If this parameter is not specified, no modification is made.
+	// <p>Maximum video bitrate, in kbps. If not specified, no modification is made.</p>
 	MaxVideoBitrate *uint64 `json:"MaxVideoBitrate,omitnil,omitempty" name:"MaxVideoBitrate"`
 }
 
@@ -34954,7 +35068,7 @@ type TextToSpeechAsyncOutput struct {
 }
 
 type TextToSpeechAsyncOutputOption struct {
-	// <p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>fileId: Generate a new VOD file ID, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+	// <p>Output type of the composite result</p><p>Valid values:</p><ul><li>fileId: Generate a new VOD fileId</li><li>url: Audio url, valid for 24 hours</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
@@ -34965,6 +35079,12 @@ type TextToSpeechAsyncRequestParams struct {
 
 	// <p>Voice ID.</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>Model version. If not specified, the default version of the model series is used.</p><p>Supported versions for each model:</p><ul><li><p>MiniMax: minimax-speech-2.8-hd (default), minimax-speech-2.8-turbo, minimax-speech-2.6-hd, minimax-speech-2.6-turbo, minimax-speech-02-hd, minimax-speech-02-turbo</p></li></ul>
+	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
 	// <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
@@ -34993,6 +35113,12 @@ type TextToSpeechAsyncRequest struct {
 
 	// <p>Voice ID.</p>
 	VoiceId *string `json:"VoiceId,omitnil,omitempty" name:"VoiceId"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>Model version. If not specified, the default version of the model series is used.</p><p>Supported versions for each model:</p><ul><li><p>MiniMax: minimax-speech-2.8-hd (default), minimax-speech-2.8-turbo, minimax-speech-2.6-hd, minimax-speech-2.6-turbo, minimax-speech-02-hd, minimax-speech-02-turbo</p></li></ul>
+	ModelVersion *string `json:"ModelVersion,omitnil,omitempty" name:"ModelVersion"`
 
 	// <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID when accessing resources in on-demand applications (whether the default application or a newly created application).</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
@@ -35027,6 +35153,8 @@ func (r *TextToSpeechAsyncRequest) FromJsonString(s string) error {
 	}
 	delete(f, "Text")
 	delete(f, "VoiceId")
+	delete(f, "ModelName")
+	delete(f, "ModelVersion")
 	delete(f, "SubAppId")
 	delete(f, "LanguageBoost")
 	delete(f, "ExtParam")
@@ -35097,7 +35225,7 @@ type TextToSpeechAsyncTask struct {
 }
 
 type TextToSpeechSyncOutputOption struct {
-	// <p>Output type of the synthesis result. </p><p>Enumeration values: </p><ul><li>hex: Audio base64 encoding, </li><li>url: Audio URL, valid for 24 hours.</li></ul>
+	// <p>Output type of the synthesis result</p><p>Valid values:</p><ul><li>hex: Base64-encoded audio</li><li>url: Audio url, valid for 24 hours</li></ul>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
 
@@ -35287,15 +35415,15 @@ type TranscodeTask2017 struct {
 	// Transcoding task ID.
 	TaskId *string `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Error code.
-	// <li>0: success;</li>
-	// <li>Other value: failure.</li>
+	// Error code
+	// <li>0: Success;</li>
+	// <li>Other values: Failure.</li>
 	ErrCode *int64 `json:"ErrCode,omitnil,omitempty" name:"ErrCode"`
 
 	// Error message.
 	Message *string `json:"Message,omitnil,omitempty" name:"Message"`
 
-	// Transcoded file ID.
+	// ID of the transcoded file.
 	FileId *string `json:"FileId,omitnil,omitempty" name:"FileId"`
 
 	// Name of the transcoded file.
@@ -35304,7 +35432,7 @@ type TranscodeTask2017 struct {
 	// Video duration, in seconds.
 	Duration *uint64 `json:"Duration,omitnil,omitempty" name:"Duration"`
 
-	// Address of a cover.
+	// Cover URL.
 	CoverUrl *string `json:"CoverUrl,omitnil,omitempty" name:"CoverUrl"`
 
 	// Playback information generated after video transcoding.
@@ -35403,48 +35531,48 @@ type TranscodeTemplate struct {
 type TransitionOperation struct {
 	// Transition type. Valid values:
 	// <ul>
-	// <li>Image transition operation, used for transition processing between two video clip images:</li>
+	// <li>Image transition operation, used for transition processing between images of two video clips:
 	// <ul>
-	// <li>ImageFadeInFadeOut: image fade-in and fade-out. </li>
-	// <li>BowTieHorizontal: horizontal bow. </li>
-	// <li>BowTieVertical: vertical bow. </li>
-	// <li>ButterflyWaveScrawler: shake. </li>
+	// <li>ImageFadeInFadeOut: images fade in and fade out. </li>
+	// <li>BowTieHorizontal: horizontal bow tie. </li>
+	// <li>BowTieVertical: vertical bow tie. </li>
+	// <li>ButterflyWaveScrawler: wave. </li>
 	// <li>Cannabisleaf: maple leaf. </li>
-	// <li>Circle: retract and release in an arc. </li>
-	// <li>CircleCrop: Ring gather. </li>
+	// <li>Circle: arc shrink and expand. </li>
+	// <li>CircleCrop: circle gather. </li>
 	// <li>Circleopen: ellipse gather. </li>
-	// <li>Crosswarp: horizontal warping. </li>
+	// <li>Crosswarp: horizontal warp. </li>
 	// <li>Cube: cube. </li>
 	// <li>DoomScreenTransition: curtain. </li>
-	// <li>Doorway: Porch. </li>
+	// <li>Doorway: doorway. </li>
 	// <li>Dreamy: wave. </li>
-	// <li>DreamyZoom: horizontal gathering. </li>
-	// <li>FilmBurn: Burning clouds. </li>
-	// <li>GlitchMemories: Jitter. </li>
-	// <li>Heart: heart shape. </li>
-	// <li>InvertedPageCurl: Page turning. </li>
-	// <li>Luma: Corrode. </li>
-	// <li>Mosaic: nine-grid. </li>
-	// <li>Pinwheel: windmill. </li>
-	// <li>PolarFunction: elliptic diffusion. </li>
-	// <li>PolkaDotsCurtain: Arc diffusion. </li>
-	// <li>Radial: radar scanning</li>
-	// <li>RotateScaleFade: up-down retraction. </li>
-	// <li>Squeeze: vertical gathering. </li>
-	// <li>Swap: enlarge and switch.</li>
-	// <li>Swirl: spiral. </li>
-	// <li>UndulatingBurnOutSwirl: Water flow spread. </li>
-	// <li>Windowblinds: window blind. </li>
-	// <li>WipeDown: collapse downward. </li>
-	// <li>WipeLeft: Collapse to the left. </li>
-	// <li>WipeRight: collapse rightward. </li>
-	// <li>WipeUp: collapse upward. </li>
-	// <li>ZoomInCircles: water ripple. </li>
+	// <li>DreamyZoom: horizontal gather. </li>
+	// <li>FilmBurn: fire burn. </li>
+	// <li>GlitchMemories: shake. </li>
+	// <li>Heart: heart. </li>
+	// <li>InvertedPageCurl: page curl. </li>
+	// <li>Luma: erosion. </li>
+	// <li>Mosaic: mosaic. </li>
+	// <li>Pinwheel: pinwheel. </li>
+	// <li>PolarFunction: elliptical diffusion. </li>
+	// <li>PolkaDotsCurtain: arc diffusion. </li>
+	// <li>Radial: radar scan </li>
+	// <li>RotateScaleFade: rotate scale fade. </li>
+	// <li>Squeeze: squeeze. </li>
+	// <li>Swap: swap. </li>
+	// <li>Swirl: swirl. </li>
+	// <li>UndulatingBurnOutSwirl: undulating burn out swirl. </li>
+	// <li>Windowblinds: window blinds. </li>
+	// <li>WipeDown: wipe down. </li>
+	// <li>WipeLeft: wipe left. </li>
+	// <li>WipeRight: wipe right. </li>
+	// <li>WipeUp: wipe up. </li>
+	// <li>ZoomInCircles: zoom in circles. </li>
 	// </ul>
 	// </li>
-	// <li>Audio transition operation, used for transition processing between two audio clips:
+	// <li>Audio transition operations, used for transition processing between two audio clips:
 	// <ul>
-	// <li>AudioFadeInFadeOut: sound fade-in and fade-out.</li>
+	// <li>AudioFadeInFadeOut: audio fade in and fade out. </li>
 	// </ul>
 	// </li>
 	// </ul>
@@ -35553,6 +35681,9 @@ type UpdateVoiceRequestParams struct {
 	// <p>Fields of the updated voice.</p>
 	VoiceFields *VoiceUpdateFields `json:"VoiceFields,omitnil,omitempty" name:"VoiceFields"`
 
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
 	// <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID to access resources in on-demand applications, whether in the default application or a newly created application.</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
 
@@ -35568,6 +35699,9 @@ type UpdateVoiceRequest struct {
 
 	// <p>Fields of the updated voice.</p>
 	VoiceFields *VoiceUpdateFields `json:"VoiceFields,omitnil,omitempty" name:"VoiceFields"`
+
+	// <p>Model name. If not specified, the MiniMax model is used by default.</p> Valid values: <ul><li><p>MiniMax </p></li><li><p>ElevenLabs</p></li></ul>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
 
 	// <p>VOD application ID. From December 25, 2023, customers who activate on-demand services must fill in this field with the app ID to access resources in on-demand applications, whether in the default application or a newly created application.</p>
 	SubAppId *string `json:"SubAppId,omitnil,omitempty" name:"SubAppId"`
@@ -35590,6 +35724,7 @@ func (r *UpdateVoiceRequest) FromJsonString(s string) error {
 	}
 	delete(f, "VoiceId")
 	delete(f, "VoiceFields")
+	delete(f, "ModelName")
 	delete(f, "SubAppId")
 	delete(f, "ExtParam")
 	if len(f) > 0 {
@@ -35932,14 +36067,14 @@ type VideoConfigureInfoForUpdate struct {
 }
 
 type VideoDenoiseInfo struct {
-	// Video noise reduction control switch. Available values:
-	// <li>ON: enable video noise reduction;</li>
-	// <li>OFF: disable video noise reduction.</li>
+	// Video denoising control switch. Valid values:
+	// <li>ON: enable video denoising;</li>
+	// <li>OFF: disable video denoising.</li>
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// Video noise reduction type. Valid only when the video noise reduction control switch is ON. Available values:
-	// <li>weak: light video noise reduction;</li>
-	// <li>strong: strong video noise reduction.</li>
+	// Video denoising type. This parameter is valid only when the video denoising control switch is set to ON. Valid values:
+	// <li>weak: light video denoising;</li>
+	// <li>strong: strong video denoising.</li>
 	// Default value: weak.
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 }
@@ -36276,59 +36411,59 @@ type VideoTemplateInfoForUpdate struct {
 
 type VideoTrackItem struct {
 	// Media material source of the video clip, which can be:
-	// <li>Media file ID of on-demand video;</li>
+	// <li>VOD media file ID.</li>
 	// <li>Download URL of other media files.</li>
-	// Note: When using the download URL of another media file as the material source, and access control (such as anti-hotlinking) is enabled, the URL needs to carry access control parameters (such as a hotlink protection signature).
+	// Note: When you use the download URL of other media files as the material source and access control (such as hotlink protection) is enabled, you need to include access control parameters (such as the hotlink protection signature) in the URL.
 	SourceMedia *string `json:"SourceMedia,omitnil,omitempty" name:"SourceMedia"`
 
 	// Start time of the video clip in the material file, in seconds. Default value: 0.
 	SourceMediaStartTime *float64 `json:"SourceMediaStartTime,omitnil,omitempty" name:"SourceMediaStartTime"`
 
-	// Video segment duration in seconds. The default value is the length of the video material itself, which means the entire material is captured. If the source file is an image, Duration must be greater than 0.
+	// Duration of the video clip, in seconds. By default, the length of the video material itself is used, indicating that the entire material is captured. If the source file is an image, Duration must be greater than 0.
 	Duration *float64 `json:"Duration,omitnil,omitempty" name:"Duration"`
 
 	// Target duration of the video clip, in seconds.
-	// <li>If TargetDuration is not specified or set to 0, it means the target duration is the same as Duration;</li>
-	// <li>When TargetDuration is set to a value more than 0, the video clip will be fast-forwarded or slowed down so that the duration of the output segment equals TargetDuration.</li>
+	// <li>When TargetDuration is not specified or is set to 0, the target duration is the same as Duration.</li>
+	// <li>When TargetDuration is set to a value greater than 0, the video clip will be sped up or slowed down so that the duration of the output clip equals TargetDuration.</li>
 	TargetDuration *float64 `json:"TargetDuration,omitnil,omitempty" name:"TargetDuration"`
 
 	// Video origin position. Valid values:
-	// <li>Center: The coordinate origin is the central position, such as the center of the canvas.</li>
+	// <li>Center: The coordinate origin is the center position, such as the center of the canvas.</li>
 	// Default value: Center.
 	CoordinateOrigin *string `json:"CoordinateOrigin,omitnil,omitempty" name:"CoordinateOrigin"`
 
-	// Horizontal position of the origin point of a video clip relative to the origin of the canvas. Supports two formats: % and px.
-	// <li>When the string ends with %, it means the video clip XPos is at a position of the specified percentage of the canvas width. For example, 10% means XPos is at 10% of the canvas width.</li>
-	// <li>If a string ends with px, it means the unit of the video clip XPos is pixel. For example, 100px means XPos is 100 pixels.</li>
+	// Horizontal distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+	// <li>When the string ends with %, it indicates that XPos of the video clip is at the specified percentage of the canvas width. For example, 10% means XPos is 10% of the canvas width.</li>
+	// <li>When the string ends with px, it indicates that the unit of XPos of the video clip is pixel. For example, 100px means XPos is 100 pixels.</li>
 	// Default value: 0px.
 	XPos *string `json:"XPos,omitnil,omitempty" name:"XPos"`
 
-	// Vertical position of the origin point of a video clip relative to the origin of the canvas. Supports % and px.
-	// <li>If a string ends with %, it indicates that the `YPos` of a video clip is at a specified percentage of the canvas height. For example, `10%` means that `YPos` is at 10% of the canvas height.</li>
-	// <li>If a string ends with px, it means the unit of the video clip YPos is pixel. For example, 100px means YPos is 100 pixels.</li>
+	// Vertical distance between the origin of the video clip and the origin of the canvas. Supports two formats: % and px.
+	// <li>When the string ends with %, it indicates that YPos of the video clip is at the specified percentage of the canvas height. For example, 10% means YPos is 10% of the canvas height.</li>
+	// <li>When the string ends with px, it indicates that the unit of YPos of the video clip is pixel. For example, 100px means YPos is 100 pixels.</li>
 	// Default value: 0px.
 	YPos *string `json:"YPos,omitnil,omitempty" name:"YPos"`
 
-	// Width of a video clip, supporting two formats: % and px.
-	// <li>If a string ends with %, it indicates that the `Width` of a video clip is a percentage of the canvas width. For example, `10%` means that `Width` is 10% of the canvas width.</li>
-	// <li>If a string ends with px, it means the video clip Width unit is pixel. For example, 100px means the Width is 100 pixels.</li>
-	// <li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-	// <li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-	// <li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+	// Width of the video clip. Supports two formats: % and px.
+	// <li>When the string ends with %, it indicates that Width of the video clip is a percentage of the canvas width. For example, 10% means Width is 10% of the canvas width.</li>
+	// <li>When the string ends with px, it indicates that the unit of Width of the video clip is pixel. For example, 100px means Width is 100 pixels.</li>
+	// <li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+	// <li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+	// <li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
 	Width *string `json:"Width,omitnil,omitempty" name:"Width"`
 
-	// Height of a video clip, supporting two formats: % and px.
-	// <li>If a string ends with %, it indicates that the `Height` of a video clip is a percentage of the canvas height. For example, `10%` means that `Height` is 10% of the canvas height.</li>
-	// </li><li>If a string ends with px, it means the video clip Height unit is pixel. For example, 100px means the Height is 100 pixels.</li>
-	// <li>If both Width and Height are empty, the width and height of the video footage itself will be used.</li>
-	// <li>If Width is empty but Height is not empty, the width will be proportionally scaled.</li>
-	// <li>If Width is not empty but Height is empty, the height will be proportionally scaled.</li>
+	// Height of the video clip. Supports two formats: % and px.
+	// <li>When the string ends with %, it indicates that Height of the video clip is a percentage of the canvas height. For example, 10% means Height is 10% of the canvas height;
+	// </li><li>When the string ends with px, it indicates that the unit of Height of the video clip is pixel. For example, 100px means Height is 100 pixels.</li>
+	// <li>When both Width and Height are empty, the Width and Height of the video material itself are used.</li>
+	// <li>When Width is empty and Height is not empty, Width is scaled proportionally.</li>
+	// <li>When Width is not empty and Height is empty, Height is scaled proportionally.</li>
 	Height *string `json:"Height,omitnil,omitempty" name:"Height"`
 
-	// Perform operations on audio, such as muting.
+	// Performs operations on the audio, such as muting.
 	AudioOperations []*AudioTransform `json:"AudioOperations,omitnil,omitempty" name:"AudioOperations"`
 
-	// Operation performed on the image, such as image rotation.
+	// Performs operations on the image, such as image rotation.
 	ImageOperations []*ImageTransform `json:"ImageOperations,omitnil,omitempty" name:"ImageOperations"`
 }
 
@@ -36399,6 +36534,17 @@ type VoiceSettings struct {
 
 	// <p>Scenario.</p>
 	Scenes []*string `json:"Scenes,omitnil,omitempty" name:"Scenes"`
+}
+
+type VoiceSlotInfo struct {
+
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+
+	Remaining *int64 `json:"Remaining,omitnil,omitempty" name:"Remaining"`
+
+
+	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
 }
 
 type VoiceUpdateFields struct {

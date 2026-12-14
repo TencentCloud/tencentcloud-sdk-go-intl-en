@@ -669,6 +669,66 @@ func (c *Client) CreateFolderWithContext(ctx context.Context, request *CreateFol
     return
 }
 
+func NewCreateLocationRequest() (request *CreateLocationRequest) {
+    request = &CreateLocationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "CreateLocation")
+    
+    
+    return
+}
+
+func NewCreateLocationResponse() (response *CreateLocationResponse) {
+    response = &CreateLocationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLocation
+// This API is used to create a storage location.
+//
+// Use case: This API is used to create a new storage location in a data lake warehouse.
+//
+// error code that may be returned:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+//  RESOURCEINUSE_LOCATIONALREADYEXISTS = "ResourceInUse.LocationAlreadyExists"
+func (c *Client) CreateLocation(request *CreateLocationRequest) (response *CreateLocationResponse, err error) {
+    return c.CreateLocationWithContext(context.Background(), request)
+}
+
+// CreateLocation
+// This API is used to create a storage location.
+//
+// Use case: This API is used to create a new storage location in a data lake warehouse.
+//
+// error code that may be returned:
+//  INTERNALERROR_BIZEXCEPTION = "InternalError.BizException"
+//  INTERNALERROR_FAILEDOPERATION = "InternalError.FailedOperation"
+//  INVALIDPARAMETER_INVALIDPARAMETER = "InvalidParameter.InvalidParameter"
+//  RESOURCEINUSE_LOCATIONALREADYEXISTS = "ResourceInUse.LocationAlreadyExists"
+func (c *Client) CreateLocationWithContext(ctx context.Context, request *CreateLocationRequest) (response *CreateLocationResponse, err error) {
+    if request == nil {
+        request = NewCreateLocationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "CreateLocation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLocation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLocationResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateModelRequest() (request *CreateModelRequest) {
     request = &CreateModelRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3949,6 +4009,88 @@ func (c *Client) KillWorkflowRunWithContext(ctx context.Context, request *KillWo
     return
 }
 
+func NewListAnalysisSpacesRequest() (request *ListAnalysisSpacesRequest) {
+    request = &ListAnalysisSpacesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "ListAnalysisSpaces")
+    
+    
+    return
+}
+
+func NewListAnalysisSpacesResponse() (response *ListAnalysisSpacesResponse) {
+    response = &ListAnalysisSpacesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ListAnalysisSpaces
+// This API is used to query the list of analysis spaces with page-based pagination. Enterprise sharing: visible to all members in the same workspace of the enterprise. The list is sorted by creation time in descending order.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLTHIRDPARTAPIERROR = "FailedOperation.CallThirdPartApiError"
+//  FAILEDOPERATION_NOWORKFLOWEXECUTIONNEEDOPERATE = "FailedOperation.NoWorkflowExecutionNeedOperate"
+//  FAILEDOPERATION_WORKFLOWEXECUTIONHASBEENDELETED = "FailedOperation.WorkflowExecutionHasBeenDeleted"
+//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
+//  INVALIDPARAMETERVALUE_PARAMGROUPMISSINGERROR = "InvalidParameterValue.ParamGroupMissingError"
+//  INVALIDPARAMETERVALUE_PARAMNULLERROR = "InvalidParameterValue.ParamNullError"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION_WORKFLOWEXECUTIONHASREACHEDFINALSTATECANNOTBESTOPPED = "UnsupportedOperation.WorkflowExecutionHasReachedFinalStateCannotBeStopped"
+func (c *Client) ListAnalysisSpaces(request *ListAnalysisSpacesRequest) (response *ListAnalysisSpacesResponse, err error) {
+    return c.ListAnalysisSpacesWithContext(context.Background(), request)
+}
+
+// ListAnalysisSpaces
+// This API is used to query the list of analysis spaces with page-based pagination. Enterprise sharing: visible to all members in the same workspace of the enterprise. The list is sorted by creation time in descending order.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_CALLTHIRDPARTAPIERROR = "FailedOperation.CallThirdPartApiError"
+//  FAILEDOPERATION_NOWORKFLOWEXECUTIONNEEDOPERATE = "FailedOperation.NoWorkflowExecutionNeedOperate"
+//  FAILEDOPERATION_WORKFLOWEXECUTIONHASBEENDELETED = "FailedOperation.WorkflowExecutionHasBeenDeleted"
+//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
+//  INTERNALERROR_UNKNOWNERROR = "InternalError.UnknownError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
+//  INVALIDPARAMETERVALUE_PARAMGROUPMISSINGERROR = "InvalidParameterValue.ParamGroupMissingError"
+//  INVALIDPARAMETERVALUE_PARAMNULLERROR = "InvalidParameterValue.ParamNullError"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION_WORKFLOWEXECUTIONHASREACHEDFINALSTATECANNOTBESTOPPED = "UnsupportedOperation.WorkflowExecutionHasReachedFinalStateCannotBeStopped"
+func (c *Client) ListAnalysisSpacesWithContext(ctx context.Context, request *ListAnalysisSpacesRequest) (response *ListAnalysisSpacesResponse, err error) {
+    if request == nil {
+        request = NewListAnalysisSpacesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "ListAnalysisSpaces")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ListAnalysisSpaces require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewListAnalysisSpacesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewListCatalogNamesRequest() (request *ListCatalogNamesRequest) {
     request = &ListCatalogNamesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -6379,6 +6521,7 @@ func NewRunWorkflowResponse() (response *RunWorkflowResponse) {
 //  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
 //  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
 //  INVALIDPARAMETERVALUE_PARAMNULLERROR = "InvalidParameterValue.ParamNullError"
+//  INVALIDPARAMETERVALUE_SCHEDULEDTIMECONFIGPREVIEWOVERFLOW = "InvalidParameterValue.ScheduledTimeConfigPreviewOverflow"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_WORKFLOWNOTEXIST = "ResourceNotFound.WorkflowNotExist"
 //  RESOURCENOTFOUND_WORKFLOWTASKNOTEXIST = "ResourceNotFound.WorkflowTaskNotExist"
@@ -6401,6 +6544,7 @@ func (c *Client) RunWorkflow(request *RunWorkflowRequest) (response *RunWorkflow
 //  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
 //  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
 //  INVALIDPARAMETERVALUE_PARAMNULLERROR = "InvalidParameterValue.ParamNullError"
+//  INVALIDPARAMETERVALUE_SCHEDULEDTIMECONFIGPREVIEWOVERFLOW = "InvalidParameterValue.ScheduledTimeConfigPreviewOverflow"
 //  MISSINGPARAMETER = "MissingParameter"
 //  RESOURCENOTFOUND_WORKFLOWNOTEXIST = "ResourceNotFound.WorkflowNotExist"
 //  RESOURCENOTFOUND_WORKFLOWTASKNOTEXIST = "ResourceNotFound.WorkflowTaskNotExist"
@@ -7223,6 +7367,68 @@ func (c *Client) UpdateFolderWithContext(ctx context.Context, request *UpdateFol
     return
 }
 
+func NewUpdateLocationRequest() (request *UpdateLocationRequest) {
+    request = &UpdateLocationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("databuddy", APIVersion, "UpdateLocation")
+    
+    
+    return
+}
+
+func NewUpdateLocationResponse() (response *UpdateLocationResponse) {
+    response = &UpdateLocationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UpdateLocation
+// Modify the storage location
+//
+// Use case: Modify the name, description, or attribute information of a storage location
+//
+// Prerequisite: The storage location name must exist
+//
+// Error code: MetaLakeNotFound - The storage location does not exist.
+//
+// error code that may be returned:
+//  RESOURCEINUSE_LOCATIONALREADYEXISTS = "ResourceInUse.LocationAlreadyExists"
+func (c *Client) UpdateLocation(request *UpdateLocationRequest) (response *UpdateLocationResponse, err error) {
+    return c.UpdateLocationWithContext(context.Background(), request)
+}
+
+// UpdateLocation
+// Modify the storage location
+//
+// Use case: Modify the name, description, or attribute information of a storage location
+//
+// Prerequisite: The storage location name must exist
+//
+// Error code: MetaLakeNotFound - The storage location does not exist.
+//
+// error code that may be returned:
+//  RESOURCEINUSE_LOCATIONALREADYEXISTS = "ResourceInUse.LocationAlreadyExists"
+func (c *Client) UpdateLocationWithContext(ctx context.Context, request *UpdateLocationRequest) (response *UpdateLocationResponse, err error) {
+    if request == nil {
+        request = NewUpdateLocationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "databuddy", APIVersion, "UpdateLocation")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UpdateLocation require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUpdateLocationResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewUpdateModelVersionRequest() (request *UpdateModelVersionRequest) {
     request = &UpdateModelVersionRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -7250,16 +7456,7 @@ func NewUpdateModelVersionResponse() (response *UpdateModelVersionResponse) {
 // Prerequisite: The model version must exist.
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  RESOURCEINUSE_LOCATIONALREADYEXISTS = "ResourceInUse.LocationAlreadyExists"
 func (c *Client) UpdateModelVersion(request *UpdateModelVersionRequest) (response *UpdateModelVersionResponse, err error) {
     return c.UpdateModelVersionWithContext(context.Background(), request)
 }
@@ -7272,16 +7469,7 @@ func (c *Client) UpdateModelVersion(request *UpdateModelVersionRequest) (respons
 // Prerequisite: The model version must exist.
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
-//  FAILEDOPERATION_UPDATEWORKFLOWFAILED = "FailedOperation.UpdateWorkflowFailed"
-//  FAILEDOPERATION_WORKFLOWBUNDLENOPERMISSION = "FailedOperation.WorkflowBundleNoPermission"
-//  FAILEDOPERATION_WORKFLOWNOPERMISSION = "FailedOperation.WorkflowNoPermission"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  INVALIDPARAMETERVALUE_PARAMBLANKERROR = "InvalidParameterValue.ParamBlankError"
-//  INVALIDPARAMETERVALUE_PARAMILLEGALERROR = "InvalidParameterValue.ParamIllegalError"
-//  MISSINGPARAMETER = "MissingParameter"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCENOTFOUND_WORKFLOWNOTFOUND = "ResourceNotFound.WorkflowNotFound"
+//  RESOURCEINUSE_LOCATIONALREADYEXISTS = "ResourceInUse.LocationAlreadyExists"
 func (c *Client) UpdateModelVersionWithContext(ctx context.Context, request *UpdateModelVersionRequest) (response *UpdateModelVersionResponse, err error) {
     if request == nil {
         request = NewUpdateModelVersionRequest()
