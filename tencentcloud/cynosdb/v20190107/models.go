@@ -1547,7 +1547,7 @@ type BizTaskInfo struct {
 	// <p>Task output information</p>
 	Output *string `json:"Output,omitnil,omitempty" name:"Output"`
 
-	// <p>Task status.</p>
+	// <p>Task status</p><p>Valid values:</p><ul><li>waiting: Waiting for execution</li><li>processing: In progress</li><li>success: Succeeded</li><li>fail: Failed</li><li>paused: Paused (existing task status)</li><li>undoing: Rolling back</li><li>undoed: Rolled back</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>Task type</p>
@@ -2502,6 +2502,9 @@ type ClusterInstanceDetail struct {
 	// <p>serverless instance sub-status</p>
 	ServerlessStatus *string `json:"ServerlessStatus,omitnil,omitempty" name:"ServerlessStatus"`
 
+	// <p>Serverless elastic configuration information of the instance.</p>
+	ServerlessQuotaInfo *InstanceServerlessQuotaInfo `json:"ServerlessQuotaInfo,omitnil,omitempty" name:"ServerlessQuotaInfo"`
+
 	// <p>AI optimizer status</p>
 	AIOptimizerStatus *AIOptimizerStatus `json:"AIOptimizerStatus,omitnil,omitempty" name:"AIOptimizerStatus"`
 
@@ -2611,6 +2614,17 @@ type ClusterReadOnlyValue struct {
 
 	// Read-only switch value
 	ReadOnlyValue *string `json:"ReadOnlyValue,omitnil,omitempty" name:"ReadOnlyValue"`
+}
+
+type ClusterServerlessQuotaConfig struct {
+	// <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>Serverless elastic CCU upper limit of the instance.</p>
+	MaxCcu *float64 `json:"MaxCcu,omitnil,omitempty" name:"MaxCcu"`
+
+	// <p>Serverless elastic status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type ClusterSlaveData struct {
@@ -3333,6 +3347,9 @@ type CreateClustersRequestParams struct {
 	// <p>Archiving processing time after pausing</p><p>Unit: hour</p><p>Default value: 12</p><p>This parameter takes effect only when the primary instance of the current cluster is SERVERLESS</p>
 	AutoArchiveDelayHours *int64 `json:"AutoArchiveDelayHours,omitnil,omitempty" name:"AutoArchiveDelayHours"`
 
+	// <p>Storage architecture type. </p><p>Valid values:</p><ul><li>1.0: Version 1.0, the default value</li><li>2.0: Version 2.0</li></ul>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
+
 	// <p>Cluster level, nullable. For example, P0, P1. (This field can be ignored.)</p>
 	ClusterLevel *string `json:"ClusterLevel,omitnil,omitempty" name:"ClusterLevel"`
 
@@ -3344,6 +3361,9 @@ type CreateClustersRequestParams struct {
 
 	// <p>Semi-sync timeout period, in milliseconds. To ensure business stability, semi-sync replication has a degradation logic. When the primary availability zone cluster waits for the standby availability zone cluster to confirm a transaction, if the timeout period is exceeded, the replication method will degrade to asynchronous replication.</p><p>Value range: [1000, 4294967295]</p><p>Unit: ms</p><p>Default value: 10000</p>
 	SemiSyncTimeout *int64 `json:"SemiSyncTimeout,omitnil,omitempty" name:"SemiSyncTimeout"`
+
+	// <p>Serverless elastic configuration of the cluster instance.</p>
+	ServerlessQuotaConfigs []*ServerlessQuotaConfig `json:"ServerlessQuotaConfigs,omitnil,omitempty" name:"ServerlessQuotaConfigs"`
 }
 
 type CreateClustersRequest struct {
@@ -3484,6 +3504,9 @@ type CreateClustersRequest struct {
 	// <p>Archiving processing time after pausing</p><p>Unit: hour</p><p>Default value: 12</p><p>This parameter takes effect only when the primary instance of the current cluster is SERVERLESS</p>
 	AutoArchiveDelayHours *int64 `json:"AutoArchiveDelayHours,omitnil,omitempty" name:"AutoArchiveDelayHours"`
 
+	// <p>Storage architecture type. </p><p>Valid values:</p><ul><li>1.0: Version 1.0, the default value</li><li>2.0: Version 2.0</li></ul>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
+
 	// <p>Cluster level, nullable. For example, P0, P1. (This field can be ignored.)</p>
 	ClusterLevel *string `json:"ClusterLevel,omitnil,omitempty" name:"ClusterLevel"`
 
@@ -3495,6 +3518,9 @@ type CreateClustersRequest struct {
 
 	// <p>Semi-sync timeout period, in milliseconds. To ensure business stability, semi-sync replication has a degradation logic. When the primary availability zone cluster waits for the standby availability zone cluster to confirm a transaction, if the timeout period is exceeded, the replication method will degrade to asynchronous replication.</p><p>Value range: [1000, 4294967295]</p><p>Unit: ms</p><p>Default value: 10000</p>
 	SemiSyncTimeout *int64 `json:"SemiSyncTimeout,omitnil,omitempty" name:"SemiSyncTimeout"`
+
+	// <p>Serverless elastic configuration of the cluster instance.</p>
+	ServerlessQuotaConfigs []*ServerlessQuotaConfig `json:"ServerlessQuotaConfigs,omitnil,omitempty" name:"ServerlessQuotaConfigs"`
 }
 
 func (r *CreateClustersRequest) ToJsonString() string {
@@ -3554,10 +3580,12 @@ func (r *CreateClustersRequest) FromJsonString(s string) error {
 	delete(f, "ProxyConfig")
 	delete(f, "AutoArchive")
 	delete(f, "AutoArchiveDelayHours")
+	delete(f, "StorageVersion")
 	delete(f, "ClusterLevel")
 	delete(f, "CynosVersion")
 	delete(f, "SyncWay")
 	delete(f, "SemiSyncTimeout")
+	delete(f, "ServerlessQuotaConfigs")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateClustersRequest has unknown keys!", "")
 	}
@@ -4449,81 +4477,154 @@ func (r *CreateProxyEndPointResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
-type CreateProxyRequestParams struct {
-	// Cluster ID
+type CreateProxyEndPointsRequestParams struct {
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Number of CPU cores
+	// <p>Parameter configuration of proxyEndPoint</p>
+	ProxyEndPointItems []*ProxyEndPointItem `json:"ProxyEndPointItems,omitnil,omitempty" name:"ProxyEndPointItems"`
+}
+
+type CreateProxyEndPointsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Cluster ID.</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>Parameter configuration of proxyEndPoint</p>
+	ProxyEndPointItems []*ProxyEndPointItem `json:"ProxyEndPointItems,omitnil,omitempty" name:"ProxyEndPointItems"`
+}
+
+func (r *CreateProxyEndPointsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateProxyEndPointsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "ProxyEndPointItems")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateProxyEndPointsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateProxyEndPointsResponseParams struct {
+	// <p>Async flow ID.</p>
+	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
+
+	// <p>Async task ID.</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type CreateProxyEndPointsResponse struct {
+	*tchttp.BaseResponse
+	Response *CreateProxyEndPointsResponseParams `json:"Response"`
+}
+
+func (r *CreateProxyEndPointsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *CreateProxyEndPointsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type CreateProxyRequestParams struct {
+	// <p>Cluster ID.</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>Number of cpu cores</p>
 	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
 
-	// memory
+	// <p>Memory</p>
 	Mem *int64 `json:"Mem,omitnil,omitempty" name:"Mem"`
 
-	// VPC ID. Default value: the VPC ID of the cluster.
+	// <p>Proxy kernel version. If not specified, the latest stable version is used by default (for allowlist users, the appoint policy prevails). If explicitly specified, the system checks in real time whether the version is in the set of proxy versions supported by the current cluster. If not, an error is returned. If the cluster has read-only instances with columnar indexes enabled, the selected version must not be lower than the minimum version required for columnar forwarding (for example, 1.4.7).</p>
+	ProxyVersion *string `json:"ProxyVersion,omitnil,omitempty" name:"ProxyVersion"`
+
+	// <p>VPC ID. By default, it is the same as the cluster VPC ID.</p>
 	UniqueVpcId *string `json:"UniqueVpcId,omitnil,omitempty" name:"UniqueVpcId"`
 
-	// VPC subnet ID. Default value: the cluster subnet ID.
+	// <p>VPC subnet ID. By default, it is the same as the cluster subnet ID.</p>
 	UniqueSubnetId *string `json:"UniqueSubnetId,omitnil,omitempty" name:"UniqueSubnetId"`
 
-	// Number of database proxy group nodes (this parameter is no longer recommended. Use ProxyZones instead)
+	// <p>Number of database proxy group nodes. This parameter is no longer recommended. Use ProxyZones instead.</p>
 	ProxyCount *int64 `json:"ProxyCount,omitnil,omitempty" name:"ProxyCount"`
 
-	// Connection pool type: SessionConnectionPool (session-level connection pool)
+	// <p>Connection pool type: SessionConnectionPool (session-level connection pool)</p>
 	ConnectionPoolType *string `json:"ConnectionPoolType,omitnil,omitempty" name:"ConnectionPoolType"`
 
-	// Whether connection pool is enabled. yes: enabled; no: not enabled
+	// <p>Whether to enable the connection pool. yes: enable; no: disable.</p>
 	OpenConnectionPool *string `json:"OpenConnectionPool,omitnil,omitempty" name:"OpenConnectionPool"`
 
-	// Connection pool threshold. Unit: second
+	// <p>Connection pool threshold, in seconds.</p>
 	ConnectionPoolTimeOut *int64 `json:"ConnectionPoolTimeOut,omitnil,omitempty" name:"ConnectionPoolTimeOut"`
 
-	// Security group ID array
+	// <p>Array of security group IDs.</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// Description.
+	// <p>Description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Database node information (either this parameter or ProxyCount is required)
+	// <p>Database node information. Either this parameter or ProxyCount must be specified.</p>
 	ProxyZones []*ProxyZone `json:"ProxyZones,omitnil,omitempty" name:"ProxyZones"`
 }
 
 type CreateProxyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Number of CPU cores
+	// <p>Number of cpu cores</p>
 	Cpu *int64 `json:"Cpu,omitnil,omitempty" name:"Cpu"`
 
-	// memory
+	// <p>Memory</p>
 	Mem *int64 `json:"Mem,omitnil,omitempty" name:"Mem"`
 
-	// VPC ID. Default value: the VPC ID of the cluster.
+	// <p>Proxy kernel version. If not specified, the latest stable version is used by default (for allowlist users, the appoint policy prevails). If explicitly specified, the system checks in real time whether the version is in the set of proxy versions supported by the current cluster. If not, an error is returned. If the cluster has read-only instances with columnar indexes enabled, the selected version must not be lower than the minimum version required for columnar forwarding (for example, 1.4.7).</p>
+	ProxyVersion *string `json:"ProxyVersion,omitnil,omitempty" name:"ProxyVersion"`
+
+	// <p>VPC ID. By default, it is the same as the cluster VPC ID.</p>
 	UniqueVpcId *string `json:"UniqueVpcId,omitnil,omitempty" name:"UniqueVpcId"`
 
-	// VPC subnet ID. Default value: the cluster subnet ID.
+	// <p>VPC subnet ID. By default, it is the same as the cluster subnet ID.</p>
 	UniqueSubnetId *string `json:"UniqueSubnetId,omitnil,omitempty" name:"UniqueSubnetId"`
 
-	// Number of database proxy group nodes (this parameter is no longer recommended. Use ProxyZones instead)
+	// <p>Number of database proxy group nodes. This parameter is no longer recommended. Use ProxyZones instead.</p>
 	ProxyCount *int64 `json:"ProxyCount,omitnil,omitempty" name:"ProxyCount"`
 
-	// Connection pool type: SessionConnectionPool (session-level connection pool)
+	// <p>Connection pool type: SessionConnectionPool (session-level connection pool)</p>
 	ConnectionPoolType *string `json:"ConnectionPoolType,omitnil,omitempty" name:"ConnectionPoolType"`
 
-	// Whether connection pool is enabled. yes: enabled; no: not enabled
+	// <p>Whether to enable the connection pool. yes: enable; no: disable.</p>
 	OpenConnectionPool *string `json:"OpenConnectionPool,omitnil,omitempty" name:"OpenConnectionPool"`
 
-	// Connection pool threshold. Unit: second
+	// <p>Connection pool threshold, in seconds.</p>
 	ConnectionPoolTimeOut *int64 `json:"ConnectionPoolTimeOut,omitnil,omitempty" name:"ConnectionPoolTimeOut"`
 
-	// Security group ID array
+	// <p>Array of security group IDs.</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 
-	// Description.
+	// <p>Description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
-	// Database node information (either this parameter or ProxyCount is required)
+	// <p>Database node information. Either this parameter or ProxyCount must be specified.</p>
 	ProxyZones []*ProxyZone `json:"ProxyZones,omitnil,omitempty" name:"ProxyZones"`
 }
 
@@ -4542,6 +4643,7 @@ func (r *CreateProxyRequest) FromJsonString(s string) error {
 	delete(f, "ClusterId")
 	delete(f, "Cpu")
 	delete(f, "Mem")
+	delete(f, "ProxyVersion")
 	delete(f, "UniqueVpcId")
 	delete(f, "UniqueSubnetId")
 	delete(f, "ProxyCount")
@@ -4559,13 +4661,13 @@ func (r *CreateProxyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateProxyResponseParams struct {
-	// Async process ID
+	// <p>Async process ID.</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// Asynchronous Task ID
+	// <p>Async task ID.</p>
 	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
-	// Database Proxy Group ID
+	// <p>Database proxy group ID.</p>
 	ProxyGroupId *string `json:"ProxyGroupId,omitnil,omitempty" name:"ProxyGroupId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5132,6 +5234,9 @@ type CynosdbClusterDetail struct {
 
 	// <p>Auto-scaling enabled status</p><p>Enumeration value:</p><ul><li>yes: On</li><li>no: Off</li></ul><p>Default value: no</p>
 	StorageAutoExpand *string `json:"StorageAutoExpand,omitnil,omitempty" name:"StorageAutoExpand"`
+
+	// <p>Indicates whether the instance is in the second-level rollback link.</p>
+	IsInInstantRollbackChain *bool `json:"IsInInstantRollbackChain,omitnil,omitempty" name:"IsInInstantRollbackChain"`
 }
 
 type CynosdbErrorLogItem struct {
@@ -5325,6 +5430,9 @@ type CynosdbInstance struct {
 
 	// <p>Current instance availability zone</p>
 	RealZone *string `json:"RealZone,omitnil,omitempty" name:"RealZone"`
+
+	// <p>Serverless elastic information of the instance.</p>
+	ServerlessQuotaInfo *InstanceServerlessQuotaInfo `json:"ServerlessQuotaInfo,omitnil,omitempty" name:"ServerlessQuotaInfo"`
 }
 
 type CynosdbInstanceDetail struct {
@@ -5444,6 +5552,9 @@ type CynosdbInstanceDetail struct {
 
 	// <p>Storage edition</p><p>Enumeration values:</p><ul><li>1.0: 1.0 storage</li><li>2.0: 2.0 storage</li></ul>
 	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
+
+	// <p>Serverless elastic information of the instance.</p>
+	ServerlessQuotaInfo *InstanceServerlessQuotaInfo `json:"ServerlessQuotaInfo,omitnil,omitempty" name:"ServerlessQuotaInfo"`
 }
 
 type CynosdbInstanceGroup struct {
@@ -8200,26 +8311,32 @@ func (r *DescribeClusterDatabaseTablesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeClusterDatabasesRequestParams struct {
-	// Cluster ID.
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Pagination Offset
+	// <p>DB name (fuzzy match supported).</p>
+	FuzzyDBNames []*string `json:"FuzzyDBNames,omitnil,omitempty" name:"FuzzyDBNames"`
+
+	// <p>Pagination offset.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Page limit
+	// <p>Pagination limit.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeClusterDatabasesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID.
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Pagination Offset
+	// <p>DB name (fuzzy match supported).</p>
+	FuzzyDBNames []*string `json:"FuzzyDBNames,omitnil,omitempty" name:"FuzzyDBNames"`
+
+	// <p>Pagination offset.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Page limit
+	// <p>Pagination limit.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -8236,6 +8353,7 @@ func (r *DescribeClusterDatabasesRequest) FromJsonString(s string) error {
 		return err
 	}
 	delete(f, "ClusterId")
+	delete(f, "FuzzyDBNames")
 	delete(f, "Offset")
 	delete(f, "Limit")
 	if len(f) > 0 {
@@ -8246,16 +8364,16 @@ func (r *DescribeClusterDatabasesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeClusterDatabasesResponseParams struct {
-	// Total number of entries.
+	// <p>Total quantity.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Pagination Offset
+	// <p>Pagination offset.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Database list.
+	// <p>Database list.</p>
 	Databases []*string `json:"Databases,omitnil,omitempty" name:"Databases"`
 
-	// Pagination limit
+	// <p>Pagination limit.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -9417,6 +9535,73 @@ func (r *DescribeInstanceParamsResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeInstanceParamsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeInstanceServerlessQuotaRequestParams struct {
+	// <p>Cluster ID.</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+}
+
+type DescribeInstanceServerlessQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Cluster ID.</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+}
+
+func (r *DescribeInstanceServerlessQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeInstanceServerlessQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "InstanceType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeInstanceServerlessQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeInstanceServerlessQuotaResponseParams struct {
+	// <p>Serverless elastic configuration of the cluster instance.</p>
+	QuotaConfigs []*ClusterServerlessQuotaConfig `json:"QuotaConfigs,omitnil,omitempty" name:"QuotaConfigs"`
+
+	// <p>Serverless elastic status of the cluster instance.</p>
+	InstanceQuotas []*InstanceServerlessQuotaInfo `json:"InstanceQuotas,omitnil,omitempty" name:"InstanceQuotas"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeInstanceServerlessQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeInstanceServerlessQuotaResponseParams `json:"Response"`
+}
+
+func (r *DescribeInstanceServerlessQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeInstanceServerlessQuotaResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -13011,21 +13196,45 @@ func (r *DescribeSlaveZonesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportProxyVersionRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID. Either this parameter or Zone/DbVersion/CynosVersion is required: It is required when querying proxy versions supported by existing clusters; If not passed, it indicates a pre-creation query scenario, in which case Zone, DbVersion, and CynosVersion must be passed at the same time.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Database Proxy Group ID
+	// <p>Database proxy group ID. It is valid only when ClusterId is passed. If passed, the current proxy version is returned.</p>
 	ProxyGroupId *string `json:"ProxyGroupId,omitnil,omitempty" name:"ProxyGroupId"`
+
+	// <p>AZ, such as ap-guangzhou-3. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>Database engine version, such as 5.7 and 8.0. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+	DbVersion *string `json:"DbVersion,omitnil,omitempty" name:"DbVersion"`
+
+	// <p>Target kernel version, such as 3.1.20.001. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+	CynosVersion *string `json:"CynosVersion,omitnil,omitempty" name:"CynosVersion"`
+
+	// <p>Storage version. Valid values: 1.0 and 2.0. This parameter is optional and valid only in the pre-creation query scenario.</p>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
 }
 
 type DescribeSupportProxyVersionRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID. Either this parameter or Zone/DbVersion/CynosVersion is required: It is required when querying proxy versions supported by existing clusters; If not passed, it indicates a pre-creation query scenario, in which case Zone, DbVersion, and CynosVersion must be passed at the same time.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Database Proxy Group ID
+	// <p>Database proxy group ID. It is valid only when ClusterId is passed. If passed, the current proxy version is returned.</p>
 	ProxyGroupId *string `json:"ProxyGroupId,omitnil,omitempty" name:"ProxyGroupId"`
+
+	// <p>AZ, such as ap-guangzhou-3. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+	Zone *string `json:"Zone,omitnil,omitempty" name:"Zone"`
+
+	// <p>Database engine version, such as 5.7 and 8.0. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+	DbVersion *string `json:"DbVersion,omitnil,omitempty" name:"DbVersion"`
+
+	// <p>Target kernel version, such as 3.1.20.001. It is required in the pre-creation query scenario (when ClusterId is not passed).</p>
+	CynosVersion *string `json:"CynosVersion,omitnil,omitempty" name:"CynosVersion"`
+
+	// <p>Storage version. Valid values: 1.0 and 2.0. This parameter is optional and valid only in the pre-creation query scenario.</p>
+	StorageVersion *string `json:"StorageVersion,omitnil,omitempty" name:"StorageVersion"`
 }
 
 func (r *DescribeSupportProxyVersionRequest) ToJsonString() string {
@@ -13042,6 +13251,10 @@ func (r *DescribeSupportProxyVersionRequest) FromJsonString(s string) error {
 	}
 	delete(f, "ClusterId")
 	delete(f, "ProxyGroupId")
+	delete(f, "Zone")
+	delete(f, "DbVersion")
+	delete(f, "CynosVersion")
+	delete(f, "StorageVersion")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeSupportProxyVersionRequest has unknown keys!", "")
 	}
@@ -13050,13 +13263,13 @@ func (r *DescribeSupportProxyVersionRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeSupportProxyVersionResponseParams struct {
-	// Collection of supported database proxy versions
+	// <p>Supported database proxy versions</p>
 	SupportProxyVersions []*string `json:"SupportProxyVersions,omitnil,omitempty" name:"SupportProxyVersions"`
 
-	// Current proxy version number
+	// <p>Current proxy version</p>
 	CurrentProxyVersion *string `json:"CurrentProxyVersion,omitnil,omitempty" name:"CurrentProxyVersion"`
 
-	// Proxy version details
+	// <p>Proxy version details</p>
 	SupportProxyVersionDetail []*ProxyVersionInfo `json:"SupportProxyVersionDetail,omitnil,omitempty" name:"SupportProxyVersionDetail"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -14870,6 +15083,23 @@ type InstanceParamItem struct {
 	ParamsItems []*ParamItemDetail `json:"ParamsItems,omitnil,omitempty" name:"ParamsItems"`
 }
 
+type InstanceServerlessQuotaInfo struct {
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>Maximum CCU specification.</p>
+	MaxCcu *float64 `json:"MaxCcu,omitnil,omitempty" name:"MaxCcu"`
+
+	// <p>Serverless elastic enablement status of the instance.</p><p>Valid values:</p><ul><li>opening: enabling</li><li>opened: enabled</li><li>closing: disabling</li><li>closed: disabled</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Time when Serverless elasticity is enabled.</p>
+	EnableTime *string `json:"EnableTime,omitnil,omitempty" name:"EnableTime"`
+}
+
 type InstanceSet struct {
 	// Database schema
 	DbMode *string `json:"DbMode,omitnil,omitempty" name:"DbMode"`
@@ -14994,39 +15224,45 @@ type IntegrateInstanceInfo struct {
 
 // Predefined struct for user
 type IsolateClusterRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// This parameter has been deprecated.
+	// <p>This parameter is deprecated.</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// Reason type for instance return
+	// <p>Reason type for instance return.</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// Supplementary reason for instance return
+	// <p>Additional reasons for instance return.</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// Retain backup. true: retain (fees will be incurred)
+	// <p>Whether to retain backups. true: retain (fees will be incurred).</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>Immediately and permanently deletes the read-only instance.</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 type IsolateClusterRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// This parameter has been deprecated.
+	// <p>This parameter is deprecated.</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// Reason type for instance return
+	// <p>Reason type for instance return.</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// Supplementary reason for instance return
+	// <p>Additional reasons for instance return.</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// Retain backup. true: retain (fees will be incurred)
+	// <p>Whether to retain backups. true: retain (fees will be incurred).</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>Immediately and permanently deletes the read-only instance.</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 func (r *IsolateClusterRequest) ToJsonString() string {
@@ -15046,6 +15282,7 @@ func (r *IsolateClusterRequest) FromJsonString(s string) error {
 	delete(f, "IsolateReasonTypes")
 	delete(f, "IsolateReason")
 	delete(f, "SaveBackup")
+	delete(f, "ImmediateRecycleRo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "IsolateClusterRequest has unknown keys!", "")
 	}
@@ -15054,10 +15291,10 @@ func (r *IsolateClusterRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type IsolateClusterResponseParams struct {
-	// Task flow ID (returned for postpaid or serverless resources; to sync task status if necessary, please use the DescribeFlow API)
+	// <p>Task flow ID (returned for postpaid or serverless resources. To synchronize the task status, use the DescribeFlow API).</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// Refund order number (returned for prepaid resources. If you need to synchronize the order status, please use the billing product's DescribeDealsByCond to synchronize the order status.)
+	// <p>Refund order number (returned for prepaid resources. To synchronize the order status, use the DescribeDealsByCond API of the billing service).</p>
 	DealNames []*string `json:"DealNames,omitnil,omitempty" name:"DealNames"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -15082,45 +15319,51 @@ func (r *IsolateClusterResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type IsolateInstanceRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Instance ID array, for example, ["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+	// <p>Instance ID array, for example, [&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
 	InstanceIdList []*string `json:"InstanceIdList,omitnil,omitempty" name:"InstanceIdList"`
 
-	// This parameter has been deprecated.
+	// <p>This parameter is deprecated.</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// Refund reason type of the instance
+	// <p>Reason type for instance return</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// Supplementary reason for instance return
+	// <p>Additional information about the instance return reason</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// Retain backups
+	// <p>Retain backups</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>Immediately and permanently delete the read-only instance</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 type IsolateInstanceRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Instance ID array, for example, ["cynosdbbmysql-ins-asd","cynosdbmysql-ins-zxc"]
+	// <p>Instance ID array, for example, [&quot;cynosdbbmysql-ins-asd&quot;,&quot;cynosdbmysql-ins-zxc&quot;]</p>
 	InstanceIdList []*string `json:"InstanceIdList,omitnil,omitempty" name:"InstanceIdList"`
 
-	// This parameter has been deprecated.
+	// <p>This parameter is deprecated.</p>
 	DbType *string `json:"DbType,omitnil,omitempty" name:"DbType"`
 
-	// Refund reason type of the instance
+	// <p>Reason type for instance return</p>
 	IsolateReasonTypes []*int64 `json:"IsolateReasonTypes,omitnil,omitempty" name:"IsolateReasonTypes"`
 
-	// Supplementary reason for instance return
+	// <p>Additional information about the instance return reason</p>
 	IsolateReason *string `json:"IsolateReason,omitnil,omitempty" name:"IsolateReason"`
 
-	// Retain backups
+	// <p>Retain backups</p>
 	SaveBackup *bool `json:"SaveBackup,omitnil,omitempty" name:"SaveBackup"`
+
+	// <p>Immediately and permanently delete the read-only instance</p>
+	ImmediateRecycleRo *bool `json:"ImmediateRecycleRo,omitnil,omitempty" name:"ImmediateRecycleRo"`
 }
 
 func (r *IsolateInstanceRequest) ToJsonString() string {
@@ -15141,6 +15384,7 @@ func (r *IsolateInstanceRequest) FromJsonString(s string) error {
 	delete(f, "IsolateReasonTypes")
 	delete(f, "IsolateReason")
 	delete(f, "SaveBackup")
+	delete(f, "ImmediateRecycleRo")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "IsolateInstanceRequest has unknown keys!", "")
 	}
@@ -15149,10 +15393,10 @@ func (r *IsolateInstanceRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type IsolateInstanceResponseParams struct {
-	// Task flow id.
+	// <p>Task flow id.</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
-	// Order ID of the isolated instance (prepaid instance)
+	// <p>Order id of the isolated instance (prepaid instance).</p>
 	DealNames []*string `json:"DealNames,omitnil,omitempty" name:"DealNames"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -17079,26 +17323,26 @@ func (r *ModifyClusterNameResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyClusterParamRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the old value and is not validated.
+	// <p>List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the previous value and is not verified.</p>
 	ParamList []*ParamItem `json:"ParamList,omitnil,omitempty" name:"ParamList"`
 
-	// Execute during the maintenance period - yes, immediate execution - no
+	// <p>Whether to execute during the maintenance window. yes: execute during the maintenance window; no: execute immediately.</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
 type ModifyClusterParamRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the old value and is not validated.
+	// <p>List of parameters to modify. Each element is a combination of ParamName, CurrentValue, and OldValue. ParamName is the parameter name, CurrentValue is the current value, and OldValue is the previous value and is not verified.</p>
 	ParamList []*ParamItem `json:"ParamList,omitnil,omitempty" name:"ParamList"`
 
-	// Execute during the maintenance period - yes, immediate execution - no
+	// <p>Whether to execute during the maintenance window. yes: execute during the maintenance window; no: execute immediately.</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
@@ -17125,8 +17369,11 @@ func (r *ModifyClusterParamRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyClusterParamResponseParams struct {
-	// Async request Id, used for querying results
+	// <p>Async request Id, used to query the result</p>
 	AsyncRequestId *string `json:"AsyncRequestId,omitnil,omitempty" name:"AsyncRequestId"`
+
+	// <p>Task ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -17605,38 +17852,38 @@ func (r *ModifyInstanceNameResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInstanceParamRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Instance ID.
+	// <p>Instance ID.</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// Cluster parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+	// <p>List of cluster parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}].</p>
 	ClusterParamList []*ModifyParamItem `json:"ClusterParamList,omitnil,omitempty" name:"ClusterParamList"`
 
-	// Instance parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+	// <p>List of instance parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}].</p>
 	InstanceParamList []*ModifyParamItem `json:"InstanceParamList,omitnil,omitempty" name:"InstanceParamList"`
 
-	// yes: modify within the Ops time window. no: immediately execute (default value).
+	// <p>yes: modify within the maintenance window. no: execute immediately (default value).</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
 type ModifyInstanceParamRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Instance ID.
+	// <p>Instance ID.</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// Cluster parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+	// <p>List of cluster parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}].</p>
 	ClusterParamList []*ModifyParamItem `json:"ClusterParamList,omitnil,omitempty" name:"ClusterParamList"`
 
-	// Instance parameter list, for example, [{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+	// <p>List of instance parameters, for example, [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}].</p>
 	InstanceParamList []*ModifyParamItem `json:"InstanceParamList,omitnil,omitempty" name:"InstanceParamList"`
 
-	// yes: modify within the Ops time window. no: immediately execute (default value).
+	// <p>yes: modify within the maintenance window. no: execute immediately (default value).</p>
 	IsInMaintainPeriod *string `json:"IsInMaintainPeriod,omitnil,omitempty" name:"IsInMaintainPeriod"`
 }
 
@@ -17665,7 +17912,10 @@ func (r *ModifyInstanceParamRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyInstanceParamResponseParams struct {
-	// Task ID.
+	// <p>Task ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>Async task flow ID</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -20097,26 +20347,26 @@ func (r *OpenClusterPasswordComplexityResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type OpenClusterReadOnlyInstanceGroupAccessRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Port.
+	// <p>Port.</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// Security group ID
+	// <p>Security group ID.</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 }
 
 type OpenClusterReadOnlyInstanceGroupAccessRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Port.
+	// <p>Port.</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 
-	// Security group ID
+	// <p>Security group ID.</p>
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
 }
 
@@ -20143,7 +20393,7 @@ func (r *OpenClusterReadOnlyInstanceGroupAccessRequest) FromJsonString(s string)
 
 // Predefined struct for user
 type OpenClusterReadOnlyInstanceGroupAccessResponseParams struct {
-	// Process ID for initiation
+	// <p>Enablement process ID.</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -20892,6 +21142,9 @@ type ProxyConfig struct {
 
 	// <p>Database node information (this parameter is used in combination with ProxyCount; either one is required as input)</p>
 	ProxyZones []*ProxyZone `json:"ProxyZones,omitnil,omitempty" name:"ProxyZones"`
+
+	// <p>proxy version</p>
+	ProxyVersion *string `json:"ProxyVersion,omitnil,omitempty" name:"ProxyVersion"`
 }
 
 type ProxyConfigInfo struct {
@@ -20943,6 +21196,59 @@ type ProxyEndPointConfigInfo struct {
 
 	// Weight information
 	InstanceNameWeights []*InstanceNameWeight `json:"InstanceNameWeights,omitnil,omitempty" name:"InstanceNameWeights"`
+}
+
+type ProxyEndPointItem struct {
+	// <p>vpc id</p>
+	UniqueVpcId *string `json:"UniqueVpcId,omitnil,omitempty" name:"UniqueVpcId"`
+
+	// <p>Subnet ID.</p>
+	UniqueSubnetId *string `json:"UniqueSubnetId,omitnil,omitempty" name:"UniqueSubnetId"`
+
+	// <p>Security group list.</p>
+	SecurityGroupIds []*string `json:"SecurityGroupIds,omitnil,omitempty" name:"SecurityGroupIds"`
+
+	// <p>Weight mode.</p><p>Valid values:</p><ul><li>system: system allocation</li><li>custom: custom</li></ul>
+	WeightMode *string `json:"WeightMode,omitnil,omitempty" name:"WeightMode"`
+
+	// <p>Whether to automatically add read-only instances.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+	AutoAddRo *string `json:"AutoAddRo,omitnil,omitempty" name:"AutoAddRo"`
+
+	// <p>Read/write type.</p><p>Valid values:</p><ul><li>READWRITE: read/write</li><li>READONLY: read-only</li></ul>
+	RwType *string `json:"RwType,omitnil,omitempty" name:"RwType"`
+
+	// <p>Whether to enable failover.</p><p>Valid values:</p><ul><li>yes: yes</li><li>no: no</li></ul>
+	FailOver *string `json:"FailOver,omitnil,omitempty" name:"FailOver"`
+
+	// <p>Consistency timeout period.</p>
+	ConsistencyTimeOut *int64 `json:"ConsistencyTimeOut,omitnil,omitempty" name:"ConsistencyTimeOut"`
+
+	// <p>Consistency type.</p><p>Valid values:</p><ul><li>eventual: eventual consistency</li><li>global: global consistency</li><li>session: session consistency</li></ul><p>This parameter can be set only when the value of RwType is READWRITE.</p>
+	ConsistencyType *string `json:"ConsistencyType,omitnil,omitempty" name:"ConsistencyType"`
+
+	// <p>Whether to enable transaction splitting.</p><p>After it is enabled, reads and writes in a transaction are split to different instances for execution.</p>
+	TransSplit *bool `json:"TransSplit,omitnil,omitempty" name:"TransSplit"`
+
+	// <p>Access mode.</p><p>Valid values:</p><ul><li>nearby: Nearby access</li><li>balance: Balanced allocation</li></ul>
+	AccessMode *string `json:"AccessMode,omitnil,omitempty" name:"AccessMode"`
+
+	// <p>Instances and weights.</p>
+	InstanceWeights []*ProxyInstanceWeight `json:"InstanceWeights,omitnil,omitempty" name:"InstanceWeights"`
+
+	// <p>Description.</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Automatic load mode.</p><p>Valid values:</p><ul><li>static: Static</li><li>dynamic: Adaptive</li></ul>
+	LoadBalanceMode *string `json:"LoadBalanceMode,omitnil,omitempty" name:"LoadBalanceMode"`
+
+	// <p>Whether to enable connection pool.</p><p>Valid values:</p><ul><li>yes: Enable</li><li>no: Disable</li></ul>
+	OpenConnectionPool *string `json:"OpenConnectionPool,omitnil,omitempty" name:"OpenConnectionPool"`
+
+	// <p>Connection pool type.</p><p>Valid values:</p><ul><li>SessionConnectionPool: Session-level connection pool</li><li>TransactionConnectionPool: Transaction-level connection pool</li></ul>
+	ConnectionPoolType *string `json:"ConnectionPoolType,omitnil,omitempty" name:"ConnectionPoolType"`
+
+	// <p>Connection pool threshold.</p>
+	ConnectionPoolTimeOut *int64 `json:"ConnectionPoolTimeOut,omitnil,omitempty" name:"ConnectionPoolTimeOut"`
 }
 
 type ProxyGroup struct {
@@ -22085,66 +22391,62 @@ type RoAddr struct {
 
 // Predefined struct for user
 type RollBackClusterRequestParams struct {
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Rollback policy. timeRollback: rollback by time point. snapRollback: rollback by backup file.
+	// <p>Rollback policy. timeRollback: roll back by point in time; snapRollback: roll back by backup file.</p>
 	RollbackStrategy *string `json:"RollbackStrategy,omitnil,omitempty" name:"RollbackStrategy"`
 
-	// Backup file ID.
-	// Required when the rollback policy is rollback by backup file.
+	// <p>Backup file ID.<br>Required when the rollback policy is snapRollback.</p>
 	RollbackId *uint64 `json:"RollbackId,omitnil,omitempty" name:"RollbackId"`
 
-	// Expected restore time.
-	// Required if the rollback policy is timeRollback for rollback by time point.
+	// <p>Expected rollback time.<br>Required when the rollback policy is timeRollback.</p>
 	ExpectTime *string `json:"ExpectTime,omitnil,omitempty" name:"ExpectTime"`
 
-	// Expected threshold (abandoned)
+	// <p>Expected threshold (deprecated).</p>
 	ExpectTimeThresh *uint64 `json:"ExpectTimeThresh,omitnil,omitempty" name:"ExpectTimeThresh"`
 
-	// Database list for rollback
+	// <p>List of databases to roll back</p>
 	RollbackDatabases []*RollbackDatabase `json:"RollbackDatabases,omitnil,omitempty" name:"RollbackDatabases"`
 
-	// List of rollback database tables
+	// <p>List of database tables to roll back</p>
 	RollbackTables []*RollbackTable `json:"RollbackTables,omitnil,omitempty" name:"RollbackTables"`
 
-	// Point-in-Time Restore Mode. full: ordinary; db: quick; table: ultra-fast (ordinary is selected by default)
+	// <p>Rollback mode by point in time. full: normal; db: fast; table: ultra-fast. Default value: full.</p>
 	RollbackMode *string `json:"RollbackMode,omitnil,omitempty" name:"RollbackMode"`
 
-	// Safe id
+	// <p>Vault id</p>
 	VaultId *string `json:"VaultId,omitnil,omitempty" name:"VaultId"`
 }
 
 type RollBackClusterRequest struct {
 	*tchttp.BaseRequest
 	
-	// Cluster ID
+	// <p>Cluster ID.</p>
 	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
 
-	// Rollback policy. timeRollback: rollback by time point. snapRollback: rollback by backup file.
+	// <p>Rollback policy. timeRollback: roll back by point in time; snapRollback: roll back by backup file.</p>
 	RollbackStrategy *string `json:"RollbackStrategy,omitnil,omitempty" name:"RollbackStrategy"`
 
-	// Backup file ID.
-	// Required when the rollback policy is rollback by backup file.
+	// <p>Backup file ID.<br>Required when the rollback policy is snapRollback.</p>
 	RollbackId *uint64 `json:"RollbackId,omitnil,omitempty" name:"RollbackId"`
 
-	// Expected restore time.
-	// Required if the rollback policy is timeRollback for rollback by time point.
+	// <p>Expected rollback time.<br>Required when the rollback policy is timeRollback.</p>
 	ExpectTime *string `json:"ExpectTime,omitnil,omitempty" name:"ExpectTime"`
 
-	// Expected threshold (abandoned)
+	// <p>Expected threshold (deprecated).</p>
 	ExpectTimeThresh *uint64 `json:"ExpectTimeThresh,omitnil,omitempty" name:"ExpectTimeThresh"`
 
-	// Database list for rollback
+	// <p>List of databases to roll back</p>
 	RollbackDatabases []*RollbackDatabase `json:"RollbackDatabases,omitnil,omitempty" name:"RollbackDatabases"`
 
-	// List of rollback database tables
+	// <p>List of database tables to roll back</p>
 	RollbackTables []*RollbackTable `json:"RollbackTables,omitnil,omitempty" name:"RollbackTables"`
 
-	// Point-in-Time Restore Mode. full: ordinary; db: quick; table: ultra-fast (ordinary is selected by default)
+	// <p>Rollback mode by point in time. full: normal; db: fast; table: ultra-fast. Default value: full.</p>
 	RollbackMode *string `json:"RollbackMode,omitnil,omitempty" name:"RollbackMode"`
 
-	// Safe id
+	// <p>Vault id</p>
 	VaultId *string `json:"VaultId,omitnil,omitempty" name:"VaultId"`
 }
 
@@ -22177,7 +22479,10 @@ func (r *RollBackClusterRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RollBackClusterResponseParams struct {
-	// Task flow ID.
+	// <p>Task ID</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// <p>Async task flow ID</p>
 	FlowId *int64 `json:"FlowId,omitnil,omitempty" name:"FlowId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -22961,6 +23266,17 @@ type SecurityGroup struct {
 	SecurityGroupRemark *string `json:"SecurityGroupRemark,omitnil,omitempty" name:"SecurityGroupRemark"`
 }
 
+type ServerlessQuotaConfig struct {
+	// <p>Instance type.</p><p>Valid values:</p><ul><li>rw: read/write</li><li>ro: read-only</li></ul>
+	InstanceType *string `json:"InstanceType,omitnil,omitempty" name:"InstanceType"`
+
+	// <p>Maximum CCU.</p>
+	MaxCcu *float64 `json:"MaxCcu,omitnil,omitempty" name:"MaxCcu"`
+
+	// <p>Switch.</p>
+	Enabled *bool `json:"Enabled,omitnil,omitempty" name:"Enabled"`
+}
+
 type ServerlessSpec struct {
 	// <p>Minimum cpu value</p>
 	MinCpu *float64 `json:"MinCpu,omitnil,omitempty" name:"MinCpu"`
@@ -22996,6 +23312,70 @@ type ServerlessZoneStockInfo struct {
 
 	// Secondary AZ inventory information
 	SlaveZoneStockInfos []*SlaveZoneStockInfo `json:"SlaveZoneStockInfos,omitnil,omitempty" name:"SlaveZoneStockInfos"`
+}
+
+// Predefined struct for user
+type SetInstanceServerlessQuotaRequestParams struct {
+	// <p>Cluster ID.</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>SLS specification configuration of the instance.</p>
+	ServerlessQuotaConfigs []*ServerlessQuotaConfig `json:"ServerlessQuotaConfigs,omitnil,omitempty" name:"ServerlessQuotaConfigs"`
+}
+
+type SetInstanceServerlessQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Cluster ID.</p>
+	ClusterId *string `json:"ClusterId,omitnil,omitempty" name:"ClusterId"`
+
+	// <p>SLS specification configuration of the instance.</p>
+	ServerlessQuotaConfigs []*ServerlessQuotaConfig `json:"ServerlessQuotaConfigs,omitnil,omitempty" name:"ServerlessQuotaConfigs"`
+}
+
+func (r *SetInstanceServerlessQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SetInstanceServerlessQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ClusterId")
+	delete(f, "ServerlessQuotaConfigs")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "SetInstanceServerlessQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type SetInstanceServerlessQuotaResponseParams struct {
+	// <p>Task ID.</p>
+	TaskId *int64 `json:"TaskId,omitnil,omitempty" name:"TaskId"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type SetInstanceServerlessQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *SetInstanceServerlessQuotaResponseParams `json:"Response"`
+}
+
+func (r *SetInstanceServerlessQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *SetInstanceServerlessQuotaResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
 }
 
 // Predefined struct for user
@@ -24559,14 +24939,17 @@ func (r *UpgradeProxyVersionResponse) FromJsonString(s string) error {
 }
 
 type UserHostPrivilege struct {
-	// Authorized user
+	// <p>Authorized user.</p>
 	DbUserName *string `json:"DbUserName,omitnil,omitempty" name:"DbUserName"`
 
-	// Client IP
+	// <p>Client ip.</p>
 	DbHost *string `json:"DbHost,omitnil,omitempty" name:"DbHost"`
 
-	// User permission
+	// <p>User permission.</p>
 	DbPrivilege *string `json:"DbPrivilege,omitnil,omitempty" name:"DbPrivilege"`
+
+	// <p>List of permission details.</p>
+	PrivilegeList []*string `json:"PrivilegeList,omitnil,omitempty" name:"PrivilegeList"`
 }
 
 type VaultInfo struct {
