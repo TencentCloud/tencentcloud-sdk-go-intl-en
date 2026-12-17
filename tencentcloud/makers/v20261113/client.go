@@ -109,6 +109,70 @@ func (c *Client) BindDatabaseWithContext(ctx context.Context, request *BindDatab
     return
 }
 
+func NewBindKVNamespaceToProjectRequest() (request *BindKVNamespaceToProjectRequest) {
+    request = &BindKVNamespaceToProjectRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "BindKVNamespaceToProject")
+    
+    
+    return
+}
+
+func NewBindKVNamespaceToProjectResponse() (response *BindKVNamespaceToProjectResponse) {
+    response = &BindKVNamespaceToProjectResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BindKVNamespaceToProject
+// This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) BindKVNamespaceToProject(request *BindKVNamespaceToProjectRequest) (response *BindKVNamespaceToProjectResponse, err error) {
+    return c.BindKVNamespaceToProjectWithContext(context.Background(), request)
+}
+
+// BindKVNamespaceToProject
+// This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) BindKVNamespaceToProjectWithContext(ctx context.Context, request *BindKVNamespaceToProjectRequest) (response *BindKVNamespaceToProjectResponse, err error) {
+    if request == nil {
+        request = NewBindKVNamespaceToProjectRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "BindKVNamespaceToProject")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BindKVNamespaceToProject require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBindKVNamespaceToProjectResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBlockProjectRequest() (request *BlockProjectRequest) {
     request = &BlockProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -473,6 +537,68 @@ func (c *Client) CreateEventSubscriptionsWithContext(ctx context.Context, reques
     return
 }
 
+func NewCreateKVNamespaceRequest() (request *CreateKVNamespaceRequest) {
+    request = &CreateKVNamespaceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "CreateKVNamespace")
+    
+    
+    return
+}
+
+func NewCreateKVNamespaceResponse() (response *CreateKVNamespaceResponse) {
+    response = &CreateKVNamespaceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateKVNamespace
+// This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateKVNamespace(request *CreateKVNamespaceRequest) (response *CreateKVNamespaceResponse, err error) {
+    return c.CreateKVNamespaceWithContext(context.Background(), request)
+}
+
+// CreateKVNamespace
+// This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) CreateKVNamespaceWithContext(ctx context.Context, request *CreateKVNamespaceRequest) (response *CreateKVNamespaceResponse, err error) {
+    if request == nil {
+        request = NewCreateKVNamespaceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "CreateKVNamespace")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateKVNamespace require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateKVNamespaceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateProjectRequest() (request *CreateProjectRequest) {
     request = &CreateProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -825,6 +951,134 @@ func (c *Client) DeleteEventSubscriptionsWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewDeleteEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteKVNamespaceRequest() (request *DeleteKVNamespaceRequest) {
+    request = &DeleteKVNamespaceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteKVNamespace")
+    
+    
+    return
+}
+
+func NewDeleteKVNamespaceResponse() (response *DeleteKVNamespaceResponse) {
+    response = &DeleteKVNamespaceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteKVNamespace
+// This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE_KVNAMESPACEBOUND = "ResourceInUse.KVNamespaceBound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVNamespace(request *DeleteKVNamespaceRequest) (response *DeleteKVNamespaceResponse, err error) {
+    return c.DeleteKVNamespaceWithContext(context.Background(), request)
+}
+
+// DeleteKVNamespace
+// This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE_KVNAMESPACEBOUND = "ResourceInUse.KVNamespaceBound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVNamespaceWithContext(ctx context.Context, request *DeleteKVNamespaceRequest) (response *DeleteKVNamespaceResponse, err error) {
+    if request == nil {
+        request = NewDeleteKVNamespaceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteKVNamespace")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteKVNamespace require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteKVNamespaceResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteKVRecordRequest() (request *DeleteKVRecordRequest) {
+    request = &DeleteKVRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeleteKVRecord")
+    
+    
+    return
+}
+
+func NewDeleteKVRecordResponse() (response *DeleteKVRecordResponse) {
+    response = &DeleteKVRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteKVRecord
+// This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVRecord(request *DeleteKVRecordRequest) (response *DeleteKVRecordResponse, err error) {
+    return c.DeleteKVRecordWithContext(context.Background(), request)
+}
+
+// DeleteKVRecord
+// This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DeleteKVRecordWithContext(ctx context.Context, request *DeleteKVRecordRequest) (response *DeleteKVRecordResponse, err error) {
+    if request == nil {
+        request = NewDeleteKVRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeleteKVRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteKVRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteKVRecordResponse()
     err = c.Send(request, response)
     return
 }
@@ -1869,6 +2123,260 @@ func (c *Client) DescribeEventSubscriptionsWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeKVBindingsRequest() (request *DescribeKVBindingsRequest) {
+    request = &DescribeKVBindingsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVBindings")
+    
+    
+    return
+}
+
+func NewDescribeKVBindingsResponse() (response *DescribeKVBindingsResponse) {
+    response = &DescribeKVBindingsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVBindings
+// This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVBindings(request *DescribeKVBindingsRequest) (response *DescribeKVBindingsResponse, err error) {
+    return c.DescribeKVBindingsWithContext(context.Background(), request)
+}
+
+// DescribeKVBindings
+// This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVBindingsWithContext(ctx context.Context, request *DescribeKVBindingsRequest) (response *DescribeKVBindingsResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVBindingsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVBindings")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVBindings require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVBindingsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeKVKeysRequest() (request *DescribeKVKeysRequest) {
+    request = &DescribeKVKeysRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVKeys")
+    
+    
+    return
+}
+
+func NewDescribeKVKeysResponse() (response *DescribeKVKeysResponse) {
+    response = &DescribeKVKeysResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVKeys
+// This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVKeys(request *DescribeKVKeysRequest) (response *DescribeKVKeysResponse, err error) {
+    return c.DescribeKVKeysWithContext(context.Background(), request)
+}
+
+// DescribeKVKeys
+// This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVKeysWithContext(ctx context.Context, request *DescribeKVKeysRequest) (response *DescribeKVKeysResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVKeysRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVKeys")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVKeys require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVKeysResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeKVNamespacesRequest() (request *DescribeKVNamespacesRequest) {
+    request = &DescribeKVNamespacesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVNamespaces")
+    
+    
+    return
+}
+
+func NewDescribeKVNamespacesResponse() (response *DescribeKVNamespacesResponse) {
+    response = &DescribeKVNamespacesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVNamespaces
+// This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVNamespaces(request *DescribeKVNamespacesRequest) (response *DescribeKVNamespacesResponse, err error) {
+    return c.DescribeKVNamespacesWithContext(context.Background(), request)
+}
+
+// DescribeKVNamespaces
+// This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVNamespacesWithContext(ctx context.Context, request *DescribeKVNamespacesRequest) (response *DescribeKVNamespacesResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVNamespacesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVNamespaces")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVNamespaces require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVNamespacesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeKVRecordRequest() (request *DescribeKVRecordRequest) {
+    request = &DescribeKVRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribeKVRecord")
+    
+    
+    return
+}
+
+func NewDescribeKVRecordResponse() (response *DescribeKVRecordResponse) {
+    response = &DescribeKVRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeKVRecord
+// This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVRecord(request *DescribeKVRecordRequest) (response *DescribeKVRecordResponse, err error) {
+    return c.DescribeKVRecordWithContext(context.Background(), request)
+}
+
+// DescribeKVRecord
+// This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeKVRecordWithContext(ctx context.Context, request *DescribeKVRecordRequest) (response *DescribeKVRecordResponse, err error) {
+    if request == nil {
+        request = NewDescribeKVRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribeKVRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeKVRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeKVRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
     request = &DescribeProjectDatabasesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2749,6 +3257,72 @@ func (c *Client) ModifyZoneCustomDomainEnvWithContext(ctx context.Context, reque
     return
 }
 
+func NewPutKVRecordRequest() (request *PutKVRecordRequest) {
+    request = &PutKVRecordRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "PutKVRecord")
+    
+    
+    return
+}
+
+func NewPutKVRecordResponse() (response *PutKVRecordResponse) {
+    response = &PutKVRecordResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// PutKVRecord
+// This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = "LimitExceeded.CreateKvStorageQuotaExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) PutKVRecord(request *PutKVRecordRequest) (response *PutKVRecordResponse, err error) {
+    return c.PutKVRecordWithContext(context.Background(), request)
+}
+
+// PutKVRecord
+// This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  LIMITEXCEEDED_CREATEKVSTORAGEQUOTAEXCEEDED = "LimitExceeded.CreateKvStorageQuotaExceeded"
+//  LIMITEXCEEDED_KVOPERATIONQUOTAEXCEEDED = "LimitExceeded.KVOperationQuotaExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) PutKVRecordWithContext(ctx context.Context, request *PutKVRecordRequest) (response *PutKVRecordResponse, err error) {
+    if request == nil {
+        request = NewPutKVRecordRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "PutKVRecord")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("PutKVRecord require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewPutKVRecordResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewRevealDatabaseCredentialRequest() (request *RevealDatabaseCredentialRequest) {
     request = &RevealDatabaseCredentialRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2977,6 +3551,70 @@ func (c *Client) UnbindDatabaseWithContext(ctx context.Context, request *UnbindD
     request.SetContext(ctx)
     
     response = NewUnbindDatabaseResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewUnbindKVNamespaceFromProjectRequest() (request *UnbindKVNamespaceFromProjectRequest) {
+    request = &UnbindKVNamespaceFromProjectRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "UnbindKVNamespaceFromProject")
+    
+    
+    return
+}
+
+func NewUnbindKVNamespaceFromProjectResponse() (response *UnbindKVNamespaceFromProjectResponse) {
+    response = &UnbindKVNamespaceFromProjectResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// UnbindKVNamespaceFromProject
+// This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) UnbindKVNamespaceFromProject(request *UnbindKVNamespaceFromProjectRequest) (response *UnbindKVNamespaceFromProjectResponse, err error) {
+    return c.UnbindKVNamespaceFromProjectWithContext(context.Background(), request)
+}
+
+// UnbindKVNamespaceFromProject
+// This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) UnbindKVNamespaceFromProjectWithContext(ctx context.Context, request *UnbindKVNamespaceFromProjectRequest) (response *UnbindKVNamespaceFromProjectResponse, err error) {
+    if request == nil {
+        request = NewUnbindKVNamespaceFromProjectRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "UnbindKVNamespaceFromProject")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("UnbindKVNamespaceFromProject require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewUnbindKVNamespaceFromProjectResponse()
     err = c.Send(request, response)
     return
 }
