@@ -2579,6 +2579,68 @@ func (c *Client) CreateLogAnalysisDownloadTaskWithContext(ctx context.Context, r
     return
 }
 
+func NewCreateLogStoreRequest() (request *CreateLogStoreRequest) {
+    request = &CreateLogStoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "CreateLogStore")
+    
+    
+    return
+}
+
+func NewCreateLogStoreResponse() (response *CreateLogStoreResponse) {
+    response = &CreateLogStoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateLogStore
+// This API is used to create an EdgeOne log store. When creating, you need to specify the site (`ZoneId`), data region (`Area`), log type (`LogType`), and log retention period (`RetentionDays`). If the creation succeeds, the log set ID (`LogStoreId`) is returned.
+//
+// Only one log store can be created under the same `ZoneId` and the same `LogType` + `Area` combination.
+//
+// error code that may be returned:
+//  INVALIDPARAMETER_LOADBALANCERBINDORIGINGROUPINVALID = "InvalidParameter.LoadBalancerBindOriginGroupInvalid"
+//  INVALIDPARAMETER_LOADBALANCERNAMEREPEATED = "InvalidParameter.LoadBalancerNameRepeated"
+//  INVALIDPARAMETER_ORIGINGROUPTYPECANNOTMATCHLBTYPE = "InvalidParameter.OriginGroupTypeCanNotMatchLBType"
+//  INVALIDPARAMETER_SOMEORIGINGROUPNOTEXIST = "InvalidParameter.SomeOriginGroupNotExist"
+//  LIMITEXCEEDED_LOADBALANCINGCOUNTLIMITEXCEEDED = "LimitExceeded.LoadBalancingCountLimitExceeded"
+func (c *Client) CreateLogStore(request *CreateLogStoreRequest) (response *CreateLogStoreResponse, err error) {
+    return c.CreateLogStoreWithContext(context.Background(), request)
+}
+
+// CreateLogStore
+// This API is used to create an EdgeOne log store. When creating, you need to specify the site (`ZoneId`), data region (`Area`), log type (`LogType`), and log retention period (`RetentionDays`). If the creation succeeds, the log set ID (`LogStoreId`) is returned.
+//
+// Only one log store can be created under the same `ZoneId` and the same `LogType` + `Area` combination.
+//
+// error code that may be returned:
+//  INVALIDPARAMETER_LOADBALANCERBINDORIGINGROUPINVALID = "InvalidParameter.LoadBalancerBindOriginGroupInvalid"
+//  INVALIDPARAMETER_LOADBALANCERNAMEREPEATED = "InvalidParameter.LoadBalancerNameRepeated"
+//  INVALIDPARAMETER_ORIGINGROUPTYPECANNOTMATCHLBTYPE = "InvalidParameter.OriginGroupTypeCanNotMatchLBType"
+//  INVALIDPARAMETER_SOMEORIGINGROUPNOTEXIST = "InvalidParameter.SomeOriginGroupNotExist"
+//  LIMITEXCEEDED_LOADBALANCINGCOUNTLIMITEXCEEDED = "LimitExceeded.LoadBalancingCountLimitExceeded"
+func (c *Client) CreateLogStoreWithContext(ctx context.Context, request *CreateLogStoreRequest) (response *CreateLogStoreResponse, err error) {
+    if request == nil {
+        request = NewCreateLogStoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "CreateLogStore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateLogStore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateLogStoreResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateMultiPathGatewayRequest() (request *CreateMultiPathGatewayRequest) {
     request = &CreateMultiPathGatewayRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3143,37 +3205,33 @@ func NewCreateRealtimeLogDeliveryTaskResponse() (response *CreateRealtimeLogDeli
 //
 // 
 //
-// **Restrictions**
+// **Limits**
 //
 // 
 //
-// An entity (a Layer 7 domain name, a Layer 4 proxy instance, or an Edge Function instance) under the same combination of `LogType` and `Area` can only have one task created for each `TaskType`. The mutual exclusion rules for different `LogType` values are as follows:
+// For the same entity (L7 domain name, layer-4 proxy instance, or edge function instance), only one task of each `TaskType` can be created under the same `LogType` + `Area` combination. The mutual exclusion rules for different `LogType` values are as follows:
 //
 // 
 //
-// | LogType | Conflicting TaskType |
+// | LogType | Mutually exclusive TaskType |
 //
-// |---|---|
+// | --- | --- |
 //
-// | Layer 4 proxy logs, Edge Function execution logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
-//
-// 
-//
-// When `TaskType` is `log_analysis`:
+// | Layer-4 proxy logs, edge function runtime logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
 //
 // 
 //
-// <ul>
-//
-// <li>Only `LogType` = `l7-access-logs` or `web-attack` is supported.</li>
-//
-// <li>Under the same combination of `ZoneId` and `Area`, only one task can be created for each `LogType`.</li>
-//
-// </ul>
+// When `TaskType` is `log_analysis` or `edgeone_logstore`:
 //
 // 
 //
-// **Recommendation**: Before creating a task, call the [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1145/59503) API to query existing tasks and avoid duplicate additions.
+// - Only `LogType` of `l7-access-logs` or `web-attack` is supported.
+//
+// - Under the same `ZoneId` + `Area`, only one task can be created for each `LogType`, and `log_analysis` and `edgeone_logstore` are mutually exclusive.
+//
+// 
+//
+// **Suggestion**: Before creating a task, call [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1552/104110?from_cn_redirect=1) to query existing tasks to avoid duplicate additions.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3207,37 +3265,33 @@ func (c *Client) CreateRealtimeLogDeliveryTask(request *CreateRealtimeLogDeliver
 //
 // 
 //
-// **Restrictions**
+// **Limits**
 //
 // 
 //
-// An entity (a Layer 7 domain name, a Layer 4 proxy instance, or an Edge Function instance) under the same combination of `LogType` and `Area` can only have one task created for each `TaskType`. The mutual exclusion rules for different `LogType` values are as follows:
+// For the same entity (L7 domain name, layer-4 proxy instance, or edge function instance), only one task of each `TaskType` can be created under the same `LogType` + `Area` combination. The mutual exclusion rules for different `LogType` values are as follows:
 //
 // 
 //
-// | LogType | Conflicting TaskType |
+// | LogType | Mutually exclusive TaskType |
 //
-// |---|---|
+// | --- | --- |
 //
-// | Layer 4 proxy logs, Edge Function execution logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
-//
-// 
-//
-// When `TaskType` is `log_analysis`:
+// | Layer-4 proxy logs, edge function runtime logs | Choose one of `custom_endpoint`, `s3`, and `aws_s3` |
 //
 // 
 //
-// <ul>
-//
-// <li>Only `LogType` = `l7-access-logs` or `web-attack` is supported.</li>
-//
-// <li>Under the same combination of `ZoneId` and `Area`, only one task can be created for each `LogType`.</li>
-//
-// </ul>
+// When `TaskType` is `log_analysis` or `edgeone_logstore`:
 //
 // 
 //
-// **Recommendation**: Before creating a task, call the [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1145/59503) API to query existing tasks and avoid duplicate additions.
+// - Only `LogType` of `l7-access-logs` or `web-attack` is supported.
+//
+// - Under the same `ZoneId` + `Area`, only one task can be created for each `LogType`, and `log_analysis` and `edgeone_logstore` are mutually exclusive.
+//
+// 
+//
+// **Suggestion**: Before creating a task, call [DescribeRealtimeLogDeliveryTasks](https://www.tencentcloud.com/document/product/1552/104110?from_cn_redirect=1) to query existing tasks to avoid duplicate additions.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -5617,6 +5671,70 @@ func (c *Client) DeleteLoadBalancerWithContext(ctx context.Context, request *Del
     request.SetContext(ctx)
     
     response = NewDeleteLoadBalancerResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDeleteLogStoreRequest() (request *DeleteLogStoreRequest) {
+    request = &DeleteLogStoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "DeleteLogStore")
+    
+    
+    return
+}
+
+func NewDeleteLogStoreResponse() (response *DeleteLogStoreResponse) {
+    response = &DeleteLogStoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeleteLogStore
+// This API is used to delete an EdgeOne log store. Specify `ZoneId + LogStoreId` to delete a log store.
+//
+// When deleting a log store, the system checks whether data sources still exist in `LogStore.DataSources`. If so, the deletion is rejected and `ResourceInUse.LogStoreInUse` is returned.
+//
+// If you need to delete a log store that has data sources, you must first clean up the data sources. Based on the information in `LogStore.DataSources`, you can use the `DescribeRealtimeLogDeliveryTasks` API to find the corresponding real-time log delivery tasks, and then delete the delivery tasks or modify the delivery task destinations.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL4PROXY = "InvalidParameter.LoadBalancerUsedInL4Proxy"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL7DOMAIN = "InvalidParameter.LoadBalancerUsedInL7Domain"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINRULEENGINE = "InvalidParameter.LoadBalancerUsedInRuleEngine"
+func (c *Client) DeleteLogStore(request *DeleteLogStoreRequest) (response *DeleteLogStoreResponse, err error) {
+    return c.DeleteLogStoreWithContext(context.Background(), request)
+}
+
+// DeleteLogStore
+// This API is used to delete an EdgeOne log store. Specify `ZoneId + LogStoreId` to delete a log store.
+//
+// When deleting a log store, the system checks whether data sources still exist in `LogStore.DataSources`. If so, the deletion is rejected and `ResourceInUse.LogStoreInUse` is returned.
+//
+// If you need to delete a log store that has data sources, you must first clean up the data sources. Based on the information in `LogStore.DataSources`, you can use the `DescribeRealtimeLogDeliveryTasks` API to find the corresponding real-time log delivery tasks, and then delete the delivery tasks or modify the delivery task destinations.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL4PROXY = "InvalidParameter.LoadBalancerUsedInL4Proxy"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINL7DOMAIN = "InvalidParameter.LoadBalancerUsedInL7Domain"
+//  INVALIDPARAMETER_LOADBALANCERUSEDINRULEENGINE = "InvalidParameter.LoadBalancerUsedInRuleEngine"
+func (c *Client) DeleteLogStoreWithContext(ctx context.Context, request *DeleteLogStoreRequest) (response *DeleteLogStoreResponse, err error) {
+    if request == nil {
+        request = NewDeleteLogStoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "DeleteLogStore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeleteLogStore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeleteLogStoreResponse()
     err = c.Send(request, response)
     return
 }
@@ -9355,6 +9473,58 @@ func (c *Client) DescribeLogAnalysisStatisticsWithContext(ctx context.Context, r
     request.SetContext(ctx)
     
     response = NewDescribeLogAnalysisStatisticsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogStoresRequest() (request *DescribeLogStoresRequest) {
+    request = &DescribeLogStoresRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "DescribeLogStores")
+    
+    
+    return
+}
+
+func NewDescribeLogStoresResponse() (response *DescribeLogStoresResponse) {
+    response = &DescribeLogStoresResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogStores
+// This API is used to query the EdgeOne log store list. You can filter data by multiple query conditions such as log store ID (`log-store-id`), log type (`log-type`), and data area (`area`). Pagination is supported for queries.
+//
+// error code that may be returned:
+//  FAILEDOPERATION_REALTIMELOGLOGANALYSISNOTSUPPORT = "FailedOperation.RealtimeLogLogAnalysisNotSupport"
+//  INVALIDPARAMETER_INVALIDLOGANALYSISCONDITION = "InvalidParameter.InvalidLogAnalysisCondition"
+func (c *Client) DescribeLogStores(request *DescribeLogStoresRequest) (response *DescribeLogStoresResponse, err error) {
+    return c.DescribeLogStoresWithContext(context.Background(), request)
+}
+
+// DescribeLogStores
+// This API is used to query the EdgeOne log store list. You can filter data by multiple query conditions such as log store ID (`log-store-id`), log type (`log-type`), and data area (`area`). Pagination is supported for queries.
+//
+// error code that may be returned:
+//  FAILEDOPERATION_REALTIMELOGLOGANALYSISNOTSUPPORT = "FailedOperation.RealtimeLogLogAnalysisNotSupport"
+//  INVALIDPARAMETER_INVALIDLOGANALYSISCONDITION = "InvalidParameter.InvalidLogAnalysisCondition"
+func (c *Client) DescribeLogStoresWithContext(ctx context.Context, request *DescribeLogStoresRequest) (response *DescribeLogStoresResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogStoresRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "DescribeLogStores")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogStores require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogStoresResponse()
     err = c.Send(request, response)
     return
 }
@@ -15085,6 +15255,66 @@ func (c *Client) ModifyLoadBalancerWithContext(ctx context.Context, request *Mod
     return
 }
 
+func NewModifyLogStoreRequest() (request *ModifyLogStoreRequest) {
+    request = &ModifyLogStoreRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "ModifyLogStore")
+    
+    
+    return
+}
+
+func NewModifyLogStoreResponse() (response *ModifyLogStoreResponse) {
+    response = &ModifyLogStoreResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogStore
+// This API is used to modify a log repository.
+//
+// This API is used to modify the configuration of a log repository by specifying the site ID (ZoneId) and log repository ID (LogStoreId). The ID of the log repository to be modified can be queried through the `DescribeLogStores` API.
+//
+// Currently, the retention period of logs in a log repository (RetentionDays) can be modified.
+//
+// error code that may be returned:
+//  INVALIDPARAMETER_LOADBALANCERBINDL4NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL4NotInStableStatus"
+//  INVALIDPARAMETER_LOADBALANCERBINDL7NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL7NotInStableStatus"
+func (c *Client) ModifyLogStore(request *ModifyLogStoreRequest) (response *ModifyLogStoreResponse, err error) {
+    return c.ModifyLogStoreWithContext(context.Background(), request)
+}
+
+// ModifyLogStore
+// This API is used to modify a log repository.
+//
+// This API is used to modify the configuration of a log repository by specifying the site ID (ZoneId) and log repository ID (LogStoreId). The ID of the log repository to be modified can be queried through the `DescribeLogStores` API.
+//
+// Currently, the retention period of logs in a log repository (RetentionDays) can be modified.
+//
+// error code that may be returned:
+//  INVALIDPARAMETER_LOADBALANCERBINDL4NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL4NotInStableStatus"
+//  INVALIDPARAMETER_LOADBALANCERBINDL7NOTINSTABLESTATUS = "InvalidParameter.LoadBalancerBindL7NotInStableStatus"
+func (c *Client) ModifyLogStoreWithContext(ctx context.Context, request *ModifyLogStoreRequest) (response *ModifyLogStoreResponse, err error) {
+    if request == nil {
+        request = NewModifyLogStoreRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "ModifyLogStore")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogStore require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogStoreResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyMultiPathGatewayRequest() (request *ModifyMultiPathGatewayRequest) {
     request = &ModifyMultiPathGatewayRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -15639,19 +15869,7 @@ func NewModifyRealtimeLogDeliveryTaskResponse() (response *ModifyRealtimeLogDeli
 }
 
 // ModifyRealtimeLogDeliveryTask
-// This API is used to modify the configuration of a real-time log delivery task. It has the following limits:
-//
-// <ul>
-//
-// <li>The destination type (`TaskType`) of a real-time log delivery task cannot be modified;</li>
-//
-// <li>The data delivery type (`LogType`) cannot be modified;</li>
-//
-// <li>The data delivery region (`Area`) cannot be modified;</li>
-//
-// <li>When the destination of the original real-time log delivery task is Tencent Cloud CLS, the destination details such as the log set and log topic cannot be modified.</li>
-//
-// </ul>
+// This API is used to modify the configuration of a real-time log shipping task. The following limits apply: <li>Modifying the destination type (TaskType) of a real-time log shipping task is not supported.</li><li>Modifying the data shipping type (LogType) is not supported.</li><li>Modifying the data shipping region (Area) is not supported.</li><li>When the destination of the original real-time log shipping task is Tencent Cloud CLS, modifying the detailed destination configuration, such as the logset or log topic, is not supported.</li>
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -15665,19 +15883,7 @@ func (c *Client) ModifyRealtimeLogDeliveryTask(request *ModifyRealtimeLogDeliver
 }
 
 // ModifyRealtimeLogDeliveryTask
-// This API is used to modify the configuration of a real-time log delivery task. It has the following limits:
-//
-// <ul>
-//
-// <li>The destination type (`TaskType`) of a real-time log delivery task cannot be modified;</li>
-//
-// <li>The data delivery type (`LogType`) cannot be modified;</li>
-//
-// <li>The data delivery region (`Area`) cannot be modified;</li>
-//
-// <li>When the destination of the original real-time log delivery task is Tencent Cloud CLS, the destination details such as the log set and log topic cannot be modified.</li>
-//
-// </ul>
+// This API is used to modify the configuration of a real-time log shipping task. The following limits apply: <li>Modifying the destination type (TaskType) of a real-time log shipping task is not supported.</li><li>Modifying the data shipping type (LogType) is not supported.</li><li>Modifying the data shipping region (Area) is not supported.</li><li>When the destination of the original real-time log shipping task is Tencent Cloud CLS, modifying the detailed destination configuration, such as the logset or log topic, is not supported.</li>
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"

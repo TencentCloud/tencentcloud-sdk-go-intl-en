@@ -27,13 +27,13 @@ type ApiKeyDetail struct {
 	// Name
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// API key value. The API response contains the masking value.
+	// API key value. The API returns a masked value.
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 
 	// Remarks.
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// Platform type. Currently supported values: maas.
+	// Platform type. Currently supported value: maas
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
 	// Root account.
@@ -45,34 +45,34 @@ type ApiKeyDetail struct {
 	// Status. Valid values: enable, disable.
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Binding type. Value: all (all models and services), model_all_endpoint_custom (all models + custom service), model_custom_endpoint_all (custom model + all services), model_custom_endpoint_custom (custom model + custom service).
+	// Binding type. Valid values: all (all models and services), model_all_endpoint_custom (all models + custom services), model_custom_endpoint_all (custom models + all services), model_custom_endpoint_custom (custom models + custom services).
 	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
 
 	// Creation time. Format: YYYY-MM-DD HH:mm:ss.
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// Last update time. Format: YYYY-MM-DD HH:mm:ss.
+	// Update time. Format: YYYY-MM-DD HH:mm:ss.
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// App ID.
+	// Application ID.
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
 	// Whether it is editable. true means editable, false means non-editable.
 	Editable *bool `json:"Editable,omitnil,omitempty" name:"Editable"`
 
-	// List of bound resources, case-sensitive for endpoint and model kind.
+	// List of bound resources. Distinguishes between endpoint and model types.
 	BindingItems []*BindingItem `json:"BindingItems,omitnil,omitempty" name:"BindingItems"`
 
-	// IP allowlist. Supports IPv4 and CIDR format. Empty array indicates no restriction.
+	// IP allowlist. IPv4 and CIDR formats are supported. An empty array indicates no IP restriction.
 	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 
-	// This field is empty when Platform is maas.
+	// When Platform is maas, this field is empty.
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// Multi-dimensional list of Token quota information. This field is not returned when unconfigured.
+	// Token quota information in multiple dimensions. This field is not returned if no quota is configured.
 	QuotaSet []*QuotaInfo `json:"QuotaSet,omitnil,omitempty" name:"QuotaSet"`
 
-	// Token quota status. An empty string means no configuration. active means configured with current availability. inactive means configured but quota exhausted.
+	// Token quota status. An empty string means no quota package is configured. `active` means configured and currently available. `inactive` means configured but quota exhausted.
 	QuotaStatus *string `json:"QuotaStatus,omitnil,omitempty" name:"QuotaStatus"`
 }
 
@@ -88,24 +88,69 @@ type BatchCreateFailedItem struct {
 }
 
 type BindingItem struct {
-	// Resource ID (model ID or service ID).
+	// <p>Resource ID (model ID or service ID).</p>
 	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
 
-	// Resource type. Value: endpoint (service), model (model).
+	// <p>Resource type. Value: endpoint (inference service), model. It is recommended to bind endpoint. Binding model is about to go offline. API keys already bound to model are still usable, but the console will not show the model bound list.</p><p>Enumeration values:</p><ul><li>endpoint: bind to endpoint (default inference service or custom inference service)</li></ul>
 	ResourceType *string `json:"ResourceType,omitnil,omitempty" name:"ResourceType"`
 
-	// Resource status
+	// <p>Resource status</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 // Predefined struct for user
 type CreateApiKeyRequestParams struct {
+	// <p>API key name. It cannot be modified after creation.</p>
+	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
 
+	// <p>Platform type. Value: maas</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// <p>Binding type. Value: all (all models and access points), model_custom_endpoint_custom (custom model + custom access point).</p><p>Enumeration values:</p><ul><li>all: All models and access points</li><li>model_custom_endpoint_custom: Custom model + custom access point</li></ul>
+	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
+
+	// <p>Remark information.</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>Initial status. Valid values: enable, disable. Default if not passed: enable.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Resource bound list (mix of model and endpoint). Each item requires explicitly specifying ResourceType. Leave it empty when BindType is all; required when BindType is model_custom_endpoint_custom.</p>
+	Bindings []*BindingItem `json:"Bindings,omitnil,omitempty" name:"Bindings"`
+
+	// <p>IP allowlist. Supports IPv4 (for example, 1.2.3.4) and CIDR (for example, 10.0.0.0/24) formats. IPv6 is not currently supported. Up to 50 entries, duplicates not supported. Passing no value or an empty array indicates no IP restriction.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>Token quota configuration dimension list. Optional. If not passed, quota is disabled.</p>
+	Quotas []*QuotaCreateItem `json:"Quotas,omitnil,omitempty" name:"Quotas"`
 }
 
 type CreateApiKeyRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>API key name. It cannot be modified after creation.</p>
+	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
+
+	// <p>Platform type. Value: maas</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// <p>Binding type. Value: all (all models and access points), model_custom_endpoint_custom (custom model + custom access point).</p><p>Enumeration values:</p><ul><li>all: All models and access points</li><li>model_custom_endpoint_custom: Custom model + custom access point</li></ul>
+	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
+
+	// <p>Remark information.</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>Initial status. Valid values: enable, disable. Default if not passed: enable.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Resource bound list (mix of model and endpoint). Each item requires explicitly specifying ResourceType. Leave it empty when BindType is all; required when BindType is model_custom_endpoint_custom.</p>
+	Bindings []*BindingItem `json:"Bindings,omitnil,omitempty" name:"Bindings"`
+
+	// <p>IP allowlist. Supports IPv4 (for example, 1.2.3.4) and CIDR (for example, 10.0.0.0/24) formats. IPv6 is not currently supported. Up to 50 entries, duplicates not supported. Passing no value or an empty array indicates no IP restriction.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>Token quota configuration dimension list. Optional. If not passed, quota is disabled.</p>
+	Quotas []*QuotaCreateItem `json:"Quotas,omitnil,omitempty" name:"Quotas"`
 }
 
 func (r *CreateApiKeyRequest) ToJsonString() string {
@@ -120,7 +165,14 @@ func (r *CreateApiKeyRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ApiKeyName")
+	delete(f, "Platform")
+	delete(f, "BindType")
+	delete(f, "Remark")
+	delete(f, "Status")
+	delete(f, "Bindings")
+	delete(f, "IpWhitelist")
+	delete(f, "Quotas")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateApiKeyRequest has unknown keys!", "")
 	}
@@ -129,6 +181,9 @@ func (r *CreateApiKeyRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateApiKeyResponseParams struct {
+	// <p>apikey id</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
+
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -156,20 +211,20 @@ type CreateApiKeysResultItem struct {
 
 // Predefined struct for user
 type CreateGlossaryEntriesRequestParams struct {
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology entry list. At a time 100.
+	// Terminology entry list. Up to 100 at a time.
 	Entries []*GlossaryEntryInput `json:"Entries,omitnil,omitempty" name:"Entries"`
 }
 
 type CreateGlossaryEntriesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology entry list. At a time 100.
+	// Terminology entry list. Up to 100 at a time.
 	Entries []*GlossaryEntryInput `json:"Entries,omitnil,omitempty" name:"Entries"`
 }
 
@@ -195,7 +250,7 @@ func (r *CreateGlossaryEntriesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateGlossaryEntriesResponseParams struct {
-	// List of successfully created terminology entries.
+	// Entry list of successfully created terminology.
 	Entries []*GlossaryEntryItem `json:"Entries,omitnil,omitempty" name:"Entries"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -223,13 +278,13 @@ type CreateGlossaryRequestParams struct {
 	// Terminology library name. Maximum 50 characters.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Source language code. Maximum 16 characters, such as zh (Chinese), en (English).
+	// Source language code. Maximum 16 characters. For example: zh (Chinese), en (English).
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
-	// Target language code. Maximum 16 characters, such as zh (Chinese), en (English).
+	// Code of the target language. Maximum 16 characters. For example: zh (Chinese), en (English).
 	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// Termbase description. Maximum 255 characters.
+	// Terminology repository description. Maximum length: 255 characters.
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -239,13 +294,13 @@ type CreateGlossaryRequest struct {
 	// Terminology library name. Maximum 50 characters.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Source language code. Maximum 16 characters, such as zh (Chinese), en (English).
+	// Source language code. Maximum 16 characters. For example: zh (Chinese), en (English).
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
-	// Target language code. Maximum 16 characters, such as zh (Chinese), en (English).
+	// Code of the target language. Maximum 16 characters. For example: zh (Chinese), en (English).
 	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// Termbase description. Maximum 255 characters.
+	// Terminology repository description. Maximum length: 255 characters.
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -276,7 +331,7 @@ type CreateGlossaryResponseParams struct {
 	// Termbase ID.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology repository name.
+	// Termbase name.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// Creation time. Unix timestamp (ms).
@@ -304,59 +359,63 @@ func (r *CreateGlossaryResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTokenPlanApiKeysRequestParams struct {
-	// Package ID. You can obtain it through the DescribeTokenPlanList API.
+	// <p>Package ID. You can obtain it through the DescribeTokenPlanList API.</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// API key name, up to 128 characters. If the number of API keys created exceeds 1, the actual name format is {ApiKeyName}-{serial number} (for example, mykey-1, mykey-2).
+	// <p>API key name, up to 128 characters. If the number of API keys created exceeds 1, the actual name format is {ApiKeyName}-{serial number} (for example, mykey-1, mykey-2).</p>
 	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
 
-	// Number of creations. Value range: 1–10.
+	// <p>Number of creations. Value range: 1–10.</p>
 	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// List of available models. If the package type is the enterprise edition professional package, you can specify a model or pass in "all". "all" means all models supported by the package are available for use. To specify specific models, pass in Model IDs. "all" and specific Model IDs cannot be specified at the same time. If not provided, it indicates the API Key does not support any models, thereby impacting normal use of the API Key. If the package type is the enterprise edition lite package, this field will be force overwritten to ["auto"] regardless of whether it is provided and what value is passed in.
+	// <p>List of available models. If the package type is the enterprise edition professional package, this field is required. You can specify a Model or pass in "all". "all" means all models supported by the package are available for use. To specify specific models, pass in Model IDs. "all" and specific Model IDs cannot be specified at the same time. If the package type is the enterprise edition lite package, this field will be force overwritten to ["auto"] regardless of whether it is provided and what value is passed in.</p>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// Exclusive reserved quota. If not passed in, the value is `0`, which means no exclusive reserved quota is assigned to the API Key. Measurement units are as follows:
-	// -Package type is professional, unit value is points;
-	// -Package type is lite package, and the measurement unit is token.
+	// <p>Exclusive reserved quota. If not passed in, the value is `0`, which means no exclusive reserved quota is assigned to the API Key. Measurement units are as follows:</p><ul><li>If the package type is professional, the unit is point;</li><li>If the package type is lite, the unit is token.</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no upper limit is set. The units are as follows:
-	// -Package type is professional, unit value is points;
-	// -Package type is lite package, and the measurement unit is token.
+	// <p>Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no upper limit is set. The units are as follows:</p><ul><li>For the professional package type, the unit is points;</li><li>For the lite package type, the unit is tokens.</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// TPM (Tokens Per Minute) limit. If not passed, the plan-level TPM is used. Must be >= 0 and <= the package TPM.
+	// <p>TPM (Tokens Per Minute) limit. If not passed, the plan-level TPM is used. Must be >= 0 and <= the package TPM.</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP allowlist. Supports IPv4 single address (for example, 1.2.3.4) and IPv4 CIDR (for example, 10.0.0.0/24) formats. Up to 50 entries, duplicates not allowed; IPv6 and IP range are not supported. If not passed or an empty array is passed, no restriction is applied. During batch creation, all APIKeys share the same allowlist.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>Whether to enable excess pay-as-you-go billing. The default value is false. Once enabled, if the APIKey usage reaches the total credit limit and the used model has pay-as-you-go billing enabled, it will automatically switch to pay-as-you-go billing mode. This part will be billed additionally based on the pay-as-you-go price of the used model. If not enabled, calls will report an error after the usage reaches the limit.</p>
+	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
 }
 
 type CreateTokenPlanApiKeysRequest struct {
 	*tchttp.BaseRequest
 	
-	// Package ID. You can obtain it through the DescribeTokenPlanList API.
+	// <p>Package ID. You can obtain it through the DescribeTokenPlanList API.</p>
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
-	// API key name, up to 128 characters. If the number of API keys created exceeds 1, the actual name format is {ApiKeyName}-{serial number} (for example, mykey-1, mykey-2).
+	// <p>API key name, up to 128 characters. If the number of API keys created exceeds 1, the actual name format is {ApiKeyName}-{serial number} (for example, mykey-1, mykey-2).</p>
 	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
 
-	// Number of creations. Value range: 1–10.
+	// <p>Number of creations. Value range: 1–10.</p>
 	Count *int64 `json:"Count,omitnil,omitempty" name:"Count"`
 
-	// List of available models. If the package type is the enterprise edition professional package, you can specify a model or pass in "all". "all" means all models supported by the package are available for use. To specify specific models, pass in Model IDs. "all" and specific Model IDs cannot be specified at the same time. If not provided, it indicates the API Key does not support any models, thereby impacting normal use of the API Key. If the package type is the enterprise edition lite package, this field will be force overwritten to ["auto"] regardless of whether it is provided and what value is passed in.
+	// <p>List of available models. If the package type is the enterprise edition professional package, this field is required. You can specify a Model or pass in "all". "all" means all models supported by the package are available for use. To specify specific models, pass in Model IDs. "all" and specific Model IDs cannot be specified at the same time. If the package type is the enterprise edition lite package, this field will be force overwritten to ["auto"] regardless of whether it is provided and what value is passed in.</p>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// Exclusive reserved quota. If not passed in, the value is `0`, which means no exclusive reserved quota is assigned to the API Key. Measurement units are as follows:
-	// -Package type is professional, unit value is points;
-	// -Package type is lite package, and the measurement unit is token.
+	// <p>Exclusive reserved quota. If not passed in, the value is `0`, which means no exclusive reserved quota is assigned to the API Key. Measurement units are as follows:</p><ul><li>If the package type is professional, the unit is point;</li><li>If the package type is lite, the unit is token.</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no upper limit is set. The units are as follows:
-	// -Package type is professional, unit value is points;
-	// -Package type is lite package, and the measurement unit is token.
+	// <p>Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no upper limit is set. The units are as follows:</p><ul><li>For the professional package type, the unit is points;</li><li>For the lite package type, the unit is tokens.</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// TPM (Tokens Per Minute) limit. If not passed, the plan-level TPM is used. Must be >= 0 and <= the package TPM.
+	// <p>TPM (Tokens Per Minute) limit. If not passed, the plan-level TPM is used. Must be >= 0 and <= the package TPM.</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP allowlist. Supports IPv4 single address (for example, 1.2.3.4) and IPv4 CIDR (for example, 10.0.0.0/24) formats. Up to 50 entries, duplicates not allowed; IPv6 and IP range are not supported. If not passed or an empty array is passed, no restriction is applied. During batch creation, all APIKeys share the same allowlist.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>Whether to enable excess pay-as-you-go billing. The default value is false. Once enabled, if the APIKey usage reaches the total credit limit and the used model has pay-as-you-go billing enabled, it will automatically switch to pay-as-you-go billing mode. This part will be billed additionally based on the pay-as-you-go price of the used model. If not enabled, calls will report an error after the usage reaches the limit.</p>
+	OverageEnabled *bool `json:"OverageEnabled,omitnil,omitempty" name:"OverageEnabled"`
 }
 
 func (r *CreateTokenPlanApiKeysRequest) ToJsonString() string {
@@ -378,6 +437,8 @@ func (r *CreateTokenPlanApiKeysRequest) FromJsonString(s string) error {
 	delete(f, "ExclusiveQuota")
 	delete(f, "TotalQuota")
 	delete(f, "TPM")
+	delete(f, "IpWhitelist")
+	delete(f, "OverageEnabled")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "CreateTokenPlanApiKeysRequest has unknown keys!", "")
 	}
@@ -386,10 +447,10 @@ func (r *CreateTokenPlanApiKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateTokenPlanApiKeysResponseParams struct {
-	// Item list of successful creation.
+	// <p>List of successfully created items.</p>
 	Items []*CreateApiKeysResultItem `json:"Items,omitnil,omitempty" name:"Items"`
 
-	// Item list that failed to be created.
+	// <p>Item list that failed to be created.</p>
 	FailedItems []*BatchCreateFailedItem `json:"FailedItems,omitnil,omitempty" name:"FailedItems"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -506,12 +567,21 @@ func (r *CreateTokenPlanTeamOrderAndBuyResponse) FromJsonString(s string) error 
 
 // Predefined struct for user
 type DeleteApiKeyRequestParams struct {
+	// <p>API Key ID.</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
+	// <p>Platform type. Value: maas.</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 }
 
 type DeleteApiKeyRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>API Key ID.</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
+
+	// <p>Platform type. Value: maas.</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 }
 
 func (r *DeleteApiKeyRequest) ToJsonString() string {
@@ -526,7 +596,8 @@ func (r *DeleteApiKeyRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ApiKeyId")
+	delete(f, "Platform")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteApiKeyRequest has unknown keys!", "")
 	}
@@ -556,21 +627,72 @@ func (r *DeleteApiKeyResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DeleteEndpointRequestParams struct {
+
+}
+
+type DeleteEndpointRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DeleteEndpointRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEndpointRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DeleteEndpointRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DeleteEndpointResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DeleteEndpointResponse struct {
+	*tchttp.BaseResponse
+	Response *DeleteEndpointResponseParams `json:"Response"`
+}
+
+func (r *DeleteEndpointResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DeleteEndpointResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DeleteGlossaryEntriesRequestParams struct {
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology entry list to be deleted. At a time 200.
+	// Terminology entry list to be deleted. Up to 200 at a time.
 	Entries []*DeleteGlossaryEntryInput `json:"Entries,omitnil,omitempty" name:"Entries"`
 }
 
 type DeleteGlossaryEntriesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology entry list to be deleted. At a time 200.
+	// Terminology entry list to be deleted. Up to 200 at a time.
 	Entries []*DeleteGlossaryEntryInput `json:"Entries,omitnil,omitempty" name:"Entries"`
 }
 
@@ -617,20 +739,20 @@ func (r *DeleteGlossaryEntriesResponse) FromJsonString(s string) error {
 }
 
 type DeleteGlossaryEntryInput struct {
-	// Terminology entry ID. Obtain through the API DescribeGlossaryEntries.
+	// Term entry ID. You can obtain it through the DescribeGlossaryEntries API.
 	EntryId *string `json:"EntryId,omitnil,omitempty" name:"EntryId"`
 }
 
 // Predefined struct for user
 type DeleteGlossaryRequestParams struct {
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 }
 
 type DeleteGlossaryRequest struct {
 	*tchttp.BaseRequest
 	
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 }
 
@@ -731,38 +853,38 @@ func (r *DeleteTokenPlanApiKeyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyListRequestParams struct {
-	// Platform type. Currently supported values: maas.
+	// Platform type. Currently supported value: maas.
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// Number of returned results, defaults to 20, maximum value 100.
+	// Number of returned results. Default value: 20. Maximum value: 100.
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// Offset. Default value: 0.
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Filter condition list. Supported filter fields: apikeyId (API Key ID), apiKeyName (name), platform (platform type), status (status), bindType (binding type).
+	// Filter criteria list. Supported filter fields: apikeyId (API Key ID), apiKeyName (name), platform (platform type), status (status), bindType (binding type).
 	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Sorting condition list. Supported sorting field: apiKeyName
+	// List of sorting conditions. Supported sorting fields: apiKeyName.
 	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
 }
 
 type DescribeApiKeyListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Platform type. Currently supported values: maas.
+	// Platform type. Currently supported value: maas.
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// Number of returned results, defaults to 20, maximum value 100.
+	// Number of returned results. Default value: 20. Maximum value: 100.
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// Offset. Default value: 0.
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Filter condition list. Supported filter fields: apikeyId (API Key ID), apiKeyName (name), platform (platform type), status (status), bindType (binding type).
+	// Filter criteria list. Supported filter fields: apikeyId (API Key ID), apiKeyName (name), platform (platform type), status (status), bindType (binding type).
 	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Sorting condition list. Supported sorting field: apiKeyName
+	// List of sorting conditions. Supported sorting fields: apiKeyName.
 	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
 }
 
@@ -791,7 +913,7 @@ func (r *DescribeApiKeyListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyListResponseParams struct {
-	// API Key List.
+	// API key list.
 	ApiKeySet []*ApiKeyDetail `json:"ApiKeySet,omitnil,omitempty" name:"ApiKeySet"`
 
 	// Total number of eligible API keys.
@@ -819,26 +941,26 @@ func (r *DescribeApiKeyListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeApiKeyRequestParams struct {
-	// Platform type. Currently supported values: maas.
+	// Platform type. Currently supported value: maas
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// API Key ID. At least one of this or ApiKey is required. Prioritize ApiKeyId.
+	// API Key ID. Either this or ApiKey must be imported, with ApiKeyId prioritized.
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// API key plaintext. At least one of it and ApiKeyId must be imported.
+	// API key plaintext. Either this parameter or ApiKeyId must be passed in.
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 }
 
 type DescribeApiKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// Platform type. Currently supported values: maas.
+	// Platform type. Currently supported value: maas
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
-	// API Key ID. At least one of this or ApiKey is required. Prioritize ApiKeyId.
+	// API Key ID. Either this or ApiKey must be imported, with ApiKeyId prioritized.
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// API key plaintext. At least one of it and ApiKeyId must be imported.
+	// API key plaintext. Either this parameter or ApiKeyId must be passed in.
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 }
 
@@ -871,13 +993,13 @@ type DescribeApiKeyResponseParams struct {
 	// Name
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// API Key value (plaintext).
+	// API key value (plaintext).
 	ApiKey *string `json:"ApiKey,omitnil,omitempty" name:"ApiKey"`
 
 	// Remarks.
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// Platform type. Enumerate: maas.
+	// Platform type. Enumerated values: maas
 	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
 
 	// Root account.
@@ -889,34 +1011,34 @@ type DescribeApiKeyResponseParams struct {
 	// Status. Valid values: enable, disable.
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Binding type. Value: all (all models and access points), model_all_endpoint_custom (all models + custom access point), model_custom_endpoint_all (custom model + all access points), model_custom_endpoint_custom (custom model + custom access point).
+	// Binding type. Valid values: all (all models and access points), model_all_endpoint_custom (all models + custom access points), model_custom_endpoint_all (custom models + all access points), model_custom_endpoint_custom (custom models + custom access points).
 	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
 
 	// Creation time. Format: YYYY-MM-DD HH:mm:ss.
 	CreateTime *string `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// Last update time. Format: YYYY-MM-DD HH:mm:ss.
+	// Update time. Format: YYYY-MM-DD HH:mm:ss.
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// App ID.
+	// Application ID.
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
 	// Whether it is editable. true means editable, false means non-editable.
 	Editable *bool `json:"Editable,omitnil,omitempty" name:"Editable"`
 
-	// List of bound resources, case-sensitive for endpoint and model kind.
+	// List of bound resources. Distinguishes between endpoint and model types.
 	BindingItems []*BindingItem `json:"BindingItems,omitnil,omitempty" name:"BindingItems"`
 
-	// IP allowlist. Supports IPv4 and CIDR format. Empty array indicates no restriction.
+	// IP allowlist. IPv4 and CIDR formats are supported. An empty array indicates no IP restriction.
 	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 
 	// This field is empty when Platform is maas.
 	Creator *string `json:"Creator,omitnil,omitempty" name:"Creator"`
 
-	// Multi-dimensional information of Token quota. This field is not returned when unconfigured.
+	// Token quota multidimensional information. This field is not returned if no quota is configured.
 	QuotaSet []*QuotaInfo `json:"QuotaSet,omitnil,omitempty" name:"QuotaSet"`
 
-	// Token quota status. An empty string means no configuration. active means configured with current availability. inactive means configured but quota exhausted.
+	// Token quota status. An empty string means no quota package is configured. `active` means configured and currently available. `inactive` means configured but quota exhausted.
 	QuotaStatus *string `json:"QuotaStatus,omitnil,omitempty" name:"QuotaStatus"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -940,33 +1062,90 @@ func (r *DescribeApiKeyResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeEndpointRequestParams struct {
+	// <p>Inference service ID. You can obtain it through the DescribeEndpointList API.</p>
+	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
+}
+
+type DescribeEndpointRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Inference service ID. You can obtain it through the DescribeEndpointList API.</p>
+	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
+}
+
+func (r *DescribeEndpointRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEndpointRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "EndpointId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeEndpointRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeEndpointResponseParams struct {
+	// <p>Inference service detail.</p>
+	Endpoint *EndpointDetail `json:"Endpoint,omitnil,omitempty" name:"Endpoint"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeEndpointResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeEndpointResponseParams `json:"Response"`
+}
+
+func (r *DescribeEndpointResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeEndpointResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeGlossariesRequestParams struct {
-	// Number of returned results. Defaults to 20, maximum value is 100.
+	// Number of returned results. Default value: 20. Maximum value: 100.
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// Offset. Default value: 0.
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Filter condition list. Supported filter fields: GlossaryId (Termbase ID), Name, Source (source language code), Target (target language code).
+	// Filter criteria list. Supported filter fields: GlossaryId (Termbase ID), Name (name), Source (source language code), Target (target language code).
 	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Sorting condition list. Supported sorting fields: CreatedTime (creation time), UpdatedTime (last update time).
+	// List of sorting criteria. Supported sorting fields: CreatedTime (creation time) and UpdatedTime (update time).
 	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
 }
 
 type DescribeGlossariesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Number of returned results. Defaults to 20, maximum value is 100.
+	// Number of returned results. Default value: 20. Maximum value: 100.
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// Offset. Default value: 0.
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// Filter condition list. Supported filter fields: GlossaryId (Termbase ID), Name, Source (source language code), Target (target language code).
+	// Filter criteria list. Supported filter fields: GlossaryId (Termbase ID), Name (name), Source (source language code), Target (target language code).
 	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// Sorting condition list. Supported sorting fields: CreatedTime (creation time), UpdatedTime (last update time).
+	// List of sorting criteria. Supported sorting fields: CreatedTime (creation time) and UpdatedTime (update time).
 	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
 }
 
@@ -997,13 +1176,13 @@ type DescribeGlossariesResponseParams struct {
 	// Terminology repository list.
 	Items []*GlossaryItem `json:"Items,omitnil,omitempty" name:"Items"`
 
-	// Total number of eligible terminology repositories.
+	// Total number of eligible terminology databases.
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// Current page.
 	Current *int64 `json:"Current,omitnil,omitempty" name:"Current"`
 
-	// Size per page
+	// Size per page.
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1028,26 +1207,26 @@ func (r *DescribeGlossariesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeGlossaryEntriesRequestParams struct {
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Page number. Default is 1.
+	// Page number. Default value: 1.
 	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
 
-	// Size per page. The default value is 20, and the maximum value is 200.
+	// Size per page. Default value: 20. Maximum value: 200.
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 }
 
 type DescribeGlossaryEntriesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Page number. Default is 1.
+	// Page number. Default value: 1.
 	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
 
-	// Size per page. The default value is 20, and the maximum value is 200.
+	// Size per page. Default value: 20. Maximum value: 200.
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 }
 
@@ -1083,7 +1262,7 @@ type DescribeGlossaryEntriesResponseParams struct {
 	// Current page.
 	Page *int64 `json:"Page,omitnil,omitempty" name:"Page"`
 
-	// Size per page
+	// Size per page.
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1103,6 +1282,358 @@ func (r *DescribeGlossaryEntriesResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeGlossaryEntriesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelCapabilityListRequestParams struct {
+	// <p>API source. Value: Model (model plaza), ApiKey (inference service). Default value: Model.</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>Model ID. If not passed, query all capabilities. If passed, query the capability of the specified model. You can obtain it through the DescribeModelList API.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>Number of returned results. Default value: 20. Maximum value: 100.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Offset. Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Filter criteria list. Supported filter field: CapabilityName.</p>
+	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>Sorting criteria list.</p>
+	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
+}
+
+type DescribeModelCapabilityListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>API source. Value: Model (model plaza), ApiKey (inference service). Default value: Model.</p>
+	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
+
+	// <p>Model ID. If not passed, query all capabilities. If passed, query the capability of the specified model. You can obtain it through the DescribeModelList API.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>Number of returned results. Default value: 20. Maximum value: 100.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Offset. Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Filter criteria list. Supported filter field: CapabilityName.</p>
+	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>Sorting criteria list.</p>
+	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
+}
+
+func (r *DescribeModelCapabilityListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelCapabilityListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Source")
+	delete(f, "ModelId")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	delete(f, "Filters")
+	delete(f, "Sorts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeModelCapabilityListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelCapabilityListResponseParams struct {
+	// <p>Ability list.</p>
+	CapabilitySet []*ModelCapability `json:"CapabilitySet,omitnil,omitempty" name:"CapabilitySet"`
+
+	// <p>Total number of eligible capacities.</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeModelCapabilityListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeModelCapabilityListResponseParams `json:"Response"`
+}
+
+func (r *DescribeModelCapabilityListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelCapabilityListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelEndpointListRequestParams struct {
+	// <p>Offset, starts from 0. Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Number of results per page. Default value: 20. Maximum value: 100.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Filter criteria list. Supported filter fields: Status (status, parameter value ACTIVE/INACTIVE), ChargeType (billing mode, parameter value FREE/TOKEN), RequestSource (create source, parameter value MC/GW), ModelName (model name), ModelId (model ID), PaymentEnabled (whether postpaid mode is enabled, parameter value true/false).</p>
+	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>List of sorting conditions. Supported sorting fields: CreatedTime, UpdatedTime. The default sorting rule is used when not specified.</p>
+	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
+}
+
+type DescribeModelEndpointListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Offset, starts from 0. Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+
+	// <p>Number of results per page. Default value: 20. Maximum value: 100.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Filter criteria list. Supported filter fields: Status (status, parameter value ACTIVE/INACTIVE), ChargeType (billing mode, parameter value FREE/TOKEN), RequestSource (create source, parameter value MC/GW), ModelName (model name), ModelId (model ID), PaymentEnabled (whether postpaid mode is enabled, parameter value true/false).</p>
+	Filters []*RequestFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// <p>List of sorting conditions. Supported sorting fields: CreatedTime, UpdatedTime. The default sorting rule is used when not specified.</p>
+	Sorts []*RequestSort `json:"Sorts,omitnil,omitempty" name:"Sorts"`
+}
+
+func (r *DescribeModelEndpointListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelEndpointListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Offset")
+	delete(f, "Limit")
+	delete(f, "Filters")
+	delete(f, "Sorts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeModelEndpointListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelEndpointListResponseParams struct {
+	// <p>Model access point list.</p>
+	ModelEndpointSet []*ModelEndpointView `json:"ModelEndpointSet,omitnil,omitempty" name:"ModelEndpointSet"`
+
+	// <p>Total number of qualified instances.</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeModelEndpointListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeModelEndpointListResponseParams `json:"Response"`
+}
+
+func (r *DescribeModelEndpointListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelEndpointListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelListRequestParams struct {
+	// <p>Model ID list. Supports up to 10, duplicates not supported.</p>
+	ModelIds []*string `json:"ModelIds,omitnil,omitempty" name:"ModelIds"`
+
+	// <p>Model name list. A maximum of 10, duplicates not supported.</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>Model type list, filter models of the specified type. A maximum of 10, no support for duplicates. Values: Text, Vision, Multimodal, Speech, Embedding.</p>
+	ModelTypes []*string `json:"ModelTypes,omitnil,omitempty" name:"ModelTypes"`
+
+	// <p>Model tag</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>Number of returned results. Default value: 20. Maximum value: 100.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Offset. Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeModelListRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Model ID list. Supports up to 10, duplicates not supported.</p>
+	ModelIds []*string `json:"ModelIds,omitnil,omitempty" name:"ModelIds"`
+
+	// <p>Model name list. A maximum of 10, duplicates not supported.</p>
+	ModelNames []*string `json:"ModelNames,omitnil,omitempty" name:"ModelNames"`
+
+	// <p>Model type list, filter models of the specified type. A maximum of 10, no support for duplicates. Values: Text, Vision, Multimodal, Speech, Embedding.</p>
+	ModelTypes []*string `json:"ModelTypes,omitnil,omitempty" name:"ModelTypes"`
+
+	// <p>Model tag</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>Number of returned results. Default value: 20. Maximum value: 100.</p>
+	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// <p>Offset. Default value: 0.</p>
+	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeModelListRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelListRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ModelIds")
+	delete(f, "ModelNames")
+	delete(f, "ModelTypes")
+	delete(f, "Tags")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeModelListRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelListResponseParams struct {
+	// <p>Model list.</p>
+	ModelSet []*Model `json:"ModelSet,omitnil,omitempty" name:"ModelSet"`
+
+	// <p>Total number of eligible models.</p>
+	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeModelListResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeModelListResponseParams `json:"Response"`
+}
+
+func (r *DescribeModelListResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelQuotaRequestParams struct {
+	// <p>Model ID. You can obtain it through DescribeModelList.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+}
+
+type DescribeModelQuotaRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Model ID. You can obtain it through DescribeModelList.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+}
+
+func (r *DescribeModelQuotaRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelQuotaRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ModelId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeModelQuotaRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeModelQuotaResponseParams struct {
+	// <p>Model ID.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>TPM limit (Tokens Per Minute). This field will not be returned if the model has no quota configured.</p>
+	TPMLimit *int64 `json:"TPMLimit,omitnil,omitempty" name:"TPMLimit"`
+
+	// <p>RPM limit (Request Per Minute). This field will not be returned if the model has no quota configured.</p>
+	RPMLimit *int64 `json:"RPMLimit,omitnil,omitempty" name:"RPMLimit"`
+
+	// <p>TPM assurance package input quota</p>
+	TPMInputQuotaLimit *int64 `json:"TPMInputQuotaLimit,omitnil,omitempty" name:"TPMInputQuotaLimit"`
+
+	// <p>TPM assurance package output quota</p>
+	TPMOutputQuotaLimit *int64 `json:"TPMOutputQuotaLimit,omitnil,omitempty" name:"TPMOutputQuotaLimit"`
+
+	// <p>TPM reserved input quota</p>
+	TPMInputReserveLimit *int64 `json:"TPMInputReserveLimit,omitnil,omitempty" name:"TPMInputReserveLimit"`
+
+	// <p>TPM reservation output quota</p>
+	TPMOutputReserveLimit *int64 `json:"TPMOutputReserveLimit,omitnil,omitempty" name:"TPMOutputReserveLimit"`
+
+	// <p>TPM reservation postpaid input quota</p>
+	TPMInputReservePostPaidLimit *int64 `json:"TPMInputReservePostPaidLimit,omitnil,omitempty" name:"TPMInputReservePostPaidLimit"`
+
+	// <p>TPM reservation postpaid output quota</p>
+	TPMOutputReservePostPaidLimit *int64 `json:"TPMOutputReservePostPaidLimit,omitnil,omitempty" name:"TPMOutputReservePostPaidLimit"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeModelQuotaResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeModelQuotaResponseParams `json:"Response"`
+}
+
+func (r *DescribeModelQuotaResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeModelQuotaResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -1447,6 +1978,108 @@ func (r *DescribeTokenPlanListResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type DescribeTokenPlanPersonalPackageRequestParams struct {
+	// <p>Product type. Parameter values: personal (personal edition), personal-hunyuan (personal edition Hunyuan).</p>
+	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+}
+
+type DescribeTokenPlanPersonalPackageRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Product type. Parameter values: personal (personal edition), personal-hunyuan (personal edition Hunyuan).</p>
+	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+}
+
+func (r *DescribeTokenPlanPersonalPackageRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTokenPlanPersonalPackageRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ProductType")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeTokenPlanPersonalPackageRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeTokenPlanPersonalPackageResponseParams struct {
+	// <p>Product type.</p>
+	ProductType *string `json:"ProductType,omitnil,omitempty" name:"ProductType"`
+
+	// <p>Package status. Valid values: active, processing, failed, isolated, destroyed, used_up, stopped, unpurchased.</p>
+	PackageStatus *string `json:"PackageStatus,omitnil,omitempty" name:"PackageStatus"`
+
+	// <p>Billing resource ID</p>
+	ResourceId *string `json:"ResourceId,omitnil,omitempty" name:"ResourceId"`
+
+	// <p>Total quota.</p>
+	TotalCredits *string `json:"TotalCredits,omitnil,omitempty" name:"TotalCredits"`
+
+	// <p>Used quota.</p>
+	TotalUsed *string `json:"TotalUsed,omitnil,omitempty" name:"TotalUsed"`
+
+	// <p>Single period limit.</p>
+	CycleCredits *string `json:"CycleCredits,omitnil,omitempty" name:"CycleCredits"`
+
+	// <p>Total number of periods.</p>
+	TotalCycles *int64 `json:"TotalCycles,omitnil,omitempty" name:"TotalCycles"`
+
+	// <p>Serial number in the current cycle.</p>
+	CurrentCycle *int64 `json:"CurrentCycle,omitnil,omitempty" name:"CurrentCycle"`
+
+	// <p>Remaining cycles.</p>
+	RemainCycles *int64 `json:"RemainCycles,omitnil,omitempty" name:"RemainCycles"`
+
+	// <p>Package activation time in ISO 8601 format.</p>
+	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>Package expiration time in ISO 8601 format.</p>
+	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
+
+	// <p>Expiration date in the current cycle, in ISO 8601 format.</p>
+	PeriodEndDate *string `json:"PeriodEndDate,omitnil,omitempty" name:"PeriodEndDate"`
+
+	// <p>Auto-renewal flag. Value: 0 (not enabled), 1 (enabled).</p>
+	AutoRenewFlag *int64 `json:"AutoRenewFlag,omitnil,omitempty" name:"AutoRenewFlag"`
+
+	// <p>Number of output tokens</p><p>Unit: tokens</p>
+	OutputToken *int64 `json:"OutputToken,omitnil,omitempty" name:"OutputToken"`
+
+	// <p>Number of input tokens</p><p>Unit: token</p>
+	InputToken *int64 `json:"InputToken,omitnil,omitempty" name:"InputToken"`
+
+	// <p>Cache hit token count</p><p>Unit: token</p>
+	CacheToken *int64 `json:"CacheToken,omitnil,omitempty" name:"CacheToken"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeTokenPlanPersonalPackageResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeTokenPlanPersonalPackageResponseParams `json:"Response"`
+}
+
+func (r *DescribeTokenPlanPersonalPackageResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeTokenPlanPersonalPackageResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeTokenPlanRequestParams struct {
 	// Package ID. You can obtain it through the DescribeTokenPlanList API.
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
@@ -1559,8 +2192,11 @@ type DescribeUsageRankListRequestParams struct {
 	// <p>End time (open interval) in RFC3339 format. The maximum span from StartTime is 90 days.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Metric family switch field.</p><ul><li>tokens (default): Token consumption chart (statistics=sum), supports Dimension = apikey/endpoint/model</li><li>search [to be launched]: Online search call count (statistics=sum), only supports Dimension = model</li><li>Other values return InvalidParameter.</li></ul><p>Enum values:</p><ul><li>tokens: tokens</li></ul>
+	// <p>Metric family switch field.</p><ul><li>tokens (default): Token consumption (statistics=sum), supports Dimension = apikey/endpoint/model</li><li>search: Online search call count (statistics=sum), only supports Dimension = model</li><li>apikey_usage: APIKey anchored usage statistics (unfolded by model or access point under an APIKey) (statistics=sum), supports Dimension = endpoint/model</li><li>Other values return InvalidParameter.</li></ul>
 	MetricType *string `json:"MetricType,omitnil,omitempty" name:"MetricType"`
+
+	// <p>Anchor object, used to narrow down the statistical scope "within which specific object". Required when MetricType is apikey_usage.<br>For whether/how to use Anchor for each MetricType, see the MetricType field description.</p>
+	Anchor *string `json:"Anchor,omitnil,omitempty" name:"Anchor"`
 
 	// <p>Dimension filtering value. An empty string indicates querying all objects; a non-empty string indicates querying only the specified single object (for example, a designated APIKey ID). Maximum 256 characters.</p>
 	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
@@ -1573,6 +2209,9 @@ type DescribeUsageRankListRequestParams struct {
 
 	// <p>Whether to return full result.</p><ul><li>false (default): Return TopList in pages by Offset (10 items per page). Each object contains <br>Series time series points for drawing curves.</li><li>true: Ignore Offset and return the full object list without Series (CSV export scenario).</li></ul>
 	ShowAll *bool `json:"ShowAll,omitnil,omitempty" name:"ShowAll"`
+
+	// <p>Sorting index key (selectable). For specific values, see MetricKeys in the response. If empty, sort in descending order by <code>MetricKeys[0]</code> (TotalToken for tokens/apikey_usage family, SearchRequestCount for search family). Illegal value returns InvalidParameter.</p>
+	SortKey *string `json:"SortKey,omitnil,omitempty" name:"SortKey"`
 }
 
 type DescribeUsageRankListRequest struct {
@@ -1587,8 +2226,11 @@ type DescribeUsageRankListRequest struct {
 	// <p>End time (open interval) in RFC3339 format. The maximum span from StartTime is 90 days.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Metric family switch field.</p><ul><li>tokens (default): Token consumption chart (statistics=sum), supports Dimension = apikey/endpoint/model</li><li>search [to be launched]: Online search call count (statistics=sum), only supports Dimension = model</li><li>Other values return InvalidParameter.</li></ul><p>Enum values:</p><ul><li>tokens: tokens</li></ul>
+	// <p>Metric family switch field.</p><ul><li>tokens (default): Token consumption (statistics=sum), supports Dimension = apikey/endpoint/model</li><li>search: Online search call count (statistics=sum), only supports Dimension = model</li><li>apikey_usage: APIKey anchored usage statistics (unfolded by model or access point under an APIKey) (statistics=sum), supports Dimension = endpoint/model</li><li>Other values return InvalidParameter.</li></ul>
 	MetricType *string `json:"MetricType,omitnil,omitempty" name:"MetricType"`
+
+	// <p>Anchor object, used to narrow down the statistical scope "within which specific object". Required when MetricType is apikey_usage.<br>For whether/how to use Anchor for each MetricType, see the MetricType field description.</p>
+	Anchor *string `json:"Anchor,omitnil,omitempty" name:"Anchor"`
 
 	// <p>Dimension filtering value. An empty string indicates querying all objects; a non-empty string indicates querying only the specified single object (for example, a designated APIKey ID). Maximum 256 characters.</p>
 	Target *string `json:"Target,omitnil,omitempty" name:"Target"`
@@ -1601,6 +2243,9 @@ type DescribeUsageRankListRequest struct {
 
 	// <p>Whether to return full result.</p><ul><li>false (default): Return TopList in pages by Offset (10 items per page). Each object contains <br>Series time series points for drawing curves.</li><li>true: Ignore Offset and return the full object list without Series (CSV export scenario).</li></ul>
 	ShowAll *bool `json:"ShowAll,omitnil,omitempty" name:"ShowAll"`
+
+	// <p>Sorting index key (selectable). For specific values, see MetricKeys in the response. If empty, sort in descending order by <code>MetricKeys[0]</code> (TotalToken for tokens/apikey_usage family, SearchRequestCount for search family). Illegal value returns InvalidParameter.</p>
+	SortKey *string `json:"SortKey,omitnil,omitempty" name:"SortKey"`
 }
 
 func (r *DescribeUsageRankListRequest) ToJsonString() string {
@@ -1619,10 +2264,12 @@ func (r *DescribeUsageRankListRequest) FromJsonString(s string) error {
 	delete(f, "StartTime")
 	delete(f, "EndTime")
 	delete(f, "MetricType")
+	delete(f, "Anchor")
 	delete(f, "Target")
 	delete(f, "Period")
 	delete(f, "Offset")
 	delete(f, "ShowAll")
+	delete(f, "SortKey")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeUsageRankListRequest has unknown keys!", "")
 	}
@@ -1634,10 +2281,10 @@ type DescribeUsageRankListResponseParams struct {
 	// <p>Statistical dimension of the backfill request.</p>
 	Dimension *string `json:"Dimension,omitnil,omitempty" name:"Dimension"`
 
-	// <p>Metrics family of the backfill request: tokens / search.</p>
+	// <p>Metrics family of the backfill request: The value is the same as the input parameter MetricType (tokens / search / apikey_usage)</p><p>Enumeration values:</p><ul><li>tokens: tokens</li></ul>
 	MetricType *string `json:"MetricType,omitnil,omitempty" name:"MetricType"`
 
-	// <p>List of metric keys actually included in Stats / Series / PageStats / TotalStats in this response, case-sensitive by MetricType: tokens=[Total,Input,Output,Cache], search=[SearchRequestCount,SearchCount]</p>
+	// <p>List of metric keys actually included in Stats / Series / PageStats / TotalStats in this response, case-sensitive by MetricType:<br>tokens=[TotalToken, InputTotalToken, OutputTotalToken, CacheTotalToken]<br>search=[SearchRequestCount,SearchCount]<br>apikey_usage=[TotalToken, InputTotalToken, OutputTotalToken, CacheTotalToken, RequestCount, RequestFailCount]</p>
 	MetricKeys []*string `json:"MetricKeys,omitnil,omitempty" name:"MetricKeys"`
 
 	// <p>View (data source)</p>
@@ -1664,7 +2311,7 @@ type DescribeUsageRankListResponseParams struct {
 	// <p>Timestamp sequence corresponding to the Series array (Unix seconds). Empty array when ShowAll=true.</p>
 	Timestamps []*int64 `json:"Timestamps,omitnil,omitempty" name:"Timestamps"`
 
-	// <p>Object ranking list, sorted by <code>MetricKeys[0]</code> in descending order. When ShowAll=false, it is the 10 objects on the current page (including Series); when ShowAll=true, it is all objects (excluding Series, used for CSV export).</p>
+	// <p>Object ranking list, sorted by SortKey in descending order. When ShowAll=false, it shows 10 objects on the current page (including Series); when ShowAll=true, it shows all objects (excluding Series, for CSV export).</p>
 	TopList []*UsageRankItem `json:"TopList,omitnil,omitempty" name:"TopList"`
 
 	// <p>Pagination statistics result</p>
@@ -1672,6 +2319,9 @@ type DescribeUsageRankListResponseParams struct {
 
 	// <p>Total statistics result</p>
 	TotalStats *UsageStats `json:"TotalStats,omitnil,omitempty" name:"TotalStats"`
+
+	// <p>Sorting index key</p>
+	SortKey *string `json:"SortKey,omitnil,omitempty" name:"SortKey"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -1693,11 +2343,64 @@ func (r *DescribeUsageRankListResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type EndpointDetail struct {
+	// <p>Inference service ID.</p>
+	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
+
+	// <p>Affiliated enterprise Space ID.</p>
+	WorkspaceId *string `json:"WorkspaceId,omitnil,omitempty" name:"WorkspaceId"`
+
+	// <p>Original inference service ID when unfolded across spaces; same as EndpointId when not unfolded.</p>
+	OriginEndpointId *string `json:"OriginEndpointId,omitnil,omitempty" name:"OriginEndpointId"`
+
+	// <p>Service name.</p>
+	EndpointName *string `json:"EndpointName,omitnil,omitempty" name:"EndpointName"`
+
+	// <p>Model name.</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>Model ID.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>Status. Valid values: ACTIVE (in use), INACTIVE (stopping).</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Service type. Parameter Value: TEXT_GENERATION (text generation), IMAGE_GENERATION (image generation), VIDEO_GENERATION (video generation).</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>Billing mode. Value: FREE (FREE trial), TOKEN (billing by TOKEN)</p><p>Enumeration values:</p><ul><li>FREE: FREE trial</li><li>TOKEN: billing by TOKEN</li></ul>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>Whether paid billing is enabled. true means the paid resource package is enabled, and false means use only the free quota.</p>
+	PaymentEnabled *bool `json:"PaymentEnabled,omitnil,omitempty" name:"PaymentEnabled"`
+
+	// <p>Billing detail info, JSON format string. Different ChargeType corresponds to different JSON structures:</p><ul><li>Free quota info (may be included in all types): {&quot;FreeQuota&quot;: {&quot;TotalQuota&quot;: 200, &quot;UsedQuota&quot;: 56, &quot;UsagePercent&quot;: 28, &quot;ExpireTime&quot;: &quot;2026-06-15T00:00:00Z&quot;}}</li><li>TPM type additionally includes: {&quot;Tpm&quot;: {&quot;TpmInputLimit&quot;: 1000, &quot;TpmOutputLimit&quot;: 1000}}</li><li>Other types: reserved for expansion.</li></ul>
+	ChargeDetail *string `json:"ChargeDetail,omitnil,omitempty" name:"ChargeDetail"`
+
+	// <p>Stop reason. It is returned when the status is INACTIVE. Value: FREE_QUOTA_EXHAUSTED (free quota exhausted), NO_FREE_PACKAGE (no available free package), INSUFFICIENT_BALANCE (insufficient balance, format: INSUFFICIENT_BALANCE:&lt;resource ID to be paid&gt;), BILLING_ISOLATED (account arrears isolation), INTERNAL_ERROR (internal error). When the value is INSUFFICIENT_BALANCE, the TPM package resource ID to be paid is attached after the colon. The frontend can guide users to go to the corresponding order page to complete payment.</p>
+	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
+
+	// <p>TPM (tokens per minute traffic throttling). If not set individually for the inference service, falls back to the default TPM value of the associated model.</p>
+	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>Automatic quota adjustment</p>
+	AutoAdjustQuota *int64 `json:"AutoAdjustQuota,omitnil,omitempty" name:"AutoAdjustQuota"`
+
+	// <p>RPM (traffic throttling by request count per minute). If no individual setting is configured for the inference service, the default RPM value of the associated model is used.</p>
+	RPM *int64 `json:"RPM,omitnil,omitempty" name:"RPM"`
+
+	// <p>Model status</p><p>Enumeration values:</p><ul><li>online: online</li><li>pre-offline: pre-offline</li><li>discontinued: stop new purchases</li><li>maintenance: maintenance</li><li>offline: offline</li></ul>
+	ModelStatus *string `json:"ModelStatus,omitnil,omitempty" name:"ModelStatus"`
+
+	// <p>Whether to participate in nighttime discounts. true means the access point participates in nighttime period discount pricing, and false means it does not.</p>
+	NightDiscountEnabled *bool `json:"NightDiscountEnabled,omitnil,omitempty" name:"NightDiscountEnabled"`
+}
+
 type GlossaryEntryInput struct {
-	// Source language terminology. Maximum 1000 characters.
+	// Terminology of the source language. Maximum length: 1000 characters.
 	SourceTerm *string `json:"SourceTerm,omitnil,omitempty" name:"SourceTerm"`
 
-	// Target language terminology. Maximum 1000 characters.
+	// Terminology of the target language. Maximum length: 1000 characters.
 	TargetTerm *string `json:"TargetTerm,omitnil,omitempty" name:"TargetTerm"`
 }
 
@@ -1705,13 +2408,13 @@ type GlossaryEntryItem struct {
 	// Terminology entry ID.
 	EntryId *string `json:"EntryId,omitnil,omitempty" name:"EntryId"`
 
-	// Source language terminology.
+	// Terminology in the source language.
 	SourceTerm *string `json:"SourceTerm,omitnil,omitempty" name:"SourceTerm"`
 
-	// Target language terminology.
+	// Terminology in the target language.
 	TargetTerm *string `json:"TargetTerm,omitnil,omitempty" name:"TargetTerm"`
 
-	// Last update time. Unix timestamp (ms).
+	// Update time. Unix timestamp (ms).
 	UpdatedAt *int64 `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 }
 
@@ -1719,10 +2422,10 @@ type GlossaryItem struct {
 	// Termbase ID.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology repository name.
+	// Termbase name.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Repository description.
+	// Terminology repository description.
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// Source language code.
@@ -1738,14 +2441,361 @@ type GlossaryItem struct {
 	UpdatedTime *string `json:"UpdatedTime,omitnil,omitempty" name:"UpdatedTime"`
 }
 
+type Model struct {
+	// <p>Model name.</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>Model ID.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>Model id alias list</p>
+	ExtraModelIds []*string `json:"ExtraModelIds,omitnil,omitempty" name:"ExtraModelIds"`
+
+	// <p>Model display name.</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>Model description.</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+
+	// <p>Model overview.</p>
+	Summary *string `json:"Summary,omitnil,omitempty" name:"Summary"`
+
+	// <p>Model type. Parameter values: Text, Vision, Multimodal, Speech, Embedding.</p><p>Enumeration values:</p><ul><li>Text: language model</li><li>Vision: vision model</li><li>Multimodal: multimodal model</li></ul>
+	ModelType *string `json:"ModelType,omitnil,omitempty" name:"ModelType"`
+
+	// <p>Model brand.</p>
+	Brand *string `json:"Brand,omitnil,omitempty" name:"Brand"`
+
+	// <p>Model icon.</p>
+	ModelImage *ModelImage `json:"ModelImage,omitnil,omitempty" name:"ModelImage"`
+
+	// <p>Model provider.</p>
+	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
+
+	// <p>Model provider details of markdown native content</p>
+	ProviderIntroduction *string `json:"ProviderIntroduction,omitnil,omitempty" name:"ProviderIntroduction"`
+
+	// <p>Model status. Value: online, offline.</p><p>Enumeration values:</p><ul><li>online: online</li><li>pre-offline: pre-offline</li><li>discontinued: stop new purchases</li><li>maintenance: maintaining</li></ul>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Tag list.</p>
+	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
+
+	// <p>Billing information list.</p>
+	ModelChargingInfo []*ModelChargingInfo `json:"ModelChargingInfo,omitnil,omitempty" name:"ModelChargingInfo"`
+
+	// <p>Model specification.</p>
+	ModelSpec *ModelSpec `json:"ModelSpec,omitnil,omitempty" name:"ModelSpec"`
+
+	// <p>Release time.</p>
+	ReleaseAt *string `json:"ReleaseAt,omitnil,omitempty" name:"ReleaseAt"`
+
+	// <p>Recommended sequence. A smaller value indicates a higher position.</p>
+	RecommendWeight *int64 `json:"RecommendWeight,omitnil,omitempty" name:"RecommendWeight"`
+
+	// <p>Model access information, including the availability configuration of the model in each site and region. If empty, it means no regional information is configured and the model is unavailable.</p>
+	ModelAccessInfo *ModelAccessInfo `json:"ModelAccessInfo,omitnil,omitempty" name:"ModelAccessInfo"`
+
+	// <p>Trial package information.</p>
+	FreeTrialInfo *ModelFreeTrialInfo `json:"FreeTrialInfo,omitnil,omitempty" name:"FreeTrialInfo"`
+
+	// <p>Model decommissioning time. When Status=pre-offline, the model decommissioning time will be configured.</p>
+	OfflineAt *string `json:"OfflineAt,omitnil,omitempty" name:"OfflineAt"`
+
+	// <p>Cessation of purchase time</p>
+	DiscontinuedAt *string `json:"DiscontinuedAt,omitnil,omitempty" name:"DiscontinuedAt"`
+}
+
+type ModelAccessInfo struct {
+	// List of regional availability for each site. If empty, it means no regional information is configured and the model is unavailable.
+	ModelSiteRegions []*ModelSiteRegion `json:"ModelSiteRegions,omitnil,omitempty" name:"ModelSiteRegions"`
+}
+
+type ModelCapability struct {
+	// <p>Capability flag.</p><p>Enumeration values:</p><ul><li>DeepThink: Deep thinking</li><li>StructOutput: Structured output</li><li>WebSearch: Online search</li><li>FunctionCall: Function Calling</li><li>InputText: Text input</li><li>InputImage: Image input</li><li>InputVideo: Video input</li><li>InputAudio: Audio input</li><li>Input3DModelFile: 3D model file input</li><li>InputFile: File input</li><li>OutputText: Text output</li><li>OutputImage: Image output</li><li>OutputVideo: Video output</li><li>OutputAudio: Audio output</li><li>Output3DModelFile: 3D model file output</li><li>CompletionsAPI: Completions API</li><li>AnthropicAPI: Anthropic API</li><li>ResponsesAPI: Response API</li></ul>
+	CapabilityName *string `json:"CapabilityName,omitnil,omitempty" name:"CapabilityName"`
+
+	// <p>Capacity value.</p><p>Enumeration values:</p><ul><li>true: support</li></ul>
+	CapabilityValue *string `json:"CapabilityValue,omitnil,omitempty" name:"CapabilityValue"`
+
+	// <p>Capacity display name.</p>
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>Capability description.</p>
+	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
+}
+
+type ModelChargingInfo struct {
+	// Billing type. Valid values: Uniform (unified billing), Tiered (tiered billing).
+	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
+
+	// Billing item name. For tiered billing, it indicates the interval flag. For unified billing, it is empty.
+	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
+
+	// Billing scenario, used to distinguish billing for different features of the same product.
+	Scenario *string `json:"Scenario,omitnil,omitempty" name:"Scenario"`
+
+	// Billing entry list. The sequence is the frontend display order.
+	ChargingItems []*ModelChargingItem `json:"ChargingItems,omitnil,omitempty" name:"ChargingItems"`
+
+	// Billing unit. Values: TOKEN, COUNT, CREDIT, PICTURE.
+	ChargeUnit *string `json:"ChargeUnit,omitnil,omitempty" name:"ChargeUnit"`
+
+	// Billing reference link.
+	Reference *string `json:"Reference,omitnil,omitempty" name:"Reference"`
+}
+
+type ModelChargingItem struct {
+	// <p>Price dimension flag. Values: Input, Output, Cache, Thinking, BatchInput, BatchOutput, BatchCache, ImageInput, ImageOutput, Search.</p>
+	PriceName *string `json:"PriceName,omitnil,omitempty" name:"PriceName"`
+
+
+	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
+
+	// <p>Price value.</p>
+	Price *string `json:"Price,omitnil,omitempty" name:"Price"`
+
+	// <p>Price unit. The backend directly provides text in the current language (for example, CNY/million tokens, CNY/image, points/time).</p>
+	PriceUnit *string `json:"PriceUnit,omitnil,omitempty" name:"PriceUnit"`
+
+	// <p>Peak price. Being empty indicates no peak pricing</p>
+	PeakPrice *string `json:"PeakPrice,omitnil,omitempty" name:"PeakPrice"`
+
+	// <p>Specifications description. For example, vision/speech models have values (such as with reference video 540P, image-to-video first frame 720P, action control 1080P, audio - unspecified timbre). Other models are empty.</p>
+	Specification *string `json:"Specification,omitnil,omitempty" name:"Specification"`
+
+	// <p>Token amount description. For example, vision/speech models have a value (such as 62,500 Tokens for the first second, and 15,625 Tokens per second subsequently), while other models are empty.</p>
+	Usage *string `json:"Usage,omitnil,omitempty" name:"Usage"`
+
+	// <p>Reference/estimated charge description. For example, vision/speech models have values (such as 0.625 CNY for the first second, 0.15625 CNY for each subsequent second). Other models are empty.</p>
+	ReferencePrice *string `json:"ReferencePrice,omitnil,omitempty" name:"ReferencePrice"`
+}
+
+type ModelEndpointView struct {
+	// <p>Inference service ID. The default gateway creation ID is identical to the model ID; console custom inference services start with ep-.</p>
+	EndpointId *string `json:"EndpointId,omitnil,omitempty" name:"EndpointId"`
+
+	// <p>Inference service name. It is the same as ModelId when inactive.</p>
+	EndpointName *string `json:"EndpointName,omitnil,omitempty" name:"EndpointName"`
+
+	// <p>Model ID.</p>
+	ModelId *string `json:"ModelId,omitnil,omitempty" name:"ModelId"`
+
+	// <p>Model id alias list</p>
+	ExtraModelIds []*string `json:"ExtraModelIds,omitnil,omitempty" name:"ExtraModelIds"`
+
+	// <p>Model name.</p>
+	ModelName *string `json:"ModelName,omitnil,omitempty" name:"ModelName"`
+
+	// <p>Status. Valid values: ACTIVE (running), INACTIVE (stopped).</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
+
+	// <p>Model status</p><p>Enumeration values:</p><ul><li>online: online</li><li>pre-offline: pre-offline</li><li>discontinued: stop new purchases</li><li>maintenance: maintaining</li><li>offline: offline</li></ul>
+	ModelStatus *string `json:"ModelStatus,omitnil,omitempty" name:"ModelStatus"`
+
+	// <p>Model billing unit (model dimension attribute, different from billing mode ChargeType). Values: TOKEN, COUNT, CREDIT, PICTURE. Empty when inactive.</p>
+	ModelChargeUnit *string `json:"ModelChargeUnit,omitnil,omitempty" name:"ModelChargeUnit"`
+
+	// <p>Service type. Fixed as TEXT_GENERATION (text generation).</p>
+	ServiceType *string `json:"ServiceType,omitnil,omitempty" name:"ServiceType"`
+
+	// <p>Billing mode. Parameter Value: FREE (FREE trial), TOKEN (billing by TOKEN). Empty when inactive.</p>
+	ChargeType *string `json:"ChargeType,omitnil,omitempty" name:"ChargeType"`
+
+	// <p>Whether postpaid mode is enabled. true means enabled, and false means not enabled. false when inactive.</p>
+	PaymentEnabled *bool `json:"PaymentEnabled,omitnil,omitempty" name:"PaymentEnabled"`
+
+	// <p>Billing detailed information, JSON format string, including free quota amount and other information. Empty when inactive.</p>
+	ChargeDetail *string `json:"ChargeDetail,omitnil,omitempty" name:"ChargeDetail"`
+
+	// <p>Stop reason. Returned when the status is INACTIVE. Values: FREE_QUOTA_EXHAUSTED (free quota exhausted), NO_FREE_PACKAGE (no available free package), INSUFFICIENT_BALANCE (insufficient balance), BILLING_ISOLATED (account arrears isolation), INTERNAL_ERROR (internal error).</p>
+	StopReason *string `json:"StopReason,omitnil,omitempty" name:"StopReason"`
+
+	// <p>rpm limit of the inference service. If not set, it is shown based on the model-dimensional rpm limit.</p>
+	RPM *int64 `json:"RPM,omitnil,omitempty" name:"RPM"`
+
+	// <p>tpm limit of the inference service. If not set, it is shown based on the model dimension tpm limit.</p>
+	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>Model icon.</p>
+	ModelImage *ModelImage `json:"ModelImage,omitnil,omitempty" name:"ModelImage"`
+
+	// <p>Model decommissioning time. When Status=pre-offline, the model decommissioning time will be configured.</p>
+	OfflineAt *string `json:"OfflineAt,omitnil,omitempty" name:"OfflineAt"`
+
+	// <p>Cessation of purchase time</p>
+	DiscontinuedAt *string `json:"DiscontinuedAt,omitnil,omitempty" name:"DiscontinuedAt"`
+
+	// <p>Whether to participate in nighttime discounts. true means the access point participates in nighttime period discount pricing, and false means it does not.</p>
+	NightDiscountEnabled *bool `json:"NightDiscountEnabled,omitnil,omitempty" name:"NightDiscountEnabled"`
+}
+
+type ModelFreeTrialInfo struct {
+	// Recommended sequence. A smaller value indicates a higher position. If empty, the default model weight is used.
+	RecommendWeight *int64 `json:"RecommendWeight,omitnil,omitempty" name:"RecommendWeight"`
+
+	// Experience package capacity.
+	CapacitySize *int64 `json:"CapacitySize,omitnil,omitempty" name:"CapacitySize"`
+
+	// Capacity unit. Value: token.
+	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
+
+	// Validity period in days (for example, 90 days). Being empty indicates no deadline.
+	ValidityDays *int64 `json:"ValidityDays,omitnil,omitempty" name:"ValidityDays"`
+}
+
+type ModelImage struct {
+	// Icon URL.
+	Url *string `json:"Url,omitnil,omitempty" name:"Url"`
+}
+
+type ModelSiteRegion struct {
+	// Site identifier. Values: domestic (domestic site), international (international site).
+	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
+
+	// List of available regions under this site, following Tencent Cloud standard region codes (for example, ap-guangzhou, ap-beijing, ap-singapore, na-siliconvalley). An empty array means no available regions for this site.
+	Regions []*string `json:"Regions,omitnil,omitempty" name:"Regions"`
+}
+
+type ModelSpec struct {
+	// Tokens processed Per Minute.
+	TPM *string `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// Queries Per Minute.
+	QPM *string `json:"QPM,omitnil,omitempty" name:"QPM"`
+
+	// Maximum input Token length.
+	MaxInputToken *string `json:"MaxInputToken,omitnil,omitempty" name:"MaxInputToken"`
+
+	// Maximum output Token length.
+	MaxOutputToken *string `json:"MaxOutputToken,omitnil,omitempty" name:"MaxOutputToken"`
+
+	// Context window length.
+	ContextLength *string `json:"ContextLength,omitnil,omitempty" name:"ContextLength"`
+
+	// Number of concurrencies.
+	Concurrency *string `json:"Concurrency,omitnil,omitempty" name:"Concurrency"`
+
+	// Input requirement description.
+	InputDescription *string `json:"InputDescription,omitnil,omitempty" name:"InputDescription"`
+}
+
+// Predefined struct for user
+type ModifyApiKeyBindingsRequestParams struct {
+	// API Key ID.
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
+
+	// Platform type. Value: maas.
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// Binding type. Valid values: all (all models and access points), model_all_endpoint_custom (all models + custom access points), model_custom_endpoint_all (custom models + all access points), model_custom_endpoint_custom (custom models + custom access points).
+	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
+
+	// List of models or service bindings of the API key after modification
+	Bindings []*BindingItem `json:"Bindings,omitnil,omitempty" name:"Bindings"`
+}
+
+type ModifyApiKeyBindingsRequest struct {
+	*tchttp.BaseRequest
+	
+	// API Key ID.
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
+
+	// Platform type. Value: maas.
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// Binding type. Valid values: all (all models and access points), model_all_endpoint_custom (all models + custom access points), model_custom_endpoint_all (custom models + all access points), model_custom_endpoint_custom (custom models + custom access points).
+	BindType *string `json:"BindType,omitnil,omitempty" name:"BindType"`
+
+	// List of models or service bindings of the API key after modification
+	Bindings []*BindingItem `json:"Bindings,omitnil,omitempty" name:"Bindings"`
+}
+
+func (r *ModifyApiKeyBindingsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyApiKeyBindingsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ApiKeyId")
+	delete(f, "Platform")
+	delete(f, "BindType")
+	delete(f, "Bindings")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyApiKeyBindingsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyApiKeyBindingsResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyApiKeyBindingsResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyApiKeyBindingsResponseParams `json:"Response"`
+}
+
+func (r *ModifyApiKeyBindingsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyApiKeyBindingsResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
 // Predefined struct for user
 type ModifyApiKeyInfoRequestParams struct {
+	// <p>API Key ID.</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
+	// <p>Platform type. Value: maas.</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// <p>API key name. Maximum 128 characters. Not passing it means no modification.</p>
+	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
+
+	// <p>Remarks.</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>IP allowlist. Supports IPv4 (for example, 1.2.3.4) and CIDR (for example, 10.0.0.0/24) formats. IPv6 is not currently supported. Up to 50 entries, duplicates not supported. Pass an empty array to clear the allowlist (no IP limit). If not passed, no modification is made.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>[To modify the quota, the QuotaDesired parameter is recommended] Desired state of Token quota. Optional. If not passed, no modification is made. Passing an empty array means clearing. It is mutually exclusive with the Quotas (Token quota configuration) field and cannot be passed at the same time.</p>
+	QuotasDesired []*QuotasDesired `json:"QuotasDesired,omitnil,omitempty" name:"QuotasDesired"`
 }
 
 type ModifyApiKeyInfoRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>API Key ID.</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
+
+	// <p>Platform type. Value: maas.</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// <p>API key name. Maximum 128 characters. Not passing it means no modification.</p>
+	ApiKeyName *string `json:"ApiKeyName,omitnil,omitempty" name:"ApiKeyName"`
+
+	// <p>Remarks.</p>
+	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
+
+	// <p>IP allowlist. Supports IPv4 (for example, 1.2.3.4) and CIDR (for example, 10.0.0.0/24) formats. IPv6 is not currently supported. Up to 50 entries, duplicates not supported. Pass an empty array to clear the allowlist (no IP limit). If not passed, no modification is made.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
+
+	// <p>[To modify the quota, the QuotaDesired parameter is recommended] Desired state of Token quota. Optional. If not passed, no modification is made. Passing an empty array means clearing. It is mutually exclusive with the Quotas (Token quota configuration) field and cannot be passed at the same time.</p>
+	QuotasDesired []*QuotasDesired `json:"QuotasDesired,omitnil,omitempty" name:"QuotasDesired"`
 }
 
 func (r *ModifyApiKeyInfoRequest) ToJsonString() string {
@@ -1760,7 +2810,12 @@ func (r *ModifyApiKeyInfoRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ApiKeyId")
+	delete(f, "Platform")
+	delete(f, "ApiKeyName")
+	delete(f, "Remark")
+	delete(f, "IpWhitelist")
+	delete(f, "QuotasDesired")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyApiKeyInfoRequest has unknown keys!", "")
 	}
@@ -1791,12 +2846,27 @@ func (r *ModifyApiKeyInfoResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyApiKeyStatusRequestParams struct {
+	// <p>API Key ID.</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
+	// <p>Platform type. Value: maas.</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// <p>Status. Valid values: enable, disable.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type ModifyApiKeyStatusRequest struct {
 	*tchttp.BaseRequest
 	
+	// <p>API Key ID.</p>
+	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
+
+	// <p>Platform type. Value: maas.</p>
+	Platform *string `json:"Platform,omitnil,omitempty" name:"Platform"`
+
+	// <p>Status. Valid values: enable, disable.</p>
+	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 func (r *ModifyApiKeyStatusRequest) ToJsonString() string {
@@ -1811,7 +2881,9 @@ func (r *ModifyApiKeyStatusRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "ApiKeyId")
+	delete(f, "Platform")
+	delete(f, "Status")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyApiKeyStatusRequest has unknown keys!", "")
 	}
@@ -1842,20 +2914,20 @@ func (r *ModifyApiKeyStatusResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyGlossaryEntriesRequestParams struct {
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology entry list. At a time 200.
+	// Terminology entry list. Up to 200 at a time.
 	Entries []*ModifyGlossaryEntryInput `json:"Entries,omitnil,omitempty" name:"Entries"`
 }
 
 type ModifyGlossaryEntriesRequest struct {
 	*tchttp.BaseRequest
 	
-	// Termbase ID. Obtain through the API DescribeGlossaries.
+	// Termbase ID. You can obtain it through the DescribeGlossaries API.
 	GlossaryId *string `json:"GlossaryId,omitnil,omitempty" name:"GlossaryId"`
 
-	// Terminology entry list. At a time 200.
+	// Terminology entry list. Up to 200 at a time.
 	Entries []*ModifyGlossaryEntryInput `json:"Entries,omitnil,omitempty" name:"Entries"`
 }
 
@@ -1881,7 +2953,7 @@ func (r *ModifyGlossaryEntriesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyGlossaryEntriesResponseParams struct {
-	// Terminology entry list after modification.
+	// List of terminology entries after modification.
 	Entries []*GlossaryEntryItem `json:"Entries,omitnil,omitempty" name:"Entries"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1905,79 +2977,63 @@ func (r *ModifyGlossaryEntriesResponse) FromJsonString(s string) error {
 }
 
 type ModifyGlossaryEntryInput struct {
-	// Terminology entry ID. Obtain through the API DescribeGlossaryEntries.
+	// Term entry ID. You can obtain it through the DescribeGlossaryEntries API.
 	EntryId *string `json:"EntryId,omitnil,omitempty" name:"EntryId"`
 
-	// Source language terminology. Maximum 1000 characters. If not passed, remain unchanged.
+	// Terminology of the source language. Maximum length: 1000 characters. If not specified, it remains unchanged.
 	SourceTerm *string `json:"SourceTerm,omitnil,omitempty" name:"SourceTerm"`
 
-	// Target language terminology. Maximum 1000 characters. Remain unchanged if not passed.
+	// Terminology of the target language. Maximum length: 1000 characters. If not passed, it remains unchanged.
 	TargetTerm *string `json:"TargetTerm,omitnil,omitempty" name:"TargetTerm"`
 }
 
 // Predefined struct for user
 type ModifyTokenPlanApiKeyRequestParams struct {
-	// API Key ID.
+	// <p>API Key ID.</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// Available model list. If this parameter is not specified, no modification is made.
-	// 
-	// - If the package type is enterprise professional:
-	// 1) Input "all": use all models supported by the package
-	// 2) Import Model ID: specify a specific model. "all" and a specific Model ID cannot be specified at the same time.
-	// 
-	// -If the package type is enterprise lightweight edition, do not pass in this parameter.
+	// <p>List of available models. If not provided, no modification is made.</p><ul><li><p>If the package type is the enterprise edition professional package:<br>1) Pass in "all": use all models supported by the package.<br>2) Pass in a Model ID: specify a specific model. "all" and specific Model IDs cannot be specified at the same time.</p></li><li><p>If the package type is the enterprise edition lite package, this parameter is not allowed.</p></li></ul>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// Dedicated limit. If this parameter is not specified, no modification will be made. Unit:
-	// 
-	// -Package type: professional. Measurement unit: point.
-	// - Package type is lite package, and the measurement unit is token.
+	// <p>Exclusive limit. If not passed, no modification will be made. Measurement units:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no modification is made. Measurement units are as follows:
-	// -Package type: professional. Measurement unit: point.
-	// - Package type is lite package, and the measurement unit is token.
+	// <p>Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no modification is made. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// Whether to enable the API Key. Values: enable (enable), disable (disable). If not passed, no modification is made.
+	// <p>Whether to enable the API Key. Values: enable (enable), disable (disable). If not passed, no modification is made.</p>
 	UseStatus *string `json:"UseStatus,omitnil,omitempty" name:"UseStatus"`
 
-	// TPM (Tokens Per Minute) limit. If not passed, no modification will be made. Must be >= 0 and <= the package TPM.
+	// <p>TPM (Tokens Per Minute) limit. If not passed, no modification will be made. Must be >= 0 and <= the package TPM.</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP allowlist. If not passed, no modification is made. An empty array means clearing (no IP restriction). A non-empty array means overwriting. IPv4 single addresses (for example, 1.2.3.4) and IPv4 CIDR (for example, 10.0.0.0/24) formats are supported, with up to 50 entries. The name must be unique. IPv6 and IP ranges are not supported.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 }
 
 type ModifyTokenPlanApiKeyRequest struct {
 	*tchttp.BaseRequest
 	
-	// API Key ID.
+	// <p>API Key ID.</p>
 	ApiKeyId *string `json:"ApiKeyId,omitnil,omitempty" name:"ApiKeyId"`
 
-	// Available model list. If this parameter is not specified, no modification is made.
-	// 
-	// - If the package type is enterprise professional:
-	// 1) Input "all": use all models supported by the package
-	// 2) Import Model ID: specify a specific model. "all" and a specific Model ID cannot be specified at the same time.
-	// 
-	// -If the package type is enterprise lightweight edition, do not pass in this parameter.
+	// <p>List of available models. If not provided, no modification is made.</p><ul><li><p>If the package type is the enterprise edition professional package:<br>1) Pass in "all": use all models supported by the package.<br>2) Pass in a Model ID: specify a specific model. "all" and specific Model IDs cannot be specified at the same time.</p></li><li><p>If the package type is the enterprise edition lite package, this parameter is not allowed.</p></li></ul>
 	AllowedModels []*string `json:"AllowedModels,omitnil,omitempty" name:"AllowedModels"`
 
-	// Dedicated limit. If this parameter is not specified, no modification will be made. Unit:
-	// 
-	// -Package type: professional. Measurement unit: point.
-	// - Package type is lite package, and the measurement unit is token.
+	// <p>Exclusive limit. If not passed, no modification will be made. Measurement units:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>
 	ExclusiveQuota *int64 `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no modification is made. Measurement units are as follows:
-	// -Package type: professional. Measurement unit: point.
-	// - Package type is lite package, and the measurement unit is token.
+	// <p>Total credit limit. -1 means unlimited. It must be -1 or greater than or equal to the current ExclusiveQuota of the API Key. If not passed, no modification is made. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>
 	TotalQuota *int64 `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
-	// Whether to enable the API Key. Values: enable (enable), disable (disable). If not passed, no modification is made.
+	// <p>Whether to enable the API Key. Values: enable (enable), disable (disable). If not passed, no modification is made.</p>
 	UseStatus *string `json:"UseStatus,omitnil,omitempty" name:"UseStatus"`
 
-	// TPM (Tokens Per Minute) limit. If not passed, no modification will be made. Must be >= 0 and <= the package TPM.
+	// <p>TPM (Tokens Per Minute) limit. If not passed, no modification will be made. Must be >= 0 and <= the package TPM.</p>
 	TPM *int64 `json:"TPM,omitnil,omitempty" name:"TPM"`
+
+	// <p>IP allowlist. If not passed, no modification is made. An empty array means clearing (no IP restriction). A non-empty array means overwriting. IPv4 single addresses (for example, 1.2.3.4) and IPv4 CIDR (for example, 10.0.0.0/24) formats are supported, with up to 50 entries. The name must be unique. IPv6 and IP ranges are not supported.</p>
+	IpWhitelist []*string `json:"IpWhitelist,omitnil,omitempty" name:"IpWhitelist"`
 }
 
 func (r *ModifyTokenPlanApiKeyRequest) ToJsonString() string {
@@ -1998,6 +3054,7 @@ func (r *ModifyTokenPlanApiKeyRequest) FromJsonString(s string) error {
 	delete(f, "TotalQuota")
 	delete(f, "UseStatus")
 	delete(f, "TPM")
+	delete(f, "IpWhitelist")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyTokenPlanApiKeyRequest has unknown keys!", "")
 	}
@@ -2086,20 +3143,31 @@ func (r *ModifyTokenPlanApiKeySecretResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type QuotaCreateItem struct {
+	// <p>Quota cycle. Value: d (by day), m (by month), lifetime (total quota, no reset).</p>
+	CycleUnit *string `json:"CycleUnit,omitnil,omitempty" name:"CycleUnit"`
+
+	// <p>Dimensional current quota total amount (number of tokens) cannot be greater than 10 trillion. Use a string to avoid precision loss for large numbers.</p>
+	CycleCredits *string `json:"CycleCredits,omitnil,omitempty" name:"CycleCredits"`
+
+	// <p>Monthly quota start date. Selectable when CycleUnit is m. Value range: 1-31. Default: 1. For shorter months (for example, February), the downstream automatically uses the last day of the month.</p>
+	MonthStartDay *int64 `json:"MonthStartDay,omitnil,omitempty" name:"MonthStartDay"`
+}
+
 type QuotaInfo struct {
 	// Quota package ID.
 	PkgId *string `json:"PkgId,omitnil,omitempty" name:"PkgId"`
 
-	// Package status. Value: 1 (normal), 3 (exhausted), 4 (terminated).
+	// Quota package status. Value: 1 (normal), 3 (exhausted), 4 (terminated).
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Quota period. Value: d (by day), m (monthly), lifetime (total quota, no reset).
+	// Quota cycle. Value: d (by day), m (by month), lifetime (total quota, no reset).
 	CycleUnit *string `json:"CycleUnit,omitnil,omitempty" name:"CycleUnit"`
 
-	// Dimensional quota total amount (number of tokens). Use string to avoid precision loss.
+	// Dimensional quota for the current period (total number of tokens). Use a string to avoid precision loss for large numbers.
 	CycleCredits *string `json:"CycleCredits,omitnil,omitempty" name:"CycleCredits"`
 
-	// Dimensional used amount (number of tokens). Use string literal to avoid precision loss.
+	// Used amount in the current period for the dimension (number of tokens). Use a string to avoid precision loss for large numbers.
 	CycleUsed *string `json:"CycleUsed,omitnil,omitempty" name:"CycleUsed"`
 
 	// Quota effective start time.
@@ -2109,9 +3177,20 @@ type QuotaInfo struct {
 	ExpireTime *string `json:"ExpireTime,omitnil,omitempty" name:"ExpireTime"`
 }
 
+type QuotasDesired struct {
+	// <p>Quota cycle, required. Value: d (by day), m (by month), lifetime (total quota).</p>
+	CycleUnit *string `json:"CycleUnit,omitnil,omitempty" name:"CycleUnit"`
+
+	// <p>Single period limit (number of tokens), required, cannot be greater than 10 trillion. Use a string to avoid precision loss for large numbers. If the same dimension is different from the current one, it is deemed as an upgrade/downgrade.</p>
+	CycleCredits *string `json:"CycleCredits,omitnil,omitempty" name:"CycleCredits"`
+
+	// <p>Monthly quota start date. Selectable when CycleUnit=m, 1-31, default 1. For shorter months (for example, February), the downstream automatically uses the last day of the month. If a monthly quota package already exists, updating the monthly start date is deemed as a period window switch. The old package will be deleted and a new package added, and the cumulative quota will reset</p>
+	MonthStartDay *int64 `json:"MonthStartDay,omitnil,omitempty" name:"MonthStartDay"`
+}
+
 // Predefined struct for user
 type RenewTokenPlanTeamOrderRequestParams struct {
-	// Package ID, which can be obtained through the DescribeTokenPlanList API.
+	// Package ID. You can obtain it through the DescribeTokenPlanList API.
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
 	// Renewal duration. Unit: month. Must be greater than 0.
@@ -2121,7 +3200,7 @@ type RenewTokenPlanTeamOrderRequestParams struct {
 type RenewTokenPlanTeamOrderRequest struct {
 	*tchttp.BaseRequest
 	
-	// Package ID, which can be obtained through the DescribeTokenPlanList API.
+	// Package ID. You can obtain it through the DescribeTokenPlanList API.
 	TeamId *string `json:"TeamId,omitnil,omitempty" name:"TeamId"`
 
 	// Renewal duration. Unit: month. Must be greater than 0.
@@ -2180,7 +3259,7 @@ type RequestFilter struct {
 	// Filter operator. Values: EXACT (exact match), FUZZY (fuzzy matching), NOT (exclusion).
 	Op *string `json:"Op,omitnil,omitempty" name:"Op"`
 
-	// Filter value list. Supports up to 10.
+	// Filter value list. A maximum of 10 supported.
 	Values []*string `json:"Values,omitnil,omitempty" name:"Values"`
 }
 
@@ -2188,42 +3267,33 @@ type RequestSort struct {
 	// Sorting field name.
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Sorting order. Value: ASC (ascending), DESC (descending).
+	// Sorting order. Value: `ASC` (ascending) or `DESC` (descending).
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 }
 
 type SubPackageBalance struct {
-	// Dedicated limit. Units are as follows:
-	// -Package type: professional. Measurement unit: point.
-	// - Package type is lite package, and the measurement unit is token.
+	// <p>Exclusive limit. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>
 	ExclusiveQuota *string `json:"ExclusiveQuota,omitnil,omitempty" name:"ExclusiveQuota"`
 
-	// Used amount of the dedicated limit. The measurement units are as follows:
-	// -Package type: professional. Measurement unit: point.
-	// - Package type is lite package, and the measurement unit is token.
+	// <p>Used amount of the dedicated limit. The measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is lite, the measurement unit is token.</li></ul>
 	ExclusiveUsed *string `json:"ExclusiveUsed,omitnil,omitempty" name:"ExclusiveUsed"`
 
-	// Remaining exclusive quota. Units are as follows:
-	// -Package type: professional. Measurement unit: point.
-	// -Package type: lite package. Measurement unit: token.
+	// <p>Remaining exclusive quota. Units are as follows:</p><ul><li>For the Professional package type, the unit is points;</li><li>For the Light package type, the unit is tokens.</li></ul>
 	ExclusiveRemain *string `json:"ExclusiveRemain,omitnil,omitempty" name:"ExclusiveRemain"`
 
-	// Shared credit limit. -1 means unlimited. Measurement units are as follows:
-	// -Package type is professional package, measurement unit value is point;
-	// -Package type: lite package. Measurement unit: token.
+	// <p>Shared quota limit. -1 means unlimited. Measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is enterprise-auto, the measurement unit is token.</li></ul>
 	SharedQuota *string `json:"SharedQuota,omitnil,omitempty" name:"SharedQuota"`
 
-	// Used amount of the shared quota. Measurement units are as follows:
-	// -Package type is professional package, measurement unit value is point;
-	// -Package type: lite package. Measurement unit: token.
+	// <p>Used amount of the shared quota. The measurement units are as follows:</p><ul><li>If the package type is professional, the measurement unit is point;</li><li>If the package type is lite, the measurement unit is token.</li></ul>
 	SharedUsed *string `json:"SharedUsed,omitnil,omitempty" name:"SharedUsed"`
 
-	// Remaining shared quota. Units are described as follows:
-	// -Package type is professional package, measurement unit value is point;
-	// -Package type: lite package. Measurement unit: token.
+	// <p>Remaining shared quota. Units are as follows:</p><ul><li>For the Professional package type, the unit is points;</li><li>For the Light package type, the unit is tokens.</li></ul>
 	SharedRemain *string `json:"SharedRemain,omitnil,omitempty" name:"SharedRemain"`
 
-	// API Key package status. Valid values: 0 (normal), 1 (exhausted).
+	// <p>Total used capacity in the current cycle: exclusive_used + shared_used + overflow_used</p>
+	TotalUsed *string `json:"TotalUsed,omitnil,omitempty" name:"TotalUsed"`
+
+	// <p>API Key quota package status. Value: 0 (normal), 1 (exhausted).</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
@@ -2381,7 +3451,7 @@ type TokenPlanListItem struct {
 }
 
 type TokenPlanPackageInfo struct {
-	// Total quota. The unit is determined by the package type: credits for the Enterprise Professional package and tokens for the Enterprise auto package.
+	// Total quota. The unit varies by package type: credits (Enterprise Edition Professional), tokens (Enterprise Edition auto).
 	TotalQuota *string `json:"TotalQuota,omitnil,omitempty" name:"TotalQuota"`
 
 	// Total used quota. The unit varies by package type: credits (enterprise edition professional package), tokens (enterprise edition auto package)
@@ -2411,7 +3481,7 @@ type TokenPlanPackageInfo struct {
 	// Shared used credit. The unit varies by package type: credits (enterprise edition professional package), tokens (enterprise edition auto package)
 	SharedUsed *string `json:"SharedUsed,omitnil,omitempty" name:"SharedUsed"`
 
-	// Current period limit. The unit varies by package type: credits (Enterprise Edition Professional), tokens (Enterprise Edition auto).
+	// Current quota. The unit is determined by the package type: credits for the Enterprise Professional package and tokens for the Enterprise auto package.
 	CycleQuota *string `json:"CycleQuota,omitnil,omitempty" name:"CycleQuota"`
 
 	// Current cycle.
@@ -2526,16 +3596,16 @@ type UsageRankItem struct {
 }
 
 type UsageSeries struct {
-	// <p>Amount of total tokens used within a time period in JSON string form, for example, <code>&quot;[12,null,15]&quot;</code>.</p>
+	// <p>[tokens / apikey_usage family] Total token amount within a time period in JSON string form, for example <code>&quot;[12,null,15]&quot;</code>.</p>
 	TotalToken *string `json:"TotalToken,omitnil,omitempty" name:"TotalToken"`
 
-	// <p>Amount of input tokens used within a time period in JSON string form, for example, <code>&quot;[7,null,9]&quot;</code>.</p>
+	// <p>[tokens / apikey_usage family] Token input amount within a time period in JSON string form, for example <code>&quot;[7,null,9]&quot;</code>.</p>
 	InputTotalToken *string `json:"InputTotalToken,omitnil,omitempty" name:"InputTotalToken"`
 
-	// <p>Amount of output tokens used within a time period in JSON string form, for example, <code>&quot;[5,null,6]&quot;</code>.</p>
+	// <p>[tokens / apikey_usage family] Output token amount within a time period in JSON string form, for example <code>&quot;[5,null,6]&quot;</code>.</p>
 	OutputTotalToken *string `json:"OutputTotalToken,omitnil,omitempty" name:"OutputTotalToken"`
 
-	// <p>Read cache token count usage of the tokens family in JSON string form within a time period, for example, <code>&quot;[5,null,6]&quot;</code>.</p>
+	// <p>[tokens / apikey_usage family] Read cache token amount within a time period in JSON string form, for example <code>&quot;[5,null,6]&quot;</code>.</p>
 	CacheTotalToken *string `json:"CacheTotalToken,omitnil,omitempty" name:"CacheTotalToken"`
 
 	// <p>Usage of search requests in JSON string form within a time period, for example, <code>&quot;[5,null,6]&quot;</code>.</p>
@@ -2543,24 +3613,36 @@ type UsageSeries struct {
 
 	// <p>Usage of search engine call count in JSON string form within a time period, for example, <code>&quot;[5,null,6]&quot;</code>.</p>
 	SearchCount *string `json:"SearchCount,omitnil,omitempty" name:"SearchCount"`
+
+	// <p>[apikey_usage family] Request count within a time period in JSON string form, for example <code>&quot;[12,null,15]&quot;</code>.</p>
+	RequestCount *string `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
+
+	// <p>[apikey_usage family] Failed requests within a time period in JSON string form, for example &quot;[12,null,15]&quot;.</p>
+	RequestFailCount *string `json:"RequestFailCount,omitnil,omitempty" name:"RequestFailCount"`
 }
 
 type UsageStats struct {
-	// <p>Total tokens accumulated within a time period.</p>
+	// <p>[tokens / apikey_usage family] Total tokens within a time period.</p>
 	TotalToken *int64 `json:"TotalToken,omitnil,omitempty" name:"TotalToken"`
 
-	// <p>[tokens family] Total input tokens within a time period.</p>
+	// <p>[tokens / apikey_usage family] Total input tokens within a time period.</p>
 	InputTotalToken *int64 `json:"InputTotalToken,omitnil,omitempty" name:"InputTotalToken"`
 
-	// <p>[tokens family] Total output tokens within a time period.</p>
+	// <p>[tokens / apikey_usage family] Total output tokens within a time period.</p>
 	OutputTotalToken *int64 `json:"OutputTotalToken,omitnil,omitempty" name:"OutputTotalToken"`
 
-	// <p>[token family] Cumulative number of tokens read from the cache within a time period (cache hit part)</p>
+	// <p>[tokens / apikey_usage family] Cumulative read cache tokens within a time period (cache hit part). Note: CacheTotalToken is a subset of InputTotalToken (included).</p>
 	CacheTotalToken *int64 `json:"CacheTotalToken,omitnil,omitempty" name:"CacheTotalToken"`
 
-	// <p>Total online search requests in the [search group]</p>
+	// <p>Cumulative online search requests within a time period [search family]</p>
 	SearchRequestCount *int64 `json:"SearchRequestCount,omitnil,omitempty" name:"SearchRequestCount"`
 
-	// <p>[search family] Total search engine calls</p>
+	// <p>Cumulative search engine call count within a time period</p>
 	SearchCount *int64 `json:"SearchCount,omitnil,omitempty" name:"SearchCount"`
+
+	// <p>Cumulative request count within a time period [apikey_usage family]</p>
+	RequestCount *int64 `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
+
+	// <p>Cumulative failed requests within a time period [apikey_usage family]</p>
+	RequestFailCount *int64 `json:"RequestFailCount,omitnil,omitempty" name:"RequestFailCount"`
 }

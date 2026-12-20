@@ -555,14 +555,19 @@ func NewGetOcrVerificationResultResponse() (response *GetOcrVerificationResultRe
 //
 // error code that may be returned:
 //  AUTHFAILURE_SIGNATUREEXPIRE = "AuthFailure.SignatureExpire"
+//  FAILEDOPERATION_CARDCLASSIFYFAILED = "FailedOperation.CardClassifyFailed"
 //  FAILEDOPERATION_FIELDEXCEPTION = "FailedOperation.FieldException"
+//  FAILEDOPERATION_IDCARDTOOSMALL = "FailedOperation.IdCardTooSmall"
 //  FAILEDOPERATION_IMAGENOIDCARD = "FailedOperation.ImageNoIdCard"
 //  FAILEDOPERATION_IMAGENOSPECIFIEDCARD = "FailedOperation.ImageNoSpecifiedCard"
+//  FAILEDOPERATION_MULTICARDERROR = "FailedOperation.MultiCardError"
 //  FAILEDOPERATION_NOHKIDCARD = "FailedOperation.NoHKIDCard"
 //  FAILEDOPERATION_NOPASSPORT = "FailedOperation.NoPassport"
 //  FAILEDOPERATION_OCRFAILED = "FailedOperation.OcrFailed"
+//  FAILEDOPERATION_SAMESIDEIMAGES = "FailedOperation.SameSideImages"
 //  FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
 //  FAILEDOPERATION_UNOPENERROR = "FailedOperation.UnOpenError"
+//  FAILEDOPERATION_UNSUPPORTEDCARDTYPE = "FailedOperation.UnsupportedCardType"
 //  FAILEDOPERATION_WARNINGSERVICEFAILED = "FailedOperation.WarningServiceFailed"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUELIMIT = "InvalidParameterValue.InvalidParameterValueLimit"
 //  LIMITEXCEEDED_TOOLARGEFILEERROR = "LimitExceeded.TooLargeFileError"
@@ -578,14 +583,19 @@ func (c *Client) GetOcrVerificationResult(request *GetOcrVerificationResultReque
 //
 // error code that may be returned:
 //  AUTHFAILURE_SIGNATUREEXPIRE = "AuthFailure.SignatureExpire"
+//  FAILEDOPERATION_CARDCLASSIFYFAILED = "FailedOperation.CardClassifyFailed"
 //  FAILEDOPERATION_FIELDEXCEPTION = "FailedOperation.FieldException"
+//  FAILEDOPERATION_IDCARDTOOSMALL = "FailedOperation.IdCardTooSmall"
 //  FAILEDOPERATION_IMAGENOIDCARD = "FailedOperation.ImageNoIdCard"
 //  FAILEDOPERATION_IMAGENOSPECIFIEDCARD = "FailedOperation.ImageNoSpecifiedCard"
+//  FAILEDOPERATION_MULTICARDERROR = "FailedOperation.MultiCardError"
 //  FAILEDOPERATION_NOHKIDCARD = "FailedOperation.NoHKIDCard"
 //  FAILEDOPERATION_NOPASSPORT = "FailedOperation.NoPassport"
 //  FAILEDOPERATION_OCRFAILED = "FailedOperation.OcrFailed"
+//  FAILEDOPERATION_SAMESIDEIMAGES = "FailedOperation.SameSideImages"
 //  FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
 //  FAILEDOPERATION_UNOPENERROR = "FailedOperation.UnOpenError"
+//  FAILEDOPERATION_UNSUPPORTEDCARDTYPE = "FailedOperation.UnsupportedCardType"
 //  FAILEDOPERATION_WARNINGSERVICEFAILED = "FailedOperation.WarningServiceFailed"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUELIMIT = "InvalidParameterValue.InvalidParameterValueLimit"
 //  LIMITEXCEEDED_TOOLARGEFILEERROR = "LimitExceeded.TooLargeFileError"
@@ -1563,7 +1573,7 @@ func NewRecognizeGeneralCardVerificationResponse() (response *RecognizeGeneralCa
 // RecognizeGeneralCardVerification
 // This API performs unified verification on images of various card types worldwide. It supports automatic card type classification, field recognition, quality check, tampering (PS) detection, copy detection, recapture detection, format validation, and information consistency check. Candidate card types and check items can be flexibly combined.
 //
-// The following 20 document types are currently supported: Mainland China ID Card, Passport, Thai ID Card, Malaysian ID Card, Indonesian ID Card, Singapore ID Card, Philippine Driver's License, Philippine SSS ID, Philippine PRC ID, Philippine Postal ID Card, Philippine UMID, Philippine Voter ID, Philippine TIN Card, Philippine National ID, Philippine Health Card, Taiwan (China) ID Card, Vietnamese ID Card, Myanmar Driver's License, Brazilian ID Card, and Brazilian Driver's License.
+// The following 29 document types are currently supported: Mainland China ID Card, Hong Kong (China) ID Card, Macao (China) ID Card, Taiwan (China) ID Card, Hong Kong / Macao / Taiwan Travel Permit, Exit-Entry Permit (Hong Kong / Macao / Taiwan), Hong Kong / Macao / Taiwan Residence Permit, Passport, Thai ID Card, Thai Pink Card, Malaysian ID Card, Indonesian ID Card, Singapore ID Card, Philippine Driver's License, Philippine SSS ID, Philippine PRC ID, Philippine Postal ID Card, Philippine UMID, Philippine Voter ID, Philippine TIN Card, Philippine National ID, Philippine Health Card, Vietnamese ID Card, Myanmar Driver's License, Mexican Voter ID, Brazilian ID Card, Brazilian Driver's License, Brazilian Migrant Registration Card, and Brazilian Foreign National ID Card.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_CARDCLASSIFYFAILED = "FailedOperation.CardClassifyFailed"
@@ -1595,7 +1605,7 @@ func (c *Client) RecognizeGeneralCardVerification(request *RecognizeGeneralCardV
 // RecognizeGeneralCardVerification
 // This API performs unified verification on images of various card types worldwide. It supports automatic card type classification, field recognition, quality check, tampering (PS) detection, copy detection, recapture detection, format validation, and information consistency check. Candidate card types and check items can be flexibly combined.
 //
-// The following 20 document types are currently supported: Mainland China ID Card, Passport, Thai ID Card, Malaysian ID Card, Indonesian ID Card, Singapore ID Card, Philippine Driver's License, Philippine SSS ID, Philippine PRC ID, Philippine Postal ID Card, Philippine UMID, Philippine Voter ID, Philippine TIN Card, Philippine National ID, Philippine Health Card, Taiwan (China) ID Card, Vietnamese ID Card, Myanmar Driver's License, Brazilian ID Card, and Brazilian Driver's License.
+// The following 29 document types are currently supported: Mainland China ID Card, Hong Kong (China) ID Card, Macao (China) ID Card, Taiwan (China) ID Card, Hong Kong / Macao / Taiwan Travel Permit, Exit-Entry Permit (Hong Kong / Macao / Taiwan), Hong Kong / Macao / Taiwan Residence Permit, Passport, Thai ID Card, Thai Pink Card, Malaysian ID Card, Indonesian ID Card, Singapore ID Card, Philippine Driver's License, Philippine SSS ID, Philippine PRC ID, Philippine Postal ID Card, Philippine UMID, Philippine Voter ID, Philippine TIN Card, Philippine National ID, Philippine Health Card, Vietnamese ID Card, Myanmar Driver's License, Mexican Voter ID, Brazilian ID Card, Brazilian Driver's License, Brazilian Migrant Registration Card, and Brazilian Foreign National ID Card.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_CARDCLASSIFYFAILED = "FailedOperation.CardClassifyFailed"
