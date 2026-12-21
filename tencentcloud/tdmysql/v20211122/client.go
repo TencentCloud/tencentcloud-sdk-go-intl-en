@@ -3055,6 +3055,74 @@ func (c *Client) ModifyMaintenanceWindowWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyPasswordComplexityRequest() (request *ModifyPasswordComplexityRequest) {
+    request = &ModifyPasswordComplexityRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmysql", APIVersion, "ModifyPasswordComplexity")
+    
+    
+    return
+}
+
+func NewModifyPasswordComplexityResponse() (response *ModifyPasswordComplexityResponse) {
+    response = &ModifyPasswordComplexityResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPasswordComplexity
+// This API is used to modify password complexity.
+//
+// error code that may be returned:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_DBUPDATEINSTANCEERROR = "FailedOperation.DBUpdateInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
+//  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  INVALIDPARAMETERVALUE_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameterValue.PasswordComplexityParamError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+//  OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
+func (c *Client) ModifyPasswordComplexity(request *ModifyPasswordComplexityRequest) (response *ModifyPasswordComplexityResponse, err error) {
+    return c.ModifyPasswordComplexityWithContext(context.Background(), request)
+}
+
+// ModifyPasswordComplexity
+// This API is used to modify password complexity.
+//
+// error code that may be returned:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_DBUPDATEINSTANCEERROR = "FailedOperation.DBUpdateInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  FAILEDOPERATION_PASSWORDCOMPLEXITYPERSISTERROR = "FailedOperation.PasswordComplexityPersistError"
+//  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  INVALIDPARAMETERVALUE_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameterValue.PasswordComplexityParamError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+//  OPERATIONDENIED_PASSWORDCOMPLEXITYUPDATINGERROR = "OperationDenied.PasswordComplexityUpdatingError"
+func (c *Client) ModifyPasswordComplexityWithContext(ctx context.Context, request *ModifyPasswordComplexityRequest) (response *ModifyPasswordComplexityResponse, err error) {
+    if request == nil {
+        request = NewModifyPasswordComplexityRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmysql", APIVersion, "ModifyPasswordComplexity")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPasswordComplexity require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPasswordComplexityResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyUserPrivilegesRequest() (request *ModifyUserPrivilegesRequest) {
     request = &ModifyUserPrivilegesRequest{
         BaseRequest: &tchttp.BaseRequest{},

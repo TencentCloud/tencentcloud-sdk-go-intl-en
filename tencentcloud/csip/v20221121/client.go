@@ -32261,6 +32261,60 @@ func (c *Client) DescribeListenerListWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeLogAnalysisAccessConfigRequest() (request *DescribeLogAnalysisAccessConfigRequest) {
+    request = &DescribeLogAnalysisAccessConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessConfig")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessConfigResponse() (response *DescribeLogAnalysisAccessConfigResponse) {
+    response = &DescribeLogAnalysisAccessConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessConfig
+// This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeLogAnalysisAccessConfig(request *DescribeLogAnalysisAccessConfigRequest) (response *DescribeLogAnalysisAccessConfigResponse, err error) {
+    return c.DescribeLogAnalysisAccessConfigWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessConfig
+// This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeLogAnalysisAccessConfigWithContext(ctx context.Context, request *DescribeLogAnalysisAccessConfigRequest) (response *DescribeLogAnalysisAccessConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLoginTypeGlobalConfRequest() (request *DescribeLoginTypeGlobalConfRequest) {
     request = &DescribeLoginTypeGlobalConfRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -32284,15 +32338,9 @@ func NewDescribeLoginTypeGlobalConfResponse() (response *DescribeLoginTypeGlobal
 // This API is used to obtain the global configuration for anti-uninstallation.
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 func (c *Client) DescribeLoginTypeGlobalConf(request *DescribeLoginTypeGlobalConfRequest) (response *DescribeLoginTypeGlobalConfResponse, err error) {
     return c.DescribeLoginTypeGlobalConfWithContext(context.Background(), request)
 }
@@ -32301,15 +32349,9 @@ func (c *Client) DescribeLoginTypeGlobalConf(request *DescribeLoginTypeGlobalCon
 // This API is used to obtain the global configuration for anti-uninstallation.
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 func (c *Client) DescribeLoginTypeGlobalConfWithContext(ctx context.Context, request *DescribeLoginTypeGlobalConfRequest) (response *DescribeLoginTypeGlobalConfResponse, err error) {
     if request == nil {
         request = NewDescribeLoginTypeGlobalConfRequest()
@@ -46737,6 +46779,60 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyLogAnalysisAccessConfigRequest() (request *ModifyLogAnalysisAccessConfigRequest) {
+    request = &ModifyLogAnalysisAccessConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisAccessConfig")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisAccessConfigResponse() (response *ModifyLogAnalysisAccessConfigResponse) {
+    response = &ModifyLogAnalysisAccessConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisAccessConfig
+// This API is used to modify the log ingestion overview information.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyLogAnalysisAccessConfig(request *ModifyLogAnalysisAccessConfigRequest) (response *ModifyLogAnalysisAccessConfigResponse, err error) {
+    return c.ModifyLogAnalysisAccessConfigWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisAccessConfig
+// This API is used to modify the log ingestion overview information.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyLogAnalysisAccessConfigWithContext(ctx context.Context, request *ModifyLogAnalysisAccessConfigRequest) (response *ModifyLogAnalysisAccessConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisAccessConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisAccessConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisAccessConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLogAnalysisCLSDeliveryDetailRequest() (request *ModifyLogAnalysisCLSDeliveryDetailRequest) {
     request = &ModifyLogAnalysisCLSDeliveryDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -46787,6 +46883,116 @@ func (c *Client) ModifyLogAnalysisCLSDeliveryDetailWithContext(ctx context.Conte
     request.SetContext(ctx)
     
     response = NewModifyLogAnalysisCLSDeliveryDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisStoreRegionRequest() (request *ModifyLogAnalysisStoreRegionRequest) {
+    request = &ModifyLogAnalysisStoreRegionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisStoreRegion")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisStoreRegionResponse() (response *ModifyLogAnalysisStoreRegionResponse) {
+    response = &ModifyLogAnalysisStoreRegionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisStoreRegion
+// This API is used to save the user storage region.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyLogAnalysisStoreRegion(request *ModifyLogAnalysisStoreRegionRequest) (response *ModifyLogAnalysisStoreRegionResponse, err error) {
+    return c.ModifyLogAnalysisStoreRegionWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisStoreRegion
+// This API is used to save the user storage region.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyLogAnalysisStoreRegionWithContext(ctx context.Context, request *ModifyLogAnalysisStoreRegionRequest) (response *ModifyLogAnalysisStoreRegionResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisStoreRegionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisStoreRegion")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisStoreRegion require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisStoreRegionResponse()
     err = c.Send(request, response)
     return
 }

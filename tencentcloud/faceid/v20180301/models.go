@@ -2864,10 +2864,6 @@ type GetNFCResultResponseParams struct {
 	// 
 	// 0: Same person (similarity equal to or greater than 70 points) 
 	// 1: Not the same person (similarity less than 70 points) 
-	// 2: Comparison failed (the input image quality is too low) 
-	// 3: Comparison failed (the input image contains no human face, an incomplete face, or multiple faces) 
-	// 4: Comparison failed (input image too large or too small) 
-	// 5: Comparison failed (NFC cannot read the portrait photo) 
 	// 6: Comparison failed (no input image data) 
 	// 7: Comparison failed (other reason)
 	PictureCompareResult *string `json:"PictureCompareResult,omitnil,omitempty" name:"PictureCompareResult"`
