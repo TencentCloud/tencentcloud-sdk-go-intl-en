@@ -709,6 +709,7 @@ func NewCreatePostPaidInstanceResponse() (response *CreatePostPaidInstanceRespon
 //  INVALIDPARAMETERVALUE_VPCIDINVALID = "InvalidParameterValue.VpcIdInvalid"
 //  INVALIDPARAMETERVALUE_WRONGACTION = "InvalidParameterValue.WrongAction"
 //  INVALIDPARAMETERVALUE_ZONENOTSUPPORT = "InvalidParameterValue.ZoneNotSupport"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 //  UNSUPPORTEDOPERATION_BATCHDELINSTANCELIMIT = "UnsupportedOperation.BatchDelInstanceLimit"
@@ -732,6 +733,7 @@ func (c *Client) CreatePostPaidInstance(request *CreatePostPaidInstanceRequest) 
 //  INVALIDPARAMETERVALUE_VPCIDINVALID = "InvalidParameterValue.VpcIdInvalid"
 //  INVALIDPARAMETERVALUE_WRONGACTION = "InvalidParameterValue.WrongAction"
 //  INVALIDPARAMETERVALUE_ZONENOTSUPPORT = "InvalidParameterValue.ZoneNotSupport"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
 //  UNSUPPORTEDOPERATION_BATCHDELINSTANCELIMIT = "UnsupportedOperation.BatchDelInstanceLimit"
@@ -833,6 +835,56 @@ func (c *Client) CreateRouteWithContext(ctx context.Context, request *CreateRout
     request.SetContext(ctx)
     
     response = NewCreateRouteResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateSystemMaintenanceTimeRequest() (request *CreateSystemMaintenanceTimeRequest) {
+    request = &CreateSystemMaintenanceTimeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("ckafka", APIVersion, "CreateSystemMaintenanceTime")
+    
+    
+    return
+}
+
+func NewCreateSystemMaintenanceTimeResponse() (response *CreateSystemMaintenanceTimeResponse) {
+    response = &CreateSystemMaintenanceTimeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateSystemMaintenanceTime
+// This API is used to create or change the system maintenance window.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateSystemMaintenanceTime(request *CreateSystemMaintenanceTimeRequest) (response *CreateSystemMaintenanceTimeResponse, err error) {
+    return c.CreateSystemMaintenanceTimeWithContext(context.Background(), request)
+}
+
+// CreateSystemMaintenanceTime
+// This API is used to create or change the system maintenance window.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) CreateSystemMaintenanceTimeWithContext(ctx context.Context, request *CreateSystemMaintenanceTimeRequest) (response *CreateSystemMaintenanceTimeResponse, err error) {
+    if request == nil {
+        request = NewCreateSystemMaintenanceTimeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "ckafka", APIVersion, "CreateSystemMaintenanceTime")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateSystemMaintenanceTime require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateSystemMaintenanceTimeResponse()
     err = c.Send(request, response)
     return
 }

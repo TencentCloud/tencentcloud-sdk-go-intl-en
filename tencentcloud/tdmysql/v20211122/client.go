@@ -263,6 +263,7 @@ func NewCreateDBInstancesResponse() (response *CreateDBInstancesResponse) {
 //  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
 //  FAILEDOPERATION_CREATEFLOWERROR = "FailedOperation.CreateFlowError"
 //  FAILEDOPERATION_DBCREATEINSTANCEERROR = "FailedOperation.DBCreateInstanceError"
+//  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
 //  INVALIDPARAMETERVALUE_CHECKDISKERROR = "InvalidParameterValue.CheckDiskError"
 //  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
 //  INVALIDPARAMETERVALUE_CHECKNAMEERROR = "InvalidParameterValue.CheckNameError"
@@ -289,6 +290,7 @@ func (c *Client) CreateDBInstances(request *CreateDBInstancesRequest) (response 
 //  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
 //  FAILEDOPERATION_CREATEFLOWERROR = "FailedOperation.CreateFlowError"
 //  FAILEDOPERATION_DBCREATEINSTANCEERROR = "FailedOperation.DBCreateInstanceError"
+//  INVALIDPARAMETER_PASSWORDCOMPLEXITYPARAMERROR = "InvalidParameter.PasswordComplexityParamError"
 //  INVALIDPARAMETERVALUE_CHECKDISKERROR = "InvalidParameterValue.CheckDiskError"
 //  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
 //  INVALIDPARAMETERVALUE_CHECKNAMEERROR = "InvalidParameterValue.CheckNameError"
@@ -1737,6 +1739,64 @@ func (c *Client) DescribeMaintenanceWindowWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribeMaintenanceWindowResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePasswordComplexityRequest() (request *DescribePasswordComplexityRequest) {
+    request = &DescribePasswordComplexityRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("tdmysql", APIVersion, "DescribePasswordComplexity")
+    
+    
+    return
+}
+
+func NewDescribePasswordComplexityResponse() (response *DescribePasswordComplexityResponse) {
+    response = &DescribePasswordComplexityResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePasswordComplexity
+// This API is used to query the password complexity of an instance.
+//
+// error code that may be returned:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+func (c *Client) DescribePasswordComplexity(request *DescribePasswordComplexityRequest) (response *DescribePasswordComplexityResponse, err error) {
+    return c.DescribePasswordComplexityWithContext(context.Background(), request)
+}
+
+// DescribePasswordComplexity
+// This API is used to query the password complexity of an instance.
+//
+// error code that may be returned:
+//  FAILEDOPERATION_CHECKSUPPORTACTIONERROR = "FailedOperation.CheckSupportActionError"
+//  FAILEDOPERATION_DBQUERYINSTANCEERROR = "FailedOperation.DBQueryInstanceError"
+//  FAILEDOPERATION_HYBRIDQUERYUNAVAILABLEERROR = "FailedOperation.HybridQueryUnavailableError"
+//  INVALIDPARAMETERVALUE_CHECKINSTANCEVERSIONERROR = "InvalidParameterValue.CheckInstanceVersionError"
+//  OPERATIONDENIED_INSTANCESTATUSERROR = "OperationDenied.InstanceStatusError"
+func (c *Client) DescribePasswordComplexityWithContext(ctx context.Context, request *DescribePasswordComplexityRequest) (response *DescribePasswordComplexityResponse, err error) {
+    if request == nil {
+        request = NewDescribePasswordComplexityRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "tdmysql", APIVersion, "DescribePasswordComplexity")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePasswordComplexity require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePasswordComplexityResponse()
     err = c.Send(request, response)
     return
 }
