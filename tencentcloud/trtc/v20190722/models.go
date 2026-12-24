@@ -7097,10 +7097,10 @@ func (r *VoiceCloneResponse) FromJsonString(s string) error {
 }
 
 type VoiceConversationConfig struct {
-	// [UserId](https://www.tencentcloud.com/document/product/647/46351?from_cn_redirect=1#userid) used by the conversation service in the TRTC room. It must not match a UserId already used by another TRTC user or by the conversation service. Include the room ID in the UserId.
+	// [UserId](https://trtc.io/document/69909#342f509c-6ccc-4052-b051-39e96ff26974) used by the conversation service in the TRTC room. It must not match a UserId already used by another TRTC user or by the conversation service. Include the room ID in the UserId.
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// [UserSig](https://www.tencentcloud.com/document/product/647/45910?from_cn_redirect=1#UserSig) for the conversation service to join the TRTC room. It is the authentication signature of this UserId and works like a login password. For how to calculate UserSig, see the linked topic.
+	// [UserSig](https://trtc.io/document/69909#usersig) for the conversation service to join the TRTC room. It is the authentication signature of this UserId and works like a login password. For how to calculate UserSig, see the linked topic.
 	UserSig *string `json:"UserSig,omitnil,omitempty" name:"UserSig"`
 
 	// <p>UserId of the anchor whose audio the conversation service subscribes to. Specify one anchor only.</p>

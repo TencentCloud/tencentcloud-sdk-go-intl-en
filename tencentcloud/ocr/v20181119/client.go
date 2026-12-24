@@ -488,7 +488,9 @@ func NewGetCardVerificationExternalResultResponse() (response *GetCardVerificati
 //  FAILEDOPERATION_IMAGENOIDCARD = "FailedOperation.ImageNoIdCard"
 //  FAILEDOPERATION_IMAGENOSPECIFIEDCARD = "FailedOperation.ImageNoSpecifiedCard"
 //  FAILEDOPERATION_MULTICARDERROR = "FailedOperation.MultiCardError"
+//  FAILEDOPERATION_NOSUPPORTEDCARD = "FailedOperation.NoSupportedCard"
 //  FAILEDOPERATION_OCRFAILED = "FailedOperation.OcrFailed"
+//  FAILEDOPERATION_OCRNORESULT = "FailedOperation.OcrNoResult"
 //  FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
 //  FAILEDOPERATION_UNOPENERROR = "FailedOperation.UnOpenError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUELIMIT = "InvalidParameterValue.InvalidParameterValueLimit"
@@ -508,7 +510,9 @@ func (c *Client) GetCardVerificationExternalResult(request *GetCardVerificationE
 //  FAILEDOPERATION_IMAGENOIDCARD = "FailedOperation.ImageNoIdCard"
 //  FAILEDOPERATION_IMAGENOSPECIFIEDCARD = "FailedOperation.ImageNoSpecifiedCard"
 //  FAILEDOPERATION_MULTICARDERROR = "FailedOperation.MultiCardError"
+//  FAILEDOPERATION_NOSUPPORTEDCARD = "FailedOperation.NoSupportedCard"
 //  FAILEDOPERATION_OCRFAILED = "FailedOperation.OcrFailed"
+//  FAILEDOPERATION_OCRNORESULT = "FailedOperation.OcrNoResult"
 //  FAILEDOPERATION_UNKNOWERROR = "FailedOperation.UnKnowError"
 //  FAILEDOPERATION_UNOPENERROR = "FailedOperation.UnOpenError"
 //  INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUELIMIT = "InvalidParameterValue.InvalidParameterValueLimit"
@@ -2037,7 +2041,7 @@ func NewRecognizePhilippinesSssIDOCRResponse() (response *RecognizePhilippinesSs
 }
 
 // RecognizePhilippinesSssIDOCR
-// This API is used to recognize a Philippine SSSID/UMID card.
+// This API is used to recognize a Philippine SSSID card.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_DOWNLOADERROR = "FailedOperation.DownLoadError"
@@ -2054,7 +2058,7 @@ func (c *Client) RecognizePhilippinesSssIDOCR(request *RecognizePhilippinesSssID
 }
 
 // RecognizePhilippinesSssIDOCR
-// This API is used to recognize a Philippine SSSID/UMID card.
+// This API is used to recognize a Philippine SSSID card.
 //
 // error code that may be returned:
 //  FAILEDOPERATION_DOWNLOADERROR = "FailedOperation.DownLoadError"

@@ -7663,7 +7663,7 @@ func NewCreateVulFixTaskResponse() (response *CreateVulFixTaskResponse) {
 }
 
 // CreateVulFixTask
-// This API is used to manually submit vulnerability repair tasks, specify the vulnerabilities to fix and the target hosts, create fixing tasks, and dispatch execution. It supports options such as specifying the timeout period and whether to create a snapshot. The FixItems array is used to precisely control which hosts each vulnerability or KB patch repairs.
+// This API is used to manually submit a vulnerability fix task, specify the vulnerabilities to fix and target hosts, and the system creates the fix task and dispatches it for execution. Options such as the fix timeout period and whether to create snapshots are supported. The FixItems array is used to precisely control which hosts are fixed for each vulnerability/KB patch.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -7689,7 +7689,7 @@ func (c *Client) CreateVulFixTask(request *CreateVulFixTaskRequest) (response *C
 }
 
 // CreateVulFixTask
-// This API is used to manually submit vulnerability repair tasks, specify the vulnerabilities to fix and the target hosts, create fixing tasks, and dispatch execution. It supports options such as specifying the timeout period and whether to create a snapshot. The FixItems array is used to precisely control which hosts each vulnerability or KB patch repairs.
+// This API is used to manually submit a vulnerability fix task, specify the vulnerabilities to fix and target hosts, and the system creates the fix task and dispatches it for execution. Options such as the fix timeout period and whether to create snapshots are supported. The FixItems array is used to precisely control which hosts are fixed for each vulnerability/KB patch.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -11611,6 +11611,106 @@ func (c *Client) DescribeAIAgentCredentialLocationListWithContext(ctx context.Co
     return
 }
 
+func NewDescribeAIAgentHostListRequest() (request *DescribeAIAgentHostListRequest) {
+    request = &DescribeAIAgentHostListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeAIAgentHostList")
+    
+    
+    return
+}
+
+func NewDescribeAIAgentHostListResponse() (response *DescribeAIAgentHostListResponse) {
+    response = &DescribeAIAgentHostListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAIAgentHostList
+// This API is used to obtain the AI Agent host list, including host IDs, basic host information (machine type, public/private IP, tags, unique cloud host ID, and region), the Agent list on the host (name/model), metadata risks, identification time and identification method, sandbox information (plugin status, rule activation status/rule count/unhandled alert count for each module), unhandled alert count from skill scanning, and paid edition. Supported filters: InstanceID/InstanceId (exact match), InstanceName (fuzzy match, search by asset name), AgentName (exact match, multiple values with OR), Quuid (unique cloud host ID, multiple values with OR), MachineType (machine type, multiple values with OR), Region (region, exact match), TagList (asset tag name, multiple values with OR; the output parameter is a structured tag list named TagItems), PayStatus (paid edition, multiple values with OR; valid values are the same as the output parameter enumeration: BASIC/PRO/ULTIMATE/CHEAP_PRO). Multiple filters are combined with AND.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentHostList(request *DescribeAIAgentHostListRequest) (response *DescribeAIAgentHostListResponse, err error) {
+    return c.DescribeAIAgentHostListWithContext(context.Background(), request)
+}
+
+// DescribeAIAgentHostList
+// This API is used to obtain the AI Agent host list, including host IDs, basic host information (machine type, public/private IP, tags, unique cloud host ID, and region), the Agent list on the host (name/model), metadata risks, identification time and identification method, sandbox information (plugin status, rule activation status/rule count/unhandled alert count for each module), unhandled alert count from skill scanning, and paid edition. Supported filters: InstanceID/InstanceId (exact match), InstanceName (fuzzy match, search by asset name), AgentName (exact match, multiple values with OR), Quuid (unique cloud host ID, multiple values with OR), MachineType (machine type, multiple values with OR), Region (region, exact match), TagList (asset tag name, multiple values with OR; the output parameter is a structured tag list named TagItems), PayStatus (paid edition, multiple values with OR; valid values are the same as the output parameter enumeration: BASIC/PRO/ULTIMATE/CHEAP_PRO). Multiple filters are combined with AND.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentHostListWithContext(ctx context.Context, request *DescribeAIAgentHostListRequest) (response *DescribeAIAgentHostListResponse, err error) {
+    if request == nil {
+        request = NewDescribeAIAgentHostListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeAIAgentHostList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAIAgentHostList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAIAgentHostListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAIAgentOverviewRequest() (request *DescribeAIAgentOverviewRequest) {
+    request = &DescribeAIAgentOverviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeAIAgentOverview")
+    
+    
+    return
+}
+
+func NewDescribeAIAgentOverviewResponse() (response *DescribeAIAgentOverviewResponse) {
+    response = &DescribeAIAgentOverviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAIAgentOverview
+// This API is used to obtain AI Agent overview statistics, including AI Agent asset statistics, sandbox module rule activation/effective coverage and alert statistics, skill scanning alert statistics, and asset credential statistics.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentOverview(request *DescribeAIAgentOverviewRequest) (response *DescribeAIAgentOverviewResponse, err error) {
+    return c.DescribeAIAgentOverviewWithContext(context.Background(), request)
+}
+
+// DescribeAIAgentOverview
+// This API is used to obtain AI Agent overview statistics, including AI Agent asset statistics, sandbox module rule activation/effective coverage and alert statistics, skill scanning alert statistics, and asset credential statistics.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeAIAgentOverviewWithContext(ctx context.Context, request *DescribeAIAgentOverviewRequest) (response *DescribeAIAgentOverviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeAIAgentOverviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeAIAgentOverview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAIAgentOverview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAIAgentOverviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAIAgentSkillListRequest() (request *DescribeAIAgentSkillListRequest) {
     request = &DescribeAIAgentSkillListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -12305,11 +12405,11 @@ func NewDescribeAIScheduleTaskListResponse() (response *DescribeAIScheduleTaskLi
 }
 
 // DescribeAIScheduleTaskList
-// This API is used to query the scheduled AI task execution list.
+// This API is used to query the execution list of AI scheduled tasks.
 //
 // 
 //
-// Queries the historical execution records of AI scheduled tasks. Supports pagination and filtering by scheduled task ID.
+// This API is used to query the historical execution records of AI scheduled tasks. Pagination and filtering by scheduled task ID are supported.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -12321,11 +12421,11 @@ func (c *Client) DescribeAIScheduleTaskList(request *DescribeAIScheduleTaskListR
 }
 
 // DescribeAIScheduleTaskList
-// This API is used to query the scheduled AI task execution list.
+// This API is used to query the execution list of AI scheduled tasks.
 //
 // 
 //
-// Queries the historical execution records of AI scheduled tasks. Supports pagination and filtering by scheduled task ID.
+// This API is used to query the historical execution records of AI scheduled tasks. Pagination and filtering by scheduled task ID are supported.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -13089,6 +13189,68 @@ func (c *Client) DescribeAgentRunModeWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeAgentRunModePolicyRequest() (request *DescribeAgentRunModePolicyRequest) {
+    request = &DescribeAgentRunModePolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeAgentRunModePolicy")
+    
+    
+    return
+}
+
+func NewDescribeAgentRunModePolicyResponse() (response *DescribeAgentRunModePolicyResponse) {
+    response = &DescribeAgentRunModePolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentRunModePolicy
+// This API is used to return the client's custom runtime parameters and separate paginated lists for three host groups: business-first, security-first, and custom.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeAgentRunModePolicy(request *DescribeAgentRunModePolicyRequest) (response *DescribeAgentRunModePolicyResponse, err error) {
+    return c.DescribeAgentRunModePolicyWithContext(context.Background(), request)
+}
+
+// DescribeAgentRunModePolicy
+// This API is used to return the client's custom runtime parameters and separate paginated lists for three host groups: business-first, security-first, and custom.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeAgentRunModePolicyWithContext(ctx context.Context, request *DescribeAgentRunModePolicyRequest) (response *DescribeAgentRunModePolicyResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentRunModePolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeAgentRunModePolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentRunModePolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentRunModePolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeAgentRunPolicyRequest() (request *DescribeAgentRunPolicyRequest) {
     request = &DescribeAgentRunPolicyRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -13147,6 +13309,68 @@ func (c *Client) DescribeAgentRunPolicyWithContext(ctx context.Context, request 
     request.SetContext(ctx)
     
     response = NewDescribeAgentRunPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeAgentSecurityConfigRequest() (request *DescribeAgentSecurityConfigRequest) {
+    request = &DescribeAgentSecurityConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeAgentSecurityConfig")
+    
+    
+    return
+}
+
+func NewDescribeAgentSecurityConfigResponse() (response *DescribeAgentSecurityConfigResponse) {
+    response = &DescribeAgentSecurityConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeAgentSecurityConfig
+// This API is used to query the CSC standalone client configuration and the asset scope for log collection. It is used together with ModifyAgentSecurityConfig.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeAgentSecurityConfig(request *DescribeAgentSecurityConfigRequest) (response *DescribeAgentSecurityConfigResponse, err error) {
+    return c.DescribeAgentSecurityConfigWithContext(context.Background(), request)
+}
+
+// DescribeAgentSecurityConfig
+// This API is used to query the CSC standalone client configuration and the asset scope for log collection. It is used together with ModifyAgentSecurityConfig.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeAgentSecurityConfigWithContext(ctx context.Context, request *DescribeAgentSecurityConfigRequest) (response *DescribeAgentSecurityConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeAgentSecurityConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeAgentSecurityConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeAgentSecurityConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeAgentSecurityConfigResponse()
     err = c.Send(request, response)
     return
 }
@@ -16149,6 +16373,68 @@ func (c *Client) DescribeBucketInvokeIpListWithContext(ctx context.Context, requ
     request.SetContext(ctx)
     
     response = NewDescribeBucketInvokeIpListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCFGRiskClassifyTrendRequest() (request *DescribeCFGRiskClassifyTrendRequest) {
+    request = &DescribeCFGRiskClassifyTrendRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCFGRiskClassifyTrend")
+    
+    
+    return
+}
+
+func NewDescribeCFGRiskClassifyTrendResponse() (response *DescribeCFGRiskClassifyTrendResponse) {
+    response = &DescribeCFGRiskClassifyTrendResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCFGRiskClassifyTrend
+// This API is used to collect statistics on the trend of cloud resource configuration risks by handling category.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) DescribeCFGRiskClassifyTrend(request *DescribeCFGRiskClassifyTrendRequest) (response *DescribeCFGRiskClassifyTrendResponse, err error) {
+    return c.DescribeCFGRiskClassifyTrendWithContext(context.Background(), request)
+}
+
+// DescribeCFGRiskClassifyTrend
+// This API is used to collect statistics on the trend of cloud resource configuration risks by handling category.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCEINUSE = "ResourceInUse"
+func (c *Client) DescribeCFGRiskClassifyTrendWithContext(ctx context.Context, request *DescribeCFGRiskClassifyTrendRequest) (response *DescribeCFGRiskClassifyTrendResponse, err error) {
+    if request == nil {
+        request = NewDescribeCFGRiskClassifyTrendRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCFGRiskClassifyTrend")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCFGRiskClassifyTrend require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCFGRiskClassifyTrendResponse()
     err = c.Send(request, response)
     return
 }
@@ -27899,7 +28185,7 @@ func NewDescribeEdrAlertListResponse() (response *DescribeEdrAlertListResponse) 
 }
 
 // DescribeEdrAlertList
-// Query the EDR alarm list.
+// This API is used to obtain the EDR alert list.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -27910,7 +28196,7 @@ func (c *Client) DescribeEdrAlertList(request *DescribeEdrAlertListRequest) (res
 }
 
 // DescribeEdrAlertList
-// Query the EDR alarm list.
+// This API is used to obtain the EDR alert list.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -28869,7 +29155,7 @@ func NewDescribeExposureTrendResponse() (response *DescribeExposureTrendResponse
 }
 
 // DescribeExposureTrend
-// Query Internet exposure cycle count trend statistics.
+// This API is used to query the trend statistics of internet-exposed assets by cycle.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -28880,7 +29166,7 @@ func (c *Client) DescribeExposureTrend(request *DescribeExposureTrendRequest) (r
 }
 
 // DescribeExposureTrend
-// Query Internet exposure cycle count trend statistics.
+// This API is used to query the trend statistics of internet-exposed assets by cycle.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -30339,7 +30625,7 @@ func NewDescribeImageRegistryAssetOverviewResponse() (response *DescribeImageReg
 }
 
 // DescribeImageRegistryAssetOverview
-// Query the repository asset overview of images
+// This API is used to query the overview of image repository assets.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -30363,7 +30649,7 @@ func (c *Client) DescribeImageRegistryAssetOverview(request *DescribeImageRegist
 }
 
 // DescribeImageRegistryAssetOverview
-// Query the repository asset overview of images
+// This API is used to query the overview of image repository assets.
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
@@ -32261,6 +32547,72 @@ func (c *Client) DescribeListenerListWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeLogAnalysisAccessAutoSyncConfigRequest() (request *DescribeLogAnalysisAccessAutoSyncConfigRequest) {
+    request = &DescribeLogAnalysisAccessAutoSyncConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessAutoSyncConfig")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessAutoSyncConfigResponse() (response *DescribeLogAnalysisAccessAutoSyncConfigResponse) {
+    response = &DescribeLogAnalysisAccessAutoSyncConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessAutoSyncConfig
+// This API is used to query the automatic synchronization policy for the log storage configuration of the current group. After this feature is enabled, the log ingestion and storage configurations of the source account are automatically synchronized to existing and newly managed group member accounts.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeLogAnalysisAccessAutoSyncConfig(request *DescribeLogAnalysisAccessAutoSyncConfigRequest) (response *DescribeLogAnalysisAccessAutoSyncConfigResponse, err error) {
+    return c.DescribeLogAnalysisAccessAutoSyncConfigWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessAutoSyncConfig
+// This API is used to query the automatic synchronization policy for the log storage configuration of the current group. After this feature is enabled, the log ingestion and storage configurations of the source account are automatically synchronized to existing and newly managed group member accounts.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) DescribeLogAnalysisAccessAutoSyncConfigWithContext(ctx context.Context, request *DescribeLogAnalysisAccessAutoSyncConfigRequest) (response *DescribeLogAnalysisAccessAutoSyncConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessAutoSyncConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessAutoSyncConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessAutoSyncConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessAutoSyncConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLogAnalysisAccessConfigRequest() (request *DescribeLogAnalysisAccessConfigRequest) {
     request = &DescribeLogAnalysisAccessConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -32281,7 +32633,7 @@ func NewDescribeLogAnalysisAccessConfigResponse() (response *DescribeLogAnalysis
 }
 
 // DescribeLogAnalysisAccessConfig
-// This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+// This API is used to query the list of log access overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -32292,7 +32644,7 @@ func (c *Client) DescribeLogAnalysisAccessConfig(request *DescribeLogAnalysisAcc
 }
 
 // DescribeLogAnalysisAccessConfig
-// This API is used to query the list of log ingestion overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
+// This API is used to query the list of log access overview information. It returns the current version configuration, the V1 column on the search page, and the list of configurable products used on the storage and delivery pages.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -32311,6 +32663,812 @@ func (c *Client) DescribeLogAnalysisAccessConfigWithContext(ctx context.Context,
     request.SetContext(ctx)
     
     response = NewDescribeLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisAccessOrganizationRequest() (request *DescribeLogAnalysisAccessOrganizationRequest) {
+    request = &DescribeLogAnalysisAccessOrganizationRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessOrganization")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessOrganizationResponse() (response *DescribeLogAnalysisAccessOrganizationResponse) {
+    response = &DescribeLogAnalysisAccessOrganizationResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessOrganization
+// This API is used to query the log access configurations of group members managed by an administrator. A group administrator can view the entire group, while a delegated administrator can only view the accounts under their management. Only administrators or delegated administrators can call this API; otherwise, UnauthorizedOperation is returned.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessOrganization(request *DescribeLogAnalysisAccessOrganizationRequest) (response *DescribeLogAnalysisAccessOrganizationResponse, err error) {
+    return c.DescribeLogAnalysisAccessOrganizationWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessOrganization
+// This API is used to query the log access configurations of group members managed by an administrator. A group administrator can view the entire group, while a delegated administrator can only view the accounts under their management. Only administrators or delegated administrators can call this API; otherwise, UnauthorizedOperation is returned.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessOrganizationWithContext(ctx context.Context, request *DescribeLogAnalysisAccessOrganizationRequest) (response *DescribeLogAnalysisAccessOrganizationResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessOrganizationRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessOrganization")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessOrganization require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessOrganizationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncListRequest() (request *DescribeLogAnalysisAccessSyncListRequest) {
+    request = &DescribeLogAnalysisAccessSyncListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessSyncList")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncListResponse() (response *DescribeLogAnalysisAccessSyncListResponse) {
+    response = &DescribeLogAnalysisAccessSyncListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessSyncList
+// This API is used to query the managed accounts whose log ingestion configurations can be synchronized, excluding the first account in the public parameter MemberAppIDs. Group admins can view the entire group, while delegated admins can only view their managed accounts. Only the admin or delegated admin can call this API. Otherwise, UnauthorizedOperation is returned.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncList(request *DescribeLogAnalysisAccessSyncListRequest) (response *DescribeLogAnalysisAccessSyncListResponse, err error) {
+    return c.DescribeLogAnalysisAccessSyncListWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessSyncList
+// This API is used to query the managed accounts whose log ingestion configurations can be synchronized, excluding the first account in the public parameter MemberAppIDs. Group admins can view the entire group, while delegated admins can only view their managed accounts. Only the admin or delegated admin can call this API. Otherwise, UnauthorizedOperation is returned.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_DUPLICATEPARAMETERS = "InvalidParameter.DuplicateParameters"
+//  INVALIDPARAMETER_INSTANCENOTEXIST = "InvalidParameter.InstanceNotExist"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETER_RESOURCEIDERROR = "InvalidParameter.ResourceIdError"
+//  INVALIDPARAMETER_TOPICNOTEXIST = "InvalidParameter.TopicNotExist"
+//  INVALIDPARAMETERCOMBINATION = "InvalidParameterCombination"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncListWithContext(ctx context.Context, request *DescribeLogAnalysisAccessSyncListRequest) (response *DescribeLogAnalysisAccessSyncListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessSyncListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessSyncList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessSyncList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessSyncListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncTaskRequest() (request *DescribeLogAnalysisAccessSyncTaskRequest) {
+    request = &DescribeLogAnalysisAccessSyncTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisAccessSyncTask")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisAccessSyncTaskResponse() (response *DescribeLogAnalysisAccessSyncTaskResponse) {
+    response = &DescribeLogAnalysisAccessSyncTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisAccessSyncTask
+// This API is used to query the running log ingestion configuration synchronization tasks. Only the admin or delegated admin can call this API. Otherwise, UnauthorizedOperation is returned. If no task is running, an empty result is returned.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncTask(request *DescribeLogAnalysisAccessSyncTaskRequest) (response *DescribeLogAnalysisAccessSyncTaskResponse, err error) {
+    return c.DescribeLogAnalysisAccessSyncTaskWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisAccessSyncTask
+// This API is used to query the running log ingestion configuration synchronization tasks. Only the admin or delegated admin can call this API. Otherwise, UnauthorizedOperation is returned. If no task is running, an empty result is returned.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisAccessSyncTaskWithContext(ctx context.Context, request *DescribeLogAnalysisAccessSyncTaskRequest) (response *DescribeLogAnalysisAccessSyncTaskResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisAccessSyncTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisAccessSyncTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisAccessSyncTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisAccessSyncTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisCLSDeliveryRequest() (request *DescribeLogAnalysisCLSDeliveryRequest) {
+    request = &DescribeLogAnalysisCLSDeliveryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisCLSDelivery")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisCLSDeliveryResponse() (response *DescribeLogAnalysisCLSDeliveryResponse) {
+    response = &DescribeLogAnalysisCLSDeliveryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisCLSDelivery
+// Queries CLS log delivery configurations, aggregates them by log category, with rule groups nested under categories.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisCLSDelivery(request *DescribeLogAnalysisCLSDeliveryRequest) (response *DescribeLogAnalysisCLSDeliveryResponse, err error) {
+    return c.DescribeLogAnalysisCLSDeliveryWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisCLSDelivery
+// Queries CLS log delivery configurations, aggregates them by log category, with rule groups nested under categories.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisCLSDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisCLSDeliveryRequest) (response *DescribeLogAnalysisCLSDeliveryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisCLSDeliveryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisCLSDelivery")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisCLSDelivery require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisCLSDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisCategoryTreeRequest() (request *DescribeLogAnalysisCategoryTreeRequest) {
+    request = &DescribeLogAnalysisCategoryTreeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisCategoryTree")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisCategoryTreeResponse() (response *DescribeLogAnalysisCategoryTreeResponse) {
+    response = &DescribeLogAnalysisCategoryTreeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisCategoryTree
+// Query log type.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisCategoryTree(request *DescribeLogAnalysisCategoryTreeRequest) (response *DescribeLogAnalysisCategoryTreeResponse, err error) {
+    return c.DescribeLogAnalysisCategoryTreeWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisCategoryTree
+// Query log type.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisCategoryTreeWithContext(ctx context.Context, request *DescribeLogAnalysisCategoryTreeRequest) (response *DescribeLogAnalysisCategoryTreeResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisCategoryTreeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisCategoryTree")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisCategoryTree require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisCategoryTreeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaDeliveryRequest() (request *DescribeLogAnalysisKafkaDeliveryRequest) {
+    request = &DescribeLogAnalysisKafkaDeliveryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaDelivery")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaDeliveryResponse() (response *DescribeLogAnalysisKafkaDeliveryResponse) {
+    response = &DescribeLogAnalysisKafkaDeliveryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaDelivery
+// This API is used to query Kafka log delivery configurations.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaDelivery(request *DescribeLogAnalysisKafkaDeliveryRequest) (response *DescribeLogAnalysisKafkaDeliveryResponse, err error) {
+    return c.DescribeLogAnalysisKafkaDeliveryWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaDelivery
+// This API is used to query Kafka log delivery configurations.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaDeliveryRequest) (response *DescribeLogAnalysisKafkaDeliveryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaDeliveryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaDelivery")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaDelivery require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisPayInfoRequest() (request *DescribeLogAnalysisPayInfoRequest) {
+    request = &DescribeLogAnalysisPayInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisPayInfo")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisPayInfoResponse() (response *DescribeLogAnalysisPayInfoResponse) {
+    response = &DescribeLogAnalysisPayInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisPayInfo
+// This API is used to query the overall entitlement information of log analysis.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisPayInfo(request *DescribeLogAnalysisPayInfoRequest) (response *DescribeLogAnalysisPayInfoResponse, err error) {
+    return c.DescribeLogAnalysisPayInfoWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisPayInfo
+// This API is used to query the overall entitlement information of log analysis.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisPayInfoWithContext(ctx context.Context, request *DescribeLogAnalysisPayInfoRequest) (response *DescribeLogAnalysisPayInfoResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisPayInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisPayInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisPayInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisPayInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisSplunkDeliveryRequest() (request *DescribeLogAnalysisSplunkDeliveryRequest) {
+    request = &DescribeLogAnalysisSplunkDeliveryRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisSplunkDelivery")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisSplunkDeliveryResponse() (response *DescribeLogAnalysisSplunkDeliveryResponse) {
+    response = &DescribeLogAnalysisSplunkDeliveryResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisSplunkDelivery
+// This API is used to get the SPLUNK delivery configuration (only target address configurations) of the current account and the log type switches for delivery.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisSplunkDelivery(request *DescribeLogAnalysisSplunkDeliveryRequest) (response *DescribeLogAnalysisSplunkDeliveryResponse, err error) {
+    return c.DescribeLogAnalysisSplunkDeliveryWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisSplunkDelivery
+// This API is used to get the SPLUNK delivery configuration (only target address configurations) of the current account and the log type switches for delivery.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisSplunkDeliveryWithContext(ctx context.Context, request *DescribeLogAnalysisSplunkDeliveryRequest) (response *DescribeLogAnalysisSplunkDeliveryResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisSplunkDeliveryRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisSplunkDelivery")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisSplunkDelivery require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisSplunkDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisStorageLanguageRequest() (request *DescribeLogAnalysisStorageLanguageRequest) {
+    request = &DescribeLogAnalysisStorageLanguageRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisStorageLanguage")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisStorageLanguageResponse() (response *DescribeLogAnalysisStorageLanguageResponse) {
+    response = &DescribeLogAnalysisStorageLanguageResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisStorageLanguage
+// This API is used to query the list of log center storage language configurations.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeLogAnalysisStorageLanguage(request *DescribeLogAnalysisStorageLanguageRequest) (response *DescribeLogAnalysisStorageLanguageResponse, err error) {
+    return c.DescribeLogAnalysisStorageLanguageWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisStorageLanguage
+// This API is used to query the list of log center storage language configurations.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) DescribeLogAnalysisStorageLanguageWithContext(ctx context.Context, request *DescribeLogAnalysisStorageLanguageRequest) (response *DescribeLogAnalysisStorageLanguageResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisStorageLanguageRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisStorageLanguage")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisStorageLanguage require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisStorageLanguageResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisStoreRegionRequest() (request *DescribeLogAnalysisStoreRegionRequest) {
+    request = &DescribeLogAnalysisStoreRegionRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisStoreRegion")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisStoreRegionResponse() (response *DescribeLogAnalysisStoreRegionResponse) {
+    response = &DescribeLogAnalysisStoreRegionResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisStoreRegion
+// This API is used to get the region where user logs are stored.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisStoreRegion(request *DescribeLogAnalysisStoreRegionRequest) (response *DescribeLogAnalysisStoreRegionResponse, err error) {
+    return c.DescribeLogAnalysisStoreRegionWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisStoreRegion
+// This API is used to get the region where user logs are stored.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeLogAnalysisStoreRegionWithContext(ctx context.Context, request *DescribeLogAnalysisStoreRegionRequest) (response *DescribeLogAnalysisStoreRegionResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisStoreRegionRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisStoreRegion")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisStoreRegion require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisStoreRegionResponse()
     err = c.Send(request, response)
     return
 }
@@ -32338,9 +33496,37 @@ func NewDescribeLoginTypeGlobalConfResponse() (response *DescribeLoginTypeGlobal
 // This API is used to obtain the global configuration for anti-uninstallation.
 //
 // error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeLoginTypeGlobalConf(request *DescribeLoginTypeGlobalConfRequest) (response *DescribeLoginTypeGlobalConfResponse, err error) {
     return c.DescribeLoginTypeGlobalConfWithContext(context.Background(), request)
 }
@@ -32349,9 +33535,37 @@ func (c *Client) DescribeLoginTypeGlobalConf(request *DescribeLoginTypeGlobalCon
 // This API is used to obtain the global configuration for anti-uninstallation.
 //
 // error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeLoginTypeGlobalConfWithContext(ctx context.Context, request *DescribeLoginTypeGlobalConfRequest) (response *DescribeLoginTypeGlobalConfResponse, err error) {
     if request == nil {
         request = NewDescribeLoginTypeGlobalConfRequest()
@@ -33315,6 +34529,130 @@ func (c *Client) DescribeNetAttackSettingWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeNetScanQuotaInfoRequest() (request *DescribeNetScanQuotaInfoRequest) {
+    request = &DescribeNetScanQuotaInfoRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeNetScanQuotaInfo")
+    
+    
+    return
+}
+
+func NewDescribeNetScanQuotaInfoResponse() (response *DescribeNetScanQuotaInfoResponse) {
+    response = &DescribeNetScanQuotaInfoResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeNetScanQuotaInfo
+// This API is used to query the user quota information for network scanning.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeNetScanQuotaInfo(request *DescribeNetScanQuotaInfoRequest) (response *DescribeNetScanQuotaInfoResponse, err error) {
+    return c.DescribeNetScanQuotaInfoWithContext(context.Background(), request)
+}
+
+// DescribeNetScanQuotaInfo
+// This API is used to query the user quota information for network scanning.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeNetScanQuotaInfoWithContext(ctx context.Context, request *DescribeNetScanQuotaInfoRequest) (response *DescribeNetScanQuotaInfoResponse, err error) {
+    if request == nil {
+        request = NewDescribeNetScanQuotaInfoRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeNetScanQuotaInfo")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeNetScanQuotaInfo require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeNetScanQuotaInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeNetScanVulRiskDetailRequest() (request *DescribeNetScanVulRiskDetailRequest) {
+    request = &DescribeNetScanVulRiskDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeNetScanVulRiskDetail")
+    
+    
+    return
+}
+
+func NewDescribeNetScanVulRiskDetailResponse() (response *DescribeNetScanVulRiskDetailResponse) {
+    response = &DescribeNetScanVulRiskDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeNetScanVulRiskDetail
+// This API is used to query the details of a single vulnerability risk.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeNetScanVulRiskDetail(request *DescribeNetScanVulRiskDetailRequest) (response *DescribeNetScanVulRiskDetailResponse, err error) {
+    return c.DescribeNetScanVulRiskDetailWithContext(context.Background(), request)
+}
+
+// DescribeNetScanVulRiskDetail
+// This API is used to query the details of a single vulnerability risk.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeNetScanVulRiskDetailWithContext(ctx context.Context, request *DescribeNetScanVulRiskDetailRequest) (response *DescribeNetScanVulRiskDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeNetScanVulRiskDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeNetScanVulRiskDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeNetScanVulRiskDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeNetScanVulRiskDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeNotifyAgentOfflineDurationRequest() (request *DescribeNotifyAgentOfflineDurationRequest) {
     request = &DescribeNotifyAgentOfflineDurationRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -33569,6 +34907,90 @@ func (c *Client) DescribeNotifySettingAlertWithContext(ctx context.Context, requ
     request.SetContext(ctx)
     
     response = NewDescribeNotifySettingAlertResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeOrganizationAutoShareConfigRequest() (request *DescribeOrganizationAutoShareConfigRequest) {
+    request = &DescribeOrganizationAutoShareConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeOrganizationAutoShareConfig")
+    
+    
+    return
+}
+
+func NewDescribeOrganizationAutoShareConfigResponse() (response *DescribeOrganizationAutoShareConfigResponse) {
+    response = &DescribeOrganizationAutoShareConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeOrganizationAutoShareConfig
+// This API is used to query the automatic sharing configuration of the group to which the current account belongs. It is used to display the "Group Auto Sharing" configuration dialog.
+//
+// 
+//
+// This API is used to return the auto sharing switch, the order account used as the sharing source, the shared account scope, and the enabling status of the unified sharing module and the list of optional order accounts. To query the quota value and sharing relationships of shared quotas, call DescribeShareQuotaInfo.
+//
+// 
+//
+// Additional notes:
+//
+// 1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a permission error is returned. If the current account has not joined any group, a parameter error is returned.
+//
+// 2. The group to which the configuration belongs is located by the currently logged-in account, so there is no need to pass in a member.
+//
+// 3. If no configuration has been saved, no error is reported. The disabled status and the default configuration with the current account as the order account are returned. The query does not create a configuration record.
+//
+// 4. If the saved order account leaves the group or is no longer an administrator, OwnerInvalidReason returns the reason for the invalidity. Auto sharing is suspended, and the original configuration is still displayed. You need to select an order account again and save the configuration.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeOrganizationAutoShareConfig(request *DescribeOrganizationAutoShareConfigRequest) (response *DescribeOrganizationAutoShareConfigResponse, err error) {
+    return c.DescribeOrganizationAutoShareConfigWithContext(context.Background(), request)
+}
+
+// DescribeOrganizationAutoShareConfig
+// This API is used to query the automatic sharing configuration of the group to which the current account belongs. It is used to display the "Group Auto Sharing" configuration dialog.
+//
+// 
+//
+// This API is used to return the auto sharing switch, the order account used as the sharing source, the shared account scope, and the enabling status of the unified sharing module and the list of optional order accounts. To query the quota value and sharing relationships of shared quotas, call DescribeShareQuotaInfo.
+//
+// 
+//
+// Additional notes:
+//
+// 1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a permission error is returned. If the current account has not joined any group, a parameter error is returned.
+//
+// 2. The group to which the configuration belongs is located by the currently logged-in account, so there is no need to pass in a member.
+//
+// 3. If no configuration has been saved, no error is reported. The disabled status and the default configuration with the current account as the order account are returned. The query does not create a configuration record.
+//
+// 4. If the saved order account leaves the group or is no longer an administrator, OwnerInvalidReason returns the reason for the invalidity. Auto sharing is suspended, and the original configuration is still displayed. You need to select an order account again and save the configuration.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeOrganizationAutoShareConfigWithContext(ctx context.Context, request *DescribeOrganizationAutoShareConfigRequest) (response *DescribeOrganizationAutoShareConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeOrganizationAutoShareConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeOrganizationAutoShareConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeOrganizationAutoShareConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeOrganizationAutoShareConfigResponse()
     err = c.Send(request, response)
     return
 }
@@ -35939,6 +37361,72 @@ func (c *Client) DescribeRiskRuleDetailWithContext(ctx context.Context, request 
     return
 }
 
+func NewDescribeRiskRuleParamsRequest() (request *DescribeRiskRuleParamsRequest) {
+    request = &DescribeRiskRuleParamsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeRiskRuleParams")
+    
+    
+    return
+}
+
+func NewDescribeRiskRuleParamsResponse() (response *DescribeRiskRuleParamsResponse) {
+    response = &DescribeRiskRuleParamsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeRiskRuleParams
+// This API is used to query the custom threshold form of risk rules and the current configuration of the selected account.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeRiskRuleParams(request *DescribeRiskRuleParamsRequest) (response *DescribeRiskRuleParamsResponse, err error) {
+    return c.DescribeRiskRuleParamsWithContext(context.Background(), request)
+}
+
+// DescribeRiskRuleParams
+// This API is used to query the custom threshold form of risk rules and the current configuration of the selected account.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeRiskRuleParamsWithContext(ctx context.Context, request *DescribeRiskRuleParamsRequest) (response *DescribeRiskRuleParamsResponse, err error) {
+    if request == nil {
+        request = NewDescribeRiskRuleParamsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeRiskRuleParams")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeRiskRuleParams require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeRiskRuleParamsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeRiskRulesRequest() (request *DescribeRiskRulesRequest) {
     request = &DescribeRiskRulesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -37307,6 +38795,90 @@ func (c *Client) DescribeScanTaskRecordListWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribeScanTaskStatusRequest() (request *DescribeScanTaskStatusRequest) {
+    request = &DescribeScanTaskStatusRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeScanTaskStatus")
+    
+    
+    return
+}
+
+func NewDescribeScanTaskStatusResponse() (response *DescribeScanTaskStatusResponse) {
+    response = &DescribeScanTaskStatusResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeScanTaskStatus
+// This API is used to obtain the information of a task with a specified scan task ID.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeScanTaskStatus(request *DescribeScanTaskStatusRequest) (response *DescribeScanTaskStatusResponse, err error) {
+    return c.DescribeScanTaskStatusWithContext(context.Background(), request)
+}
+
+// DescribeScanTaskStatus
+// This API is used to obtain the information of a task with a specified scan task ID.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeScanTaskStatusWithContext(ctx context.Context, request *DescribeScanTaskStatusRequest) (response *DescribeScanTaskStatusResponse, err error) {
+    if request == nil {
+        request = NewDescribeScanTaskStatusRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeScanTaskStatus")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeScanTaskStatus require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeScanTaskStatusResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeScfCustomDomainEndpointsRequest() (request *DescribeScfCustomDomainEndpointsRequest) {
     request = &DescribeScfCustomDomainEndpointsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -37471,6 +39043,90 @@ func (c *Client) DescribeSearchBugInfoWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewDescribeSearchBugInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeSecurityGroupBindCVMsRequest() (request *DescribeSecurityGroupBindCVMsRequest) {
+    request = &DescribeSecurityGroupBindCVMsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeSecurityGroupBindCVMs")
+    
+    
+    return
+}
+
+func NewDescribeSecurityGroupBindCVMsResponse() (response *DescribeSecurityGroupBindCVMsResponse) {
+    response = &DescribeSecurityGroupBindCVMsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSecurityGroupBindCVMs
+// This API is used to query the list of CVM instance IDs bound to a security group by security group ID. It is used for the "Associated Instances" scenario in security group details. Only Tencent Cloud is supported. The results are filtered by the visible scope of the current account (including group account members), and a maximum of 2,000 instance IDs can be returned at a time.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeSecurityGroupBindCVMs(request *DescribeSecurityGroupBindCVMsRequest) (response *DescribeSecurityGroupBindCVMsResponse, err error) {
+    return c.DescribeSecurityGroupBindCVMsWithContext(context.Background(), request)
+}
+
+// DescribeSecurityGroupBindCVMs
+// This API is used to query the list of CVM instance IDs bound to a security group by security group ID. It is used for the "Associated Instances" scenario in security group details. Only Tencent Cloud is supported. The results are filtered by the visible scope of the current account (including group account members), and a maximum of 2,000 instance IDs can be returned at a time.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeSecurityGroupBindCVMsWithContext(ctx context.Context, request *DescribeSecurityGroupBindCVMsRequest) (response *DescribeSecurityGroupBindCVMsResponse, err error) {
+    if request == nil {
+        request = NewDescribeSecurityGroupBindCVMsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeSecurityGroupBindCVMs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSecurityGroupBindCVMs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSecurityGroupBindCVMsResponse()
     err = c.Send(request, response)
     return
 }
@@ -39391,6 +41047,116 @@ func (c *Client) DescribeUserInfoWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribeUserSecurityLakeInfoListRequest() (request *DescribeUserSecurityLakeInfoListRequest) {
+    request = &DescribeUserSecurityLakeInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeUserSecurityLakeInfoList")
+    
+    
+    return
+}
+
+func NewDescribeUserSecurityLakeInfoListResponse() (response *DescribeUserSecurityLakeInfoListResponse) {
+    response = &DescribeUserSecurityLakeInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserSecurityLakeInfoList
+// This API is used to get account security lake information.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserSecurityLakeInfoList(request *DescribeUserSecurityLakeInfoListRequest) (response *DescribeUserSecurityLakeInfoListResponse, err error) {
+    return c.DescribeUserSecurityLakeInfoListWithContext(context.Background(), request)
+}
+
+// DescribeUserSecurityLakeInfoList
+// This API is used to get account security lake information.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserSecurityLakeInfoListWithContext(ctx context.Context, request *DescribeUserSecurityLakeInfoListRequest) (response *DescribeUserSecurityLakeInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserSecurityLakeInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeUserSecurityLakeInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserSecurityLakeInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserSecurityLakeInfoListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeVULListRequest() (request *DescribeVULListRequest) {
     request = &DescribeVULListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -39417,19 +41183,32 @@ func NewDescribeVULListResponse() (response *DescribeVULListResponse) {
 //  AUTHFAILURE = "AuthFailure"
 //  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  RESOURCESSOLDOUT = "ResourcesSoldOut"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 //  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeVULList(request *DescribeVULListRequest) (response *DescribeVULListResponse, err error) {
@@ -39443,19 +41222,32 @@ func (c *Client) DescribeVULList(request *DescribeVULListRequest) (response *Des
 //  AUTHFAILURE = "AuthFailure"
 //  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
 //  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
 //  RESOURCESSOLDOUT = "ResourcesSoldOut"
 //  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
 //  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) DescribeVULListWithContext(ctx context.Context, request *DescribeVULListRequest) (response *DescribeVULListResponse, err error) {
@@ -39889,6 +41681,56 @@ func (c *Client) DescribeVulFixRecommendListWithContext(ctx context.Context, req
     request.SetContext(ctx)
     
     response = NewDescribeVulFixRecommendListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeVulFixSnapshotPreCheckRequest() (request *DescribeVulFixSnapshotPreCheckRequest) {
+    request = &DescribeVulFixSnapshotPreCheckRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeVulFixSnapshotPreCheck")
+    
+    
+    return
+}
+
+func NewDescribeVulFixSnapshotPreCheckResponse() (response *DescribeVulFixSnapshotPreCheckResponse) {
+    response = &DescribeVulFixSnapshotPreCheckResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeVulFixSnapshotPreCheck
+// This API is used to check the snapshot package capability of the selected LH instances, the shared snapshot quota of the primary account, and recently reusable snapshots before submitting a vulnerability fix task. Snapshot quantity quota check is not performed for CVM.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixSnapshotPreCheck(request *DescribeVulFixSnapshotPreCheckRequest) (response *DescribeVulFixSnapshotPreCheckResponse, err error) {
+    return c.DescribeVulFixSnapshotPreCheckWithContext(context.Background(), request)
+}
+
+// DescribeVulFixSnapshotPreCheck
+// This API is used to check the snapshot package capability of the selected LH instances, the shared snapshot quota of the primary account, and recently reusable snapshots before submitting a vulnerability fix task. Snapshot quantity quota check is not performed for CVM.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+func (c *Client) DescribeVulFixSnapshotPreCheckWithContext(ctx context.Context, request *DescribeVulFixSnapshotPreCheckRequest) (response *DescribeVulFixSnapshotPreCheckResponse, err error) {
+    if request == nil {
+        request = NewDescribeVulFixSnapshotPreCheckRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeVulFixSnapshotPreCheck")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeVulFixSnapshotPreCheck require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeVulFixSnapshotPreCheckResponse()
     err = c.Send(request, response)
     return
 }
@@ -40513,7 +42355,7 @@ func NewDescribeVulScanPeriodicResponse() (response *DescribeVulScanPeriodicResp
 }
 
 // DescribeVulScanPeriodic
-// This API is used to query vulnerability scan settings.
+// This API is used to obtain vulnerability scans (periodic scan).
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -40522,7 +42364,7 @@ func (c *Client) DescribeVulScanPeriodic(request *DescribeVulScanPeriodicRequest
 }
 
 // DescribeVulScanPeriodic
-// This API is used to query vulnerability scan settings.
+// This API is used to obtain vulnerability scans (periodic scan).
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -41743,6 +43585,68 @@ func (c *Client) ModifyAgentRunModeWithContext(ctx context.Context, request *Mod
     return
 }
 
+func NewModifyAgentRunModePolicyRequest() (request *ModifyAgentRunModePolicyRequest) {
+    request = &ModifyAgentRunModePolicyRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyAgentRunModePolicy")
+    
+    
+    return
+}
+
+func NewModifyAgentRunModePolicyResponse() (response *ModifyAgentRunModePolicyResponse) {
+    response = &ModifyAgentRunModePolicyResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAgentRunModePolicy
+// This API is used to modify custom parameters and machine ownership in two modes as needed. A maximum of 3,000 instances are allowed after deduplication of the four groups of instance IDs.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyAgentRunModePolicy(request *ModifyAgentRunModePolicyRequest) (response *ModifyAgentRunModePolicyResponse, err error) {
+    return c.ModifyAgentRunModePolicyWithContext(context.Background(), request)
+}
+
+// ModifyAgentRunModePolicy
+// This API is used to modify custom parameters and machine ownership in two modes as needed. A maximum of 3,000 instances are allowed after deduplication of the four groups of instance IDs.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyAgentRunModePolicyWithContext(ctx context.Context, request *ModifyAgentRunModePolicyRequest) (response *ModifyAgentRunModePolicyResponse, err error) {
+    if request == nil {
+        request = NewModifyAgentRunModePolicyRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyAgentRunModePolicy")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAgentRunModePolicy require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAgentRunModePolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyAgentRunPolicyRequest() (request *ModifyAgentRunPolicyRequest) {
     request = &ModifyAgentRunPolicyRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -41801,6 +43705,68 @@ func (c *Client) ModifyAgentRunPolicyWithContext(ctx context.Context, request *M
     request.SetContext(ctx)
     
     response = NewModifyAgentRunPolicyResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyAgentSecurityConfigRequest() (request *ModifyAgentSecurityConfigRequest) {
+    request = &ModifyAgentSecurityConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyAgentSecurityConfig")
+    
+    
+    return
+}
+
+func NewModifyAgentSecurityConfigResponse() (response *ModifyAgentSecurityConfigResponse) {
+    response = &ModifyAgentSecurityConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyAgentSecurityConfig
+// This API is used to modify the CSC standalone client configuration and log collection asset scope as needed. It is used together with DescribeAgentSecurityConfig.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyAgentSecurityConfig(request *ModifyAgentSecurityConfigRequest) (response *ModifyAgentSecurityConfigResponse, err error) {
+    return c.ModifyAgentSecurityConfigWithContext(context.Background(), request)
+}
+
+// ModifyAgentSecurityConfig
+// This API is used to modify the CSC standalone client configuration and log collection asset scope as needed. It is used together with DescribeAgentSecurityConfig.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyAgentSecurityConfigWithContext(ctx context.Context, request *ModifyAgentSecurityConfigRequest) (response *ModifyAgentSecurityConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyAgentSecurityConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyAgentSecurityConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyAgentSecurityConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyAgentSecurityConfigResponse()
     err = c.Send(request, response)
     return
 }
@@ -46779,6 +48745,86 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyLogAnalysisAccessAutoSyncConfigRequest() (request *ModifyLogAnalysisAccessAutoSyncConfigRequest) {
+    request = &ModifyLogAnalysisAccessAutoSyncConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisAccessAutoSyncConfig")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisAccessAutoSyncConfigResponse() (response *ModifyLogAnalysisAccessAutoSyncConfigResponse) {
+    response = &ModifyLogAnalysisAccessAutoSyncConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisAccessAutoSyncConfig
+// This API is used to enable, modify, or disable the automatic synchronization policy for the current group's log storage configuration. After it is enabled, in addition to synchronizing the current eligible member accounts, the configuration of the source account will also be automatically synchronized by scheduled background tasks for accounts newly added to the group. To disable it, you only need to pass in Enabled=false.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLogAnalysisAccessAutoSyncConfig(request *ModifyLogAnalysisAccessAutoSyncConfigRequest) (response *ModifyLogAnalysisAccessAutoSyncConfigResponse, err error) {
+    return c.ModifyLogAnalysisAccessAutoSyncConfigWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisAccessAutoSyncConfig
+// This API is used to enable, modify, or disable the automatic synchronization policy for the current group's log storage configuration. After it is enabled, in addition to synchronizing the current eligible member accounts, the configuration of the source account will also be automatically synchronized by scheduled background tasks for accounts newly added to the group. To disable it, you only need to pass in Enabled=false.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLogAnalysisAccessAutoSyncConfigWithContext(ctx context.Context, request *ModifyLogAnalysisAccessAutoSyncConfigRequest) (response *ModifyLogAnalysisAccessAutoSyncConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisAccessAutoSyncConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisAccessAutoSyncConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisAccessAutoSyncConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisAccessAutoSyncConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLogAnalysisAccessConfigRequest() (request *ModifyLogAnalysisAccessConfigRequest) {
     request = &ModifyLogAnalysisAccessConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -46799,7 +48845,7 @@ func NewModifyLogAnalysisAccessConfigResponse() (response *ModifyLogAnalysisAcce
 }
 
 // ModifyLogAnalysisAccessConfig
-// This API is used to modify the log ingestion overview information.
+// This API is used to modify log access overview information.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -46810,7 +48856,7 @@ func (c *Client) ModifyLogAnalysisAccessConfig(request *ModifyLogAnalysisAccessC
 }
 
 // ModifyLogAnalysisAccessConfig
-// This API is used to modify the log ingestion overview information.
+// This API is used to modify log access overview information.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -46829,6 +48875,60 @@ func (c *Client) ModifyLogAnalysisAccessConfigWithContext(ctx context.Context, r
     request.SetContext(ctx)
     
     response = NewModifyLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisCLSDeliveryConfigRequest() (request *ModifyLogAnalysisCLSDeliveryConfigRequest) {
+    request = &ModifyLogAnalysisCLSDeliveryConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisCLSDeliveryConfig")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisCLSDeliveryConfigResponse() (response *ModifyLogAnalysisCLSDeliveryConfigResponse) {
+    response = &ModifyLogAnalysisCLSDeliveryConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisCLSDeliveryConfig
+// This API is used to save CLS access configurations and only writes the access account. If not accessed, an access configuration is created for the current user (first-time access). If already accessed, member_appids is updated.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisCLSDeliveryConfig(request *ModifyLogAnalysisCLSDeliveryConfigRequest) (response *ModifyLogAnalysisCLSDeliveryConfigResponse, err error) {
+    return c.ModifyLogAnalysisCLSDeliveryConfigWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisCLSDeliveryConfig
+// This API is used to save CLS access configurations and only writes the access account. If not accessed, an access configuration is created for the current user (first-time access). If already accessed, member_appids is updated.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisCLSDeliveryConfigWithContext(ctx context.Context, request *ModifyLogAnalysisCLSDeliveryConfigRequest) (response *ModifyLogAnalysisCLSDeliveryConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisCLSDeliveryConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisCLSDeliveryConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisCLSDeliveryConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisCLSDeliveryConfigResponse()
     err = c.Send(request, response)
     return
 }
@@ -46883,6 +48983,222 @@ func (c *Client) ModifyLogAnalysisCLSDeliveryDetailWithContext(ctx context.Conte
     request.SetContext(ctx)
     
     response = NewModifyLogAnalysisCLSDeliveryDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisKafkaDeliveryConfigRequest() (request *ModifyLogAnalysisKafkaDeliveryConfigRequest) {
+    request = &ModifyLogAnalysisKafkaDeliveryConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisKafkaDeliveryConfig")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisKafkaDeliveryConfigResponse() (response *ModifyLogAnalysisKafkaDeliveryConfigResponse) {
+    response = &ModifyLogAnalysisKafkaDeliveryConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisKafkaDeliveryConfig
+// This API is used to save Kafka access configurations and delivery rules.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisKafkaDeliveryConfig(request *ModifyLogAnalysisKafkaDeliveryConfigRequest) (response *ModifyLogAnalysisKafkaDeliveryConfigResponse, err error) {
+    return c.ModifyLogAnalysisKafkaDeliveryConfigWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisKafkaDeliveryConfig
+// This API is used to save Kafka access configurations and delivery rules.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisKafkaDeliveryConfigWithContext(ctx context.Context, request *ModifyLogAnalysisKafkaDeliveryConfigRequest) (response *ModifyLogAnalysisKafkaDeliveryConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisKafkaDeliveryConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisKafkaDeliveryConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisKafkaDeliveryConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisKafkaDeliveryConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisKafkaDeliveryDetailRequest() (request *ModifyLogAnalysisKafkaDeliveryDetailRequest) {
+    request = &ModifyLogAnalysisKafkaDeliveryDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisKafkaDeliveryDetail")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisKafkaDeliveryDetailResponse() (response *ModifyLogAnalysisKafkaDeliveryDetailResponse) {
+    response = &ModifyLogAnalysisKafkaDeliveryDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisKafkaDeliveryDetail
+// This API is used to save Kafka delivery rules.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisKafkaDeliveryDetail(request *ModifyLogAnalysisKafkaDeliveryDetailRequest) (response *ModifyLogAnalysisKafkaDeliveryDetailResponse, err error) {
+    return c.ModifyLogAnalysisKafkaDeliveryDetailWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisKafkaDeliveryDetail
+// This API is used to save Kafka delivery rules.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisKafkaDeliveryDetailWithContext(ctx context.Context, request *ModifyLogAnalysisKafkaDeliveryDetailRequest) (response *ModifyLogAnalysisKafkaDeliveryDetailResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisKafkaDeliveryDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisKafkaDeliveryDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisKafkaDeliveryDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisKafkaDeliveryDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisSplunkDeliveryConfigRequest() (request *ModifyLogAnalysisSplunkDeliveryConfigRequest) {
+    request = &ModifyLogAnalysisSplunkDeliveryConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisSplunkDeliveryConfig")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisSplunkDeliveryConfigResponse() (response *ModifyLogAnalysisSplunkDeliveryConfigResponse) {
+    response = &ModifyLogAnalysisSplunkDeliveryConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisSplunkDeliveryConfig
+// This API is used to save the SPLUNK delivery configuration.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisSplunkDeliveryConfig(request *ModifyLogAnalysisSplunkDeliveryConfigRequest) (response *ModifyLogAnalysisSplunkDeliveryConfigResponse, err error) {
+    return c.ModifyLogAnalysisSplunkDeliveryConfigWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisSplunkDeliveryConfig
+// This API is used to save the SPLUNK delivery configuration.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyLogAnalysisSplunkDeliveryConfigWithContext(ctx context.Context, request *ModifyLogAnalysisSplunkDeliveryConfigRequest) (response *ModifyLogAnalysisSplunkDeliveryConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisSplunkDeliveryConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisSplunkDeliveryConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisSplunkDeliveryConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisSplunkDeliveryConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisStorageLanguageRequest() (request *ModifyLogAnalysisStorageLanguageRequest) {
+    request = &ModifyLogAnalysisStorageLanguageRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisStorageLanguage")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisStorageLanguageResponse() (response *ModifyLogAnalysisStorageLanguageResponse) {
+    response = &ModifyLogAnalysisStorageLanguageResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisStorageLanguage
+// This API is used to modify the storage language configuration of the log center.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyLogAnalysisStorageLanguage(request *ModifyLogAnalysisStorageLanguageRequest) (response *ModifyLogAnalysisStorageLanguageResponse, err error) {
+    return c.ModifyLogAnalysisStorageLanguageWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisStorageLanguage
+// This API is used to modify the storage language configuration of the log center.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyLogAnalysisStorageLanguageWithContext(ctx context.Context, request *ModifyLogAnalysisStorageLanguageRequest) (response *ModifyLogAnalysisStorageLanguageResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisStorageLanguageRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisStorageLanguage")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisStorageLanguage require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisStorageLanguageResponse()
     err = c.Send(request, response)
     return
 }
@@ -47923,6 +50239,106 @@ func (c *Client) ModifyOrganizationAccountStatusWithContext(ctx context.Context,
     return
 }
 
+func NewModifyOrganizationAutoShareConfigRequest() (request *ModifyOrganizationAutoShareConfigRequest) {
+    request = &ModifyOrganizationAutoShareConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyOrganizationAutoShareConfig")
+    
+    
+    return
+}
+
+func NewModifyOrganizationAutoShareConfigResponse() (response *ModifyOrganizationAutoShareConfigResponse) {
+    response = &ModifyOrganizationAutoShareConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyOrganizationAutoShareConfig
+// This API is used to save the auto-sharing configuration of the group to which the current account belongs. It is used to submit the "Group Auto-Sharing" configuration dialog.
+//
+// 
+//
+// After it is enabled or modified, the backend automatically shares the module quota of the specified order account with group member accounts within the scope based on the configuration. Disabling it only stops subsequent auto-sharing and does not revoke the sharing that has already been generated.
+//
+// 
+//
+// Additional notes:
+//
+// 1. Only administrators or delegated administrators can call this API. If a regular member calls this API, an operation permission error is returned. If the current account has not joined any group, a parameter error is returned.
+//
+// 2. The group to which the configuration belongs is located by the currently logged-in account, and no member needs to be passed in.
+//
+// 3. When disabling, only pass in Enabled=false. The saved sharing scope and module configuration are retained. Repeated disabling returns success.
+//
+// 4. When enabling or modifying, OwnerAppID must be the administrator or delegated administrator account of the current group and must be able to manage all group members. A delegated administrator who can only manage some members will receive an operation permission error. When AccountScope is ALL, it is shared with all group accounts. When AccountScope is ADMIN, it is shared only with administrators and delegated administrators.
+//
+// 5. If the submitted configuration is exactly the same as the saved configuration, it is not saved again and success is returned directly. Modified configurations take effect as a whole based on the submitted content and do not retroactively process sharing that has already been generated.
+//
+// 6. If the configuration of the same group is modified by multiple administrators at the same time, a request submitted later may fail because the configuration has already been modified by another administrator. Query the configuration again before resubmitting.
+//
+// 7. A successful save only indicates that the configuration has been saved. Auto-sharing is executed step by step based on the configuration. Call DescribeOrganizationAutoShareConfig again to confirm the latest configuration.
+//
+// 8. Only the unified sharing modules mentioned above are supported. COS_AUDIT is not supported. If the request contains unsupported modules, a parameter error is returned for the entire request and no configuration is saved. To share COS audit, use the ModifyCosAuditMonitorAccount API.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyOrganizationAutoShareConfig(request *ModifyOrganizationAutoShareConfigRequest) (response *ModifyOrganizationAutoShareConfigResponse, err error) {
+    return c.ModifyOrganizationAutoShareConfigWithContext(context.Background(), request)
+}
+
+// ModifyOrganizationAutoShareConfig
+// This API is used to save the auto-sharing configuration of the group to which the current account belongs. It is used to submit the "Group Auto-Sharing" configuration dialog.
+//
+// 
+//
+// After it is enabled or modified, the backend automatically shares the module quota of the specified order account with group member accounts within the scope based on the configuration. Disabling it only stops subsequent auto-sharing and does not revoke the sharing that has already been generated.
+//
+// 
+//
+// Additional notes:
+//
+// 1. Only administrators or delegated administrators can call this API. If a regular member calls this API, an operation permission error is returned. If the current account has not joined any group, a parameter error is returned.
+//
+// 2. The group to which the configuration belongs is located by the currently logged-in account, and no member needs to be passed in.
+//
+// 3. When disabling, only pass in Enabled=false. The saved sharing scope and module configuration are retained. Repeated disabling returns success.
+//
+// 4. When enabling or modifying, OwnerAppID must be the administrator or delegated administrator account of the current group and must be able to manage all group members. A delegated administrator who can only manage some members will receive an operation permission error. When AccountScope is ALL, it is shared with all group accounts. When AccountScope is ADMIN, it is shared only with administrators and delegated administrators.
+//
+// 5. If the submitted configuration is exactly the same as the saved configuration, it is not saved again and success is returned directly. Modified configurations take effect as a whole based on the submitted content and do not retroactively process sharing that has already been generated.
+//
+// 6. If the configuration of the same group is modified by multiple administrators at the same time, a request submitted later may fail because the configuration has already been modified by another administrator. Query the configuration again before resubmitting.
+//
+// 7. A successful save only indicates that the configuration has been saved. Auto-sharing is executed step by step based on the configuration. Call DescribeOrganizationAutoShareConfig again to confirm the latest configuration.
+//
+// 8. Only the unified sharing modules mentioned above are supported. COS_AUDIT is not supported. If the request contains unsupported modules, a parameter error is returned for the entire request and no configuration is saved. To share COS audit, use the ModifyCosAuditMonitorAccount API.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyOrganizationAutoShareConfigWithContext(ctx context.Context, request *ModifyOrganizationAutoShareConfigRequest) (response *ModifyOrganizationAutoShareConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyOrganizationAutoShareConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyOrganizationAutoShareConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyOrganizationAutoShareConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyOrganizationAutoShareConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyPayConfigRequest() (request *ModifyPayConfigRequest) {
     request = &ModifyPayConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -48445,6 +50861,90 @@ func (c *Client) ModifyRiskCenterScanTaskWithContext(ctx context.Context, reques
     return
 }
 
+func NewModifyRiskRuleParamsRequest() (request *ModifyRiskRuleParamsRequest) {
+    request = &ModifyRiskRuleParamsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyRiskRuleParams")
+    
+    
+    return
+}
+
+func NewModifyRiskRuleParamsResponse() (response *ModifyRiskRuleParamsResponse) {
+    response = &ModifyRiskRuleParamsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyRiskRuleParams
+// This API is used to modify custom thresholds for risk rules.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyRiskRuleParams(request *ModifyRiskRuleParamsRequest) (response *ModifyRiskRuleParamsResponse, err error) {
+    return c.ModifyRiskRuleParamsWithContext(context.Background(), request)
+}
+
+// ModifyRiskRuleParams
+// This API is used to modify custom thresholds for risk rules.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifyRiskRuleParamsWithContext(ctx context.Context, request *ModifyRiskRuleParamsRequest) (response *ModifyRiskRuleParamsResponse, err error) {
+    if request == nil {
+        request = NewModifyRiskRuleParamsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyRiskRuleParams")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyRiskRuleParams require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyRiskRuleParamsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyRiskScanCronConfigRequest() (request *ModifyRiskScanCronConfigRequest) {
     request = &ModifyRiskScanCronConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -48777,6 +51277,90 @@ func (c *Client) ModifySandboxAlertStatusWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewModifySandboxAlertStatusResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifySandboxAutoHookSwitchRequest() (request *ModifySandboxAutoHookSwitchRequest) {
+    request = &ModifySandboxAutoHookSwitchRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifySandboxAutoHookSwitch")
+    
+    
+    return
+}
+
+func NewModifySandboxAutoHookSwitchResponse() (response *ModifySandboxAutoHookSwitchResponse) {
+    response = &ModifySandboxAutoHookSwitchResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifySandboxAutoHookSwitch
+// This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifySandboxAutoHookSwitch(request *ModifySandboxAutoHookSwitchRequest) (response *ModifySandboxAutoHookSwitchResponse, err error) {
+    return c.ModifySandboxAutoHookSwitchWithContext(context.Background(), request)
+}
+
+// ModifySandboxAutoHookSwitch
+// This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) ModifySandboxAutoHookSwitchWithContext(ctx context.Context, request *ModifySandboxAutoHookSwitchRequest) (response *ModifySandboxAutoHookSwitchResponse, err error) {
+    if request == nil {
+        request = NewModifySandboxAutoHookSwitchRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifySandboxAutoHookSwitch")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifySandboxAutoHookSwitch require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifySandboxAutoHookSwitchResponse()
     err = c.Send(request, response)
     return
 }
@@ -49629,7 +52213,7 @@ func NewModifyVulScanPeriodicResponse() (response *ModifyVulScanPeriodicResponse
 }
 
 // ModifyVulScanPeriodic
-// This API is used to modify vulnerability scanning (period scanning).
+// This API is used to modify vulnerability scanning (periodic scan).
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -49638,7 +52222,7 @@ func (c *Client) ModifyVulScanPeriodic(request *ModifyVulScanPeriodicRequest) (r
 }
 
 // ModifyVulScanPeriodic
-// This API is used to modify vulnerability scanning (period scanning).
+// This API is used to modify vulnerability scanning (periodic scan).
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -51565,6 +54149,116 @@ func (c *Client) SyncImageRegistryWithContext(ctx context.Context, request *Sync
     return
 }
 
+func NewSyncLogAnalysisAccessConfigRequest() (request *SyncLogAnalysisAccessConfigRequest) {
+    request = &SyncLogAnalysisAccessConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "SyncLogAnalysisAccessConfig")
+    
+    
+    return
+}
+
+func NewSyncLogAnalysisAccessConfigResponse() (response *SyncLogAnalysisAccessConfigResponse) {
+    response = &SyncLogAnalysisAccessConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// SyncLogAnalysisAccessConfig
+// This API is used to synchronize log ingestion configurations.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) SyncLogAnalysisAccessConfig(request *SyncLogAnalysisAccessConfigRequest) (response *SyncLogAnalysisAccessConfigResponse, err error) {
+    return c.SyncLogAnalysisAccessConfigWithContext(context.Background(), request)
+}
+
+// SyncLogAnalysisAccessConfig
+// This API is used to synchronize log ingestion configurations.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) SyncLogAnalysisAccessConfigWithContext(ctx context.Context, request *SyncLogAnalysisAccessConfigRequest) (response *SyncLogAnalysisAccessConfigResponse, err error) {
+    if request == nil {
+        request = NewSyncLogAnalysisAccessConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "SyncLogAnalysisAccessConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("SyncLogAnalysisAccessConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewSyncLogAnalysisAccessConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewTestWebhookReceiverRequest() (request *TestWebhookReceiverRequest) {
     request = &TestWebhookReceiverRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -51589,21 +54283,36 @@ func NewTestWebhookReceiverResponse() (response *TestWebhookReceiverResponse) {
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
 //  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
 //  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) TestWebhookReceiver(request *TestWebhookReceiverRequest) (response *TestWebhookReceiverResponse, err error) {
     return c.TestWebhookReceiverWithContext(context.Background(), request)
 }
@@ -51613,21 +54322,36 @@ func (c *Client) TestWebhookReceiver(request *TestWebhookReceiverRequest) (respo
 //
 // error code that may be returned:
 //  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
 //  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
 //  INTERNALERROR = "InternalError"
 //  INVALIDFILTER = "InvalidFilter"
 //  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
 //  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
 //  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
 //  LIMITEXCEEDED = "LimitExceeded"
 //  MISSINGPARAMETER = "MissingParameter"
 //  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
 //  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
 //  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
 //  RESOURCENOTFOUND = "ResourceNotFound"
 //  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
 //  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
 //  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) TestWebhookReceiverWithContext(ctx context.Context, request *TestWebhookReceiverRequest) (response *TestWebhookReceiverResponse, err error) {
     if request == nil {
         request = NewTestWebhookReceiverRequest()

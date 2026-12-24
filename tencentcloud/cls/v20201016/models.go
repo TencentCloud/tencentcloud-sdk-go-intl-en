@@ -8520,6 +8520,12 @@ type DeliverConfig struct {
 type DeliverRule struct {
 	// <p>Data delivery range.</p><p>Enumeration values:</p><ul><li>1: History + newly added data</li><li>2: Custom time range</li><li>3: New additions only</li></ul><p>This time, only 3 newly added data is supported. Subsequent support: 2 custom time range and 1 history + newly added data</p>
 	DataScope *uint64 `json:"DataScope,omitnil,omitempty" name:"DataScope"`
+
+	// <p>Start time</p><p>Measurement unit: unix second-level timestamp</p><p>Required when DataScope=2</p>
+	StartTime *uint64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
+
+	// <p>End time. If not specified, continuous delivery applies.</p><p>Unit: unix second-level timestamp</p>
+	EndTime *uint64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 }
 
 type Delta struct {

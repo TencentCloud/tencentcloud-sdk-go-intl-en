@@ -8251,6 +8251,68 @@ func (c *Client) OpenInterCommunicationWithContext(ctx context.Context, request 
     return
 }
 
+func NewPauseDBInstanceRequest() (request *PauseDBInstanceRequest) {
+    request = &PauseDBInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "PauseDBInstance")
+    
+    
+    return
+}
+
+func NewPauseDBInstanceResponse() (response *PauseDBInstanceResponse) {
+    response = &PauseDBInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// PauseDBInstance
+// This API is used to pause instances (single/batch combined, pause billing + disconnect traffic + shut down CVM + HA exclusion).
+//
+// error code that may be returned:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_NOTSUPPORT = "FailedOperation.NotSupport"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) PauseDBInstance(request *PauseDBInstanceRequest) (response *PauseDBInstanceResponse, err error) {
+    return c.PauseDBInstanceWithContext(context.Background(), request)
+}
+
+// PauseDBInstance
+// This API is used to pause instances (single/batch combined, pause billing + disconnect traffic + shut down CVM + HA exclusion).
+//
+// error code that may be returned:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  FAILEDOPERATION_NOTSUPPORT = "FailedOperation.NotSupport"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) PauseDBInstanceWithContext(ctx context.Context, request *PauseDBInstanceRequest) (response *PauseDBInstanceResponse, err error) {
+    if request == nil {
+        request = NewPauseDBInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "PauseDBInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("PauseDBInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewPauseDBInstanceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewQueryMigrationCheckProcessRequest() (request *QueryMigrationCheckProcessRequest) {
     request = &QueryMigrationCheckProcessRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -9039,6 +9101,66 @@ func (c *Client) StartBackupMigrationWithContext(ctx context.Context, request *S
     request.SetContext(ctx)
     
     response = NewStartBackupMigrationResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStartDBInstanceRequest() (request *StartDBInstanceRequest) {
+    request = &StartDBInstanceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("sqlserver", APIVersion, "StartDBInstance")
+    
+    
+    return
+}
+
+func NewStartDBInstanceResponse() (response *StartDBInstanceResponse) {
+    response = &StartDBInstanceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StartDBInstance
+// This API is used to start an instance (single instance, resume billing + resume traffic + power on CVM + resume HA probing).
+//
+// error code that may be returned:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) StartDBInstance(request *StartDBInstanceRequest) (response *StartDBInstanceResponse, err error) {
+    return c.StartDBInstanceWithContext(context.Background(), request)
+}
+
+// StartDBInstance
+// This API is used to start an instance (single instance, resume billing + resume traffic + power on CVM + resume HA probing).
+//
+// error code that may be returned:
+//  FAILEDOPERATION_DBERROR = "FailedOperation.DBError"
+//  INTERNALERROR_CREATEFLOWFAILED = "InternalError.CreateFlowFailed"
+//  INTERNALERROR_SYSTEMERROR = "InternalError.SystemError"
+//  INVALIDPARAMETER_PARAMSASSERTFAILED = "InvalidParameter.ParamsAssertFailed"
+//  RESOURCENOTFOUND_INSTANCENOTFOUND = "ResourceNotFound.InstanceNotFound"
+//  RESOURCEUNAVAILABLE_INSTANCESTATUSINVALID = "ResourceUnavailable.InstanceStatusInvalid"
+func (c *Client) StartDBInstanceWithContext(ctx context.Context, request *StartDBInstanceRequest) (response *StartDBInstanceResponse, err error) {
+    if request == nil {
+        request = NewStartDBInstanceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "sqlserver", APIVersion, "StartDBInstance")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StartDBInstance require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStartDBInstanceResponse()
     err = c.Send(request, response)
     return
 }
