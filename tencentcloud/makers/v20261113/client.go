@@ -1083,6 +1083,56 @@ func (c *Client) DeleteKVRecordWithContext(ctx context.Context, request *DeleteK
     return
 }
 
+func NewDeletePlatformMiddlewareRequest() (request *DeletePlatformMiddlewareRequest) {
+    request = &DeletePlatformMiddlewareRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DeletePlatformMiddleware")
+    
+    
+    return
+}
+
+func NewDeletePlatformMiddlewareResponse() (response *DeletePlatformMiddlewareResponse) {
+    response = &DeletePlatformMiddlewareResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DeletePlatformMiddleware
+// This API is used to delete the platform request middleware.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeletePlatformMiddleware(request *DeletePlatformMiddlewareRequest) (response *DeletePlatformMiddlewareResponse, err error) {
+    return c.DeletePlatformMiddlewareWithContext(context.Background(), request)
+}
+
+// DeletePlatformMiddleware
+// This API is used to delete the platform request middleware.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DeletePlatformMiddlewareWithContext(ctx context.Context, request *DeletePlatformMiddlewareRequest) (response *DeletePlatformMiddlewareResponse, err error) {
+    if request == nil {
+        request = NewDeletePlatformMiddlewareRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DeletePlatformMiddleware")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DeletePlatformMiddleware require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDeletePlatformMiddlewareResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDeleteProjectRequest() (request *DeleteProjectRequest) {
     request = &DeleteProjectRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -2377,6 +2427,118 @@ func (c *Client) DescribeKVRecordWithContext(ctx context.Context, request *Descr
     return
 }
 
+func NewDescribePlatformMiddlewareRequest() (request *DescribePlatformMiddlewareRequest) {
+    request = &DescribePlatformMiddlewareRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribePlatformMiddleware")
+    
+    
+    return
+}
+
+func NewDescribePlatformMiddlewareResponse() (response *DescribePlatformMiddlewareResponse) {
+    response = &DescribePlatformMiddlewareResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformMiddleware
+// This API is used to query the platform request middleware.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribePlatformMiddleware(request *DescribePlatformMiddlewareRequest) (response *DescribePlatformMiddlewareResponse, err error) {
+    return c.DescribePlatformMiddlewareWithContext(context.Background(), request)
+}
+
+// DescribePlatformMiddleware
+// This API is used to query the platform request middleware.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) DescribePlatformMiddlewareWithContext(ctx context.Context, request *DescribePlatformMiddlewareRequest) (response *DescribePlatformMiddlewareResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformMiddlewareRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribePlatformMiddleware")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformMiddleware require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformMiddlewareResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePlatformMiddlewareTokenRequest() (request *DescribePlatformMiddlewareTokenRequest) {
+    request = &DescribePlatformMiddlewareTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribePlatformMiddlewareToken")
+    
+    
+    return
+}
+
+func NewDescribePlatformMiddlewareTokenResponse() (response *DescribePlatformMiddlewareTokenResponse) {
+    response = &DescribePlatformMiddlewareTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformMiddlewareToken
+// This API is used to query the upload Token of the platform middleware.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePlatformMiddlewareToken(request *DescribePlatformMiddlewareTokenRequest) (response *DescribePlatformMiddlewareTokenResponse, err error) {
+    return c.DescribePlatformMiddlewareTokenWithContext(context.Background(), request)
+}
+
+// DescribePlatformMiddlewareToken
+// This API is used to query the upload Token of the platform middleware.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  MISSINGPARAMETER = "MissingParameter"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribePlatformMiddlewareTokenWithContext(ctx context.Context, request *DescribePlatformMiddlewareTokenRequest) (response *DescribePlatformMiddlewareTokenResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformMiddlewareTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribePlatformMiddlewareToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformMiddlewareToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformMiddlewareTokenResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeProjectDatabasesRequest() (request *DescribeProjectDatabasesRequest) {
     request = &DescribeProjectDatabasesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3071,6 +3233,84 @@ func (c *Client) ModifyEventSubscriptionsWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewModifyEventSubscriptionsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPlatformMiddlewareRequest() (request *ModifyPlatformMiddlewareRequest) {
+    request = &ModifyPlatformMiddlewareRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyPlatformMiddleware")
+    
+    
+    return
+}
+
+func NewModifyPlatformMiddlewareResponse() (response *ModifyPlatformMiddlewareResponse) {
+    response = &ModifyPlatformMiddlewareResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPlatformMiddleware
+// This API is used to modify the platform request middleware.
+//
+// This API cannot be used to directly upload files or code content. The correct steps are as follows:
+//
+// 
+//
+// 1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+//
+// 2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+//
+// 3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
+//
+// 
+//
+// Otherwise, this API reports an error.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) ModifyPlatformMiddleware(request *ModifyPlatformMiddlewareRequest) (response *ModifyPlatformMiddlewareResponse, err error) {
+    return c.ModifyPlatformMiddlewareWithContext(context.Background(), request)
+}
+
+// ModifyPlatformMiddleware
+// This API is used to modify the platform request middleware.
+//
+// This API cannot be used to directly upload files or code content. The correct steps are as follows:
+//
+// 
+//
+// 1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+//
+// 2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+//
+// 3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
+//
+// 
+//
+// Otherwise, this API reports an error.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+func (c *Client) ModifyPlatformMiddlewareWithContext(ctx context.Context, request *ModifyPlatformMiddlewareRequest) (response *ModifyPlatformMiddlewareResponse, err error) {
+    if request == nil {
+        request = NewModifyPlatformMiddlewareRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyPlatformMiddleware")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPlatformMiddleware require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPlatformMiddlewareResponse()
     err = c.Send(request, response)
     return
 }

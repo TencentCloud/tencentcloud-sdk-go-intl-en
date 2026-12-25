@@ -383,7 +383,7 @@ func NewAddVulWhitelistResponse() (response *AddVulWhitelistResponse) {
 }
 
 // AddVulWhitelist
-// Add a vulnerability allowlist
+// Adds a vulnerability allowlist.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -392,7 +392,7 @@ func (c *Client) AddVulWhitelist(request *AddVulWhitelistRequest) (response *Add
 }
 
 // AddVulWhitelist
-// Add a vulnerability allowlist
+// Adds a vulnerability allowlist.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -7799,7 +7799,7 @@ func NewCreateVulReScanResponse() (response *CreateVulReScanResponse) {
 }
 
 // CreateVulReScan
-// This API is used to create a vulnerability rescan
+// This API is used to create a vulnerability rescan.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -7808,7 +7808,7 @@ func (c *Client) CreateVulReScan(request *CreateVulReScanRequest) (response *Cre
 }
 
 // CreateVulReScan
-// This API is used to create a vulnerability rescan
+// This API is used to create a vulnerability rescan.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -7899,7 +7899,7 @@ func NewCreateVulScanManualResponse() (response *CreateVulScanManualResponse) {
 }
 
 // CreateVulScanManual
-// This API is used to create a vulnerability scanning (one-click scan).
+// This API is used to create a one-click vulnerability scan.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -7908,7 +7908,7 @@ func (c *Client) CreateVulScanManual(request *CreateVulScanManualRequest) (respo
 }
 
 // CreateVulScanManual
-// This API is used to create a vulnerability scanning (one-click scan).
+// This API is used to create a one-click vulnerability scan.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -11331,7 +11331,7 @@ func NewDeleteVulWhitelistResponse() (response *DeleteVulWhitelistResponse) {
 }
 
 // DeleteVulWhitelist
-// This API is used to delete a vulnerability allowlist.
+// Deletes a vulnerability allowlist
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -11340,7 +11340,7 @@ func (c *Client) DeleteVulWhitelist(request *DeleteVulWhitelistRequest) (respons
 }
 
 // DeleteVulWhitelist
-// This API is used to delete a vulnerability allowlist.
+// Deletes a vulnerability allowlist
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -12141,11 +12141,11 @@ func NewDescribeAIScheduleListResponse() (response *DescribeAIScheduleListRespon
 }
 
 // DescribeAIScheduleList
-// Query the list of AI scheduled tasks.
+// This API is used to query the list of AI scheduled tasks.
 //
 // 
 //
-// Supports paging query and status filtering, and returns the scheduled task list and total number of entries.
+// This API supports paginated queries and status filtering, and returns the list of scheduled tasks and the total count.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -12157,11 +12157,11 @@ func (c *Client) DescribeAIScheduleList(request *DescribeAIScheduleListRequest) 
 }
 
 // DescribeAIScheduleList
-// Query the list of AI scheduled tasks.
+// This API is used to query the list of AI scheduled tasks.
 //
 // 
 //
-// Supports paging query and status filtering, and returns the scheduled task list and total number of entries.
+// This API supports paginated queries and status filtering, and returns the list of scheduled tasks and the total count.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -16265,6 +16265,58 @@ func (c *Client) DescribeBaselineUserWeakPasswordConfWithContext(ctx context.Con
     return
 }
 
+func NewDescribeBruteAttackConfigEDRRequest() (request *DescribeBruteAttackConfigEDRRequest) {
+    request = &DescribeBruteAttackConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeBruteAttackConfigEDR")
+    
+    
+    return
+}
+
+func NewDescribeBruteAttackConfigEDRResponse() (response *DescribeBruteAttackConfigEDRResponse) {
+    response = &DescribeBruteAttackConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeBruteAttackConfigEDR
+// This API is used to query password cracking configuration, including determining rules, three blocking switches, blocking duration, and effective asset scopes of custom rules and built-in rules. If the tenant has not saved determining rules, default rules are returned.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeBruteAttackConfigEDR(request *DescribeBruteAttackConfigEDRRequest) (response *DescribeBruteAttackConfigEDRResponse, err error) {
+    return c.DescribeBruteAttackConfigEDRWithContext(context.Background(), request)
+}
+
+// DescribeBruteAttackConfigEDR
+// This API is used to query password cracking configuration, including determining rules, three blocking switches, blocking duration, and effective asset scopes of custom rules and built-in rules. If the tenant has not saved determining rules, default rules are returned.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeBruteAttackConfigEDRWithContext(ctx context.Context, request *DescribeBruteAttackConfigEDRRequest) (response *DescribeBruteAttackConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewDescribeBruteAttackConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeBruteAttackConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeBruteAttackConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeBruteAttackConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeBruteAttackRulesRequest() (request *DescribeBruteAttackRulesRequest) {
     request = &DescribeBruteAttackRulesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -16841,6 +16893,116 @@ func (c *Client) DescribeCLSLogListV3WithContext(ctx context.Context, request *D
     request.SetContext(ctx)
     
     response = NewDescribeCLSLogListV3Response()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeCLSRegionsRequest() (request *DescribeCLSRegionsRequest) {
+    request = &DescribeCLSRegionsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeCLSRegions")
+    
+    
+    return
+}
+
+func NewDescribeCLSRegionsResponse() (response *DescribeCLSRegionsResponse) {
+    response = &DescribeCLSRegionsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeCLSRegions
+// Get cls regional information
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCLSRegions(request *DescribeCLSRegionsRequest) (response *DescribeCLSRegionsResponse, err error) {
+    return c.DescribeCLSRegionsWithContext(context.Background(), request)
+}
+
+// DescribeCLSRegions
+// Get cls regional information
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  FAILEDOPERATION_DASBAMOUNTNOTENOUGH = "FailedOperation.DasbAmountNotEnough"
+//  FAILEDOPERATION_DASBERRORCODE = "FailedOperation.DasbErrorCode"
+//  FAILEDOPERATION_DASBINVALIDSECRETID = "FailedOperation.DasbInvalidSecretId"
+//  FAILEDOPERATION_DASBINVALIDSECRETKEY = "FailedOperation.DasbInvalidSecretKey"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  INVALIDPARAMETERVALUE_SQLQUERYFAILED = "InvalidParameterValue.SQLQueryFailed"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCEINSUFFICIENT_LOGANALYSISQUANTITYINSUFFICIENT = "ResourceInsufficient.LogAnalysisQuantityInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeCLSRegionsWithContext(ctx context.Context, request *DescribeCLSRegionsRequest) (response *DescribeCLSRegionsResponse, err error) {
+    if request == nil {
+        request = NewDescribeCLSRegionsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeCLSRegions")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeCLSRegions require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeCLSRegionsResponse()
     err = c.Send(request, response)
     return
 }
@@ -28131,7 +28293,7 @@ func NewDescribeEdrAlertInfoResponse() (response *DescribeEdrAlertInfoResponse) 
 }
 
 // DescribeEdrAlertInfo
-// This API is used to obtain EDR alert details, including complete information such as alert content JSON, asset enrichment, and intelligence enrichment.
+// This API is used to obtain EDR alarm details, including complete information such as alarm content JSON, asset enrichment, and threat intelligence enrichment.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -28142,7 +28304,7 @@ func (c *Client) DescribeEdrAlertInfo(request *DescribeEdrAlertInfoRequest) (res
 }
 
 // DescribeEdrAlertInfo
-// This API is used to obtain EDR alert details, including complete information such as alert content JSON, asset enrichment, and intelligence enrichment.
+// This API is used to obtain EDR alarm details, including complete information such as alarm content JSON, asset enrichment, and threat intelligence enrichment.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -29425,7 +29587,7 @@ func NewDescribeHostVulItemVPRInfoResponse() (response *DescribeHostVulItemVPRIn
 }
 
 // DescribeHostVulItemVPRInfo
-// This API is used to obtain host vulnerability VPR information.
+// This API is used to obtain VPR information of host vulnerabilities.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -29436,7 +29598,7 @@ func (c *Client) DescribeHostVulItemVPRInfo(request *DescribeHostVulItemVPRInfoR
 }
 
 // DescribeHostVulItemVPRInfo
-// This API is used to obtain host vulnerability VPR information.
+// This API is used to obtain VPR information of host vulnerabilities.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -29479,7 +29641,7 @@ func NewDescribeHostVulOverviewResponse() (response *DescribeHostVulOverviewResp
 }
 
 // DescribeHostVulOverview
-// This API is used to obtain the host vulnerability overview.
+// This API is used to obtain the vulnerability overview of hosts.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -29490,7 +29652,7 @@ func (c *Client) DescribeHostVulOverview(request *DescribeHostVulOverviewRequest
 }
 
 // DescribeHostVulOverview
-// This API is used to obtain the host vulnerability overview.
+// This API is used to obtain the vulnerability overview of hosts.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -29587,7 +29749,7 @@ func NewDescribeHostVulRiskListResponse() (response *DescribeHostVulRiskListResp
 }
 
 // DescribeHostVulRiskList
-// This API is used to retrieve the host vulnerability risk list.
+// This API is used to obtain the vulnerability risk list of a host.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -29598,7 +29760,7 @@ func (c *Client) DescribeHostVulRiskList(request *DescribeHostVulRiskListRequest
 }
 
 // DescribeHostVulRiskList
-// This API is used to retrieve the host vulnerability risk list.
+// This API is used to obtain the vulnerability risk list of a host.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -33189,6 +33351,178 @@ func (c *Client) DescribeLogAnalysisKafkaDeliveryWithContext(ctx context.Context
     request.SetContext(ctx)
     
     response = NewDescribeLogAnalysisKafkaDeliveryResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaInstancesRequest() (request *DescribeLogAnalysisKafkaInstancesRequest) {
+    request = &DescribeLogAnalysisKafkaInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaInstances")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaInstancesResponse() (response *DescribeLogAnalysisKafkaInstancesResponse) {
+    response = &DescribeLogAnalysisKafkaInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaInstances
+// This API is used to query the list of running CKafka instances under the current account, with results covering multiple supported regions.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaInstances(request *DescribeLogAnalysisKafkaInstancesRequest) (response *DescribeLogAnalysisKafkaInstancesResponse, err error) {
+    return c.DescribeLogAnalysisKafkaInstancesWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaInstances
+// This API is used to query the list of running CKafka instances under the current account, with results covering multiple supported regions.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaInstancesWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaInstancesRequest) (response *DescribeLogAnalysisKafkaInstancesResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaInstancesResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaRoutersRequest() (request *DescribeLogAnalysisKafkaRoutersRequest) {
+    request = &DescribeLogAnalysisKafkaRoutersRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaRouters")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaRoutersResponse() (response *DescribeLogAnalysisKafkaRoutersResponse) {
+    response = &DescribeLogAnalysisKafkaRoutersResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaRouters
+// This API is used to query the routing configuration of a CKafka instance in a specified region and return the access address and authentication information by access method.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaRouters(request *DescribeLogAnalysisKafkaRoutersRequest) (response *DescribeLogAnalysisKafkaRoutersResponse, err error) {
+    return c.DescribeLogAnalysisKafkaRoutersWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaRouters
+// This API is used to query the routing configuration of a CKafka instance in a specified region and return the access address and authentication information by access method.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaRoutersWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaRoutersRequest) (response *DescribeLogAnalysisKafkaRoutersResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaRoutersRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaRouters")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaRouters require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaRoutersResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLogAnalysisKafkaTopicsRequest() (request *DescribeLogAnalysisKafkaTopicsRequest) {
+    request = &DescribeLogAnalysisKafkaTopicsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLogAnalysisKafkaTopics")
+    
+    
+    return
+}
+
+func NewDescribeLogAnalysisKafkaTopicsResponse() (response *DescribeLogAnalysisKafkaTopicsResponse) {
+    response = &DescribeLogAnalysisKafkaTopicsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLogAnalysisKafkaTopics
+// This API is used to query the Topic list in CKafka instances in a specified region.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaTopics(request *DescribeLogAnalysisKafkaTopicsRequest) (response *DescribeLogAnalysisKafkaTopicsResponse, err error) {
+    return c.DescribeLogAnalysisKafkaTopicsWithContext(context.Background(), request)
+}
+
+// DescribeLogAnalysisKafkaTopics
+// This API is used to query the Topic list in CKafka instances in a specified region.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribeLogAnalysisKafkaTopicsWithContext(ctx context.Context, request *DescribeLogAnalysisKafkaTopicsRequest) (response *DescribeLogAnalysisKafkaTopicsResponse, err error) {
+    if request == nil {
+        request = NewDescribeLogAnalysisKafkaTopicsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLogAnalysisKafkaTopics")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLogAnalysisKafkaTopics require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLogAnalysisKafkaTopicsResponse()
     err = c.Send(request, response)
     return
 }
@@ -36883,6 +37217,100 @@ func (c *Client) DescribeRiskCenterRiskTrendAnalysisWithContext(ctx context.Cont
     return
 }
 
+func NewDescribeRiskCenterScanPlansRequest() (request *DescribeRiskCenterScanPlansRequest) {
+    request = &DescribeRiskCenterScanPlansRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeRiskCenterScanPlans")
+    
+    
+    return
+}
+
+func NewDescribeRiskCenterScanPlansResponse() (response *DescribeRiskCenterScanPlansResponse) {
+    response = &DescribeRiskCenterScanPlansResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeRiskCenterScanPlans
+// Risk center period scanning plan
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeRiskCenterScanPlans(request *DescribeRiskCenterScanPlansRequest) (response *DescribeRiskCenterScanPlansResponse, err error) {
+    return c.DescribeRiskCenterScanPlansWithContext(context.Background(), request)
+}
+
+// DescribeRiskCenterScanPlans
+// Risk center period scanning plan
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_DECRYPTERROR = "InvalidParameter.DecryptError"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REGIONERROR = "RegionError"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNAUTHORIZEDOPERATION_CLOUDAUDIT = "UnauthorizedOperation.CloudAudit"
+//  UNAUTHORIZEDOPERATION_COS = "UnauthorizedOperation.Cos"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeRiskCenterScanPlansWithContext(ctx context.Context, request *DescribeRiskCenterScanPlansRequest) (response *DescribeRiskCenterScanPlansResponse, err error) {
+    if request == nil {
+        request = NewDescribeRiskCenterScanPlansRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeRiskCenterScanPlans")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeRiskCenterScanPlans require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeRiskCenterScanPlansResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeRiskCenterServerRiskListRequest() (request *DescribeRiskCenterServerRiskListRequest) {
     request = &DescribeRiskCenterServerRiskListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -37295,6 +37723,58 @@ func (c *Client) DescribeRiskItemListWithContext(ctx context.Context, request *D
     return
 }
 
+func NewDescribeRiskLoginDetectConfigEDRRequest() (request *DescribeRiskLoginDetectConfigEDRRequest) {
+    request = &DescribeRiskLoginDetectConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeRiskLoginDetectConfigEDR")
+    
+    
+    return
+}
+
+func NewDescribeRiskLoginDetectConfigEDRResponse() (response *DescribeRiskLoginDetectConfigEDRResponse) {
+    response = &DescribeRiskLoginDetectConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeRiskLoginDetectConfigEDR
+// Query exception login detection settings. If the tenant has no configuration record, return the default configuration constructed by payment level (not stored).
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeRiskLoginDetectConfigEDR(request *DescribeRiskLoginDetectConfigEDRRequest) (response *DescribeRiskLoginDetectConfigEDRResponse, err error) {
+    return c.DescribeRiskLoginDetectConfigEDRWithContext(context.Background(), request)
+}
+
+// DescribeRiskLoginDetectConfigEDR
+// Query exception login detection settings. If the tenant has no configuration record, return the default configuration constructed by payment level (not stored).
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeRiskLoginDetectConfigEDRWithContext(ctx context.Context, request *DescribeRiskLoginDetectConfigEDRRequest) (response *DescribeRiskLoginDetectConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewDescribeRiskLoginDetectConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeRiskLoginDetectConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeRiskLoginDetectConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeRiskLoginDetectConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeRiskRuleDetailRequest() (request *DescribeRiskRuleDetailRequest) {
     request = &DescribeRiskRuleDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -37318,15 +37798,8 @@ func NewDescribeRiskRuleDetailResponse() (response *DescribeRiskRuleDetailRespon
 // Sample code for querying risk rule details
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRuleDetail(request *DescribeRiskRuleDetailRequest) (response *DescribeRiskRuleDetailResponse, err error) {
     return c.DescribeRiskRuleDetailWithContext(context.Background(), request)
 }
@@ -37335,15 +37808,8 @@ func (c *Client) DescribeRiskRuleDetail(request *DescribeRiskRuleDetailRequest) 
 // Sample code for querying risk rule details
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRuleDetailWithContext(ctx context.Context, request *DescribeRiskRuleDetailRequest) (response *DescribeRiskRuleDetailResponse, err error) {
     if request == nil {
         request = NewDescribeRiskRuleDetailRequest()
@@ -37384,15 +37850,8 @@ func NewDescribeRiskRuleParamsResponse() (response *DescribeRiskRuleParamsRespon
 // This API is used to query the custom threshold form of risk rules and the current configuration of the selected account.
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRuleParams(request *DescribeRiskRuleParamsRequest) (response *DescribeRiskRuleParamsResponse, err error) {
     return c.DescribeRiskRuleParamsWithContext(context.Background(), request)
 }
@@ -37401,15 +37860,8 @@ func (c *Client) DescribeRiskRuleParams(request *DescribeRiskRuleParamsRequest) 
 // This API is used to query the custom threshold form of risk rules and the current configuration of the selected account.
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRuleParamsWithContext(ctx context.Context, request *DescribeRiskRuleParamsRequest) (response *DescribeRiskRuleParamsResponse, err error) {
     if request == nil {
         request = NewDescribeRiskRuleParamsRequest()
@@ -37450,15 +37902,8 @@ func NewDescribeRiskRulesResponse() (response *DescribeRiskRulesResponse) {
 // Illustrative example of the advanced configuration risk rule list
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRules(request *DescribeRiskRulesRequest) (response *DescribeRiskRulesResponse, err error) {
     return c.DescribeRiskRulesWithContext(context.Background(), request)
 }
@@ -37467,15 +37912,8 @@ func (c *Client) DescribeRiskRules(request *DescribeRiskRulesRequest) (response 
 // Illustrative example of the advanced configuration risk rule list
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskRulesWithContext(ctx context.Context, request *DescribeRiskRulesRequest) (response *DescribeRiskRulesResponse, err error) {
     if request == nil {
         request = NewDescribeRiskRulesRequest()
@@ -37516,15 +37954,8 @@ func NewDescribeRiskScanCronConfigResponse() (response *DescribeRiskScanCronConf
 // Get the periodic schedule for risk scans
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskScanCronConfig(request *DescribeRiskScanCronConfigRequest) (response *DescribeRiskScanCronConfigResponse, err error) {
     return c.DescribeRiskScanCronConfigWithContext(context.Background(), request)
 }
@@ -37533,15 +37964,8 @@ func (c *Client) DescribeRiskScanCronConfig(request *DescribeRiskScanCronConfigR
 // Get the periodic schedule for risk scans
 //
 // error code that may be returned:
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
-//  INVALIDFILTER = "InvalidFilter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
+//  INVALIDPARAMETER = "InvalidParameter"
 func (c *Client) DescribeRiskScanCronConfigWithContext(ctx context.Context, request *DescribeRiskScanCronConfigRequest) (response *DescribeRiskScanCronConfigResponse, err error) {
     if request == nil {
         request = NewDescribeRiskScanCronConfigRequest()
@@ -39587,7 +40011,7 @@ func NewDescribeSkillScanPayInfoResponse() (response *DescribeSkillScanPayInfoRe
 }
 
 // DescribeSkillScanPayInfo
-// This API is used to query Skill security detection billing information, including order status, total quota, consumed quota, expiration time, and payment mode. If no order exists, zero values are returned (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and official orders are created through the billing system.
+// Queries billing information for Skill security detection, including order status, total quota, consumed quota, expiration time, and payment mode. Returns zero values when no order exists (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and formal orders are generated by the billing system. Postpaid resource information is returned through PostPayStatus, PostPayResourceId, and PostPayBeginTime, independent of prepaid order fields. Both can be valid at the same time (overflow usage enters postpaid after the prepaid quota is exhausted).
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -39597,7 +40021,7 @@ func (c *Client) DescribeSkillScanPayInfo(request *DescribeSkillScanPayInfoReque
 }
 
 // DescribeSkillScanPayInfo
-// This API is used to query Skill security detection billing information, including order status, total quota, consumed quota, expiration time, and payment mode. If no order exists, zero values are returned (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and official orders are created through the billing system.
+// Queries billing information for Skill security detection, including order status, total quota, consumed quota, expiration time, and payment mode. Returns zero values when no order exists (only TimeNow and BetaEndTime). Trial orders are claimed through ModifyTrialStatus(Module=9), and formal orders are generated by the billing system. Postpaid resource information is returned through PostPayStatus, PostPayResourceId, and PostPayBeginTime, independent of prepaid order fields. Both can be valid at the same time (overflow usage enters postpaid after the prepaid quota is exhausted).
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -41605,7 +42029,7 @@ func NewDescribeVulComponentRelateHostResponse() (response *DescribeVulComponent
 }
 
 // DescribeVulComponentRelateHost
-// This API is used to query the associated server of a vulnerable component.
+// This API is used to obtain the hosts associated with a vulnerability component.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -41614,7 +42038,7 @@ func (c *Client) DescribeVulComponentRelateHost(request *DescribeVulComponentRel
 }
 
 // DescribeVulComponentRelateHost
-// This API is used to query the associated server of a vulnerable component.
+// This API is used to obtain the hosts associated with a vulnerability component.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42005,7 +42429,7 @@ func NewDescribeVulHostRelateComponentResponse() (response *DescribeVulHostRelat
 }
 
 // DescribeVulHostRelateComponent
-// This API is used to query host-associated vulnerability components.
+// This API is used to obtain associated components of vulnerable hosts.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42014,7 +42438,7 @@ func (c *Client) DescribeVulHostRelateComponent(request *DescribeVulHostRelateCo
 }
 
 // DescribeVulHostRelateComponent
-// This API is used to query host-associated vulnerability components.
+// This API is used to obtain associated components of vulnerable hosts.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42055,7 +42479,7 @@ func NewDescribeVulIgnoreRuleListResponse() (response *DescribeVulIgnoreRuleList
 }
 
 // DescribeVulIgnoreRuleList
-// This API is used to retrieve the vulnerability ignore list.
+// Get the vulnerability ignore list
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42064,7 +42488,7 @@ func (c *Client) DescribeVulIgnoreRuleList(request *DescribeVulIgnoreRuleListReq
 }
 
 // DescribeVulIgnoreRuleList
-// This API is used to retrieve the vulnerability ignore list.
+// Get the vulnerability ignore list
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42105,7 +42529,7 @@ func NewDescribeVulItemListResponse() (response *DescribeVulItemListResponse) {
 }
 
 // DescribeVulItemList
-// This API is used to obtain vulnerability list
+// This API is used to obtain vulnerability list.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42114,7 +42538,7 @@ func (c *Client) DescribeVulItemList(request *DescribeVulItemListRequest) (respo
 }
 
 // DescribeVulItemList
-// This API is used to obtain vulnerability list
+// This API is used to obtain vulnerability list.
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42405,7 +42829,7 @@ func NewDescribeVulScanTaskDetailResponse() (response *DescribeVulScanTaskDetail
 }
 
 // DescribeVulScanTaskDetail
-// This API is used to retrieve vulnerability scanning task detail
+// Get vulnerability scan task details
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42414,7 +42838,7 @@ func (c *Client) DescribeVulScanTaskDetail(request *DescribeVulScanTaskDetailReq
 }
 
 // DescribeVulScanTaskDetail
-// This API is used to retrieve vulnerability scanning task detail
+// Get vulnerability scan task details
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42455,7 +42879,7 @@ func NewDescribeVulScanTaskListResponse() (response *DescribeVulScanTaskListResp
 }
 
 // DescribeVulScanTaskList
-// This API is used to search vulnerability scanning task history
+// Query vulnerability scanning task history
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -42464,7 +42888,7 @@ func (c *Client) DescribeVulScanTaskList(request *DescribeVulScanTaskListRequest
 }
 
 // DescribeVulScanTaskList
-// This API is used to search vulnerability scanning task history
+// Query vulnerability scanning task history
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -44731,6 +45155,58 @@ func (c *Client) ModifyBruteAttackBanStatusWithContext(ctx context.Context, requ
     return
 }
 
+func NewModifyBruteAttackConfigEDRRequest() (request *ModifyBruteAttackConfigEDRRequest) {
+    request = &ModifyBruteAttackConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyBruteAttackConfigEDR")
+    
+    
+    return
+}
+
+func NewModifyBruteAttackConfigEDRResponse() (response *ModifyBruteAttackConfigEDRResponse) {
+    response = &ModifyBruteAttackConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyBruteAttackConfigEDR
+// Modify password cracking configuration and save with full coverage by AppId. Determining rules support 1-5 entries, with full coverage across 5 levels and inactive levels set to 0. Support selecting asset scope by security center tag. When Scope=0, the tag and corresponding Quuids are in an OR relationship.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyBruteAttackConfigEDR(request *ModifyBruteAttackConfigEDRRequest) (response *ModifyBruteAttackConfigEDRResponse, err error) {
+    return c.ModifyBruteAttackConfigEDRWithContext(context.Background(), request)
+}
+
+// ModifyBruteAttackConfigEDR
+// Modify password cracking configuration and save with full coverage by AppId. Determining rules support 1-5 entries, with full coverage across 5 levels and inactive levels set to 0. Support selecting asset scope by security center tag. When Scope=0, the tag and corresponding Quuids are in an OR relationship.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyBruteAttackConfigEDRWithContext(ctx context.Context, request *ModifyBruteAttackConfigEDRRequest) (response *ModifyBruteAttackConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewModifyBruteAttackConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyBruteAttackConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyBruteAttackConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyBruteAttackConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyBruteAttackRulesRequest() (request *ModifyBruteAttackRulesRequest) {
     request = &ModifyBruteAttackRulesRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -45541,6 +46017,64 @@ func (c *Client) ModifyCspmShardConfigWithContext(ctx context.Context, request *
     request.SetContext(ctx)
     
     response = NewModifyCspmShardConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyDisableShareSecurityLakeRequest() (request *ModifyDisableShareSecurityLakeRequest) {
+    request = &ModifyDisableShareSecurityLakeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyDisableShareSecurityLake")
+    
+    
+    return
+}
+
+func NewModifyDisableShareSecurityLakeResponse() (response *ModifyDisableShareSecurityLakeResponse) {
+    response = &ModifyDisableShareSecurityLakeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDisableShareSecurityLake
+// Edit sdl shared account
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyDisableShareSecurityLake(request *ModifyDisableShareSecurityLakeRequest) (response *ModifyDisableShareSecurityLakeResponse, err error) {
+    return c.ModifyDisableShareSecurityLakeWithContext(context.Background(), request)
+}
+
+// ModifyDisableShareSecurityLake
+// Edit sdl shared account
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) ModifyDisableShareSecurityLakeWithContext(ctx context.Context, request *ModifyDisableShareSecurityLakeRequest) (response *ModifyDisableShareSecurityLakeResponse, err error) {
+    if request == nil {
+        request = NewModifyDisableShareSecurityLakeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyDisableShareSecurityLake")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDisableShareSecurityLake require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDisableShareSecurityLakeResponse()
     err = c.Send(request, response)
     return
 }
@@ -48135,6 +48669,58 @@ func (c *Client) ModifyEdrLogCollectPathWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyEnableShareSecurityLakeRequest() (request *ModifyEnableShareSecurityLakeRequest) {
+    request = &ModifyEnableShareSecurityLakeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyEnableShareSecurityLake")
+    
+    
+    return
+}
+
+func NewModifyEnableShareSecurityLakeResponse() (response *ModifyEnableShareSecurityLakeResponse) {
+    response = &ModifyEnableShareSecurityLakeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyEnableShareSecurityLake
+// Edit sdl shared account
+//
+// error code that may be returned:
+//  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyEnableShareSecurityLake(request *ModifyEnableShareSecurityLakeRequest) (response *ModifyEnableShareSecurityLakeResponse, err error) {
+    return c.ModifyEnableShareSecurityLakeWithContext(context.Background(), request)
+}
+
+// ModifyEnableShareSecurityLake
+// Edit sdl shared account
+//
+// error code that may be returned:
+//  INVALIDPARAMETER_MISSINGPARAMETER = "InvalidParameter.MissingParameter"
+//  MISSINGPARAMETER = "MissingParameter"
+func (c *Client) ModifyEnableShareSecurityLakeWithContext(ctx context.Context, request *ModifyEnableShareSecurityLakeRequest) (response *ModifyEnableShareSecurityLakeResponse, err error) {
+    if request == nil {
+        request = NewModifyEnableShareSecurityLakeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyEnableShareSecurityLake")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyEnableShareSecurityLake require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyEnableShareSecurityLakeResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyExposureAutoTagRuleRequest() (request *ModifyExposureAutoTagRuleRequest) {
     request = &ModifyExposureAutoTagRuleRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -48983,6 +49569,64 @@ func (c *Client) ModifyLogAnalysisCLSDeliveryDetailWithContext(ctx context.Conte
     request.SetContext(ctx)
     
     response = NewModifyLogAnalysisCLSDeliveryDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLogAnalysisDeliverySwitchRequest() (request *ModifyLogAnalysisDeliverySwitchRequest) {
+    request = &ModifyLogAnalysisDeliverySwitchRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLogAnalysisDeliverySwitch")
+    
+    
+    return
+}
+
+func NewModifyLogAnalysisDeliverySwitchResponse() (response *ModifyLogAnalysisDeliverySwitchResponse) {
+    response = &ModifyLogAnalysisDeliverySwitchResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLogAnalysisDeliverySwitch
+// Modify the shipping switch for log categories (kafka / cls / splunk). All rule groups under each category take effect together.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyLogAnalysisDeliverySwitch(request *ModifyLogAnalysisDeliverySwitchRequest) (response *ModifyLogAnalysisDeliverySwitchResponse, err error) {
+    return c.ModifyLogAnalysisDeliverySwitchWithContext(context.Background(), request)
+}
+
+// ModifyLogAnalysisDeliverySwitch
+// Modify the shipping switch for log categories (kafka / cls / splunk). All rule groups under each category take effect together.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyLogAnalysisDeliverySwitchWithContext(ctx context.Context, request *ModifyLogAnalysisDeliverySwitchRequest) (response *ModifyLogAnalysisDeliverySwitchResponse, err error) {
+    if request == nil {
+        request = NewModifyLogAnalysisDeliverySwitchRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLogAnalysisDeliverySwitch")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLogAnalysisDeliverySwitch require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLogAnalysisDeliverySwitchResponse()
     err = c.Send(request, response)
     return
 }
@@ -50861,6 +51505,58 @@ func (c *Client) ModifyRiskCenterScanTaskWithContext(ctx context.Context, reques
     return
 }
 
+func NewModifyRiskLoginDetectConfigEDRRequest() (request *ModifyRiskLoginDetectConfigEDRRequest) {
+    request = &ModifyRiskLoginDetectConfigEDRRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyRiskLoginDetectConfigEDR")
+    
+    
+    return
+}
+
+func NewModifyRiskLoginDetectConfigEDRResponse() (response *ModifyRiskLoginDetectConfigEDRResponse) {
+    response = &ModifyRiskLoginDetectConfigEDRResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyRiskLoginDetectConfigEDR
+// Modify exception login detection settings and save the configuration with full coverage by AppId.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyRiskLoginDetectConfigEDR(request *ModifyRiskLoginDetectConfigEDRRequest) (response *ModifyRiskLoginDetectConfigEDRResponse, err error) {
+    return c.ModifyRiskLoginDetectConfigEDRWithContext(context.Background(), request)
+}
+
+// ModifyRiskLoginDetectConfigEDR
+// Modify exception login detection settings and save the configuration with full coverage by AppId.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) ModifyRiskLoginDetectConfigEDRWithContext(ctx context.Context, request *ModifyRiskLoginDetectConfigEDRRequest) (response *ModifyRiskLoginDetectConfigEDRResponse, err error) {
+    if request == nil {
+        request = NewModifyRiskLoginDetectConfigEDRRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyRiskLoginDetectConfigEDR")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyRiskLoginDetectConfigEDR require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyRiskLoginDetectConfigEDRResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyRiskRuleParamsRequest() (request *ModifyRiskRuleParamsRequest) {
     request = &ModifyRiskRuleParamsRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -50884,24 +51580,8 @@ func NewModifyRiskRuleParamsResponse() (response *ModifyRiskRuleParamsResponse) 
 // This API is used to modify custom thresholds for risk rules.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifyRiskRuleParams(request *ModifyRiskRuleParamsRequest) (response *ModifyRiskRuleParamsResponse, err error) {
     return c.ModifyRiskRuleParamsWithContext(context.Background(), request)
 }
@@ -50910,24 +51590,8 @@ func (c *Client) ModifyRiskRuleParams(request *ModifyRiskRuleParamsRequest) (res
 // This API is used to modify custom thresholds for risk rules.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifyRiskRuleParamsWithContext(ctx context.Context, request *ModifyRiskRuleParamsRequest) (response *ModifyRiskRuleParamsResponse, err error) {
     if request == nil {
         request = NewModifyRiskRuleParamsRequest()
@@ -50968,24 +51632,8 @@ func NewModifyRiskScanCronConfigResponse() (response *ModifyRiskScanCronConfigRe
 // Update the periodic scanning plan
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifyRiskScanCronConfig(request *ModifyRiskScanCronConfigRequest) (response *ModifyRiskScanCronConfigResponse, err error) {
     return c.ModifyRiskScanCronConfigWithContext(context.Background(), request)
 }
@@ -50994,24 +51642,8 @@ func (c *Client) ModifyRiskScanCronConfig(request *ModifyRiskScanCronConfigReque
 // Update the periodic scanning plan
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifyRiskScanCronConfigWithContext(ctx context.Context, request *ModifyRiskScanCronConfigRequest) (response *ModifyRiskScanCronConfigResponse, err error) {
     if request == nil {
         request = NewModifyRiskScanCronConfigRequest()
@@ -51052,24 +51684,8 @@ func NewModifySandboxACLRuleResponse() (response *ModifySandboxACLRuleResponse) 
 // Modify an existing ACL user rule. Fields not passed retain their original values, and partial field update is supported.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRule(request *ModifySandboxACLRuleRequest) (response *ModifySandboxACLRuleResponse, err error) {
     return c.ModifySandboxACLRuleWithContext(context.Background(), request)
 }
@@ -51078,24 +51694,8 @@ func (c *Client) ModifySandboxACLRule(request *ModifySandboxACLRuleRequest) (res
 // Modify an existing ACL user rule. Fields not passed retain their original values, and partial field update is supported.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRuleWithContext(ctx context.Context, request *ModifySandboxACLRuleRequest) (response *ModifySandboxACLRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxACLRuleRequest()
@@ -51136,24 +51736,8 @@ func NewModifySandboxACLRuleStatusResponse() (response *ModifySandboxACLRuleStat
 // Batch switch the enable/disable status of ACL user rules. If any rule does not exist, belongs to another tenant, or has been deleted, an error is returned for the entirety.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRuleStatus(request *ModifySandboxACLRuleStatusRequest) (response *ModifySandboxACLRuleStatusResponse, err error) {
     return c.ModifySandboxACLRuleStatusWithContext(context.Background(), request)
 }
@@ -51162,24 +51746,8 @@ func (c *Client) ModifySandboxACLRuleStatus(request *ModifySandboxACLRuleStatusR
 // Batch switch the enable/disable status of ACL user rules. If any rule does not exist, belongs to another tenant, or has been deleted, an error is returned for the entirety.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxACLRuleStatusWithContext(ctx context.Context, request *ModifySandboxACLRuleStatusRequest) (response *ModifySandboxACLRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxACLRuleStatusRequest()
@@ -51220,24 +51788,8 @@ func NewModifySandboxAlertStatusResponse() (response *ModifySandboxAlertStatusRe
 // Batch update traffic sandbox alarms (overwrite ACL, DLP, and LLM audit). Locate the alarm source by AlertType + BelongAssetType. Status supports HANDLED / IGNORE to modify status, as well as DELETE to delete. If any alarm ID does not exist or belongs to another tenant, an error is returned overall. Note: Whitelisting (PASS) is not handled by this interface. It is triggered by Create/Modify***Rule writing back through AlertID.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxAlertStatus(request *ModifySandboxAlertStatusRequest) (response *ModifySandboxAlertStatusResponse, err error) {
     return c.ModifySandboxAlertStatusWithContext(context.Background(), request)
 }
@@ -51246,24 +51798,8 @@ func (c *Client) ModifySandboxAlertStatus(request *ModifySandboxAlertStatusReque
 // Batch update traffic sandbox alarms (overwrite ACL, DLP, and LLM audit). Locate the alarm source by AlertType + BelongAssetType. Status supports HANDLED / IGNORE to modify status, as well as DELETE to delete. If any alarm ID does not exist or belongs to another tenant, an error is returned overall. Note: Whitelisting (PASS) is not handled by this interface. It is triggered by Create/Modify***Rule writing back through AlertID.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxAlertStatusWithContext(ctx context.Context, request *ModifySandboxAlertStatusRequest) (response *ModifySandboxAlertStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxAlertStatusRequest()
@@ -51304,24 +51840,8 @@ func NewModifySandboxAutoHookSwitchResponse() (response *ModifySandboxAutoHookSw
 // This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxAutoHookSwitch(request *ModifySandboxAutoHookSwitchRequest) (response *ModifySandboxAutoHookSwitchResponse, err error) {
     return c.ModifySandboxAutoHookSwitchWithContext(context.Background(), request)
 }
@@ -51330,24 +51850,8 @@ func (c *Client) ModifySandboxAutoHookSwitch(request *ModifySandboxAutoHookSwitc
 // This API is used to batch set the sandbox hook auto-injection switch for host AI Agents, controlling whether the policy delivers the configuration for enabling hooks.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxAutoHookSwitchWithContext(ctx context.Context, request *ModifySandboxAutoHookSwitchRequest) (response *ModifySandboxAutoHookSwitchResponse, err error) {
     if request == nil {
         request = NewModifySandboxAutoHookSwitchRequest()
@@ -51388,24 +51892,8 @@ func NewModifySandboxDLPRuleResponse() (response *ModifySandboxDLPRuleResponse) 
 // Modify an existing DLP user rule. Fields not passed retain their original values, and partial field update is supported. BelongAssetType cannot be modified.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRule(request *ModifySandboxDLPRuleRequest) (response *ModifySandboxDLPRuleResponse, err error) {
     return c.ModifySandboxDLPRuleWithContext(context.Background(), request)
 }
@@ -51414,24 +51902,8 @@ func (c *Client) ModifySandboxDLPRule(request *ModifySandboxDLPRuleRequest) (res
 // Modify an existing DLP user rule. Fields not passed retain their original values, and partial field update is supported. BelongAssetType cannot be modified.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRuleWithContext(ctx context.Context, request *ModifySandboxDLPRuleRequest) (response *ModifySandboxDLPRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxDLPRuleRequest()
@@ -51472,24 +51944,8 @@ func NewModifySandboxDLPRuleStatusResponse() (response *ModifySandboxDLPRuleStat
 // Batch switch the enable/disable status of DLP user rules. If any rule does not exist, belongs to another tenant, or has been deleted, an error is returned for the entirety.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRuleStatus(request *ModifySandboxDLPRuleStatusRequest) (response *ModifySandboxDLPRuleStatusResponse, err error) {
     return c.ModifySandboxDLPRuleStatusWithContext(context.Background(), request)
 }
@@ -51498,24 +51954,8 @@ func (c *Client) ModifySandboxDLPRuleStatus(request *ModifySandboxDLPRuleStatusR
 // Batch switch the enable/disable status of DLP user rules. If any rule does not exist, belongs to another tenant, or has been deleted, an error is returned for the entirety.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxDLPRuleStatusWithContext(ctx context.Context, request *ModifySandboxDLPRuleStatusRequest) (response *ModifySandboxDLPRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxDLPRuleStatusRequest()
@@ -51556,24 +51996,8 @@ func NewModifySandboxFileRuleResponse() (response *ModifySandboxFileRuleResponse
 // Modify command sandbox file access rule
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRule(request *ModifySandboxFileRuleRequest) (response *ModifySandboxFileRuleResponse, err error) {
     return c.ModifySandboxFileRuleWithContext(context.Background(), request)
 }
@@ -51582,24 +52006,8 @@ func (c *Client) ModifySandboxFileRule(request *ModifySandboxFileRuleRequest) (r
 // Modify command sandbox file access rule
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRuleWithContext(ctx context.Context, request *ModifySandboxFileRuleRequest) (response *ModifySandboxFileRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxFileRuleRequest()
@@ -51640,24 +52048,8 @@ func NewModifySandboxFileRuleStatusResponse() (response *ModifySandboxFileRuleSt
 // Batch enable or disable command sandbox file access rules.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRuleStatus(request *ModifySandboxFileRuleStatusRequest) (response *ModifySandboxFileRuleStatusResponse, err error) {
     return c.ModifySandboxFileRuleStatusWithContext(context.Background(), request)
 }
@@ -51666,24 +52058,8 @@ func (c *Client) ModifySandboxFileRuleStatus(request *ModifySandboxFileRuleStatu
 // Batch enable or disable command sandbox file access rules.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxFileRuleStatusWithContext(ctx context.Context, request *ModifySandboxFileRuleStatusRequest) (response *ModifySandboxFileRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxFileRuleStatusRequest()
@@ -51724,24 +52100,8 @@ func NewModifySandboxLLMAuditRuleResponse() (response *ModifySandboxLLMAuditRule
 // Modify an existing LLM audit user rule. Fields not passed retain their original values, and partial field update is supported.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRule(request *ModifySandboxLLMAuditRuleRequest) (response *ModifySandboxLLMAuditRuleResponse, err error) {
     return c.ModifySandboxLLMAuditRuleWithContext(context.Background(), request)
 }
@@ -51750,24 +52110,8 @@ func (c *Client) ModifySandboxLLMAuditRule(request *ModifySandboxLLMAuditRuleReq
 // Modify an existing LLM audit user rule. Fields not passed retain their original values, and partial field update is supported.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRuleWithContext(ctx context.Context, request *ModifySandboxLLMAuditRuleRequest) (response *ModifySandboxLLMAuditRuleResponse, err error) {
     if request == nil {
         request = NewModifySandboxLLMAuditRuleRequest()
@@ -51808,24 +52152,8 @@ func NewModifySandboxLLMAuditRuleStatusResponse() (response *ModifySandboxLLMAud
 // Batch switch the enable or disable status of LLM audit user rules. If any rule does not exist, belongs to another tenant, or has been deleted, an error is returned overall.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRuleStatus(request *ModifySandboxLLMAuditRuleStatusRequest) (response *ModifySandboxLLMAuditRuleStatusResponse, err error) {
     return c.ModifySandboxLLMAuditRuleStatusWithContext(context.Background(), request)
 }
@@ -51834,24 +52162,8 @@ func (c *Client) ModifySandboxLLMAuditRuleStatus(request *ModifySandboxLLMAuditR
 // Batch switch the enable or disable status of LLM audit user rules. If any rule does not exist, belongs to another tenant, or has been deleted, an error is returned overall.
 //
 // error code that may be returned:
-//  AUTHFAILURE = "AuthFailure"
-//  DRYRUNOPERATION = "DryRunOperation"
-//  FAILEDOPERATION = "FailedOperation"
 //  INTERNALERROR = "InternalError"
 //  INVALIDPARAMETER = "InvalidParameter"
-//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
-//  LIMITEXCEEDED = "LimitExceeded"
-//  MISSINGPARAMETER = "MissingParameter"
-//  OPERATIONDENIED = "OperationDenied"
-//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
-//  RESOURCEINUSE = "ResourceInUse"
-//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
-//  RESOURCENOTFOUND = "ResourceNotFound"
-//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
-//  RESOURCESSOLDOUT = "ResourcesSoldOut"
-//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
-//  UNKNOWNPARAMETER = "UnknownParameter"
-//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
 func (c *Client) ModifySandboxLLMAuditRuleStatusWithContext(ctx context.Context, request *ModifySandboxLLMAuditRuleStatusRequest) (response *ModifySandboxLLMAuditRuleStatusResponse, err error) {
     if request == nil {
         request = NewModifySandboxLLMAuditRuleStatusRequest()
@@ -52313,7 +52625,7 @@ func NewModifyVulWhitelistSwitchResponse() (response *ModifyVulWhitelistSwitchRe
 }
 
 // ModifyVulWhitelistSwitch
-// This API is used to modify the vulnerability allowlist switch.
+// Modify the vulnerability allowlist switch
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"
@@ -52322,7 +52634,7 @@ func (c *Client) ModifyVulWhitelistSwitch(request *ModifyVulWhitelistSwitchReque
 }
 
 // ModifyVulWhitelistSwitch
-// This API is used to modify the vulnerability allowlist switch.
+// Modify the vulnerability allowlist switch
 //
 // error code that may be returned:
 //  INTERNALERROR = "InternalError"

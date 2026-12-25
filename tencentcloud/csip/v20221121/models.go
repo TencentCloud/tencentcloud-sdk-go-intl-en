@@ -256,19 +256,19 @@ type AIScheduleUserIdentity struct {
 	// <p>Account UIN.</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// <p>Sub-account uin</p>
+	// <p>Sub-account uin.</p>
 	SubUin *string `json:"SubUin,omitnil,omitempty" name:"SubUin"`
 
-	// <p>uid</p>
+	// <p>User ID.</p>
 	UserId *string `json:"UserId,omitnil,omitempty" name:"UserId"`
 
-	// <p>Robot ID</p>
+	// <p>Robot ID.</p>
 	BotId *string `json:"BotId,omitnil,omitempty" name:"BotId"`
 
 	// <p>Chat ID.</p>
 	ChatId *string `json:"ChatId,omitnil,omitempty" name:"ChatId"`
 
-	// <p>Channel identifier, such as wecom / qq / wx / feishu / dingtalk / cloud</p>
+	// <p>Channel identifier, such as wecom / qq / wx / feishu / dingtalk / cloud.</p>
 	Channel *string `json:"Channel,omitnil,omitempty" name:"Channel"`
 }
 
@@ -1235,10 +1235,10 @@ type AiScheduleInfo struct {
 	// <p>Task name. Maximum 128 characters.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Execute the prompt content. Maximum 2048 characters.</p>
+	// <p>Execution prompt. Maximum 2048 characters.</p>
 	Prompts *string `json:"Prompts,omitnil,omitempty" name:"Prompts"`
 
-	// <p>Status. Value: 1 (enabled), 2 (disabled).</p>
+	// <p>Status. Valid values: 1 (enabled) and 2 (disabled).</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>Trigger</p>
@@ -1247,23 +1247,29 @@ type AiScheduleInfo struct {
 	// <p>Maximum trigger count. 0 indicates unlimited.</p>
 	MaxFireCount *int64 `json:"MaxFireCount,omitnil,omitempty" name:"MaxFireCount"`
 
-	// <p>Trigger count.</p>
+	// <p>Triggered count.</p>
 	CurrentFireCount *int64 `json:"CurrentFireCount,omitnil,omitempty" name:"CurrentFireCount"`
 
-	// <p>Start of effective time, Unix millisecond timestamp. 0 means effective immediately.</p>
+	// <p>Effective start time, Unix timestamp in milliseconds. 0 indicates immediate effect.</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>Expiration time, Unix millisecond timestamp. 0 means never expires.</p>
+	// <p>Effective end time, Unix timestamp in milliseconds. 0 indicates never expires.</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Creation time, Unix millisecond timestamp.</p>
+	// <p>Creation time, Unix timestamp in milliseconds.</p>
 	CreateTime *int64 `json:"CreateTime,omitnil,omitempty" name:"CreateTime"`
 
-	// <p>Update time, Unix millisecond timestamp.</p>
+	// <p>Update time, Unix timestamp in milliseconds.</p>
 	UpdateTime *int64 `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// <p>Identity information</p>
+	// <p>Identity information.</p>
 	Identity *AIScheduleUserIdentity `json:"Identity,omitnil,omitempty" name:"Identity"`
+
+	// <p>Scheduled task type. HUNT: scheduled task for hunting analysis. This field is not returned for general tasks (general tasks are used by default).</p><p>Valid values:</p><ul><li>HUNT: scheduled task for hunting analysis</li></ul><p>Default value: GENERAL</p>
+	ScheduleType *string `json:"ScheduleType,omitnil,omitempty" name:"ScheduleType"`
+
+	// <p>Primary key of the configuration for the scheduled hunting analysis task. Returned only when ScheduleType=HUNT. Used for displaying and locating the configuration record in edit mode.</p>
+	ConfigId *string `json:"ConfigId,omitnil,omitempty" name:"ConfigId"`
 }
 
 type AiSchedulePlanInfo struct {
@@ -1325,7 +1331,7 @@ type AiScheduleTriggerInfo struct {
 	// <p>Trigger ID.</p>
 	TriggerId *string `json:"TriggerId,omitnil,omitempty" name:"TriggerId"`
 
-	// <p>Trigger type. Value: 1 (Cron expression), 2 (fixed time).</p>
+	// <p>Trigger type. Valid values: 1 (Cron expression) and 2 (fixed time).</p>
 	TriggerType *int64 `json:"TriggerType,omitnil,omitempty" name:"TriggerType"`
 }
 
@@ -1710,7 +1716,7 @@ type AssetBaseInfoResponse struct {
 	// vpc-name
 	VpcName *string `json:"VpcName,omitnil,omitempty" name:"VpcName"`
 
-	// Asset name
+	// Asset name.
 	AssetName *string `json:"AssetName,omitnil,omitempty" name:"AssetName"`
 
 	// Operating system.
@@ -1725,7 +1731,7 @@ type AssetBaseInfoResponse struct {
 	// Region.
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// Asset type
+	// Asset type.
 	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 
 	// Asset ID
@@ -2310,6 +2316,9 @@ type AssetProviderDistributeInfo struct {
 
 	// <p>Number of Microsoft cloud assets</p>
 	AzureAssetCount *uint64 `json:"AzureAssetCount,omitnil,omitempty" name:"AzureAssetCount"`
+
+	// <p>Number of Tencent TCE proprietary cloud assets</p>
+	TceAssetCount *uint64 `json:"TceAssetCount,omitnil,omitempty" name:"TceAssetCount"`
 }
 
 type AssetRiskContent struct {
@@ -3212,44 +3221,53 @@ type AutoTagRuleItem struct {
 }
 
 type BackupLog struct {
-	// Index.
+	// <p>Index</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// Index start time.
+	// <p>Index start time</p>
 	IndexStartTime *int64 `json:"IndexStartTime,omitnil,omitempty" name:"IndexStartTime"`
 
-	// Index end time.
+	// <p>Index end time</p>
 	IndexEndTime *int64 `json:"IndexEndTime,omitnil,omitempty" name:"IndexEndTime"`
 
-	// Compressed size after backup, in MB.
+	// <p>Compressed size after backup. Unit: M</p>
 	BackupSize *int64 `json:"BackupSize,omitnil,omitempty" name:"BackupSize"`
 
-	// Log status. 0: backup incomplete; 1: backup file; 2: restoration in progress; 3: restored; 4: deleted.
+	// <p>Log status: 0 - backup not completed, 1 - backup file, 2 - recovering, 3 - restored, 4 - deleted</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// Remaining restore time in minutes. Minutes must be converted by the frontend.
+	// <p>Number of minutes remaining for recovery, minutes, frontend switch is required</p>
 	RestoreProcessRemindTime *int64 `json:"RestoreProcessRemindTime,omitnil,omitempty" name:"RestoreProcessRemindTime"`
 
-	// Time until which restored logs are retained.
+	// <p>Time retained for restore logs</p>
 	RestoreRemindTime *int64 `json:"RestoreRemindTime,omitnil,omitempty" name:"RestoreRemindTime"`
 
-	// Restoration index size.
+	// <p>Index size for recovery</p>
 	RestoreIndexSize *int64 `json:"RestoreIndexSize,omitnil,omitempty" name:"RestoreIndexSize"`
 
-	// End time of the recovery log execution.
+	// <p>Restore log execution end time</p>
 	RestoreEndTime *int64 `json:"RestoreEndTime,omitnil,omitempty" name:"RestoreEndTime"`
 
-	// appId to which the backup belongs
+	// <p>appId of the backup</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// Asset ID to which the backup belongs
+	// <p>Asset ID to which the backup belongs</p>
 	AssetId *uint64 `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Account nickname
+	// <p>Account nickname.</p>
 	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
 
-	// uin of the account to which the asset belongs
+	// <p>uin of the account associated with the asset</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
+
+	// <p>Instance ID.</p>
+	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
+
+	// <p>Instance name.</p>
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// <p>Instance type</p><p>Enumeration values:</p><ul><li>cdb: cdb</li><li>mariadb: mariadb</li></ul>
+	AssetType *string `json:"AssetType,omitnil,omitempty" name:"AssetType"`
 }
 
 type BaselineAggregatedCategory struct {
@@ -4230,6 +4248,22 @@ type BehaviorSummary struct {
 	IsAccess *bool `json:"IsAccess,omitnil,omitempty" name:"IsAccess"`
 }
 
+type BruteAttackConfigRuleEDR struct {
+	// <p>Judgment duration, in minutes</p>
+	TimeRange *uint64 `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>Threshold. Login failure (crack) count, greater than 0</p>
+	LoginFailTimes *uint64 `json:"LoginFailTimes,omitnil,omitempty" name:"LoginFailTimes"`
+}
+
+type BruteAttackConfigRuleEDRInput struct {
+	// <p>Judgment duration, in minutes. Value: 1, 5, 10, 15, 20, 30, 60. The value must be unique for each option.</p>
+	TimeRange *uint64 `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
+
+	// <p>Threshold, login failure (crack) count, above 0</p>
+	LoginFailTimes *uint64 `json:"LoginFailTimes,omitnil,omitempty" name:"LoginFailTimes"`
+}
+
 type BruteAttackRule struct {
 	// <p>Time range of the brute force cracking event (unit: second)</p>
 	TimeRange *uint64 `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
@@ -4444,6 +4478,22 @@ type CICDToken struct {
 	LastScanTime *string `json:"LastScanTime,omitnil,omitempty" name:"LastScanTime"`
 }
 
+type CLSRegionGroupInfo struct {
+	// <p>Region group name.</p>
+	Group *string `json:"Group,omitnil,omitempty" name:"Group"`
+
+	// <p>Region information.</p>
+	StoreRegions []*CLSRegionInfo `json:"StoreRegions,omitnil,omitempty" name:"StoreRegions"`
+}
+
+type CLSRegionInfo struct {
+	// <p>Region.</p>
+	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
+
+	// <p>Region name.</p>
+	RegionName *string `json:"RegionName,omitnil,omitempty" name:"RegionName"`
+}
+
 type CSIPMachineExtraInfo struct {
 	// <p>Public IP address</p>
 	WanIP *string `json:"WanIP,omitnil,omitempty" name:"WanIP"`
@@ -4500,13 +4550,13 @@ type CSIPMalwareScanUuidDetailItem struct {
 }
 
 type CSIPTag struct {
-	// <p>Tag color</p>
+	// <p>Tag color.</p>
 	TagColor *string `json:"TagColor,omitnil,omitempty" name:"TagColor"`
 
-	// <p>Tag ID</p>
+	// <p>Tag ID.</p>
 	TagID *uint64 `json:"TagID,omitnil,omitempty" name:"TagID"`
 
-	// <p>Tag key (returned in Chinese or English according to the language environment)</p>
+	// <p>Tag key (returned in Chinese or English based on the language environment).</p>
 	TagKey *string `json:"TagKey,omitnil,omitempty" name:"TagKey"`
 
 	// <p>Tag value (returned in Chinese or English based on the language environment).</p>
@@ -6155,17 +6205,23 @@ type ComponentDetailItem struct {
 }
 
 type ConditionMatch struct {
-	// <p>Image ID match string (select one of the three, one and only one can be non-empty)</p>
+	// <p>Image ID match string (choose one of three, and only one can be non-empty).</p>
 	ImageIDMatchString *string `json:"ImageIDMatchString,omitnil,omitempty" name:"ImageIDMatchString"`
 
-	// <p>Image name match string (choose one of three, one and only one is non-empty)</p>
+	// <p>Image name match string (choose one of three, and only one can be non-empty).</p>
 	ImageNameMatchString *string `json:"ImageNameMatchString,omitnil,omitempty" name:"ImageNameMatchString"`
 
-	// <p>Image address match string (Select one of the three. One and only one is non-empty)</p>
+	// <p>Image address match string (choose one of three, and only one can be non-empty).</p>
 	ImageAddressMatchString *string `json:"ImageAddressMatchString,omitnil,omitempty" name:"ImageAddressMatchString"`
 
-	// <p>Match condition. Value: EQUALS-equal to/NOT_EQUALS-not equal to/STARTS_WITH-starting with/NOT_STARTS_WITH-not starting with/ENDS_WITH-ending with/NOT_ENDS_WITH-not ending with/CONTAINS-containing/NOT_CONTAINS-excluding</p>
+	// <p>Match condition. Valid values: EQUALS-equal to/NOT_EQUALS-not equal to/STARTS_WITH-starts with/NOT_STARTS_WITH-does not start with/ENDS_WITH-ends with/NOT_ENDS_WITH-does not end with/CONTAINS-contains/NOT_CONTAINS-does not contain</p>
 	MatchType *string `json:"MatchType,omitnil,omitempty" name:"MatchType"`
+
+	// <p>Node ID match string.</p>
+	NodeIDMatchString *string `json:"NodeIDMatchString,omitnil,omitempty" name:"NodeIDMatchString"`
+
+	// <p>Node name match string.</p>
+	NodeNameMatchString *string `json:"NodeNameMatchString,omitnil,omitempty" name:"NodeNameMatchString"`
 }
 
 type ConnectivityDetectConfig struct {
@@ -15895,10 +15951,10 @@ type CreateVulScanManualRequestParams struct {
 	// <p>Timeout period (seconds)</p>
 	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
-	// <p>Asset scope (0-all assets, 1-Custom assets, 2-remove asset, 3-automatic asset match)</p>
+	// <p>Asset scope (0 - all assets, 1 - custom asset, 2 - remove asset, 3 - automatic asset match)</p>
 	AssetRange *int64 `json:"AssetRange,omitnil,omitempty" name:"AssetRange"`
 
-	// <p>Scanning method (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
+	// <p>Scan mode (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
 	Method []*string `json:"Method,omitnil,omitempty" name:"Method"`
 
 	// <p>Group account member id</p>
@@ -15910,13 +15966,13 @@ type CreateVulScanManualRequestParams struct {
 	// <p>kb No.</p>
 	KbNo []*string `json:"KbNo,omitnil,omitempty" name:"KbNo"`
 
-	// <p>Vulnerability scan type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+	// <p>Vulnerability scan type</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
 	VulCategory []*string `json:"VulCategory,omitnil,omitempty" name:"VulCategory"`
 
-	// <p>Vulnerability level (INVALID: Invalid, INFO: Notification, LOW: Low risk, MEDIUM: Medium risk, HIGH: High risk, CRITICAL: Critical)</p>
+	// <p>Vulnerability level (INVALID: invalid, INFO: notification, LOW: low risk, MEDIUM: medium risk, HIGH: high risk, CRITICAL: critical)</p>
 	Level []*string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// <p>Asset list (UUID list)</p>
+	// <p>Asset list (Quuid list)</p>
 	AssetList []*string `json:"AssetList,omitnil,omitempty" name:"AssetList"`
 
 	// <p>Tag id</p>
@@ -15929,10 +15985,10 @@ type CreateVulScanManualRequest struct {
 	// <p>Timeout period (seconds)</p>
 	Timeout *uint64 `json:"Timeout,omitnil,omitempty" name:"Timeout"`
 
-	// <p>Asset scope (0-all assets, 1-Custom assets, 2-remove asset, 3-automatic asset match)</p>
+	// <p>Asset scope (0 - all assets, 1 - custom asset, 2 - remove asset, 3 - automatic asset match)</p>
 	AssetRange *int64 `json:"AssetRange,omitnil,omitempty" name:"AssetRange"`
 
-	// <p>Scanning method (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
+	// <p>Scan mode (VersionCompare: version comparison, POC: POC detection, VersionComparePOC: version comparison + POC detection)</p>
 	Method []*string `json:"Method,omitnil,omitempty" name:"Method"`
 
 	// <p>Group account member id</p>
@@ -15944,13 +16000,13 @@ type CreateVulScanManualRequest struct {
 	// <p>kb No.</p>
 	KbNo []*string `json:"KbNo,omitnil,omitempty" name:"KbNo"`
 
-	// <p>Vulnerability scan type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+	// <p>Vulnerability scan type</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
 	VulCategory []*string `json:"VulCategory,omitnil,omitempty" name:"VulCategory"`
 
-	// <p>Vulnerability level (INVALID: Invalid, INFO: Notification, LOW: Low risk, MEDIUM: Medium risk, HIGH: High risk, CRITICAL: Critical)</p>
+	// <p>Vulnerability level (INVALID: invalid, INFO: notification, LOW: low risk, MEDIUM: medium risk, HIGH: high risk, CRITICAL: critical)</p>
 	Level []*string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// <p>Asset list (UUID list)</p>
+	// <p>Asset list (Quuid list)</p>
 	AssetList []*string `json:"AssetList,omitnil,omitempty" name:"AssetList"`
 
 	// <p>Tag id</p>
@@ -20546,32 +20602,32 @@ func (r *DescribeAILinkSettingResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAIScheduleListRequestParams struct {
-	// <p>Pagination offset. Default: 0.</p>
+	// <p>Pagination offset. Default value: 0.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Pagination size. Default: 20. Maximum: 100.</p>
+	// <p>Pagination size. Default value: 20. Maximum value: 100.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Status filtering. Value: 0 (all), 1 (enabled), 2 (disabled). Default: 0.</p>
+	// <p>Status filter. Valid values: 0 (all), 1 (enabled), and 2 (disabled). Default value: 0.</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Scheduled task ID. It is optional. If it is empty, a full query is performed.</p>
+	// <p>Scheduled task ID. This parameter is optional. If it is empty, all tasks are queried.</p>
 	ScheduleId *string `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 }
 
 type DescribeAIScheduleListRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Pagination offset. Default: 0.</p>
+	// <p>Pagination offset. Default value: 0.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Pagination size. Default: 20. Maximum: 100.</p>
+	// <p>Pagination size. Default value: 20. Maximum value: 100.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Status filtering. Value: 0 (all), 1 (enabled), 2 (disabled). Default: 0.</p>
+	// <p>Status filter. Valid values: 0 (all), 1 (enabled), and 2 (disabled). Default value: 0.</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Scheduled task ID. It is optional. If it is empty, a full query is performed.</p>
+	// <p>Scheduled task ID. This parameter is optional. If it is empty, all tasks are queried.</p>
 	ScheduleId *string `json:"ScheduleId,omitnil,omitempty" name:"ScheduleId"`
 }
 
@@ -20599,10 +20655,10 @@ func (r *DescribeAIScheduleListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeAIScheduleListResponseParams struct {
-	// <p>AI scheduled task list.</p>
+	// <p>List of AI scheduled tasks.</p>
 	ScheduleSet []*AiScheduleInfo `json:"ScheduleSet,omitnil,omitempty" name:"ScheduleSet"`
 
-	// <p>Total quantity.</p>
+	// <p>Total number of entries.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -25323,6 +25379,108 @@ func (r *DescribeBaselineUserWeakPasswordConfResponse) FromJsonString(s string) 
 }
 
 // Predefined struct for user
+type DescribeBruteAttackConfigEDRRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeBruteAttackConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeBruteAttackConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBruteAttackConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeBruteAttackConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeBruteAttackConfigEDRResponseParams struct {
+	// <p>Currently effective gear selection of the custom rule (judgment rules), 1-5 rules; when IsDefault=true, it is the subset shown for the default rule set (3 rules by default)</p>
+	Rules []*BruteAttackConfigRuleEDR `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>Custom rule blocking switch: 0-off 1-on</p>
+	BanByRule *uint64 `json:"BanByRule,omitnil,omitempty" name:"BanByRule"`
+
+	// <p>Built-in block IP blocking switch: 0-off 1-on</p>
+	BanBlackIp *uint64 `json:"BanBlackIp,omitnil,omitempty" name:"BanBlackIp"`
+
+	// <p>Built-in vulnerability IP blocking switch: 0 - off, 1 - on</p>
+	BanVulIp *uint64 `json:"BanVulIp,omitnil,omitempty" name:"BanVulIp"`
+
+	// <p>Blocking duration, in seconds; default value is 3600 when IsDefault=true</p>
+	BanTtl *uint64 `json:"BanTtl,omitnil,omitempty" name:"BanTtl"`
+
+	// <p>Asset scope where the custom rule takes effect: 0 - specified hosts (hit by CustomQuuids or CustomTagIds) 1 - all hosts</p>
+	CustomScope *uint64 `json:"CustomScope,omitnil,omitempty" name:"CustomScope"`
+
+	// <p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+	CustomQuuids []*string `json:"CustomQuuids,omitnil,omitempty" name:"CustomQuuids"`
+
+	// <p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+	CustomExcludeQuuids []*string `json:"CustomExcludeQuuids,omitnil,omitempty" name:"CustomExcludeQuuids"`
+
+	// <p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+	CustomTagIds []*string `json:"CustomTagIds,omitnil,omitempty" name:"CustomTagIds"`
+
+	// <p>Asset scope where the built-in rule takes effect: 0 - specified hosts (hit by SystemQuuids or SystemTagIds) 1 - all hosts</p>
+	SystemScope *uint64 `json:"SystemScope,omitnil,omitempty" name:"SystemScope"`
+
+	// <p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+	SystemQuuids []*string `json:"SystemQuuids,omitnil,omitempty" name:"SystemQuuids"`
+
+	// <p>Built-in rule - remove Host QUUID list, highest priority, effective for all SystemScope</p>
+	SystemExcludeQuuids []*string `json:"SystemExcludeQuuids,omitnil,omitempty" name:"SystemExcludeQuuids"`
+
+	// <p>Built-in rule - Security center tag ID list (when SystemScope=0, it is in OR relationship with SystemQuuids)</p>
+	SystemTagIds []*string `json:"SystemTagIds,omitnil,omitempty" name:"SystemTagIds"`
+
+	// <p>true indicates the tenant has never saved judgment rules, and Rules and BanTtl are default values (not stored). false indicates the saved configuration in the database</p>
+	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
+
+	// <p>Last modification time (YYYY-MM-DD HH:MM:SS). It is an empty string when IsDefault=true.</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// <p>Whether intelligent allowlisting is enabled</p><p>Enumeration values:</p><ul><li>0: Disabled</li><li>1: Enabled</li></ul>
+	OpenSmartMode *int64 `json:"OpenSmartMode,omitnil,omitempty" name:"OpenSmartMode"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeBruteAttackConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeBruteAttackConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *DescribeBruteAttackConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeBruteAttackConfigEDRResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeBruteAttackRulesRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -26002,6 +26160,60 @@ func (r *DescribeCLSLogListV3Response) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeCLSLogListV3Response) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCLSRegionsRequestParams struct {
+
+}
+
+type DescribeCLSRegionsRequest struct {
+	*tchttp.BaseRequest
+	
+}
+
+func (r *DescribeCLSRegionsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCLSRegionsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCLSRegionsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeCLSRegionsResponseParams struct {
+	// <p>Region information.</p>
+	RegionInfo []*CLSRegionGroupInfo `json:"RegionInfo,omitnil,omitempty" name:"RegionInfo"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeCLSRegionsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeCLSRegionsResponseParams `json:"Response"`
+}
+
+func (r *DescribeCLSRegionsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeCLSRegionsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -26813,6 +27025,9 @@ func (r *DescribeCWPExposePathRequest) FromJsonString(s string) error {
 type DescribeCWPExposePathResponseParams struct {
 	// <p>Cloud boundary analysis path node content</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>Number of Internet nodes</p>
+	PathCount *uint64 `json:"PathCount,omitnil,omitempty" name:"PathCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -32549,11 +32764,13 @@ func (r *DescribeCosAssetSyncTaskResponse) FromJsonString(s string) error {
 // Predefined struct for user
 type DescribeCosAuditAppIdListRequestParams struct {
 
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type DescribeCosAuditAppIdListRequest struct {
 	*tchttp.BaseRequest
 	
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *DescribeCosAuditAppIdListRequest) ToJsonString() string {
@@ -32568,7 +32785,7 @@ func (r *DescribeCosAuditAppIdListRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCosAuditAppIdListRequest has unknown keys!", "")
 	}
@@ -32667,11 +32884,13 @@ func (r *DescribeCosAuditDictionaryListResponse) FromJsonString(s string) error 
 // Predefined struct for user
 type DescribeCosAuditPayInfoRequestParams struct {
 
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type DescribeCosAuditPayInfoRequest struct {
 	*tchttp.BaseRequest
 	
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 func (r *DescribeCosAuditPayInfoRequest) ToJsonString() string {
@@ -32686,7 +32905,7 @@ func (r *DescribeCosAuditPayInfoRequest) FromJsonString(s string) error {
 	if err := json.Unmarshal([]byte(s), &f); err != nil {
 		return err
 	}
-	
+	delete(f, "MemberId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeCosAuditPayInfoRequest has unknown keys!", "")
 	}
@@ -35575,39 +35794,45 @@ func (r *DescribeDspmAssetDatabasesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDspmAssetFieldListRequestParams struct {
-	// Asset instance ID
+	// <p>Asset instance id</p>
 	AssetId *string `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Database name.
+	// <p>Database name</p>
 	DbName *string `json:"DbName,omitnil,omitempty" name:"DbName"`
 
-	// Table name
+	// <p>Table name.</p>
 	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filter items.
+	// <p>Filter item</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>SchemaName</p>
+	SchemaName *string `json:"SchemaName,omitnil,omitempty" name:"SchemaName"`
 }
 
 type DescribeDspmAssetFieldListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Asset instance ID
+	// <p>Asset instance id</p>
 	AssetId *string `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Database name.
+	// <p>Database name</p>
 	DbName *string `json:"DbName,omitnil,omitempty" name:"DbName"`
 
-	// Table name
+	// <p>Table name.</p>
 	TableName *string `json:"TableName,omitnil,omitempty" name:"TableName"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filter items.
+	// <p>Filter item</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
+
+	// <p>SchemaName</p>
+	SchemaName *string `json:"SchemaName,omitnil,omitempty" name:"SchemaName"`
 }
 
 func (r *DescribeDspmAssetFieldListRequest) ToJsonString() string {
@@ -35627,6 +35852,7 @@ func (r *DescribeDspmAssetFieldListRequest) FromJsonString(s string) error {
 	delete(f, "TableName")
 	delete(f, "MemberId")
 	delete(f, "Filter")
+	delete(f, "SchemaName")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeDspmAssetFieldListRequest has unknown keys!", "")
 	}
@@ -35635,10 +35861,10 @@ func (r *DescribeDspmAssetFieldListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDspmAssetFieldListResponseParams struct {
-	// Total number.
+	// <p>Total.</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Result set.
+	// <p>Result set</p>
 	DataSet []*DspmAssetFieldInfo `json:"DataSet,omitnil,omitempty" name:"DataSet"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -36109,32 +36335,38 @@ func (r *DescribeDspmAssetSupportedPrivilegesResponse) FromJsonString(s string) 
 
 // Predefined struct for user
 type DescribeDspmAssetTableListRequestParams struct {
-	// Asset instance ID
+	// <p>Asset instance id</p>
 	AssetId *string `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Database name.
+	// <p>Database name.</p>
 	DbName *string `json:"DbName,omitnil,omitempty" name:"DbName"`
+
+	// <p>Schema name</p>
+	SchemaName *string `json:"SchemaName,omitnil,omitempty" name:"SchemaName"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filter items.
+	// <p>Filter item</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 }
 
 type DescribeDspmAssetTableListRequest struct {
 	*tchttp.BaseRequest
 	
-	// Asset instance ID
+	// <p>Asset instance id</p>
 	AssetId *string `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Database name.
+	// <p>Database name.</p>
 	DbName *string `json:"DbName,omitnil,omitempty" name:"DbName"`
+
+	// <p>Schema name</p>
+	SchemaName *string `json:"SchemaName,omitnil,omitempty" name:"SchemaName"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Filter items.
+	// <p>Filter item</p>
 	Filter *Filter `json:"Filter,omitnil,omitempty" name:"Filter"`
 }
 
@@ -36152,6 +36384,7 @@ func (r *DescribeDspmAssetTableListRequest) FromJsonString(s string) error {
 	}
 	delete(f, "AssetId")
 	delete(f, "DbName")
+	delete(f, "SchemaName")
 	delete(f, "MemberId")
 	delete(f, "Filter")
 	if len(f) > 0 {
@@ -36162,10 +36395,10 @@ func (r *DescribeDspmAssetTableListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDspmAssetTableListResponseParams struct {
-	// Total number.
+	// <p>Total.</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// Result set.
+	// <p>Result set</p>
 	DataSet []*DspmAssetTableInfo `json:"DataSet,omitnil,omitempty" name:"DataSet"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -40091,20 +40324,20 @@ func (r *DescribeEdrAlertCountForContainerResponse) FromJsonString(s string) err
 
 // Predefined struct for user
 type DescribeEdrAlertInfoRequestParams struct {
-	// <p>Alarm location information (including cross-account AppID)</p>
+	// <p>Alert locating information (including cross-account AppID).</p>
 	Target *EdrAlertTarget `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// <p>Group account member id</p>
+	// <p>Member id of the organization account.</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
 type DescribeEdrAlertInfoRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Alarm location information (including cross-account AppID)</p>
+	// <p>Alert locating information (including cross-account AppID).</p>
 	Target *EdrAlertTarget `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// <p>Group account member id</p>
+	// <p>Member id of the organization account.</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 }
 
@@ -40130,7 +40363,7 @@ func (r *DescribeEdrAlertInfoRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeEdrAlertInfoResponseParams struct {
-	// <p>Alert details</p>
+	// <p>Alert details.</p>
 	Alert *EdrAlertDetail `json:"Alert,omitnil,omitempty" name:"Alert"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -41042,16 +41275,16 @@ type DescribeExposePathRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Asset ID
+	// <p>Asset ID.</p>
 	AssetId *string `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Asset IP
+	// <p>Asset IP</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// Asset domain
+	// <p>Asset Domain</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// Port or port range
+	// <p>Port or port range</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 }
 
@@ -41061,16 +41294,16 @@ type DescribeExposePathRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// Asset ID
+	// <p>Asset ID.</p>
 	AssetId *string `json:"AssetId,omitnil,omitempty" name:"AssetId"`
 
-	// Asset IP
+	// <p>Asset IP</p>
 	Ip *string `json:"Ip,omitnil,omitempty" name:"Ip"`
 
-	// Asset domain
+	// <p>Asset Domain</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// Port or port range
+	// <p>Port or port range</p>
 	Port *string `json:"Port,omitnil,omitempty" name:"Port"`
 }
 
@@ -41099,8 +41332,11 @@ func (r *DescribeExposePathRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeExposePathResponseParams struct {
-	// Content within the cloud boundary analysis path node
+	// <p>Cloud boundary analysis path node content</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>Number of Internet nodes</p>
+	PathCount *uint64 `json:"PathCount,omitnil,omitempty" name:"PathCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
@@ -42156,19 +42392,19 @@ type DescribeHostVulRiskListRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter condition array. Multi-condition with each other is AND relationship<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filter<br>Keyword: Keyword fuzzy search (multiple words use | to separate, fuzzy matching for vulnerability name/CVEID)<br>Category: Vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: Remediation status<br>Label: VPR risk tag<br>InstanceID: Instance ID<br>CheckMethod: Detection method</p>
+	// <p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filtering<br>Keyword: keyword fuzzy search (use | to separate multiple words, fuzzy matching for vulnerability name/CVEID)<br>Category: vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: remediation status<br>Label: VPR risk tag<br>InstanceID: instance ID<br>CheckMethod: detection method</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+	// <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+	// <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+	// <p>Sorting order<br>Enumeration values:<br>ASC: ascending<br>DESC: descending<br>Default value: DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field<br>Enumeration value:<br>LatestScanTime: latest scan time<br>Default value: LatestScanTime</p>
+	// <p>Sorting field<br>Enumeration values:<br>LatestScanTime: Latest scan time<br>Default value: LatestScanTime</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -42178,19 +42414,19 @@ type DescribeHostVulRiskListRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter condition array. Multi-condition with each other is AND relationship<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filter<br>Keyword: Keyword fuzzy search (multiple words use | to separate, fuzzy matching for vulnerability name/CVEID)<br>Category: Vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: Remediation status<br>Label: VPR risk tag<br>InstanceID: Instance ID<br>CheckMethod: Detection method</p>
+	// <p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>CVSSLevel: CVSS level filtering<br>Keyword: keyword fuzzy search (use | to separate multiple words, fuzzy matching for vulnerability name/CVEID)<br>Category: vulnerability category (LINUX/WEB_CMS/APPLICATION/EMERGENCY)<br>VPRLevel: VPR rating<br>RiskStatus: remediation status<br>Label: VPR risk tag<br>InstanceID: instance ID<br>CheckMethod: detection method</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+	// <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+	// <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+	// <p>Sorting order<br>Enumeration values:<br>ASC: ascending<br>DESC: descending<br>Default value: DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field<br>Enumeration value:<br>LatestScanTime: latest scan time<br>Default value: LatestScanTime</p>
+	// <p>Sorting field<br>Enumeration values:<br>LatestScanTime: Latest scan time<br>Default value: LatestScanTime</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -42220,10 +42456,10 @@ func (r *DescribeHostVulRiskListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeHostVulRiskListResponseParams struct {
-	// <p>Host vulnerability risk list (aggregated by vulnerability)</p>
+	// <p>Host vulnerability risk list (aggregated by vulnerability dimension)</p>
 	List []*HostVulRisk `json:"List,omitnil,omitempty" name:"List"`
 
-	// <p>Total number of secrets.</p>
+	// <p>Total number of secrets</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -45539,6 +45775,226 @@ func (r *DescribeLogAnalysisKafkaDeliveryResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeLogAnalysisKafkaDeliveryResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisKafkaInstancesRequestParams struct {
+	// <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+	CkafkaUin *string `json:"CkafkaUin,omitnil,omitempty" name:"CkafkaUin"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeLogAnalysisKafkaInstancesRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+	CkafkaUin *string `json:"CkafkaUin,omitnil,omitempty" name:"CkafkaUin"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeLogAnalysisKafkaInstancesRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisKafkaInstancesRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "CkafkaUin")
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLogAnalysisKafkaInstancesRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisKafkaInstancesResponseParams struct {
+	// <p>List of running CKafka instances, returned as a summary of results by region.</p>
+	Data []*KafkaInstanceItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLogAnalysisKafkaInstancesResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLogAnalysisKafkaInstancesResponseParams `json:"Response"`
+}
+
+func (r *DescribeLogAnalysisKafkaInstancesResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisKafkaInstancesResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisKafkaRoutersRequestParams struct {
+	// <p>Region ID of the CKafka instance, for example, ap-guangzhou.</p>
+	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+
+	// <p>ID of the CKafka instance whose route is to be queried, for example, ckafka-7ghz3q2m.</p>
+	Instance *string `json:"Instance,omitnil,omitempty" name:"Instance"`
+
+	// <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the login account UIN.</p>
+	CkafkaUin *string `json:"CkafkaUin,omitnil,omitempty" name:"CkafkaUin"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeLogAnalysisKafkaRoutersRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Region ID of the CKafka instance, for example, ap-guangzhou.</p>
+	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+
+	// <p>ID of the CKafka instance whose route is to be queried, for example, ckafka-7ghz3q2m.</p>
+	Instance *string `json:"Instance,omitnil,omitempty" name:"Instance"`
+
+	// <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the login account UIN.</p>
+	CkafkaUin *string `json:"CkafkaUin,omitnil,omitempty" name:"CkafkaUin"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeLogAnalysisKafkaRoutersRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisKafkaRoutersRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RegionId")
+	delete(f, "Instance")
+	delete(f, "CkafkaUin")
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLogAnalysisKafkaRoutersRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisKafkaRoutersResponseParams struct {
+	// <p>CKafka routing configuration returned by three access methods: public network domain, support environment, and VPC internal routing.</p>
+	Data []*RouterConfigItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLogAnalysisKafkaRoutersResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLogAnalysisKafkaRoutersResponseParams `json:"Response"`
+}
+
+func (r *DescribeLogAnalysisKafkaRoutersResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisKafkaRoutersResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisKafkaTopicsRequestParams struct {
+	// <p>ID of the region where the CKafka instance resides, for example, ap-guangzhou.</p>
+	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+
+	// <p>ID of the CKafka instance for the Topic to query, for example, CKafka-7ghz3q2m.</p>
+	Instance *string `json:"Instance,omitnil,omitempty" name:"Instance"`
+
+	// <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+	CkafkaUin *string `json:"CkafkaUin,omitnil,omitempty" name:"CkafkaUin"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeLogAnalysisKafkaTopicsRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>ID of the region where the CKafka instance resides, for example, ap-guangzhou.</p>
+	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+
+	// <p>ID of the CKafka instance for the Topic to query, for example, CKafka-7ghz3q2m.</p>
+	Instance *string `json:"Instance,omitnil,omitempty" name:"Instance"`
+
+	// <p>UIN of the account to which the CKafka resource belongs. When called by the current account, it must match the UIN of the login account.</p>
+	CkafkaUin *string `json:"CkafkaUin,omitnil,omitempty" name:"CkafkaUin"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeLogAnalysisKafkaTopicsRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisKafkaTopicsRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "RegionId")
+	delete(f, "Instance")
+	delete(f, "CkafkaUin")
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeLogAnalysisKafkaTopicsRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeLogAnalysisKafkaTopicsResponseParams struct {
+	// <p>CKafka Topic list. This API paginates queries for all topics in a specified CKafka instance.</p>
+	Data []*KafkaTopicItem `json:"Data,omitnil,omitempty" name:"Data"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeLogAnalysisKafkaTopicsResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeLogAnalysisKafkaTopicsResponseParams `json:"Response"`
+}
+
+func (r *DescribeLogAnalysisKafkaTopicsResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeLogAnalysisKafkaTopicsResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -50027,6 +50483,101 @@ func (r *DescribeRiskCenterRiskTrendAnalysisResponse) FromJsonString(s string) e
 }
 
 // Predefined struct for user
+type DescribeRiskCenterScanPlansRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Sorting type
+	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
+
+	// Sorting field.
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+
+	// Filtered Content
+	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// Pagination size.
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// Offset.
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+type DescribeRiskCenterScanPlansRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Sorting type
+	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
+
+	// Sorting field.
+	By *string `json:"By,omitnil,omitempty" name:"By"`
+
+	// Filtered Content
+	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
+
+	// Pagination size.
+	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
+
+	// Offset.
+	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
+}
+
+func (r *DescribeRiskCenterScanPlansRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRiskCenterScanPlansRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "Order")
+	delete(f, "By")
+	delete(f, "Filters")
+	delete(f, "Limit")
+	delete(f, "Offset")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRiskCenterScanPlansRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeRiskCenterScanPlansResponseParams struct {
+	// Scan plan
+	ScanPlans []*RiskCenterScanPlanItem `json:"ScanPlans,omitnil,omitempty" name:"ScanPlans"`
+
+	// Number of plans
+	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeRiskCenterScanPlansResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeRiskCenterScanPlansResponseParams `json:"Response"`
+}
+
+func (r *DescribeRiskCenterScanPlansResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRiskCenterScanPlansResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type DescribeRiskCenterServerRiskListRequestParams struct {
 	// Group Account Member ID
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
@@ -50445,6 +50996,108 @@ func (r *DescribeRiskItemListResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *DescribeRiskItemListResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeRiskLoginDetectConfigEDRRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type DescribeRiskLoginDetectConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *DescribeRiskLoginDetectConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRiskLoginDetectConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "DescribeRiskLoginDetectConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type DescribeRiskLoginDetectConfigEDRResponseParams struct {
+	// <p>Overseas IP login switch: 0 - off, 1 - on</p>
+	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
+
+	// <p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
+
+	// <p>IP unusual location switch: 0-off 1-on</p>
+	UnusualAreaEnable *uint64 `json:"UnusualAreaEnable,omitnil,omitempty" name:"UnusualAreaEnable"`
+
+	// <p>Alarm level for IP login from an unusual location: 0: high risk, 1: notification, 2: medium risk, 3: low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	UnusualAreaLevel *uint64 `json:"UnusualAreaLevel,omitnil,omitempty" name:"UnusualAreaLevel"`
+
+	// <p>Non-working hours login switch: 0-off 1-on</p>
+	OffWorkTimeEnable *uint64 `json:"OffWorkTimeEnable,omitnil,omitempty" name:"OffWorkTimeEnable"`
+
+	// <p>Non-working time login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk</p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	OffWorkTimeLevel *uint64 `json:"OffWorkTimeLevel,omitnil,omitempty" name:"OffWorkTimeLevel"`
+
+	// <p>Valid working hours start from, HH:MM (00:00-23:59)</p>
+	WorkTimeStart *string `json:"WorkTimeStart,omitnil,omitempty" name:"WorkTimeStart"`
+
+	// <p>Valid working hours end at, HH:MM (00:00-23:59)</p>
+	WorkTimeEnd *string `json:"WorkTimeEnd,omitnil,omitempty" name:"WorkTimeEnd"`
+
+	// <p>Effective week, separate with commas 1-7 (1=Monday). An empty string means all</p>
+	WorkDays *string `json:"WorkDays,omitnil,omitempty" name:"WorkDays"`
+
+	// <p>Login baseline automatic learning switch: 0-off 1-on</p>
+	AutoLearnEnable *uint64 `json:"AutoLearnEnable,omitnil,omitempty" name:"AutoLearnEnable"`
+
+	// <p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Selected host QUUID list (valid when Scope=0)</p>
+	Quuids []*string `json:"Quuids,omitnil,omitempty" name:"Quuids"`
+
+	// <p>Host QUUID removal list, highest priority, takes effect for ALL scopes</p>
+	ExcludeQuuids []*string `json:"ExcludeQuuids,omitnil,omitempty" name:"ExcludeQuuids"`
+
+	// <p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
+
+	// <p>true indicates the tenant has no configuration record, and this response is a default configuration constructed by payment level (not saved to the database); false indicates a saved configuration in the database</p>
+	IsDefault *bool `json:"IsDefault,omitnil,omitempty" name:"IsDefault"`
+
+	// <p>Last modification time (YYYY-MM-DD HH:MM:SS). It is an empty string when IsDefault=true.</p>
+	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type DescribeRiskLoginDetectConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *DescribeRiskLoginDetectConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *DescribeRiskLoginDetectConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *DescribeRiskLoginDetectConfigEDRResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -53211,6 +53864,15 @@ type DescribeSkillScanPayInfoResponseParams struct {
 	// <p>Tenant nickname</p>
 	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
 
+	// <p>Postpaid resource status<br>Enumeration values:<br>0: Not activated<br>1: Normal<br>2: Isolated</p>
+	PostPayStatus *int64 `json:"PostPayStatus,omitnil,omitempty" name:"PostPayStatus"`
+
+	// <p>Postpaid resource ID, empty if post-payment is not enabled</p>
+	PostPayResourceId *string `json:"PostPayResourceId,omitnil,omitempty" name:"PostPayResourceId"`
+
+	// <p>Activation time of the postpaid resources. This field is empty if the postpaid mode is not enabled. Format: YYYY-MM-DD HH:mm:ss</p>
+	PostPayBeginTime *string `json:"PostPayBeginTime,omitnil,omitempty" name:"PostPayBeginTime"`
+
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
 	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
 }
@@ -55154,19 +55816,19 @@ type DescribeVulComponentRelateHostRequestParams struct {
 	// <p>Vulnerability ID (vul_vuls.id)</p>
 	VulID *uint64 `json:"VulID,omitnil,omitempty" name:"VulID"`
 
-	// <p>Component name.</p>
+	// <p>Component name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter conditions array, multi-condition with each other are AND relationship<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
+	// <p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+	// <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+	// <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -55176,19 +55838,19 @@ type DescribeVulComponentRelateHostRequest struct {
 	// <p>Vulnerability ID (vul_vuls.id)</p>
 	VulID *uint64 `json:"VulID,omitnil,omitempty" name:"VulID"`
 
-	// <p>Component name.</p>
+	// <p>Component name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter conditions array, multi-condition with each other are AND relationship<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
+	// <p>Criteria array, multi-condition uses AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching for host name/IP/InstanceID)</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+	// <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+	// <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 }
 
@@ -55218,10 +55880,10 @@ func (r *DescribeVulComponentRelateHostRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeVulComponentRelateHostResponseParams struct {
-	// <p>List of hosts affected by the component</p>
+	// <p>List of affected hosts</p>
 	List []*HostVulComponent `json:"List,omitnil,omitempty" name:"List"`
 
-	// <p>Total number of secrets.</p>
+	// <p>Total number of secrets</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -55926,7 +56588,7 @@ func (r *DescribeVulFixedListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeVulHostRelateComponentRequestParams struct {
-	// <p>Vulnerability ID (vul_vuls.id)</p>
+	// <p>vulnerability ID (vul_vuls.id)</p>
 	VulID *uint64 `json:"VulID,omitnil,omitempty" name:"VulID"`
 
 	// <p>Instance ID.</p>
@@ -55939,7 +56601,7 @@ type DescribeVulHostRelateComponentRequestParams struct {
 type DescribeVulHostRelateComponentRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Vulnerability ID (vul_vuls.id)</p>
+	// <p>vulnerability ID (vul_vuls.id)</p>
 	VulID *uint64 `json:"VulID,omitnil,omitempty" name:"VulID"`
 
 	// <p>Instance ID.</p>
@@ -55972,7 +56634,7 @@ func (r *DescribeVulHostRelateComponentRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeVulHostRelateComponentResponseParams struct {
-	// <p>List of hosts affected by the component</p>
+	// <p>Host list affected by this component</p>
 	List []*HostVulComponent `json:"List,omitnil,omitempty" name:"List"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -56000,19 +56662,19 @@ type DescribeVulIgnoreRuleListRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter criteria support the following Name:</p><li>Keyword - Vulnerability name/remark, fuzzy matching</li><li>Switch - Switch status, filter value: 0 (off) / 1 (on)</li>
+	// <p>Filter criteria. The following Name is supported:</p><li>Keyword - vulnerability name/remark, fuzzy matching</li><li>Switch - switch state. Filter value: 0 (off)/1 (on)</li>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Page size, default 10, maximum 100</p>
+	// <p>Pagination size. Default: 10. Maximum: 100</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Pagination offset, starting from 0.</p>
+	// <p>Pagination offset, starts from 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order: asc (ascending)/ desc (descending order), default desc</p>
+	// <p>Sorting order: asc (in ascending order) / desc (in descending order). Default value: desc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field. Default sorting order is by last update time (UpdateTime).</p>
+	// <p>Sorting field. By default, items are sorted by update time (UpdateTime)</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -56022,19 +56684,19 @@ type DescribeVulIgnoreRuleListRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter criteria support the following Name:</p><li>Keyword - Vulnerability name/remark, fuzzy matching</li><li>Switch - Switch status, filter value: 0 (off) / 1 (on)</li>
+	// <p>Filter criteria. The following Name is supported:</p><li>Keyword - vulnerability name/remark, fuzzy matching</li><li>Switch - switch state. Filter value: 0 (off)/1 (on)</li>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Page size, default 10, maximum 100</p>
+	// <p>Pagination size. Default: 10. Maximum: 100</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Pagination offset, starting from 0.</p>
+	// <p>Pagination offset, starts from 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order: asc (ascending)/ desc (descending order), default desc</p>
+	// <p>Sorting order: asc (in ascending order) / desc (in descending order). Default value: desc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field. Default sorting order is by last update time (UpdateTime).</p>
+	// <p>Sorting field. By default, items are sorted by update time (UpdateTime)</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -56064,7 +56726,7 @@ func (r *DescribeVulIgnoreRuleListRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeVulIgnoreRuleListResponseParams struct {
-	// <p>Allowlist</p>
+	// <p>allowlist</p>
 	List []*VulWhitelist `json:"List,omitnil,omitempty" name:"List"`
 
 	// <p>Total.</p>
@@ -56092,38 +56754,38 @@ func (r *DescribeVulIgnoreRuleListResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeVulItemListRequestParams struct {
-	// <p>Filter condition array. Multi-condition with each other is AND relationship<br>SUPPORTED Filter.Name:<br>Keyword: Fuzzy search by Keyword (fuzzy matching for vulnerability Name/CVE/VulID)<br>Category: Vulnerability Category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: Threat Level<br>VPRLevel: VPR rating<br>Label: Risk tag<br>CheckMethod: Detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: Vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: Whether one-click repair is SUPPORTED (true/false)<br>EMERGENCY: EMERGENCY vulnerability query (0/1)<br>Top5HotVul: Top 5 hotspot vulnerabilities (0/1)</p>
+	// <p>Filter criteria array. Multiple criteria are in an AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching on vulnerability name/CVE/VulID)<br>Category: vulnerability category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: threat level<br>VPRLevel: VPR rating<br>Label: risk tag<br>CheckMethod: detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: whether one-click repair is supported (true/false)<br>Emergency: query emergency vulnerabilities (0/1)<br>Top5HotVul: top 5 hotspot vulnerabilities (0/1)</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+	// <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+	// <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+	// <p>Sorting order<br>Enumeration values:<br>ASC: in ascending order<br>DESC: in descending order<br>Default value: DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field<br>Enumeration value:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
+	// <p>Sorting field<br>Enumeration values:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
 type DescribeVulItemListRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Filter condition array. Multi-condition with each other is AND relationship<br>SUPPORTED Filter.Name:<br>Keyword: Fuzzy search by Keyword (fuzzy matching for vulnerability Name/CVE/VulID)<br>Category: Vulnerability Category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: Threat Level<br>VPRLevel: VPR rating<br>Label: Risk tag<br>CheckMethod: Detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: Vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: Whether one-click repair is SUPPORTED (true/false)<br>EMERGENCY: EMERGENCY vulnerability query (0/1)<br>Top5HotVul: Top 5 hotspot vulnerabilities (0/1)</p>
+	// <p>Filter criteria array. Multiple criteria are in an AND relationship with each other<br>Supported Filter.Name:<br>Keyword: keyword fuzzy search (fuzzy matching on vulnerability name/CVE/VulID)<br>Category: vulnerability category (LINUX/WINDOWS/WEB_CMS/APPLICATION/EMERGENCY)<br>Level: threat level<br>VPRLevel: VPR rating<br>Label: risk tag<br>CheckMethod: detection mode (VERSION_COMPARE/POC/VERSION_COMPARE_POC)<br>DefendStatus: vulnerability defense status (ENABLED/NOT_SUPPORTED/NOT_ENABLED)<br>SupportFix: whether one-click repair is supported (true/false)<br>Emergency: query emergency vulnerabilities (0/1)<br>Top5HotVul: top 5 hotspot vulnerabilities (0/1)</p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Number of results per page<br>Value ranges from 1 to 100<br>Default value: 10</p>
+	// <p>Number of results per page<br>Value range: [1, 100]<br>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Paging offset<br>Value ranges from 0 to +∞<br>Default value: 0</p>
+	// <p>Paging offset<br>Value range: [0, +∞)<br>Default value: 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order<br>Enumeration value:<br>ASC: Ascending<br>DESC: Descending order<br>Default value: DESC</p>
+	// <p>Sorting order<br>Enumeration values:<br>ASC: in ascending order<br>DESC: in descending order<br>Default value: DESC</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field<br>Enumeration value:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
+	// <p>Sorting field<br>Enumeration values:<br>PublishTime: vulnerability disclosure time<br>Default value: PublishTime</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -56155,7 +56817,7 @@ type DescribeVulItemListResponseParams struct {
 	// <p>Vulnerability entry list</p>
 	List []*VulDetailInfo `json:"List,omitnil,omitempty" name:"List"`
 
-	// <p>Total number of secrets.</p>
+	// <p>Total number of secrets</p>
 	TotalCount *uint64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -56631,19 +57293,19 @@ type DescribeVulScanTaskDetailRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter criteria, support the following Name:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact matching when ExactMatch=1)</li><li>Ip - Asset IP, exact match</li><li>Status - Scan status, exact match</li>
+	// <p>Filter criteria support the following Names:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact match when ExactMatch=1)</li><li>Ip - Asset IP address, exact match</li><li>Status - Scan status, exact match</li>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Page size. Default: 10. Maximum: 100</p>
+	// <p>Pagination size. Default value: 10. Maximum value: 100</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>Pagination offset, starting from 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order: asc (ascending)/ desc (descending). Default is desc.</p>
+	// <p>Sorting order: asc (ascending) / desc (descending). Default value: desc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field, default sorting order is creation time (CreateTime)</p>
+	// <p>Sorting field. Sorted by creation time (CreateTime) by default.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -56656,19 +57318,19 @@ type DescribeVulScanTaskDetailRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filter criteria, support the following Name:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact matching when ExactMatch=1)</li><li>Ip - Asset IP, exact match</li><li>Status - Scan status, exact match</li>
+	// <p>Filter criteria support the following Names:</p><li>InstanceId - Asset Instance ID, exact match</li><li>InstanceName - Asset instance name, fuzzy matching (exact match when ExactMatch=1)</li><li>Ip - Asset IP address, exact match</li><li>Status - Scan status, exact match</li>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Page size. Default: 10. Maximum: 100</p>
+	// <p>Pagination size. Default value: 10. Maximum value: 100</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
 	// <p>Pagination offset, starting from 0</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Sorting order: asc (ascending)/ desc (descending). Default is desc.</p>
+	// <p>Sorting order: asc (ascending) / desc (descending). Default value: desc</p>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
-	// <p>Sorting field, default sorting order is creation time (CreateTime)</p>
+	// <p>Sorting field. Sorted by creation time (CreateTime) by default.</p>
 	By *string `json:"By,omitnil,omitempty" name:"By"`
 }
 
@@ -56705,16 +57367,16 @@ type DescribeVulScanTaskDetailResponseParams struct {
 	// <p>Total.</p>
 	Total *uint64 `json:"Total,omitnil,omitempty" name:"Total"`
 
-	// <p>Vulnerability count</p>
+	// <p>Number of vulnerabilities</p>
 	Vuls *uint64 `json:"Vuls,omitnil,omitempty" name:"Vuls"`
 
 	// <p>Number of scans</p>
 	Scanned *uint64 `json:"Scanned,omitnil,omitempty" name:"Scanned"`
 
-	// <p>Risk quantity.</p>
+	// <p>Number of risks</p>
 	Risk *uint64 `json:"Risk,omitnil,omitempty" name:"Risk"`
 
-	// <p>Number of failures.</p>
+	// <p>Number of failures</p>
 	Failed *uint64 `json:"Failed,omitnil,omitempty" name:"Failed"`
 
 	// <p>Scan progress (0-100)</p>
@@ -56723,7 +57385,7 @@ type DescribeVulScanTaskDetailResponseParams struct {
 	// <p>Task pdf report address</p>
 	TaskPdf *string `json:"TaskPdf,omitnil,omitempty" name:"TaskPdf"`
 
-	// <p>Task excel report address</p>
+	// <p>excel report address of the task</p>
 	TaskExcel *string `json:"TaskExcel,omitnil,omitempty" name:"TaskExcel"`
 
 	// <p>Task start time, format: 2006-01-02T15:04:05+08:00</p>
@@ -56763,16 +57425,16 @@ type DescribeVulScanTaskListRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filtering Conditions, support the following Name: <li>JobId - exact match of task ID</li><li>TaskType - exact match of task type</li></p>
+	// <p>Filter criteria, support the following Name: <li>JobId - exact match by task ID</li><li>TaskType - exact match by task type</li></p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Page size</p><p>Value ranges from 1 to 100</p><p>Unit: entry</p><p>Default value: 10</p>
+	// <p>Page size</p><p>Value range: [1, 100]</p><p>Unit: items</p><p>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Pagination offset</p><p>Value ranges from 0 to 99999</p><p>Unit: piece</p>
+	// <p>Pagination offset</p><p>Value range: [0, 99999]</p><p>Unit: item</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Filter orientation</p><p>Enumeration value:</p><ul><li>DESC: Descending order</li><li>ASC: Ascending order</li></ul>
+	// <p>Filtering order</p><p>Enumeration values:</p><ul><li>DESC: descending</li><li>ASC: ascending</li></ul>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
 	// <p>Sorting field</p><p>Default value: ScanTime</p>
@@ -56785,16 +57447,16 @@ type DescribeVulScanTaskListRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Filtering Conditions, support the following Name: <li>JobId - exact match of task ID</li><li>TaskType - exact match of task type</li></p>
+	// <p>Filter criteria, support the following Name: <li>JobId - exact match by task ID</li><li>TaskType - exact match by task type</li></p>
 	Filters []*Filters `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Page size</p><p>Value ranges from 1 to 100</p><p>Unit: entry</p><p>Default value: 10</p>
+	// <p>Page size</p><p>Value range: [1, 100]</p><p>Unit: items</p><p>Default value: 10</p>
 	Limit *uint64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Pagination offset</p><p>Value ranges from 0 to 99999</p><p>Unit: piece</p>
+	// <p>Pagination offset</p><p>Value range: [0, 99999]</p><p>Unit: item</p>
 	Offset *uint64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Filter orientation</p><p>Enumeration value:</p><ul><li>DESC: Descending order</li><li>ASC: Ascending order</li></ul>
+	// <p>Filtering order</p><p>Enumeration values:</p><ul><li>DESC: descending</li><li>ASC: ascending</li></ul>
 	Order *string `json:"Order,omitnil,omitempty" name:"Order"`
 
 	// <p>Sorting field</p><p>Default value: ScanTime</p>
@@ -57379,10 +58041,10 @@ type DomainAssetVO struct {
 }
 
 type DomainInfo struct {
-	// <p>Domain name</p>
+	// <p>Domain.</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// <p>Analysis time</p>
+	// <p>Analysis time.</p>
 	AnalysisTime *string `json:"AnalysisTime,omitnil,omitempty" name:"AnalysisTime"`
 
 	// <p>Tag.</p>
@@ -58312,6 +58974,9 @@ type DspmDbAsset struct {
 	// <p>Reasons why log audit is forbidden. Available values: VersionNotSupportLogSubscription, InstanceIsUpgrading, CdbRuleAuditEnabled, AssetNotExists</p>
 	LogDeliveryDisableReason *string `json:"LogDeliveryDisableReason,omitnil,omitempty" name:"LogDeliveryDisableReason"`
 
+	// <p>Detailed explanation of why log audit cannot be enabled</p>
+	LogDeliveryDisableMessage *string `json:"LogDeliveryDisableMessage,omitnil,omitempty" name:"LogDeliveryDisableMessage"`
+
 	// <p>Start timestamp of online log, accurate to second</p>
 	OldestOnlineLogTimestamp *uint64 `json:"OldestOnlineLogTimestamp,omitnil,omitempty" name:"OldestOnlineLogTimestamp"`
 
@@ -58338,6 +59003,9 @@ type DspmDbAsset struct {
 
 	// <p>Cluster name.</p>
 	ClusterName *string `json:"ClusterName,omitnil,omitempty" name:"ClusterName"`
+
+	// <p>Database version.</p>
+	DbVersion *string `json:"DbVersion,omitnil,omitempty" name:"DbVersion"`
 }
 
 type DspmDbAssetId struct {
@@ -58879,47 +59547,53 @@ type DspmRisk struct {
 }
 
 type DspmRiskCount struct {
-	// Number of Pending Risks
+	// <p>Number of pending risks</p>
 	UnprocessedRisk *int64 `json:"UnprocessedRisk,omitnil,omitempty" name:"UnprocessedRisk"`
 
-	// Configuration risk count
+	// <p>Number of configuration risks</p>
 	//
 	// Deprecated: ConfigurationRisk is deprecated.
 	ConfigurationRisk *int64 `json:"ConfigurationRisk,omitnil,omitempty" name:"ConfigurationRisk"`
 
-	// Baseline risk count
+	// <p>Baseline risk count</p>
 	//
 	// Deprecated: BaselineDeviation is deprecated.
 	BaselineDeviation *int64 `json:"BaselineDeviation,omitnil,omitempty" name:"BaselineDeviation"`
 
-	// Number of leakage risks
+	// <p>Number of leakage risks</p>
 	//
 	// Deprecated: LeakDetection is deprecated.
 	LeakDetection *int64 `json:"LeakDetection,omitnil,omitempty" name:"LeakDetection"`
 
-	// Number of SQL abnormal behavior risks
+	// <p>Number of SQL abnormal behavior risks</p>
 	SQLBehaviorAnomaly *int64 `json:"SQLBehaviorAnomaly,omitnil,omitempty" name:"SQLBehaviorAnomaly"`
 
-	// Number of permission exception risks
+	// <p>Number of permission exception risks</p>
 	PermissionAnomaly *int64 `json:"PermissionAnomaly,omitnil,omitempty" name:"PermissionAnomaly"`
 
-	// Number of login behavior anomaly risks
+	// <p>Number of login behavior anomaly risks</p>
 	LoginBehaviorAnomaly *int64 `json:"LoginBehaviorAnomaly,omitnil,omitempty" name:"LoginBehaviorAnomaly"`
 
-	// Number of attack surface risks
+	// <p>Number of attack surface risks</p>
 	AttackSurfaceRisk *int64 `json:"AttackSurfaceRisk,omitnil,omitempty" name:"AttackSurfaceRisk"`
 
-	// Number of sensitive operations on the account
+	// <p>Count of sensitive operations on the account</p>
 	AccountSensitiveOperation *int64 `json:"AccountSensitiveOperation,omitnil,omitempty" name:"AccountSensitiveOperation"`
 
-	// Pending alarm count
+	// <p>Number of pending alarms</p>
 	UnprocessedAlarm *int64 `json:"UnprocessedAlarm,omitnil,omitempty" name:"UnprocessedAlarm"`
 
-	// Newly-added event alarm
+	// <p>Add new event alarm</p>
 	NumOfNewAlarmEvent *int64 `json:"NumOfNewAlarmEvent,omitnil,omitempty" name:"NumOfNewAlarmEvent"`
 
-	// Newly-added configuration risk
+	// <p>New configuration risk</p>
 	NumOfNewConfigRisk *int64 `json:"NumOfNewConfigRisk,omitnil,omitempty" name:"NumOfNewConfigRisk"`
+
+	// <p>Number of account risk entries</p>
+	AccountRisk *int64 `json:"AccountRisk,omitnil,omitempty" name:"AccountRisk"`
+
+	// <p>Number of configuration risk entries</p>
+	ConfigRisk *int64 `json:"ConfigRisk,omitnil,omitempty" name:"ConfigRisk"`
 }
 
 type DspmRiskStrategy struct {
@@ -59560,31 +60234,31 @@ type EdrAlertDetail struct {
 	// <p>Tenant ID</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <p>Alarm unique ID</p>
+	// <p>Unique alert ID</p>
 	AlertId *string `json:"AlertId,omitnil,omitempty" name:"AlertId"`
 
-	// <p>Major category of alarm (English enumeration: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE)</p>
+	// <p>Alert category (English enum: VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE)</p>
 	AlertCategory *string `json:"AlertCategory,omitnil,omitempty" name:"AlertCategory"`
 
-	// <p>Alarm sub-type (enum: MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK)</p>
+	// <p>Alert subtype (English enum: MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST)</p><p>Enum values:</p><ul><li>MALWARE_FILE: Malicious file</li><li>MALWARE_PROCESS: Malicious process</li><li>RISK_LOGIN: Abnormal login</li><li>BRUTE_FORCE: Password cracking</li><li>MALICIOUS_REQUEST: Malicious request</li><li>HIGH_RISK_COMMAND: High-risk command</li><li>PRIVILEGE_ESCALATION: Local privilege escalation</li><li>REVERSE_SHELL: Reverse shell</li><li>NETWORK_ATTACK: Network attack</li><li>VUL_DEFENSE: Vulnerability defense</li><li>MEMORY_SHELL_INJECT: Memory shell injection</li><li>MEMORY_SHELL_SCAN: Memory shell scan</li><li>MULTI_BEHAVIOR_ATTACK: Multi-behavior attack</li><li>ABNORMAL_K8S_API_REQUEST: Abnormal K8s API request</li></ul>
 	AlertSubType *string `json:"AlertSubType,omitnil,omitempty" name:"AlertSubType"`
 
 	// <p>Associated rule ID</p>
 	RuleId *string `json:"RuleId,omitnil,omitempty" name:"RuleId"`
 
-	// <p>Rule type: 0 - system rule; 1 - user-customized</p>
+	// <p>Rule type: 0 - system rule, 1 - user-defined</p>
 	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// <p>Alarm level (English enumeration: CRITICAL/HIGH/MEDIUM/LOW/INFO)</p>
+	// <p>Alert severity (English enum: CRITICAL/HIGH/MEDIUM/LOW/INFO)</p>
 	Level *string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// <p>Processing status (English enumeration: PENDING/PROCESSED/WHITELISTED/ISOLATED/CLEANED/IGNORED/ISOLATING/RESTORING/BLOCKED/DELETED)</p>
+	// <p>Processing status (English enum: PENDING/PROCESSED/WHITELISTED/ISOLATED/CLEANED/IGNORED/ISOLATING/RESTORING/BLOCKED/DELETED)</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>ATT&amp;CK attack stages</p>
+	// <p>ATT&amp;CK attack phase</p>
 	AttackStage *string `json:"AttackStage,omitnil,omitempty" name:"AttackStage"`
 
-	// <p>Detection Mode (Enum: PRECISE/BALANCED/DEEP)</p>
+	// <p>Detection mode (English enum: PRECISE/BALANCED/DEEP)</p>
 	DetectMode *string `json:"DetectMode,omitnil,omitempty" name:"DetectMode"`
 
 	// <p>Instance ID.</p>
@@ -59593,16 +60267,16 @@ type EdrAlertDetail struct {
 	// <p>Host UUID</p>
 	Quuid *string `json:"Quuid,omitnil,omitempty" name:"Quuid"`
 
-	// <p>Number of aggregations</p>
+	// <p>Number of aggregated events</p>
 	EventCount *int64 `json:"EventCount,omitnil,omitempty" name:"EventCount"`
 
-	// <p>Whether it is a paid edition</p>
+	// <p>Whether it is the paid edition</p>
 	IsProVersion *int64 `json:"IsProVersion,omitnil,omitempty" name:"IsProVersion"`
 
-	// <p>Alarm source (English enumeration: HOST/CONTAINER/K8S/CSIP)</p>
+	// <p>Alert source (English enum: HOST/CONTAINER/K8S/CSIP)</p>
 	AlertSource *string `json:"AlertSource,omitnil,omitempty" name:"AlertSource"`
 
-	// <p>Container image ID (reserved field, always an empty string).</p>
+	// <p>Container image ID (reserved field, always an empty string)</p>
 	ImageId *string `json:"ImageId,omitnil,omitempty" name:"ImageId"`
 
 	// <p>Container ID (reserved field, always an empty string)</p>
@@ -59614,7 +60288,7 @@ type EdrAlertDetail struct {
 	// <p>First discovery time</p>
 	FirstDetectTime *string `json:"FirstDetectTime,omitnil,omitempty" name:"FirstDetectTime"`
 
-	// <p>Most recent discovery time</p>
+	// <p>Latest discovery time</p>
 	LatestDetectTime *string `json:"LatestDetectTime,omitnil,omitempty" name:"LatestDetectTime"`
 
 	// <p>Rule name (rule enrichment)</p>
@@ -59626,61 +60300,61 @@ type EdrAlertDetail struct {
 	// <p>Instance name (asset enrichment)</p>
 	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
 
-	// <p>Public IP address (asset enrichment)</p>
+	// <p>Public IP (asset enrichment)</p>
 	PublicIp *string `json:"PublicIp,omitnil,omitempty" name:"PublicIp"`
 
-	// <p>Private IP address (asset enrichment)</p>
+	// <p>Private IP (asset enrichment)</p>
 	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
-	// <p>Alert details json string (parsed by the frontend via JSON.parse; empty value is &quot;{}&quot;)</p>
+	// <p>Alert details JSON string (parsed by the frontend through JSON.parse; empty value is &quot;{}&quot;)</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 
-	// <p>Alarm name (Chinese and English name of the sub-type)</p>
+	// <p>Alert name (Chinese and English names of the subtype)</p>
 	AlertName *string `json:"AlertName,omitnil,omitempty" name:"AlertName"`
 
-	// <p>Security center tag</p>
+	// <p>Security Center tag</p>
 	CSIPTags []*CSIPTag `json:"CSIPTags,omitnil,omitempty" name:"CSIPTags"`
 
-	// <p>Severity description (unified field, merged from original independent fields of sub-types)</p>
+	// <p>Hazard description (unified field that merges the original independent fields of each subtype)</p>
 	HarmDesc *string `json:"HarmDesc,omitnil,omitempty" name:"HarmDesc"`
 
-	// <p>Repair advice (unified field)</p>
+	// <p>Repair suggestion (unified field)</p>
 	SuggestScheme *string `json:"SuggestScheme,omitnil,omitempty" name:"SuggestScheme"`
 
 	// <p>Data source: vuldb/vdc/intel/default</p>
 	HarmDescSource *string `json:"HarmDescSource,omitnil,omitempty" name:"HarmDescSource"`
 
-	// <p>Unified threat intelligence tag (routes to different intelligence sources by sub-type)</p>
+	// <p>Unified threat intelligence tag (routes to different intelligence sources by subtype)</p>
 	ThreatTags []*string `json:"ThreatTags,omitnil,omitempty" name:"ThreatTags"`
 
-	// <p>Base64-decoded command (unique to high-risk command sub-type)</p>
+	// <p>Base64-decoded command (unique to the high-risk command subtype)</p>
 	BashCmdDecoded *string `json:"BashCmdDecoded,omitnil,omitempty" name:"BashCmdDecoded"`
 
-	// <p>Vulnerability name (unique to network attack sub-type)</p>
+	// <p>Vulnerability name (unique to the network attack subtype)</p>
 	NetVulName *string `json:"NetVulName,omitnil,omitempty" name:"NetVulName"`
 
-	// <p>CVE ID (unique to network attack sub-type)</p>
+	// <p>CVE number (unique to the network attack subtype)</p>
 	NetCVEId *string `json:"NetCVEId,omitnil,omitempty" name:"NetCVEId"`
 
-	// <p>Exception behavior (unique to network attack sub-type)</p>
+	// <p>Abnormal behavior (unique to the network attack subtype)</p>
 	NetAbnormalAction *string `json:"NetAbnormalAction,omitnil,omitempty" name:"NetAbnormalAction"`
 
-	// <p>IP intelligence information (do not return if empty)</p>
+	// <p>IP intelligence information (not returned if empty)</p>
 	IPIntel *IPIntelInfo `json:"IPIntel,omitnil,omitempty" name:"IPIntel"`
 
-	// <p>Multi-act attack rule type categorization: sequence/threshold/command</p>
+	// <p>Multi-behavior attack rule type classification: sequence/threshold/command</p>
 	MultiBehaviorDetectionMode *string `json:"MultiBehaviorDetectionMode,omitnil,omitempty" name:"MultiBehaviorDetectionMode"`
 
-	// <p>Alarm source description (derived by sub-type, describing which engine/rule detects it)</p>
+	// <p>Alert source description (derived by subtype, describing which engine/rule detected the alert)</p>
 	SourceDesc *string `json:"SourceDesc,omitnil,omitempty" name:"SourceDesc"`
 
-	// <p>Time parameter format to process: 2026-05-26 19:45:48</p>
+	// <p>Processing time parameter format: 2026-05-26 19:45:48</p>
 	ModifyTime *string `json:"ModifyTime,omitnil,omitempty" name:"ModifyTime"`
 
-	// <p>Source of intelligence enrichment result (flag indicating whether external intelligence is hit successfully this time). Parameter Value: "VDC" / "IPAnalysis" / "BreakingTI" / empty string</p>
+	// <p>Source of the intelligence enrichment result (indicates whether external intelligence was successfully matched for this detail). Valid values: &quot;VDC&quot; / &quot;IPAnalysis&quot; / &quot;BreakingTI&quot; / empty string</p>
 	IntelSource *string `json:"IntelSource,omitnil,omitempty" name:"IntelSource"`
 
-	// <p>Comprehensive analysis: Chinese and English are translated. Chinese: Malicious/Safe/Unknown; English: Malicious/Safe/Unknown</p>
+	// <p>Comprehensive analysis. Valid values: Malicious/Safe/Unknown</p>
 	Verdict *string `json:"Verdict,omitnil,omitempty" name:"Verdict"`
 
 	// <p>Analysis basis</p>
@@ -59692,10 +60366,10 @@ type EdrAlertDetail struct {
 	// <p>Virus family</p>
 	VirusFamily *string `json:"VirusFamily,omitnil,omitempty" name:"VirusFamily"`
 
-	// <p>NetResponsePayload response packet (base64 encoded string)</p>
+	// <p>NetResponsePayload response packet (Base64-encoded string)</p>
 	NetResponsePayload *string `json:"NetResponsePayload,omitnil,omitempty" name:"NetResponsePayload"`
 
-	// <p>Service process information (JSON string after base64 encoding)</p>
+	// <p>Service process information (Base64-encoded JSON string)</p>
 	NetSvcPs *string `json:"NetSvcPs,omitnil,omitempty" name:"NetSvcPs"`
 
 	// <p>Container name</p>
@@ -59707,10 +60381,10 @@ type EdrAlertDetail struct {
 	// <p>Cluster name.</p>
 	ClusterName *string `json:"ClusterName,omitnil,omitempty" name:"ClusterName"`
 
-	// <p>Container running status (raw enumeration: RUNNING/PAUSED/STOPPED...; frontend performs mapping itself)</p><p>Enumeration values:</p><ul><li>RUNNING: running</li><li>PAUSED: suspended</li><li>STOPPED: stopped</li><li>CREATED: created</li><li>DESTROYED: terminated</li><li>RESTARTING: restarting</li><li>REMOVING: migrating</li><li>DEAD: DEAD</li><li>UNKNOWN: unknown</li></ul>
+	// <p>Container running status (raw enum values: RUNNING/PAUSED/STOPPED..., mapped by the frontend)</p><p>Enum values:</p><ul><li>RUNNING: Running</li><li>PAUSED: Paused</li><li>STOPPED: Stopped</li><li>CREATED: Created</li><li>DESTROYED: Destroyed</li><li>RESTARTING: Restarting</li><li>REMOVING: Migrating</li><li>DEAD: DEAD</li><li>UNKNOWN: Unknown</li></ul>
 	RunStatus *string `json:"RunStatus,omitnil,omitempty" name:"RunStatus"`
 
-	// <p>POD Name</p>
+	// <p>POD name</p>
 	PodName *string `json:"PodName,omitnil,omitempty" name:"PodName"`
 
 	// <p>POD IP</p>
@@ -59722,11 +60396,17 @@ type EdrAlertDetail struct {
 	// <p>POD workload type</p>
 	PodWorkloadType *string `json:"PodWorkloadType,omitnil,omitempty" name:"PodWorkloadType"`
 
-	// <p>Cluster ca cert md5</p>
+	// <p>md5 of the cluster ca certificate</p>
 	ClusterCaMD5 *string `json:"ClusterCaMD5,omitnil,omitempty" name:"ClusterCaMD5"`
 
-	// <p>POD Unique id</p>
+	// <p>Unique POD id</p>
 	PodUniqueId *string `json:"PodUniqueId,omitnil,omitempty" name:"PodUniqueId"`
+
+	// <p>Name of the application vulnerability/attack type</p>
+	RaspAttackType *string `json:"RaspAttackType,omitnil,omitempty" name:"RaspAttackType"`
+
+	// <p>Display name of the Java memory shell type. Returned only for MEMORY_SHELL_SCAN.</p>
+	MemshellTypeName *string `json:"MemshellTypeName,omitnil,omitempty" name:"MemshellTypeName"`
 }
 
 type EdrAlertItem struct {
@@ -59842,22 +60522,22 @@ type EdrAlertTagItem struct {
 }
 
 type EdrAlertTarget struct {
-	// <p>Alarm primary key ID</p>
+	// <p>Primary key ID of the alert</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>Alarm account ID (across different accounts, required by frontend)</p>
+	// <p>ID of the account to which the alert belongs (cross-account, required by the frontend)</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <p>Alarm unique ID</p>
+	// <p>Unique alert ID</p>
 	AlertId *string `json:"AlertId,omitnil,omitempty" name:"AlertId"`
 
-	// <p>Host UUID (Optional, returned from the list and passed through)</p>
+	// <p>Host UUID (optional, passed through from the list)</p>
 	Quuid *string `json:"Quuid,omitnil,omitempty" name:"Quuid"`
 
-	// <p>Instance ID (optional, passed through from the list, used for tag enrichment in security center)</p>
+	// <p>Instance ID (optional, passed through from the list, used for tag enrichment in the security center)</p>
 	InstanceId *string `json:"InstanceId,omitnil,omitempty" name:"InstanceId"`
 
-	// <p>Alarm sub-type</p>
+	// <p>Alert subtype</p>
 	AlertSubType *string `json:"AlertSubType,omitnil,omitempty" name:"AlertSubType"`
 }
 
@@ -60735,7 +61415,7 @@ type HostBriefInfo struct {
 	// Parameter format: such as ins-instance
 	InstanceID *string `json:"InstanceID,omitnil,omitempty" name:"InstanceID"`
 
-	// Host QUUID (CWP internal unique identifier)
+	// Host QUUID (unique ID of CWP)
 	QUUID *string `json:"QUUID,omitnil,omitempty" name:"QUUID"`
 
 	// Host UUID
@@ -60749,28 +61429,28 @@ type HostBriefInfo struct {
 
 	// CWP Agent status
 	// Enumeration value:
-	// ONLINE: Online
-	// OFFLINE: Offline
-	// UNINSTALLED: Not installed
+	// ONLINE: online
+	// OFFLINE: offline
+	// UNINSTALLED: not installed
 	AgentStatus *string `json:"AgentStatus,omitnil,omitempty" name:"AgentStatus"`
 
 	// CVM instance status
 	// Enumeration value:
 	// RUNNING: running.
-	// STOPPED: Stopped
+	// STOPPED: stopped
 	// UNKNOWN: unknown
 	InstanceStatus *string `json:"InstanceStatus,omitnil,omitempty" name:"InstanceStatus"`
 
 	// Host name
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// Account information belonging to
+	// Account information
 	Account *AccountBriefInfo `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// Asset tag list (CSIP internal assets)
+	// List of asset tags (internal CSIP asset tags)
 	TagItem []*MiniTagItem `json:"TagItem,omitnil,omitempty" name:"TagItem"`
 
-	// Tag list on cloud (Tag on cloud asset)
+	// Tag list on the cloud (cloud asset tag)
 	CloudTag []*Tag `json:"CloudTag,omitnil,omitempty" name:"CloudTag"`
 }
 
@@ -60849,7 +61529,7 @@ type HostLoginWhiteObj struct {
 }
 
 type HostVulComponent struct {
-	// <p>Host brief information</p>
+	// <p>Brief host information</p>
 	HostInfo *HostBriefInfo `json:"HostInfo,omitnil,omitempty" name:"HostInfo"`
 
 	// <p>Affected component version</p>
@@ -60861,27 +61541,27 @@ type HostVulComponent struct {
 	// <p>Associated process ID.</p>
 	ProcessID *string `json:"ProcessID,omitnil,omitempty" name:"ProcessID"`
 
-	// <p>Fix Command (only display)</p>
+	// <p>Fix command (only display)</p>
 	FixCommand *string `json:"FixCommand,omitnil,omitempty" name:"FixCommand"`
 
-	// <p>Component name.</p>
+	// <p>Component name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
 type HostVulOverview struct {
-	// <p>Number of vulnerabilities that require immediate fix (number of vulnerabilities with VPR rating of URGENT)</p>
+	// <p>Number of vulnerabilities to fix immediately (number of vulnerabilities with a VPR rating of URGENT)</p>
 	UrgentRepairCount *uint64 `json:"UrgentRepairCount,omitnil,omitempty" name:"UrgentRepairCount"`
 
 	// <p>Hosts with vulnerability protection enabled</p>
 	DefendHostCount *uint64 `json:"DefendHostCount,omitnil,omitempty" name:"DefendHostCount"`
 
-	// <p>Total hosts</p>
+	// <p>Total number of hosts</p>
 	TotalHostCount *uint64 `json:"TotalHostCount,omitnil,omitempty" name:"TotalHostCount"`
 
-	// <p>Total number of times vulnerabilities have been fixed</p>
+	// <p>Total number of fixed vulnerabilities</p>
 	FixedVulCount *uint64 `json:"FixedVulCount,omitnil,omitempty" name:"FixedVulCount"`
 
-	// <p>Linux software vulnerability count</p>
+	// <p>Number of Linux software vulnerabilities</p>
 	LinuxVulCount *uint64 `json:"LinuxVulCount,omitnil,omitempty" name:"LinuxVulCount"`
 
 	// <p>Number of Windows system patches</p>
@@ -60896,28 +61576,28 @@ type HostVulOverview struct {
 	// <p>Number of emergency vulnerabilities</p>
 	EmergencyCount *uint64 `json:"EmergencyCount,omitnil,omitempty" name:"EmergencyCount"`
 
-	// <p>Total number of vulnerability knowledge base</p>
+	// <p>Total vulnerabilities in the vulnerability knowledge base</p>
 	VulItemCount *uint64 `json:"VulItemCount,omitnil,omitempty" name:"VulItemCount"`
 
-	// <p>Latest scan time.</p><p>Parameter format: YYYY-MM-DDTHH:mm:ssZ</p>
+	// <p>Latest scan time</p><p>Parameter format: YYYY-MM-DDTHH:mm:ssZ</p>
 	LatestScanTime *string `json:"LatestScanTime,omitnil,omitempty" name:"LatestScanTime"`
 
-	// <p>Whether period scanning is enabled</p><p>Enumeration value:</p><ul><li>1: Enabled</li><li>0: Not enabled</li></ul>
+	// <p>Whether period scanning is enabled</p><p>Enumeration values:</p><ul><li>1: Enabled</li><li>0: Not enabled</li></ul>
 	EnableTimingScan *uint64 `json:"EnableTimingScan,omitnil,omitempty" name:"EnableTimingScan"`
 
 	// <p>Number of critical fixes</p>
 	CriticalRepairCount *uint64 `json:"CriticalRepairCount,omitnil,omitempty" name:"CriticalRepairCount"`
 
-	// <p>Critical Linux vulnerability fix count</p>
+	// <p>Number of critically fixed Linux vulnerabilities</p>
 	CriticalRepairLinuxVulCount *uint64 `json:"CriticalRepairLinuxVulCount,omitnil,omitempty" name:"CriticalRepairLinuxVulCount"`
 
-	// <p>Severe application vulnerability fix count</p>
+	// <p>Number of severely fixed application vulnerabilities</p>
 	CriticalRepairAppVulCount *uint64 `json:"CriticalRepairAppVulCount,omitnil,omitempty" name:"CriticalRepairAppVulCount"`
 
-	// <p>Critical fix for Web-CMS vulnerabilities</p>
+	// <p>Number of critical Web-CMS vulnerabilities fixed</p>
 	CriticalRepairWebCMSVulCount *uint64 `json:"CriticalRepairWebCMSVulCount,omitnil,omitempty" name:"CriticalRepairWebCMSVulCount"`
 
-	// <p>Critical fix emergency vulnerability count</p>
+	// <p>Number of critical fixes for emergency vulnerabilities</p>
 	CriticalRepairEmergencyCount *uint64 `json:"CriticalRepairEmergencyCount,omitnil,omitempty" name:"CriticalRepairEmergencyCount"`
 }
 
@@ -60931,13 +61611,13 @@ type HostVulRisk struct {
 	// <p>Latest scan time<br>Parameter format: YYYY-MM-DD HH:mm:ss</p>
 	LatestScanTime *string `json:"LatestScanTime,omitnil,omitempty" name:"LatestScanTime"`
 
-	// <p>Account list it belongs to</p>
+	// <p>Account list belonging to</p>
 	Account []*AccountBriefInfo `json:"Account,omitnil,omitempty" name:"Account"`
 
-	// <p>Vulnerability defense status<br>Enumeration value:<br>ENABLED: Enabled<br>NOT_SUPPORTED: Unsupported<br>NOT_ENABLED: Not enabled</p>
+	// <p>Vulnerability defense status<br>Enumeration values:<br>ENABLED: enabled<br>NOT_SUPPORTED: unsupported<br>NOT_ENABLED: not enabled</p>
 	DefendStatus *string `json:"DefendStatus,omitnil,omitempty" name:"DefendStatus"`
 
-	// <p>Remediation status<br>Enumeration values:<br>PENDING: to be fixed<br>SCANNING: scan in progress<br>FIXED: fixed<br>IGNORED: whitelisted<br>FIXING: fix<br>FIX_FAILED: FIX_FAILURE<br>NOTSCAN: unscanned<br>WITHOUT_RISK: no risk<br>NEED_REBOOT: pending restart</p>
+	// <p>Remediation status<br>Enumeration values:<br>PENDING: to be fixed<br>SCANNING: scanning<br>FIXED: fixed<br>IGNORED: allowlisted<br>FIXING: in remediation<br>FIX_FAILED: fix failed<br>NOTSCAN: unscanned<br>WITHOUT_RISK: no risk<br>NEED_REBOOT: pending restart</p>
 	RiskStatus *string `json:"RiskStatus,omitnil,omitempty" name:"RiskStatus"`
 
 	// <p>Vulnerability details</p>
@@ -61085,25 +61765,25 @@ type HostVulScanStatus struct {
 }
 
 type IPIntelInfo struct {
-	// <p>Intelligence tag (such as Common Trojan, vulnerability software, Stealer Trojan)</p>
+	// <p>Threat intelligence tags (such as common trojan, vulnerable software, and password-stealing trojan).</p>
 	Tags []*string `json:"Tags,omitnil,omitempty" name:"Tags"`
 
-	// <p>Analysis basis</p>
+	// <p>Analysis basis.</p>
 	Basis *string `json:"Basis,omitnil,omitempty" name:"Basis"`
 
-	// <p>Associated operator</p>
+	// <p>ISP.</p>
 	ISP *string `json:"ISP,omitnil,omitempty" name:"ISP"`
 
-	// <p>Location</p>
+	// <p>Geolocation.</p>
 	Location *string `json:"Location,omitnil,omitempty" name:"Location"`
 
-	// <p>Family gang</p>
+	// <p>Family or gang.</p>
 	Characteristic *string `json:"Characteristic,omitnil,omitempty" name:"Characteristic"`
 
-	// <p>IP profiling</p>
+	// <p>IP profile.</p>
 	Purpose *string `json:"Purpose,omitnil,omitempty" name:"Purpose"`
 
-	// <p>Reverse-check domain name list</p>
+	// <p>List of reverse-resolved domain names.</p>
 	Referer []*DomainInfo `json:"Referer,omitnil,omitempty" name:"Referer"`
 }
 
@@ -61523,10 +62203,10 @@ type ImageComponent struct {
 }
 
 type ImageIDWithAppIdItem struct {
-	// <p>Account ID</p>
+	// <p>Account ID.</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <p>Container image ID</p>
+	// <p>Container image ID.</p>
 	ImageID *string `json:"ImageID,omitnil,omitempty" name:"ImageID"`
 }
 
@@ -62755,6 +63435,25 @@ type KafkaConfigDetailV2 struct {
 
 	// <p>Password format type. 0: Ciphertext; 1: Plaintext.</p><p>Valid values:</p><ul><li>0: Ciphertext</li><li>1: Plaintext</li></ul>
 	PasswordType *int64 `json:"PasswordType,omitnil,omitempty" name:"PasswordType"`
+}
+
+type KafkaInstanceItem struct {
+	// CKafka instance ID.
+	Instance *string `json:"Instance,omitnil,omitempty" name:"Instance"`
+
+	// CKafka instance name.
+	InstanceName *string `json:"InstanceName,omitnil,omitempty" name:"InstanceName"`
+
+	// Region ID of the CKafka instance, for example, ap-guangzhou
+	RegionId *string `json:"RegionId,omitnil,omitempty" name:"RegionId"`
+}
+
+type KafkaTopicItem struct {
+	// Topic ID.
+	TopicId *string `json:"TopicId,omitnil,omitempty" name:"TopicId"`
+
+	// Topic name.
+	TopicName *string `json:"TopicName,omitnil,omitempty" name:"TopicName"`
 }
 
 type KeySandboxCredential struct {
@@ -66386,6 +67085,158 @@ func (r *ModifyBruteAttackBanStatusResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyBruteAttackConfigEDRRequestParams struct {
+	// <p>Custom rule (determining rule) gear selection, 1-5 rules; each TimeRange takes values 1, 5, 10, 15, 20, 30, 60 and cannot be duplicated, LoginFailTimes is more than 0; full coverage by 5 gears, unused gears are set to 0</p>
+	Rules []*BruteAttackConfigRuleEDRInput `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>Custom rule blocking switch: 0-off, 1-on</p>
+	BanByRule *uint64 `json:"BanByRule,omitnil,omitempty" name:"BanByRule"`
+
+	// <p>Built-in block IP blocking switch: 0-off 1-on</p>
+	BanBlackIp *uint64 `json:"BanBlackIp,omitnil,omitempty" name:"BanBlackIp"`
+
+	// <p>Built-in vulnerability IP blocking switch: 0-off 1-on</p>
+	BanVulIp *uint64 `json:"BanVulIp,omitnil,omitempty" name:"BanVulIp"`
+
+	// <p>Default block duration, in seconds, minimum 300</p>
+	BanTtl *uint64 `json:"BanTtl,omitnil,omitempty" name:"BanTtl"`
+
+	// <p>Asset scope where the custom rule takes effect: 0 - specified hosts; 1 - all hosts. When it is 0, CustomQuuids and CustomTagIds cannot be empty at the same time.</p>
+	CustomScope *uint64 `json:"CustomScope,omitnil,omitempty" name:"CustomScope"`
+
+	// <p>Built-in rule effective asset scope: 0-specified hosts 1-all hosts; when set to 0, SystemQuuids and SystemTagIds cannot be empty at the same time</p>
+	SystemScope *uint64 `json:"SystemScope,omitnil,omitempty" name:"SystemScope"`
+
+	// <p>Whether to enable intelligent allowlisting</p><p>Enumeration values:</p><ul><li>0: Off</li><li>1: On</li></ul>
+	OpenSmartMode *int64 `json:"OpenSmartMode,omitnil,omitempty" name:"OpenSmartMode"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+	CustomQuuids []*string `json:"CustomQuuids,omitnil,omitempty" name:"CustomQuuids"`
+
+	// <p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+	CustomExcludeQuuids []*string `json:"CustomExcludeQuuids,omitnil,omitempty" name:"CustomExcludeQuuids"`
+
+	// <p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+	CustomTagIds []*string `json:"CustomTagIds,omitnil,omitempty" name:"CustomTagIds"`
+
+	// <p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+	SystemQuuids []*string `json:"SystemQuuids,omitnil,omitempty" name:"SystemQuuids"`
+
+	// <p>Built-in rule - remove Host QUUID list, highest priority, takes effect for ALL SystemScope</p>
+	SystemExcludeQuuids []*string `json:"SystemExcludeQuuids,omitnil,omitempty" name:"SystemExcludeQuuids"`
+
+	// <p>Built-in rule - Security center tag ID list (when SystemScope=0, it is OR with SystemQuuids)</p>
+	SystemTagIds []*string `json:"SystemTagIds,omitnil,omitempty" name:"SystemTagIds"`
+}
+
+type ModifyBruteAttackConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Custom rule (determining rule) gear selection, 1-5 rules; each TimeRange takes values 1, 5, 10, 15, 20, 30, 60 and cannot be duplicated, LoginFailTimes is more than 0; full coverage by 5 gears, unused gears are set to 0</p>
+	Rules []*BruteAttackConfigRuleEDRInput `json:"Rules,omitnil,omitempty" name:"Rules"`
+
+	// <p>Custom rule blocking switch: 0-off, 1-on</p>
+	BanByRule *uint64 `json:"BanByRule,omitnil,omitempty" name:"BanByRule"`
+
+	// <p>Built-in block IP blocking switch: 0-off 1-on</p>
+	BanBlackIp *uint64 `json:"BanBlackIp,omitnil,omitempty" name:"BanBlackIp"`
+
+	// <p>Built-in vulnerability IP blocking switch: 0-off 1-on</p>
+	BanVulIp *uint64 `json:"BanVulIp,omitnil,omitempty" name:"BanVulIp"`
+
+	// <p>Default block duration, in seconds, minimum 300</p>
+	BanTtl *uint64 `json:"BanTtl,omitnil,omitempty" name:"BanTtl"`
+
+	// <p>Asset scope where the custom rule takes effect: 0 - specified hosts; 1 - all hosts. When it is 0, CustomQuuids and CustomTagIds cannot be empty at the same time.</p>
+	CustomScope *uint64 `json:"CustomScope,omitnil,omitempty" name:"CustomScope"`
+
+	// <p>Built-in rule effective asset scope: 0-specified hosts 1-all hosts; when set to 0, SystemQuuids and SystemTagIds cannot be empty at the same time</p>
+	SystemScope *uint64 `json:"SystemScope,omitnil,omitempty" name:"SystemScope"`
+
+	// <p>Whether to enable intelligent allowlisting</p><p>Enumeration values:</p><ul><li>0: Off</li><li>1: On</li></ul>
+	OpenSmartMode *int64 `json:"OpenSmartMode,omitnil,omitempty" name:"OpenSmartMode"`
+
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Custom rule - selected host QUUID list (valid when CustomScope=0)</p>
+	CustomQuuids []*string `json:"CustomQuuids,omitnil,omitempty" name:"CustomQuuids"`
+
+	// <p>Custom rule - remove Host QUUID list, highest priority, effective for all CustomScope</p>
+	CustomExcludeQuuids []*string `json:"CustomExcludeQuuids,omitnil,omitempty" name:"CustomExcludeQuuids"`
+
+	// <p>Custom rule - Security center tag ID list (when CustomScope=0, it is in OR relationship with CustomQuuids)</p>
+	CustomTagIds []*string `json:"CustomTagIds,omitnil,omitempty" name:"CustomTagIds"`
+
+	// <p>Built-in rule - selected host QUUID list (valid when SystemScope=0)</p>
+	SystemQuuids []*string `json:"SystemQuuids,omitnil,omitempty" name:"SystemQuuids"`
+
+	// <p>Built-in rule - remove Host QUUID list, highest priority, takes effect for ALL SystemScope</p>
+	SystemExcludeQuuids []*string `json:"SystemExcludeQuuids,omitnil,omitempty" name:"SystemExcludeQuuids"`
+
+	// <p>Built-in rule - Security center tag ID list (when SystemScope=0, it is OR with SystemQuuids)</p>
+	SystemTagIds []*string `json:"SystemTagIds,omitnil,omitempty" name:"SystemTagIds"`
+}
+
+func (r *ModifyBruteAttackConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyBruteAttackConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "Rules")
+	delete(f, "BanByRule")
+	delete(f, "BanBlackIp")
+	delete(f, "BanVulIp")
+	delete(f, "BanTtl")
+	delete(f, "CustomScope")
+	delete(f, "SystemScope")
+	delete(f, "OpenSmartMode")
+	delete(f, "MemberId")
+	delete(f, "CustomQuuids")
+	delete(f, "CustomExcludeQuuids")
+	delete(f, "CustomTagIds")
+	delete(f, "SystemQuuids")
+	delete(f, "SystemExcludeQuuids")
+	delete(f, "SystemTagIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyBruteAttackConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyBruteAttackConfigEDRResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyBruteAttackConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyBruteAttackConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *ModifyBruteAttackConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyBruteAttackConfigEDRResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyBruteAttackRulesRequestParams struct {
 	// <p>Brute force cracking judgment rule</p>
 	Rules []*BruteAttackRule `json:"Rules,omitnil,omitempty" name:"Rules"`
@@ -67340,6 +68191,73 @@ func (r *ModifyCspmShardConfigResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyCspmShardConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDisableShareSecurityLakeRequestParams struct {
+	// Group Account Member ID
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Disable sdl shared account
+	SharedAppIDList []*int64 `json:"SharedAppIDList,omitnil,omitempty" name:"SharedAppIDList"`
+}
+
+type ModifyDisableShareSecurityLakeRequest struct {
+	*tchttp.BaseRequest
+	
+	// Group Account Member ID
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Disable sdl shared account
+	SharedAppIDList []*int64 `json:"SharedAppIDList,omitnil,omitempty" name:"SharedAppIDList"`
+}
+
+func (r *ModifyDisableShareSecurityLakeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDisableShareSecurityLakeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SharedAppIDList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDisableShareSecurityLakeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDisableShareSecurityLakeResponseParams struct {
+	// 0: success; 1: failure
+	Result *int64 `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// Success or failure information
+	Msg *string `json:"Msg,omitnil,omitempty" name:"Msg"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDisableShareSecurityLakeResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDisableShareSecurityLakeResponseParams `json:"Response"`
+}
+
+func (r *ModifyDisableShareSecurityLakeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDisableShareSecurityLakeResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -69713,10 +70631,10 @@ func (r *ModifyDspmWhitelistStrategyResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyEDRRuleRequestParams struct {
-	// <p>Policy type / Rule Type: 0-System policy/System Rule, 1-Custom policy/Custom Rule</p>
+	// <p>Policy type / Rule Type: 0 - System policy / System Rule, 1 - Custom policy / Custom Rule</p>
 	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// <p>Execution action / Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
+	// <p>Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
 	AlertAction *int64 `json:"AlertAction,omitnil,omitempty" name:"AlertAction"`
 
 	// <p>Effective Scope: 0-Specified Hosts, 1-All Hosts, 2-Professional, 3-Flagship, 4-Professional+Flagship     QUUIDS        []string json:&quot;QUUIDS&quot;                                      // Host QUUIDS (when Scope=0)</p>
@@ -69725,10 +70643,10 @@ type ModifyEDRRuleRequestParams struct {
 	// <p>Container Image Scope: 0-Specified Images, 1-All Images</p>
 	TCSSScope *int64 `json:"TCSSScope,omitnil,omitempty" name:"TCSSScope"`
 
-	// <p>Switch / Status: 0-Enabled, 1-Disabled</p>
+	// <p>Status: 0-Enabled, 1-Disabled</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Group account member id</p>
+	// <p>Member id of the group account.</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// <p>Policy name.</p>
@@ -69737,92 +70655,107 @@ type ModifyEDRRuleRequestParams struct {
 	// <p>Content Type: md5-File MD5, cmdline-Command Line, dns-DNS, ip_inbound-Inbound IP, ip_outbound-Outbound IP, custom_file-Custom File, process_network-Process Network</p>
 	ContentType *string `json:"ContentType,omitnil,omitempty" name:"ContentType"`
 
-	// <p>Alarm Level: 1-High risk, 2-Medium risk, 3-Low risk, 4-Notification</p>
+	// <p>Alert Level: 1-High, 2-Medium, 3-Low, 4-Reminder</p>
 	Level *int64 `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// <p>Detection Mode: 0-Precise, 1-Balanced, 2-Deep</p>
+	// <p>Detect Mode: 0-Precise, 1-Balanced, 2-Deep</p>
 	DetectMode *int64 `json:"DetectMode,omitnil,omitempty" name:"DetectMode"`
 
-	// <p>Attack phase</p>
+	// <p>Attack stage.</p>
 	AttackStage *string `json:"AttackStage,omitnil,omitempty" name:"AttackStage"`
 
 	// <p>Policy.</p>
 	RuleID *string `json:"RuleID,omitnil,omitempty" name:"RuleID"`
 
-	// <p>Policy description</p>
+	// <p>Policy description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// <p>Handle Old Events: 0-No, 1-Yes</p>
 	DealOldEvents *int64 `json:"DealOldEvents,omitnil,omitempty" name:"DealOldEvents"`
 
-	// <p>List of MD5 values passed in when ContentType=md5</p>
+	// <p>List of MD5 values to pass in when ContentType=md5.</p>
 	Md5List []*string `json:"Md5List,omitnil,omitempty" name:"Md5List"`
 
-	// <p>List of file names passed in when ContentType=custom_file (Base64 code)</p>
+	// <p>List of file names to pass in when ContentType=custom_file (Base64-encoded).</p>
 	FileName []*string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// <p>Directory list of files passed in when ContentType=custom_file (Base64-encoded)</p>
+	// <p>List of file directories to pass in when ContentType=custom_file (Base64-encoded).</p>
 	FileDirectory []*string `json:"FileDirectory,omitnil,omitempty" name:"FileDirectory"`
 
-	// <p>Command line rule passed in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64 encoded</p>
+	// <p>Command line rules to pass in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64-encoded.</p>
 	CmdLineRules *RuleContentCmdLine `json:"CmdLineRules,omitnil,omitempty" name:"CmdLineRules"`
 
-	// <p>List of domain names passed in when ContentType=dns (Base64-encoded)</p>
+	// <p>List of domain names to pass in when ContentType=dns (Base64-encoded).</p>
 	Domains []*string `json:"Domains,omitnil,omitempty" name:"Domains"`
 
-	// <p>Outbound IP list passed in when ContentType=ip_outbound (Base64-encoded)</p>
+	// <p>List of outbound IP addresses to pass in when ContentType=ip_outbound (Base64-encoded).</p>
 	OutboundIP []*string `json:"OutboundIP,omitnil,omitempty" name:"OutboundIP"`
 
-	// <p>Inbound IP list passed in when ContentType=ip_inbound (Base64-encoded)</p>
+	// <p>List of inbound IP addresses to pass in when ContentType=ip_inbound (Base64-encoded).</p>
 	InboundIP []*string `json:"InboundIP,omitnil,omitempty" name:"InboundIP"`
 
-	// <p>Image ID list / Image IDs (when TCSSScope=0)</p>
+	// <p>Image IDs / Image IDs (when TCSSScope=0)</p>
 	ImageIDs []*string `json:"ImageIDs,omitnil,omitempty" name:"ImageIDs"`
 
-	// <p>Process network rule passed in when ContentType=process_network</p>
+	// <p>Process network rules to pass in when ContentType=process_network.</p>
 	ProcessNetworkRules *RuleContentProcessNetwork `json:"ProcessNetworkRules,omitnil,omitempty" name:"ProcessNetworkRules"`
 
-	// <p>APPID of the selected accounts</p>
+	// <p>APPID of the selected multiple accounts.</p>
 	TargetAppIDs []*uint64 `json:"TargetAppIDs,omitnil,omitempty" name:"TargetAppIDs"`
 
-	// <p>Allowlisted target machine information of the alarm</p>
+	// <p>Information about the target machines to be allowlisted for the alert.</p>
 	Target *EdrAlertTarget `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// <p>Instance ID and APPID corresponding to the custom asset</p>
+	// <p>Instance ID and APPID corresponding to the selected asset.</p>
 	InstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"InstanceIDsWithAppId,omitnil,omitempty" name:"InstanceIDsWithAppId"`
 
-	// <p>Select all instance IDs and APPIDs excluded from assets</p>
+	// <p>Instance IDs and APPIDs excluded from the all-selected assets.</p>
 	ExcludeInstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"ExcludeInstanceIDsWithAppId,omitnil,omitempty" name:"ExcludeInstanceIDsWithAppId"`
 
-	// <p>Security center tag ID list (host asset scope "Select by tag", only applicable to hosts); capacity limit 100 (truncate if exceeded). Tag source API: DescribeAssetTagTree</p>
+	// <p>List of Security Center tag IDs (host asset scope "Select by tag", effective only for hosts); Upper limit: 100 (truncated if exceeded). Tag source API: DescribeAssetTagTree.</p>
 	TagIDs []*string `json:"TagIDs,omitnil,omitempty" name:"TagIDs"`
 
-	// <p>Specify the cluster list to take effect (each item includes AppId + ClusterID, used when TCSSScope=0). The input parameter set has a capacity limit of 3000 (truncated to retain the first 3000 items if exceeded)</p>
+	// <p>List of clusters to take effect (each item contains AppId + ClusterID, used when TCSSScope=0). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
 	ClusterIDsWithAppId []*ClusterIDWithAppIdItem `json:"ClusterIDsWithAppId,omitnil,omitempty" name:"ClusterIDsWithAppId"`
 
-	// <p>Cluster exclusion list (each item contains AppId + ClusterID); input parameter set capacity limit: 3000 (truncate and retain the first 3000 items if exceeded)</p>
+	// <p>List of clusters to exclude (each item contains AppId + ClusterID). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
 	ExcludeClusterIDsWithAppId []*ClusterIDWithAppIdItem `json:"ExcludeClusterIDsWithAppId,omitnil,omitempty" name:"ExcludeClusterIDsWithAppId"`
 
-	// <p>Directly select images (each item contains AppId + ImageID, and filter further on the basis of the cluster). In multi-account scenarios, each account only stores its own images. The input parameter set capacity limit is 3000 (truncate and retain the first 3000 items if exceeded)</p>
+	// <p>Directly selected images (each item contains AppId + ImageID, further filtered on top of clusters). In multi-account scenarios, each account only stores its own images. Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
 	ImageIDsWithAppId []*ImageIDWithAppIdItem `json:"ImageIDsWithAppId,omitnil,omitempty" name:"ImageIDsWithAppId"`
 
-	// <p>Container condition matching</p>
+	// <p>Container condition matching.</p>
 	ConditionMatches []*ConditionMatch `json:"ConditionMatches,omitnil,omitempty" name:"ConditionMatches"`
 
-	// <p>File operation rules, populated when ContentType=file_operation (file path regex AND any selected action)</p>
+	// <p>File operation rules, filled when ContentType=file_operation (regular expression for file paths AND multiple selected actions with OR logic).</p>
 	FileOperationRules *RuleContentFileOperation `json:"FileOperationRules,omitnil,omitempty" name:"FileOperationRules"`
 
-	// <p>K8s API rule passed when ContentType=k8s_api. Values of all non-empty fields must be Base64-encoded, and k8s_api rules apply only per cluster.</p>
+	// K8s API rules passed when ContentType=k8s_api. Values of non-empty fields must be Base64-encoded. k8s_api rules take effect only at the cluster level.
 	K8sApiRule *RuleContentK8sAPI `json:"K8sApiRule,omitnil,omitempty" name:"K8sApiRule"`
+
+	// <p>Container escape allowlist rules (passed/returned when ContentType=container_escape).</p>
+	ContainerEscapeRules *RuleContentContainerEscape `json:"ContainerEscapeRules,omitnil,omitempty" name:"ContainerEscapeRules"`
+
+	// <p>Memory trojan scan allowlist content.</p>
+	MemShellScanRule *RuleContentMemShellScan `json:"MemShellScanRule,omitnil,omitempty" name:"MemShellScanRule"`
+
+	// <p>Allowlist content for vulnerability defense and memory trojan injection.</p>
+	RaspAllowRule *RuleContentRaspAllow `json:"RaspAllowRule,omitnil,omitempty" name:"RaspAllowRule"`
+
+	// <p>Advanced container configuration - Directly select container nodes.</p>
+	ContainerNodeInstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"ContainerNodeInstanceIDsWithAppId,omitnil,omitempty" name:"ContainerNodeInstanceIDsWithAppId"`
+
+	// <p>Advanced container configuration - Directly select super nodes.</p>
+	SuperNodeUniqueIDsWithAppId []*SuperNodeWithAppIdItem `json:"SuperNodeUniqueIDsWithAppId,omitnil,omitempty" name:"SuperNodeUniqueIDsWithAppId"`
 }
 
 type ModifyEDRRuleRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Policy type / Rule Type: 0-System policy/System Rule, 1-Custom policy/Custom Rule</p>
+	// <p>Policy type / Rule Type: 0 - System policy / System Rule, 1 - Custom policy / Custom Rule</p>
 	RuleType *int64 `json:"RuleType,omitnil,omitempty" name:"RuleType"`
 
-	// <p>Execution action / Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
+	// <p>Action: 0-Alert, 1-Allow, 2-Alert and Block</p>
 	AlertAction *int64 `json:"AlertAction,omitnil,omitempty" name:"AlertAction"`
 
 	// <p>Effective Scope: 0-Specified Hosts, 1-All Hosts, 2-Professional, 3-Flagship, 4-Professional+Flagship     QUUIDS        []string json:&quot;QUUIDS&quot;                                      // Host QUUIDS (when Scope=0)</p>
@@ -69831,10 +70764,10 @@ type ModifyEDRRuleRequest struct {
 	// <p>Container Image Scope: 0-Specified Images, 1-All Images</p>
 	TCSSScope *int64 `json:"TCSSScope,omitnil,omitempty" name:"TCSSScope"`
 
-	// <p>Switch / Status: 0-Enabled, 1-Disabled</p>
+	// <p>Status: 0-Enabled, 1-Disabled</p>
 	Status *int64 `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Group account member id</p>
+	// <p>Member id of the group account.</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
 	// <p>Policy name.</p>
@@ -69843,83 +70776,98 @@ type ModifyEDRRuleRequest struct {
 	// <p>Content Type: md5-File MD5, cmdline-Command Line, dns-DNS, ip_inbound-Inbound IP, ip_outbound-Outbound IP, custom_file-Custom File, process_network-Process Network</p>
 	ContentType *string `json:"ContentType,omitnil,omitempty" name:"ContentType"`
 
-	// <p>Alarm Level: 1-High risk, 2-Medium risk, 3-Low risk, 4-Notification</p>
+	// <p>Alert Level: 1-High, 2-Medium, 3-Low, 4-Reminder</p>
 	Level *int64 `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// <p>Detection Mode: 0-Precise, 1-Balanced, 2-Deep</p>
+	// <p>Detect Mode: 0-Precise, 1-Balanced, 2-Deep</p>
 	DetectMode *int64 `json:"DetectMode,omitnil,omitempty" name:"DetectMode"`
 
-	// <p>Attack phase</p>
+	// <p>Attack stage.</p>
 	AttackStage *string `json:"AttackStage,omitnil,omitempty" name:"AttackStage"`
 
 	// <p>Policy.</p>
 	RuleID *string `json:"RuleID,omitnil,omitempty" name:"RuleID"`
 
-	// <p>Policy description</p>
+	// <p>Policy description.</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 
 	// <p>Handle Old Events: 0-No, 1-Yes</p>
 	DealOldEvents *int64 `json:"DealOldEvents,omitnil,omitempty" name:"DealOldEvents"`
 
-	// <p>List of MD5 values passed in when ContentType=md5</p>
+	// <p>List of MD5 values to pass in when ContentType=md5.</p>
 	Md5List []*string `json:"Md5List,omitnil,omitempty" name:"Md5List"`
 
-	// <p>List of file names passed in when ContentType=custom_file (Base64 code)</p>
+	// <p>List of file names to pass in when ContentType=custom_file (Base64-encoded).</p>
 	FileName []*string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// <p>Directory list of files passed in when ContentType=custom_file (Base64-encoded)</p>
+	// <p>List of file directories to pass in when ContentType=custom_file (Base64-encoded).</p>
 	FileDirectory []*string `json:"FileDirectory,omitnil,omitempty" name:"FileDirectory"`
 
-	// <p>Command line rule passed in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64 encoded</p>
+	// <p>Command line rules to pass in when ContentType=cmdline. The Exe/Cmdline fields of Process/PProcess/AProcess need to be Base64-encoded.</p>
 	CmdLineRules *RuleContentCmdLine `json:"CmdLineRules,omitnil,omitempty" name:"CmdLineRules"`
 
-	// <p>List of domain names passed in when ContentType=dns (Base64-encoded)</p>
+	// <p>List of domain names to pass in when ContentType=dns (Base64-encoded).</p>
 	Domains []*string `json:"Domains,omitnil,omitempty" name:"Domains"`
 
-	// <p>Outbound IP list passed in when ContentType=ip_outbound (Base64-encoded)</p>
+	// <p>List of outbound IP addresses to pass in when ContentType=ip_outbound (Base64-encoded).</p>
 	OutboundIP []*string `json:"OutboundIP,omitnil,omitempty" name:"OutboundIP"`
 
-	// <p>Inbound IP list passed in when ContentType=ip_inbound (Base64-encoded)</p>
+	// <p>List of inbound IP addresses to pass in when ContentType=ip_inbound (Base64-encoded).</p>
 	InboundIP []*string `json:"InboundIP,omitnil,omitempty" name:"InboundIP"`
 
-	// <p>Image ID list / Image IDs (when TCSSScope=0)</p>
+	// <p>Image IDs / Image IDs (when TCSSScope=0)</p>
 	ImageIDs []*string `json:"ImageIDs,omitnil,omitempty" name:"ImageIDs"`
 
-	// <p>Process network rule passed in when ContentType=process_network</p>
+	// <p>Process network rules to pass in when ContentType=process_network.</p>
 	ProcessNetworkRules *RuleContentProcessNetwork `json:"ProcessNetworkRules,omitnil,omitempty" name:"ProcessNetworkRules"`
 
-	// <p>APPID of the selected accounts</p>
+	// <p>APPID of the selected multiple accounts.</p>
 	TargetAppIDs []*uint64 `json:"TargetAppIDs,omitnil,omitempty" name:"TargetAppIDs"`
 
-	// <p>Allowlisted target machine information of the alarm</p>
+	// <p>Information about the target machines to be allowlisted for the alert.</p>
 	Target *EdrAlertTarget `json:"Target,omitnil,omitempty" name:"Target"`
 
-	// <p>Instance ID and APPID corresponding to the custom asset</p>
+	// <p>Instance ID and APPID corresponding to the selected asset.</p>
 	InstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"InstanceIDsWithAppId,omitnil,omitempty" name:"InstanceIDsWithAppId"`
 
-	// <p>Select all instance IDs and APPIDs excluded from assets</p>
+	// <p>Instance IDs and APPIDs excluded from the all-selected assets.</p>
 	ExcludeInstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"ExcludeInstanceIDsWithAppId,omitnil,omitempty" name:"ExcludeInstanceIDsWithAppId"`
 
-	// <p>Security center tag ID list (host asset scope "Select by tag", only applicable to hosts); capacity limit 100 (truncate if exceeded). Tag source API: DescribeAssetTagTree</p>
+	// <p>List of Security Center tag IDs (host asset scope "Select by tag", effective only for hosts); Upper limit: 100 (truncated if exceeded). Tag source API: DescribeAssetTagTree.</p>
 	TagIDs []*string `json:"TagIDs,omitnil,omitempty" name:"TagIDs"`
 
-	// <p>Specify the cluster list to take effect (each item includes AppId + ClusterID, used when TCSSScope=0). The input parameter set has a capacity limit of 3000 (truncated to retain the first 3000 items if exceeded)</p>
+	// <p>List of clusters to take effect (each item contains AppId + ClusterID, used when TCSSScope=0). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
 	ClusterIDsWithAppId []*ClusterIDWithAppIdItem `json:"ClusterIDsWithAppId,omitnil,omitempty" name:"ClusterIDsWithAppId"`
 
-	// <p>Cluster exclusion list (each item contains AppId + ClusterID); input parameter set capacity limit: 3000 (truncate and retain the first 3000 items if exceeded)</p>
+	// <p>List of clusters to exclude (each item contains AppId + ClusterID). Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
 	ExcludeClusterIDsWithAppId []*ClusterIDWithAppIdItem `json:"ExcludeClusterIDsWithAppId,omitnil,omitempty" name:"ExcludeClusterIDsWithAppId"`
 
-	// <p>Directly select images (each item contains AppId + ImageID, and filter further on the basis of the cluster). In multi-account scenarios, each account only stores its own images. The input parameter set capacity limit is 3000 (truncate and retain the first 3000 items if exceeded)</p>
+	// <p>Directly selected images (each item contains AppId + ImageID, further filtered on top of clusters). In multi-account scenarios, each account only stores its own images. Upper limit of the input array: 3000 (truncated to the first 3000 items if exceeded).</p>
 	ImageIDsWithAppId []*ImageIDWithAppIdItem `json:"ImageIDsWithAppId,omitnil,omitempty" name:"ImageIDsWithAppId"`
 
-	// <p>Container condition matching</p>
+	// <p>Container condition matching.</p>
 	ConditionMatches []*ConditionMatch `json:"ConditionMatches,omitnil,omitempty" name:"ConditionMatches"`
 
-	// <p>File operation rules, populated when ContentType=file_operation (file path regex AND any selected action)</p>
+	// <p>File operation rules, filled when ContentType=file_operation (regular expression for file paths AND multiple selected actions with OR logic).</p>
 	FileOperationRules *RuleContentFileOperation `json:"FileOperationRules,omitnil,omitempty" name:"FileOperationRules"`
 
-	// <p>K8s API rule passed when ContentType=k8s_api. Values of all non-empty fields must be Base64-encoded, and k8s_api rules apply only per cluster.</p>
+	// K8s API rules passed when ContentType=k8s_api. Values of non-empty fields must be Base64-encoded. k8s_api rules take effect only at the cluster level.
 	K8sApiRule *RuleContentK8sAPI `json:"K8sApiRule,omitnil,omitempty" name:"K8sApiRule"`
+
+	// <p>Container escape allowlist rules (passed/returned when ContentType=container_escape).</p>
+	ContainerEscapeRules *RuleContentContainerEscape `json:"ContainerEscapeRules,omitnil,omitempty" name:"ContainerEscapeRules"`
+
+	// <p>Memory trojan scan allowlist content.</p>
+	MemShellScanRule *RuleContentMemShellScan `json:"MemShellScanRule,omitnil,omitempty" name:"MemShellScanRule"`
+
+	// <p>Allowlist content for vulnerability defense and memory trojan injection.</p>
+	RaspAllowRule *RuleContentRaspAllow `json:"RaspAllowRule,omitnil,omitempty" name:"RaspAllowRule"`
+
+	// <p>Advanced container configuration - Directly select container nodes.</p>
+	ContainerNodeInstanceIDsWithAppId []*InstanceIDWithAppIdItem `json:"ContainerNodeInstanceIDsWithAppId,omitnil,omitempty" name:"ContainerNodeInstanceIDsWithAppId"`
+
+	// <p>Advanced container configuration - Directly select super nodes.</p>
+	SuperNodeUniqueIDsWithAppId []*SuperNodeWithAppIdItem `json:"SuperNodeUniqueIDsWithAppId,omitnil,omitempty" name:"SuperNodeUniqueIDsWithAppId"`
 }
 
 func (r *ModifyEDRRuleRequest) ToJsonString() string {
@@ -69968,6 +70916,11 @@ func (r *ModifyEDRRuleRequest) FromJsonString(s string) error {
 	delete(f, "ConditionMatches")
 	delete(f, "FileOperationRules")
 	delete(f, "K8sApiRule")
+	delete(f, "ContainerEscapeRules")
+	delete(f, "MemShellScanRule")
+	delete(f, "RaspAllowRule")
+	delete(f, "ContainerNodeInstanceIDsWithAppId")
+	delete(f, "SuperNodeUniqueIDsWithAppId")
 	if len(f) > 0 {
 		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEDRRuleRequest has unknown keys!", "")
 	}
@@ -70479,6 +71432,73 @@ func (r *ModifyEdrLogCollectPathResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyEdrLogCollectPathResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEnableShareSecurityLakeRequestParams struct {
+	// Group Account Member ID
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Add an sdl shared account
+	SharedAppIDList []*int64 `json:"SharedAppIDList,omitnil,omitempty" name:"SharedAppIDList"`
+}
+
+type ModifyEnableShareSecurityLakeRequest struct {
+	*tchttp.BaseRequest
+	
+	// Group Account Member ID
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// Add an sdl shared account
+	SharedAppIDList []*int64 `json:"SharedAppIDList,omitnil,omitempty" name:"SharedAppIDList"`
+}
+
+func (r *ModifyEnableShareSecurityLakeRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEnableShareSecurityLakeRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	delete(f, "SharedAppIDList")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyEnableShareSecurityLakeRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEnableShareSecurityLakeResponseParams struct {
+	// 0: Success; 1: Failure
+	Result *int64 `json:"Result,omitnil,omitempty" name:"Result"`
+
+	// Success or failure information
+	Msg *string `json:"Msg,omitnil,omitempty" name:"Msg"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyEnableShareSecurityLakeResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyEnableShareSecurityLakeResponseParams `json:"Response"`
+}
+
+func (r *ModifyEnableShareSecurityLakeResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyEnableShareSecurityLakeResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -71663,6 +72683,66 @@ func (r *ModifyLogAnalysisCLSDeliveryDetailResponse) ToJsonString() string {
 // FromJsonString It is highly **NOT** recommended to use this function
 // because it has no param check, nor strict type check
 func (r *ModifyLogAnalysisCLSDeliveryDetailResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisDeliverySwitchRequestParams struct {
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+type ModifyLogAnalysisDeliverySwitchRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Group account member id</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+}
+
+func (r *ModifyLogAnalysisDeliverySwitchRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisDeliverySwitchRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "MemberId")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyLogAnalysisDeliverySwitchRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyLogAnalysisDeliverySwitchResponseParams struct {
+	// <p>Success count</p>
+	SuccessCount *int64 `json:"SuccessCount,omitnil,omitempty" name:"SuccessCount"`
+
+	// <p>Quantity not set</p>
+	UnsetCount *int64 `json:"UnsetCount,omitnil,omitempty" name:"UnsetCount"`
+
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyLogAnalysisDeliverySwitchResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyLogAnalysisDeliverySwitchResponseParams `json:"Response"`
+}
+
+func (r *ModifyLogAnalysisDeliverySwitchResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyLogAnalysisDeliverySwitchResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
@@ -74426,6 +75506,158 @@ func (r *ModifyRiskCenterScanTaskResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
+type ModifyRiskLoginDetectConfigEDRRequestParams struct {
+	// <p>Overseas IP login switch: 0 - off, 1 - on</p>
+	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
+
+	// <p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
+
+	// <p>IP non-regular login location switch: 0 - off, 1 - on</p>
+	UnusualAreaEnable *uint64 `json:"UnusualAreaEnable,omitnil,omitempty" name:"UnusualAreaEnable"`
+
+	// <p>Alarm level for IP login from an unusual location: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	UnusualAreaLevel *uint64 `json:"UnusualAreaLevel,omitnil,omitempty" name:"UnusualAreaLevel"`
+
+	// <p>Non-working hours login switch: 0-off 1-on</p>
+	OffWorkTimeEnable *uint64 `json:"OffWorkTimeEnable,omitnil,omitempty" name:"OffWorkTimeEnable"`
+
+	// <p>Non-working hours login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	OffWorkTimeLevel *uint64 `json:"OffWorkTimeLevel,omitnil,omitempty" name:"OffWorkTimeLevel"`
+
+	// <p>Valid working hours start time, in HH:MM format, for example, 08:00</p>
+	WorkTimeStart *string `json:"WorkTimeStart,omitnil,omitempty" name:"WorkTimeStart"`
+
+	// <p>Valid working hours end time, format HH:MM, for example 18:00</p>
+	WorkTimeEnd *string `json:"WorkTimeEnd,omitnil,omitempty" name:"WorkTimeEnd"`
+
+	// <p>Login baseline automatic learning switch: 0-off 1-on</p>
+	AutoLearnEnable *uint64 `json:"AutoLearnEnable,omitnil,omitempty" name:"AutoLearnEnable"`
+
+	// <p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts; when Scope=0, Quuids and TagIds cannot be empty at the same time</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Group account member id.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Effective week, separate with commas 1-7 (1=Monday). The name must be unique or blank; leave empty means all</p>
+	WorkDays *string `json:"WorkDays,omitnil,omitempty" name:"WorkDays"`
+
+	// <p>Selected host UUID list (valid when Scope=0)</p>
+	Quuids []*string `json:"Quuids,omitnil,omitempty" name:"Quuids"`
+
+	// <p>Removal Host QUUID list, highest priority, takes effect for ALL scopes</p>
+	ExcludeQuuids []*string `json:"ExcludeQuuids,omitnil,omitempty" name:"ExcludeQuuids"`
+
+	// <p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
+}
+
+type ModifyRiskLoginDetectConfigEDRRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Overseas IP login switch: 0 - off, 1 - on</p>
+	OverseasIPEnable *uint64 `json:"OverseasIPEnable,omitnil,omitempty" name:"OverseasIPEnable"`
+
+	// <p>Overseas IP logon alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	OverseasIPLevel *uint64 `json:"OverseasIPLevel,omitnil,omitempty" name:"OverseasIPLevel"`
+
+	// <p>IP non-regular login location switch: 0 - off, 1 - on</p>
+	UnusualAreaEnable *uint64 `json:"UnusualAreaEnable,omitnil,omitempty" name:"UnusualAreaEnable"`
+
+	// <p>Alarm level for IP login from an unusual location: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	UnusualAreaLevel *uint64 `json:"UnusualAreaLevel,omitnil,omitempty" name:"UnusualAreaLevel"`
+
+	// <p>Non-working hours login switch: 0-off 1-on</p>
+	OffWorkTimeEnable *uint64 `json:"OffWorkTimeEnable,omitnil,omitempty" name:"OffWorkTimeEnable"`
+
+	// <p>Non-working hours login alarm level: 0 high risk, 1 notification, 2 medium risk, 3 low risk </p><p>Enumeration values:</p><ul><li>0: High risk</li><li>1: Notification</li><li>2: Medium risk</li><li>3: Low risk</li></ul>
+	OffWorkTimeLevel *uint64 `json:"OffWorkTimeLevel,omitnil,omitempty" name:"OffWorkTimeLevel"`
+
+	// <p>Valid working hours start time, in HH:MM format, for example, 08:00</p>
+	WorkTimeStart *string `json:"WorkTimeStart,omitnil,omitempty" name:"WorkTimeStart"`
+
+	// <p>Valid working hours end time, format HH:MM, for example 18:00</p>
+	WorkTimeEnd *string `json:"WorkTimeEnd,omitnil,omitempty" name:"WorkTimeEnd"`
+
+	// <p>Login baseline automatic learning switch: 0-off 1-on</p>
+	AutoLearnEnable *uint64 `json:"AutoLearnEnable,omitnil,omitempty" name:"AutoLearnEnable"`
+
+	// <p>Effective asset scope: 0 - specified hosts (Quuids or TagIds hit) 1 - all hosts; when Scope=0, Quuids and TagIds cannot be empty at the same time</p>
+	Scope *uint64 `json:"Scope,omitnil,omitempty" name:"Scope"`
+
+	// <p>Group account member id.</p>
+	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
+
+	// <p>Effective week, separate with commas 1-7 (1=Monday). The name must be unique or blank; leave empty means all</p>
+	WorkDays *string `json:"WorkDays,omitnil,omitempty" name:"WorkDays"`
+
+	// <p>Selected host UUID list (valid when Scope=0)</p>
+	Quuids []*string `json:"Quuids,omitnil,omitempty" name:"Quuids"`
+
+	// <p>Removal Host QUUID list, highest priority, takes effect for ALL scopes</p>
+	ExcludeQuuids []*string `json:"ExcludeQuuids,omitnil,omitempty" name:"ExcludeQuuids"`
+
+	// <p>Security center tag ID list (OR with Quuids when Scope=0)</p>
+	TagIds []*string `json:"TagIds,omitnil,omitempty" name:"TagIds"`
+}
+
+func (r *ModifyRiskLoginDetectConfigEDRRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyRiskLoginDetectConfigEDRRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "OverseasIPEnable")
+	delete(f, "OverseasIPLevel")
+	delete(f, "UnusualAreaEnable")
+	delete(f, "UnusualAreaLevel")
+	delete(f, "OffWorkTimeEnable")
+	delete(f, "OffWorkTimeLevel")
+	delete(f, "WorkTimeStart")
+	delete(f, "WorkTimeEnd")
+	delete(f, "AutoLearnEnable")
+	delete(f, "Scope")
+	delete(f, "MemberId")
+	delete(f, "WorkDays")
+	delete(f, "Quuids")
+	delete(f, "ExcludeQuuids")
+	delete(f, "TagIds")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyRiskLoginDetectConfigEDRRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyRiskLoginDetectConfigEDRResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyRiskLoginDetectConfigEDRResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyRiskLoginDetectConfigEDRResponseParams `json:"Response"`
+}
+
+func (r *ModifyRiskLoginDetectConfigEDRResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyRiskLoginDetectConfigEDRResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
 type ModifyRiskRuleParamsRequestParams struct {
 	// <p>Custom configuration content.</p>
 	Params *string `json:"Params,omitnil,omitempty" name:"Params"`
@@ -76206,7 +77438,7 @@ type ModifyVulWhitelistSwitchRequestParams struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Policy switch</p><p>Enumeration value:</p><ul><li>0: Turn off</li><li>1: Enable</li></ul>
+	// <p>Policy switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul>
 	Switch *uint64 `json:"Switch,omitnil,omitempty" name:"Switch"`
 }
 
@@ -76219,7 +77451,7 @@ type ModifyVulWhitelistSwitchRequest struct {
 	// <p>Group account member id</p>
 	MemberId []*string `json:"MemberId,omitnil,omitempty" name:"MemberId"`
 
-	// <p>Policy switch</p><p>Enumeration value:</p><ul><li>0: Turn off</li><li>1: Enable</li></ul>
+	// <p>Policy switch</p><p>Enumeration values:</p><ul><li>0: Disable</li><li>1: Enable</li></ul>
 	Switch *uint64 `json:"Switch,omitnil,omitempty" name:"Switch"`
 }
 
@@ -76865,6 +78097,9 @@ type NotifyAssetConfigItem struct {
 
 	// <p>Total.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
+
+	// <p>Project ID</p>
+	ProjectIds []*uint64 `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 }
 
 type NotifySetting struct {
@@ -78118,6 +79353,47 @@ type RiskCenterOverviewTrendAnalysis struct {
 	PodCFG *int64 `json:"PodCFG,omitnil,omitempty" name:"PodCFG"`
 }
 
+type RiskCenterScanPlanItem struct {
+	// Scan plan ID
+	ID *uint64 `json:"ID,omitnil,omitempty" name:"ID"`
+
+	// Plan creator appid.
+	CreateAppID *uint64 `json:"CreateAppID,omitnil,omitempty" name:"CreateAppID"`
+
+	// Scan plan name
+	ScanPlanName *string `json:"ScanPlanName,omitnil,omitempty" name:"ScanPlanName"`
+
+	// Scanning schedule expression
+	ScanPlanContent *string `json:"ScanPlanContent,omitnil,omitempty" name:"ScanPlanContent"`
+
+	// Scan module (1: Network Scan; 2: agentless scan)
+	ScanModule *uint64 `json:"ScanModule,omitnil,omitempty" name:"ScanModule"`
+
+	// Scan items
+	ScanItem *string `json:"ScanItem,omitnil,omitempty" name:"ScanItem"`
+
+	// Asset scan type (0: all assets; 1: removed assets; 2: custom assets; 3: core assets)
+	ScanAssetType *uint64 `json:"ScanAssetType,omitnil,omitempty" name:"ScanAssetType"`
+
+	// Number of scanned specified accounts
+	TargetAppIDCount *uint64 `json:"TargetAppIDCount,omitnil,omitempty" name:"TargetAppIDCount"`
+
+	// Number of scanned assets
+	AssetCount *uint64 `json:"AssetCount,omitnil,omitempty" name:"AssetCount"`
+
+	// Number of removed assets
+	ExcludeAssetCount *uint64 `json:"ExcludeAssetCount,omitnil,omitempty" name:"ExcludeAssetCount"`
+
+	// Scanning plan enabled status
+	ScanPlanStatus *string `json:"ScanPlanStatus,omitnil,omitempty" name:"ScanPlanStatus"`
+
+	// Number of executed tasks in the plan
+	TaskCount *uint64 `json:"TaskCount,omitnil,omitempty" name:"TaskCount"`
+
+	// Time zone
+	ScanPlanTimezone *string `json:"ScanPlanTimezone,omitnil,omitempty" name:"ScanPlanTimezone"`
+}
+
 type RiskCenterStatusKey struct {
 	// Risk ID
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
@@ -78416,64 +79692,104 @@ type RouteInfo struct {
 	DomainPort *string `json:"DomainPort,omitnil,omitempty" name:"DomainPort"`
 }
 
+type RouterConfigItem struct {
+	// Access method for CKafka
+	// Enumeration values:
+	// 1: Access via public domain name
+	// 2: Support environment access
+	// 4: VPC internal routing integration
+	AccessMethod *int64 `json:"AccessMethod,omitnil,omitempty" name:"AccessMethod"`
+
+	// List of CKafka access addresses corresponding to the access method.
+	VipList []*VipConfigItem `json:"VipList,omitnil,omitempty" name:"VipList"`
+}
+
 type RuleContentCmdLine struct {
-	// <p>Process command line information</p>
+	// <p>Process command-line information.</p>
 	Process *RuleContentProcessInfo `json:"Process,omitnil,omitempty" name:"Process"`
 
-	// <p>Command line information of the parent process</p>
+	// <p>Parent process command-line information.</p>
 	ParentProcess *RuleContentProcessInfo `json:"ParentProcess,omitnil,omitempty" name:"ParentProcess"`
 
-	// <p>Command line information of the ancestor process</p>
+	// <p>Ancestor process command-line information.</p>
 	AncestorProcess *RuleContentProcessInfo `json:"AncestorProcess,omitnil,omitempty" name:"AncestorProcess"`
 }
 
-type RuleContentFileOperation struct {
+type RuleContentContainerEscape struct {
+	// <p>Process path (regular expression, optional).</p>
+	ProcessPath *string `json:"ProcessPath,omitnil,omitempty" name:"ProcessPath"`
 
+	// <p>Process command line (regular expression, required).</p>
+	CmdLine *string `json:"CmdLine,omitnil,omitempty" name:"CmdLine"`
+}
+
+type RuleContentFileOperation struct {
+	// <p>Command line information of the current process (optional; if not configured, this dimension is not used for matching).</p>
 	Process *RuleContentProcessInfo `json:"Process,omitnil,omitempty" name:"Process"`
 
-
+	// <p>Command line information of the parent process (optional; if not configured, this dimension is not used for matching).</p>
 	ParentProcess *RuleContentProcessInfo `json:"ParentProcess,omitnil,omitempty" name:"ParentProcess"`
 
-
+	// <p>Target file path (regular expression).</p>
 	FilePath *string `json:"FilePath,omitnil,omitempty" name:"FilePath"`
 
-
+	// <p>Action list (multiple selections are in OR relationship): read, write, rename, delete, truncate.</p>
 	FileActions []*string `json:"FileActions,omitnil,omitempty" name:"FileActions"`
 }
 
 type RuleContentK8sAPI struct {
-
+	// <p>Requested resource.</p>
 	RequestURI *string `json:"RequestURI,omitnil,omitempty" name:"RequestURI"`
 
-
+	// <p>Operation type.</p>
 	Verb *string `json:"Verb,omitnil,omitempty" name:"Verb"`
 
-
+	// <p>User who initiated the request.</p>
 	RequestUser *string `json:"RequestUser,omitnil,omitempty" name:"RequestUser"`
 
-
+	// <p>User agent.</p>
 	UserAgent *string `json:"UserAgent,omitnil,omitempty" name:"UserAgent"`
 
-
+	// <p>Source IP.</p>
 	SourceIPS *string `json:"SourceIPS,omitnil,omitempty" name:"SourceIPS"`
 
-
+	// <p>Response status code.</p>
 	ResponseStatusCode *string `json:"ResponseStatusCode,omitnil,omitempty" name:"ResponseStatusCode"`
 
-
+	// <p>Request data.</p>
 	RequestObject *string `json:"RequestObject,omitnil,omitempty" name:"RequestObject"`
 
-
+	// <p>Response data.</p>
 	ResponseObject *string `json:"ResponseObject,omitnil,omitempty" name:"ResponseObject"`
 
-
+	// <p>Mount a host directory.</p>
 	MountHostDir *string `json:"MountHostDir,omitnil,omitempty" name:"MountHostDir"`
 
-
+	// <p>Pod name or IP.</p>
 	PodNameIP *string `json:"PodNameIP,omitnil,omitempty" name:"PodNameIP"`
 
-
+	// <p>Audit log ID.</p>
 	AuditID *string `json:"AuditID,omitnil,omitempty" name:"AuditID"`
+}
+
+type RuleContentMemShellScan struct {
+	// <p>Logical operator for memory trojan scan rule matching fields</p><p>Valid values:</p><ul><li>0: and, all filled regular expressions must be matched</li><li>1: or, any filled regular expression must be matched</li></ul>
+	LogicalSymbol *int64 `json:"LogicalSymbol,omitnil,omitempty" name:"LogicalSymbol"`
+
+	// <p>Regular expression for class name matching</p>
+	ClassNameRegexp *string `json:"ClassNameRegexp,omitnil,omitempty" name:"ClassNameRegexp"`
+
+	// <p>Regular expression for parent class name matching</p>
+	SuperClassNameRegexp *string `json:"SuperClassNameRegexp,omitnil,omitempty" name:"SuperClassNameRegexp"`
+
+	// <p>Regular expression for inherited interface matching</p>
+	InterfacesRegexp *string `json:"InterfacesRegexp,omitnil,omitempty" name:"InterfacesRegexp"`
+
+	// <p>Regular expression for annotation matching</p>
+	AnnotationsRegexp *string `json:"AnnotationsRegexp,omitnil,omitempty" name:"AnnotationsRegexp"`
+
+	// <p>Class loader to which it belongs</p>
+	LoaderClassNameRegexp *string `json:"LoaderClassNameRegexp,omitnil,omitempty" name:"LoaderClassNameRegexp"`
 }
 
 type RuleContentProcessInfo struct {
@@ -78485,17 +79801,34 @@ type RuleContentProcessInfo struct {
 }
 
 type RuleContentProcessNetwork struct {
-	// <p>Current process</p>
+	// <p>Current process.</p>
 	Process *RuleContentProcessInfo `json:"Process,omitnil,omitempty" name:"Process"`
 
-	// <p>Destination IP (required): enable individually IP/IP range/CIDR. Both IPv4 and IPv6 are supported.</p>
+	// <p>Destination IP (required): Supports a single IP/IP range/CIDR. Supports IPv4 and IPv6.</p>
 	DstIP *string `json:"DstIP,omitnil,omitempty" name:"DstIP"`
 
-	// <p>Parent process</p>
+	// <p>Parent process.</p>
 	ParentProcess *RuleContentProcessInfo `json:"ParentProcess,omitnil,omitempty" name:"ParentProcess"`
 
-	// <p>Destination port list (optional): supports 1-65535, being empty indicates no port limit</p>
+	// <p>Destination port list (optional): Supports ports 1-65535. If empty, all ports are allowed.</p>
 	DstPorts []*uint64 `json:"DstPorts,omitnil,omitempty" name:"DstPorts"`
+}
+
+type RuleContentRaspAllow struct {
+	// <p>Allowlist method</p><p>Valid values:</p><ul><li>0: Allowlist by malicious signature</li><li>1: Allowlist by request URL</li><li>2: IP/URL blocking (not supported yet)</li></ul>
+	FilterType *int64 `json:"FilterType,omitnil,omitempty" name:"FilterType"`
+
+	// <p>Match mode</p><p>Valid values:</p><ul><li>0: Exact match</li><li>1: Prefix match</li><li>2: Suffix match</li><li>4: Any match</li><li>5: Partial match</li><li>6: Regex match</li></ul>
+	MatchMode *int64 `json:"MatchMode,omitnil,omitempty" name:"MatchMode"`
+
+	// <p>Match content.</p>
+	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
+
+	// <p>Attack type id.</p>
+	AttackType *string `json:"AttackType,omitnil,omitempty" name:"AttackType"`
+
+	// <p>Source IP or IP/IP range. Supports ipv4. Separate multiple entries with semicolons (;).</p>
+	IP *string `json:"IP,omitnil,omitempty" name:"IP"`
 }
 
 type RuleStatisticsItem struct {
@@ -80825,6 +82158,14 @@ type SubnetAsset struct {
 	IsNewAsset *uint64 `json:"IsNewAsset,omitnil,omitempty" name:"IsNewAsset"`
 }
 
+type SuperNodeWithAppIdItem struct {
+	// <p>User ID</p>
+	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
+
+	// <p>Unique ID of the super node</p>
+	NodeUniqueID *string `json:"NodeUniqueID,omitnil,omitempty" name:"NodeUniqueID"`
+}
+
 type SyncAccessConfig struct {
 	// <p>Account AppId.</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
@@ -82737,38 +84078,44 @@ type UserConfSyncStatus struct {
 }
 
 type UserDspmInfo struct {
-	// APPID
+	// <p>APPID</p>
 	AppID *int64 `json:"AppID,omitnil,omitempty" name:"AppID"`
 
-	// UIN
+	// <p>UIN</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// Account nickname
+	// <p>Account nickname.</p>
 	NickName *string `json:"NickName,omitnil,omitempty" name:"NickName"`
 
-	// Number of database assets under the account
+	// <p>Number of database assets under the account</p>
 	AssetNum *int64 `json:"AssetNum,omitnil,omitempty" name:"AssetNum"`
 
-	// Number of security analysis database assets enabled under the account
+	// <p>Number of security analysis database assets enabled under the account</p>
 	UsedAssetNum *int64 `json:"UsedAssetNum,omitnil,omitempty" name:"UsedAssetNum"`
 
-	// Whether it is shared. 1: shared; 2: not shared
+	// <p>Whether it is shared. 1: shared. 2: not shared.</p>
 	IsShared *int64 `json:"IsShared,omitnil,omitempty" name:"IsShared"`
 
-	// Whether to purchase separately. 1: separate purchase; 2: not purchased separately
+	// <p>Whether to purchase separately. 1: purchased separately; 2: not purchased separately</p>
 	IsSelfBuy *int64 `json:"IsSelfBuy,omitnil,omitempty" name:"IsSelfBuy"`
 
-	// Quota source account
+	// <p>Quota source account</p>
 	ShareFromAppID *int64 `json:"ShareFromAppID,omitnil,omitempty" name:"ShareFromAppID"`
 
-	// Cloud type (0: Tencent Cloud; 1: Amazon Web Services; 2: Microsoft Azure; 3: Google Cloud; 4: Alibaba Cloud; 5: Huawei Cloud)
+	// <p>Cloud type (0: Tencent Cloud 1: Amazon Web Services 2: Microsoft Azure 3: Google Cloud 4: Alibaba Cloud 5: Huawei Cloud)</p>
 	CloudType *int64 `json:"CloudType,omitnil,omitempty" name:"CloudType"`
 
-	// Whether the account is isolated
+	// <p>Whether the account is isolated</p>
 	IsIsolating *bool `json:"IsIsolating,omitnil,omitempty" name:"IsIsolating"`
 
-	// Whether data clearing is underway
+	// <p>Whether data clearing is underway</p>
 	IsDataCleaning *bool `json:"IsDataCleaning,omitnil,omitempty" name:"IsDataCleaning"`
+
+	// <p>Group account role (member-ordinary member/admin-admin/delegatedAdmin-delegated admin). It is empty for non-group accounts.</p>
+	Role *string `json:"Role,omitnil,omitempty" name:"Role"`
+
+	// <p>Department name, empty for unassigned departments or non-group accounts</p>
+	NodeName *string `json:"NodeName,omitnil,omitempty" name:"NodeName"`
 }
 
 type UserItem struct {
@@ -83340,6 +84687,23 @@ func (r *VerifyDspmAssetLoginCodeResponse) FromJsonString(s string) error {
 	return json.Unmarshal([]byte(s), &r)
 }
 
+type VipConfigItem struct {
+	// CKafka access address, format: domain name or IP plus port, for example, kafka.example.com:9092
+	Vip *string `json:"Vip,omitnil,omitempty" name:"Vip"`
+
+	// Whether password authentication is required
+	// Enumeration value:
+	// 0: No password required
+	// 1: Password required
+	HasPwd *int64 `json:"HasPwd,omitnil,omitempty" name:"HasPwd"`
+
+	// Whether to enable SSL
+	// Enumeration value:
+	// 0: Disabled
+	// 1: On
+	EnableSSL *int64 `json:"EnableSSL,omitnil,omitempty" name:"EnableSSL"`
+}
+
 type Vpc struct {
 	// Subnet (supports only 32-bit)
 	Subnet *uint64 `json:"Subnet,omitnil,omitempty" name:"Subnet"`
@@ -83446,7 +84810,7 @@ type VulComponentSummary struct {
 }
 
 type VulDetailInfo struct {
-	// <p>Vulnerability ID</p>
+	// <p>vulnerability ID</p>
 	ID *uint64 `json:"ID,omitnil,omitempty" name:"ID"`
 
 	// <p>Vulnerability name</p>
@@ -83458,8 +84822,8 @@ type VulDetailInfo struct {
 	// Vulnerability category
 	// Enumeration values:
 	// LINUX: Linux software vulnerability
-	// WINDOWS: Windows systems patch
-	// WEB_CMS: Web-CMS vulnerabilities
+	// WINDOWS: Windows system patch
+	// WEB_CMS: Web-CMS vulnerability
 	// APPLICATION: Application vulnerability
 	// EMERGENCY: Urgent vulnerability
 	Category *string `json:"Category,omitnil,omitempty" name:"Category"`
@@ -83468,30 +84832,30 @@ type VulDetailInfo struct {
 	// Parameter format: YYYY-MM-DD HH:mm:ss
 	PublishTime *string `json:"PublishTime,omitnil,omitempty" name:"PublishTime"`
 
-	// <p>Detection mode</p><p>Enumeration value:</p><ul><li>VersionCompare: Version comparison</li><li>POC: POC detection</li></ul>
+	// <p>Detection mode</p><p>Enumeration values:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li></ul>
 	CheckMethod *string `json:"CheckMethod,omitnil,omitempty" name:"CheckMethod"`
 
 	// Vulnerability defense status
 	// Enumeration values:
-	// ENABLED: On
-	// NOT_SUPPORTED: Not supported
+	// ENABLED: enabled
+	// NOT_SUPPORTED: Unsupported
 	// NOT_ENABLED: not enabled
 	DefendStatus *string `json:"DefendStatus,omitnil,omitempty" name:"DefendStatus"`
 
 	// Whether one-click repair is supported
 	// Enumeration values:
-	// true: Support
+	// true: support
 	// false: Not supported
 	SupportFix *bool `json:"SupportFix,omitnil,omitempty" name:"SupportFix"`
 
-	// VPR rating information (including rating result, description, and phased score)
+	// VPR rating information (including rating result, description, and staged score)
 	VRPRatingInfo *VPRRatingInfo `json:"VRPRatingInfo,omitnil,omitempty" name:"VRPRatingInfo"`
 
 	// CVSS score
 	// Valid values: [0.0, 10.0]
 	CvssScore *float64 `json:"CvssScore,omitnil,omitempty" name:"CvssScore"`
 
-	// VPR risk tag list (such as exploitation in the wild, EXP available, POC available, public network exposure, no restart required)
+	// VPR risk tag list (for example, exploitation in the wild, EXP available, POC available, public network exposure, no restart required)
 	Label []*VPRLabel `json:"Label,omitnil,omitempty" name:"Label"`
 
 	// Vulnerability remark
@@ -83503,7 +84867,7 @@ type VulDetailInfo struct {
 	// Number of hosts with vulnerability protection enabled
 	DefendHostCount *uint64 `json:"DefendHostCount,omitnil,omitempty" name:"DefendHostCount"`
 
-	// Number of hosts with vulnerability defense disabled
+	// Number of hosts for which vulnerability defense is not enabled
 	NotDefendHostCount *uint64 `json:"NotDefendHostCount,omitnil,omitempty" name:"NotDefendHostCount"`
 
 	// Last scan time
@@ -83512,28 +84876,28 @@ type VulDetailInfo struct {
 
 	// CVSS severity level
 	// Enumeration values:
-	// INVALID: Invalid
+	// INVALID: invalid
 	// INFO: Notification
 	// LOW: low-risk
 	// MEDIUM: Medium risk
 	// HIGH: High risk
-	// CRITICAL
+	// CRITICAL: Critical
 	CVSSLevel *string `json:"CVSSLevel,omitnil,omitempty" name:"CVSSLevel"`
 
 	// Description list of affected software (each item such as openssl < 1.1.1k)
 	VulAffect []*string `json:"VulAffect,omitnil,omitempty" name:"VulAffect"`
 
-	// Whether included in the KVE (Known Vulnerability Exploitation) library
+	// Whether it is included in the KVE (known exploited vulnerability) library
 	// Enumeration values:
-	// true: Recorded
-	// false: Not recorded
+	// true: Included
+	// false: Not included
 	KVERecord *bool `json:"KVERecord,omitnil,omitempty" name:"KVERecord"`
 
-	// KVE collection time
+	// KVE ingestion time
 	// Parameter format: YYYY-MM-DD HH:mm:ss
 	KVERecordTime *string `json:"KVERecordTime,omitnil,omitempty" name:"KVERecordTime"`
 
-	// EPSS score (vulnerability type probability prediction)
+	// EPSS score (vulnerability exploitation probability prediction)
 	// Valid values: [0.0, 1.0]
 	EPSSScore *float64 `json:"EPSSScore,omitnil,omitempty" name:"EPSSScore"`
 
@@ -83543,13 +84907,13 @@ type VulDetailInfo struct {
 	// List of affected products
 	AffectProduct []*string `json:"AffectProduct,omitnil,omitempty" name:"AffectProduct"`
 
-	// Vulnerability type mechanism description
+	// Explanation of vulnerability exploitation mechanisms
 	Mechanism *string `json:"Mechanism,omitnil,omitempty" name:"Mechanism"`
 
-	// Pre-deployment instructions for vulnerability type
+	// Pre-deployment Instructions for vulnerability type
 	Precondition *string `json:"Precondition,omitnil,omitempty" name:"Precondition"`
 
-	// Latest vulnerability spread trend data list (by date)
+	// Data list of the latest vulnerability propagation trend by date.
 	LatestTrend []*VulSpreadTrend `json:"LatestTrend,omitnil,omitempty" name:"LatestTrend"`
 
 	// <p>Solution</p>
@@ -84079,22 +85443,22 @@ type VulScanTask struct {
 	// <p>Task ID.</p>
 	JobId *string `json:"JobId,omitnil,omitempty" name:"JobId"`
 
-	// <p>Associated user appid of the task</p>
+	// <p>appid of the task's associated user</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <p>Task type</p><p>Enumeration value:</p><ul><li>0: One-click scan</li><li>1: Period scanning</li></ul>
+	// <p>Task type</p><p>Enumeration values:</p><ul><li>0: One-click scan</li><li>1: Period scanning</li></ul>
 	TaskType *uint64 `json:"TaskType,omitnil,omitempty" name:"TaskType"`
 
-	// <p>Vulnerability type</p><p>Enumeration value:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
+	// <p>Vulnerability classification</p><p>Enumeration values:</p><ul><li>LINUX: Linux software vulnerability</li><li>WINDOWS: Windows system patch</li><li>WEB_CMS: Web-CMS vulnerability</li><li>APPLICATION: Application vulnerability</li><li>EMERGENCY: Emergency vulnerability</li></ul>
 	VulCategory []*string `json:"VulCategory,omitnil,omitempty" name:"VulCategory"`
 
 	// <p>Vulnerability name</p>
 	VulName []*string `json:"VulName,omitnil,omitempty" name:"VulName"`
 
-	// <p>kb name.</p>
+	// <p>kb name</p>
 	KbName []*string `json:"KbName,omitnil,omitempty" name:"KbName"`
 
-	// <p>Whether an emergency vulnerability</p><p>Enumeration value:</p><ul><li>0: No</li><li>1: Yes</li></ul>
+	// <p>Whether it is an urgent vulnerability</p><p>Enumeration values:</p><ul><li>0: no</li><li>1: yes</li></ul>
 	Emergency *uint64 `json:"Emergency,omitnil,omitempty" name:"Emergency"`
 
 	// <p>Number of accounts to scan (0: all accounts, others: number of accounts)</p>
@@ -84106,19 +85470,19 @@ type VulScanTask struct {
 	// <p>Scan end time</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Scan status (INITIALIZING: Initialization, SCANNING: Scanning, SUCCESS: Scan successful, TOTAL_FAIL: Total scan failure)</p><p>Enumeration value:</p><ul><li>STOPPED: Stopped</li></ul>
+	// <p>Scan status (INITIALIZING: initialization, SCANNING: scanning, SUCCESS: scan successful, TOTAL_FAIL: total scan failure)</p><p>Enumeration values:</p><ul><li>STOPPED: stopped</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Vulnerability threat level</p><p>Enumeration value:</p><ul><li>LOW: Low risk</li><li>MEDIUM: Medium risk</li><li>HIGH: High risk</li><li>CRITICAL: Critical</li></ul>
+	// <p>Vulnerability threat level</p><p>Enumeration values:</p><ul><li>LOW: low risk</li><li>MEDIUM: medium risk</li><li>HIGH: high risk</li><li>CRITICAL: critical</li></ul>
 	Level []*string `json:"Level,omitnil,omitempty" name:"Level"`
 
-	// <p>Scanning method</p><p>Enumeration value:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li><li>VersionComparePOC: version comparison+POC detection</li></ul>
+	// <p>Scan mode</p><p>Enumeration values:</p><ul><li>VersionCompare: version comparison</li><li>POC: POC detection</li><li>VersionComparePOC: version comparison + POC detection</li></ul>
 	Method []*string `json:"Method,omitnil,omitempty" name:"Method"`
 
 	// <p>Asset list</p>
 	AssetList []*string `json:"AssetList,omitnil,omitempty" name:"AssetList"`
 
-	// <p>Asset scope</p><p>Enumeration value:</p><ul><li>0: All assets</li><li>1: Custom assets</li><li>2: Selected excluded assets</li></ul>
+	// <p>Asset scope</p><p>Enumeration values:</p><ul><li>0: ALL</li><li>1: Custom assets</li><li>2: Custom Excluded</li></ul>
 	AssetRange *uint64 `json:"AssetRange,omitnil,omitempty" name:"AssetRange"`
 }
 
@@ -84141,10 +85505,10 @@ type VulScanTaskDetail struct {
 	// <p>Private ip</p>
 	PrivateIp *string `json:"PrivateIp,omitnil,omitempty" name:"PrivateIp"`
 
-	// <p>os</p>
+	// <p>Operating system.</p>
 	OS *string `json:"OS,omitnil,omitempty" name:"OS"`
 
-	// <p>Scan status (SUCCESS: Scan complete/successful, OFFLINE: Client offline, TIMEOUT: Scan timeout, FAILED: Scan failed, UNSUPPORTED: Client version too low/Do not support scanning, TERMINATED: Terminated, TERMINATING: Terminating)</p><p>Enumeration value:</p><ul><li>SCANNING: Scanning</li></ul>
+	// <p>Scan status (SUCCESS: scan completed/successful, OFFLINE: client offline, TIMEOUT: scan timeout, FAILED: scan failure, UNSUPPORTED: client version too low/do not support scanning, TERMINATED: terminated, TERMINATING: terminating)</p><p>Enumeration values:</p><ul><li>SCANNING: scan in progress</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>Scan start time</p>
@@ -84153,10 +85517,10 @@ type VulScanTaskDetail struct {
 	// <p>Scan end time</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Vulnerability count</p>
+	// <p>Number of vulnerabilities</p>
 	Vuls *uint64 `json:"Vuls,omitnil,omitempty" name:"Vuls"`
 
-	// <p>Failure reason</p>
+	// <p>Reason for failure</p>
 	Description *string `json:"Description,omitnil,omitempty" name:"Description"`
 }
 
@@ -84164,7 +85528,7 @@ type VulSpreadTrend struct {
 	// <p>Date<br>Parameter format: YYYY-MM-DD</p>
 	Date *string `json:"Date,omitnil,omitempty" name:"Date"`
 
-	// <p>Propagation trend numeric value of the date</p>
+	// <p>Propagation trend value on this date</p>
 	Trend *float64 `json:"Trend,omitnil,omitempty" name:"Trend"`
 }
 
@@ -84183,13 +85547,13 @@ type VulTrend struct {
 }
 
 type VulVendorProduct struct {
-	// <p>supplier</p>
+	// <p>Supplier</p>
 	Vendor *string `json:"Vendor,omitnil,omitempty" name:"Vendor"`
 
 	// <p>Product name.</p>
 	Product *string `json:"Product,omitnil,omitempty" name:"Product"`
 
-	// <p>Affected version</p>
+	// <p>Affected versions</p>
 	VersionRange []*string `json:"VersionRange,omitnil,omitempty" name:"VersionRange"`
 }
 
@@ -84203,7 +85567,7 @@ type VulWhitelist struct {
 	// <p>Remarks.</p>
 	Remark *string `json:"Remark,omitnil,omitempty" name:"Remark"`
 
-	// <p>Account</p>
+	// <p>Associated account</p>
 	AppId *uint64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
 	// <p>Asset list</p>
@@ -84212,39 +85576,37 @@ type VulWhitelist struct {
 	// <p>Update time.</p>
 	UpdateTime *string `json:"UpdateTime,omitnil,omitempty" name:"UpdateTime"`
 
-	// <p>Policy switch (0-off, 1-on)</p>
+	// <p>Policy switch (0: off, 1: on)</p>
 	Switch *int64 `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// <p>Asset scope</p><p>Enumeration value:</p><ul><li>0: All assets</li><li>1: Self-selected Assets</li><li>2: Select all excluded asset</li></ul>
+	// <p>Asset scope</p><p>Enumeration values:</p><ul><li>0: All assets</li><li>1: Custom assets</li><li>2: Select all excluded assets</li></ul>
 	AssetRange *uint64 `json:"AssetRange,omitnil,omitempty" name:"AssetRange"`
 
 	// <p>Patch KB id</p>
 	KBId *uint64 `json:"KBId,omitnil,omitempty" name:"KBId"`
 
-	// <p>Vulnerability Id</p>
+	// <p>vulnerability Id</p>
 	VulId *uint64 `json:"VulId,omitnil,omitempty" name:"VulId"`
 }
 
 type WebhookAssetScope struct {
-	// Asset scope type (aligned with NotifyAssetRange)
-	// Enumeration values:
-	// 1: All hosts (removable)
-	// 2: Specified hosts
-	// 3: Select by tag
+	// <p>Asset scope type (aligned with NotifyAssetRange)<br>Enumeration values:<br>1: All hosts (removable)<br>2: Selected hosts<br>3: Select by tag</p>
 	AssetRange *int64 `json:"AssetRange,omitnil,omitempty" name:"AssetRange"`
 
-	// quuid list of selected hosts. It takes effect only when AssetRange=2.
+	// <p>List of selected host QUUIDs. It takes effect only when AssetRange=2.</p>
 	InstanceIds []*string `json:"InstanceIds,omitnil,omitempty" name:"InstanceIds"`
 
-	// Excluded host quuid list. This parameter takes effect only when AssetRange is 1.
+	// <p>List of excluded host QUUIDs. It takes effect only when AssetRange=1</p>
 	ExcludedInstanceIds []*string `json:"ExcludedInstanceIds,omitnil,omitempty" name:"ExcludedInstanceIds"`
 
-	// Security center tag ID list. It takes effect only when AssetRange is 3.
+	// <p>Security center tag ID list. It takes effect only when AssetRange=3.</p>
 	TagIds []*int64 `json:"TagIds,omitnil,omitempty" name:"TagIds"`
 
-	// List of Tencent Cloud tags. It takes effect only when AssetRange is set to 3.
-	// Input parameter limitation: when AssetRange=3, TagIds and CloudTags cannot be empty at the same time.
+	// <p>Tencent Cloud tag list. It takes effect only when AssetRange=3<br>Input limit: When AssetRange=3, TagIds and CloudTags cannot be empty at the same time</p>
 	CloudTags []*string `json:"CloudTags,omitnil,omitempty" name:"CloudTags"`
+
+	// <p>Project ID</p>
+	ProjectIds []*uint64 `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 }
 
 type WebhookCustomField struct {
