@@ -49,22 +49,22 @@ type AgentMetricPoint struct {
 }
 
 type AgentOverviewItem struct {
-	// <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model</p>
+	// <p>Metric identifier, such as agent_call, model_call, model_error_rate, model_avg_latency, token_total, and avg_token_per_model.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// <p>Metric display name</p>
+	// <p>Metric display name.</p>
 	Label *string `json:"Label,omitnil,omitempty" name:"Label"`
 
-	// <p>Metric value</p>
+	// <p>Metric value.</p>
 	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// <p>Unit, such as % and s</p>
+	// <p>Unit, such as % and s.</p>
 	Unit *string `json:"Unit,omitnil,omitempty" name:"Unit"`
 
-	// <p>Percentage change compared to the previous period or the same period last year</p>
+	// <p>Percentage change compared to the previous period or the same period last year.</p>
 	Yoy *float64 `json:"Yoy,omitnil,omitempty" name:"Yoy"`
 
-	// <p>Change semantics: higherIsBetter or lowerIsBetter</p>
+	// <p>Change semantics: higherIsBetter or lowerIsBetter.</p>
 	DeltaSemantic *string `json:"DeltaSemantic,omitnil,omitempty" name:"DeltaSemantic"`
 }
 
@@ -75,21 +75,21 @@ type AgentZoneProjectMetric struct {
 	// <p>Project name.</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 
-	// <p>Number of Agent invocations</p>
+	// <p>Number of Agent calls.</p>
 	AgentCall *int64 `json:"AgentCall,omitnil,omitempty" name:"AgentCall"`
 
-	// <p>Number of model invocations</p>
+	// <p>Number of model calls.</p>
 	ModelCall *int64 `json:"ModelCall,omitnil,omitempty" name:"ModelCall"`
 }
 
 type AnalysisFilter struct {
-	// <p>Filter field name, such as domain, host, and functionName</p>
+	// <p>Filter field name, such as domain, host, and functionName.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith</p>
+	// <p>Operator: equals, notEquals, include, notInclude, startWith, notStartWith, endWith, notEndWith.</p>
 	Operator *string `json:"Operator,omitnil,omitempty" name:"Operator"`
 
-	// <p>List of filter values</p>
+	// <p>List of filter values.</p>
 	Value []*string `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
@@ -98,13 +98,13 @@ type BindDatabaseRequestParams struct {
 	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+	// <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only databases in the READY state can be bound.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
 	// <p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+	// <p>Environment variable prefix. It must start with a letter and contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 }
 
@@ -114,13 +114,13 @@ type BindDatabaseRequest struct {
 	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only READY databases can be bound.</p>
+	// <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. Only databases in the READY state can be bound.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
 	// <p>Project ID.</p><p>Project ID. It must be in the same site as the database.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
+	// <p>Environment variable prefix. It must start with a letter and contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project. Default value: MY_PG.</p><p>Environment variable prefix. Default value: MY_PG. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within a project.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 }
 
@@ -148,19 +148,19 @@ func (r *BindDatabaseRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type BindDatabaseResponseParams struct {
-	// <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-.</p>
+	// <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID, starting with pgbind-</p>
 	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
 
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Project ID.</p><p>Project ID.</p>
+	// <p>Project ID.</p><p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Prefix of the bound environment variable.</p><p>Alias.</p>
+	// <p>Prefix of the bound environment variable.</p><p>Alias</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 
-	// <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+	// <p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
 	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -194,7 +194,7 @@ type BindKVNamespaceToProjectRequestParams struct {
 	// <p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Binding variable name, 1–63 letters, digits, or underscores. It cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
+	// <p>Binding variable name. It contains 1 to 63 letters, digits, or underscores, and cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
 	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
 }
 
@@ -210,7 +210,7 @@ type BindKVNamespaceToProjectRequest struct {
 	// <p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Binding variable name, 1–63 letters, digits, or underscores. It cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
+	// <p>Binding variable name. It contains 1 to 63 letters, digits, or underscores, and cannot start with a digit. The exact name MAKERS_KV_CACHE is reserved for cache (case-sensitive).</p>
 	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
 }
 
@@ -259,55 +259,55 @@ func (r *BindKVNamespaceToProjectResponse) FromJsonString(s string) error {
 }
 
 type BlobStoragePoint struct {
-	// <p>Snapshot time</p>
+	// <p>Snapshot time.</p>
 	SnapshotTime *string `json:"SnapshotTime,omitnil,omitempty" name:"SnapshotTime"`
 
-	// <p>Total storage size (in bytes)</p>
+	// <p>Total storage size, in bytes.</p>
 	TotalSizeBytes *int64 `json:"TotalSizeBytes,omitnil,omitempty" name:"TotalSizeBytes"`
 
-	// <p>Total number of objects</p>
+	// <p>Total number of objects.</p>
 	ObjectCount *int64 `json:"ObjectCount,omitnil,omitempty" name:"ObjectCount"`
 }
 
 type BlobTimeSeriesItem struct {
-	// <p>Time bucket ID</p>
+	// <p>Time bucket identifier.</p>
 	TimeBucket *string `json:"TimeBucket,omitnil,omitempty" name:"TimeBucket"`
 
-	// <p>Number of simple operations (reads)</p>
+	// <p>Number of simple (read) operations.</p>
 	SimpleOps *int64 `json:"SimpleOps,omitnil,omitempty" name:"SimpleOps"`
 
-	// <p>Number of complex operations (writes)</p>
+	// <p>Number of complex (write) operations.</p>
 	ComplexOps *int64 `json:"ComplexOps,omitnil,omitempty" name:"ComplexOps"`
 
-	// <p>Outbound public traffic (bytes)</p>
+	// <p>Public network outbound traffic (bytes).</p>
 	EgressBytes *int64 `json:"EgressBytes,omitnil,omitempty" name:"EgressBytes"`
 
-	// <p>Inbound traffic (bytes)</p>
+	// <p>Inbound traffic (bytes).</p>
 	IngressBytes *int64 `json:"IngressBytes,omitnil,omitempty" name:"IngressBytes"`
 }
 
 // Predefined struct for user
 type BlockProjectRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+	// <p>Operation type. Currently, Ban indicates blocking a project, and Normal indicates unblocking a project.</p><p>Valid values:</p><ul><li>Ban: Block a project.</li><li>Normal: Unblock a project.</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
 type BlockProjectRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Operation type. Currently, Ban indicates banning a project, and Normal indicates unbanning a project.</p><p>Valid values:</p><ul><li>Ban: Ban a project</li><li>Normal: Unban a project</li></ul>
+	// <p>Operation type. Currently, Ban indicates blocking a project, and Normal indicates unblocking a project.</p><p>Valid values:</p><ul><li>Ban: Block a project.</li><li>Normal: Unblock a project.</li></ul>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 }
 
@@ -426,10 +426,10 @@ func (r *CancelDeploymentResponse) FromJsonString(s string) error {
 }
 
 type CloudFunctionErrorRatePoint struct {
-	// <p>Bucket start UTC millisecond timestamp</p>
+	// <p>Bucket start time, UTC timestamp in milliseconds</p>
 	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
 
-	// <p>Number of error requests</p>
+	// <p>Number of failed requests</p>
 	ErrorCount *int64 `json:"ErrorCount,omitnil,omitempty" name:"ErrorCount"`
 
 	// <p>Total number of requests</p>
@@ -440,44 +440,44 @@ type CloudFunctionErrorRatePoint struct {
 }
 
 type CloudFunctionMaxAvgPoint struct {
-	// <p>Bucket start UTC timestamp in milliseconds</p>
+	// <p>Bucket start time in UTC milliseconds.</p>
 	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
 
-	// <p>Peak value in the interval</p>
+	// <p>Peak value in the interval.</p>
 	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
 
-	// <p>Average value in the interval. If there is no invocation, the value is null.</p>
+	// <p>Average value in the interval. If there are no invocations, the value is null.</p>
 	Avg *float64 `json:"Avg,omitnil,omitempty" name:"Avg"`
 }
 
 type CloudFunctionMemDurationPoint struct {
-	// <p>Bucket start UTC millisecond timestamp</p>
+	// <p>Bucket start time in UTC milliseconds timestamp.</p>
 	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
 
-	// <p>Resource usage (MB·ms)</p>
+	// <p>Resource usage (MB·ms).</p>
 	Sum *float64 `json:"Sum,omitnil,omitempty" name:"Sum"`
 
-	// <p>Billing metric GB·s</p>
+	// <p>Billing unit: GB·s.</p>
 	GbSeconds *float64 `json:"GbSeconds,omitnil,omitempty" name:"GbSeconds"`
 }
 
 type CloudFunctionMetricsData struct {
-	// <p>Aggregation granularity: 5min, hour, and day</p>
+	// <p>Aggregation granularity: 5min, hour, and day.</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>Site region: mainland or intl</p>
+	// <p>Site region: mainland or intl.</p>
 	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
 
-	// <p>Project type echo: cloud_function or agent. If not passed, the value is null</p>
+	// <p>Project type echo: cloud_function or agent. If not passed, the value is null.</p>
 	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
 
 	// <p>Query scope</p>
 	Scope *CloudFunctionMetricsScope `json:"Scope,omitnil,omitempty" name:"Scope"`
 
-	// <p>Aligned query start UTC millisecond timestamp</p>
+	// <p>Aligned query start UTC timestamp in milliseconds</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>Aligned query end UTC millisecond timestamp</p>
+	// <p>Aligned query end UTC timestamp in milliseconds</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
 	// <p>Time series data of each metric</p>
@@ -485,13 +485,13 @@ type CloudFunctionMetricsData struct {
 }
 
 type CloudFunctionMetricsScope struct {
-	// <p>Account AppId</p>
+	// <p>Account AppId.</p>
 	AppId *string `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <p>Site ID</p>
+	// <p>Site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
@@ -511,7 +511,7 @@ type CloudFunctionMetricsSeries struct {
 	// <p>Status code distribution time series</p>
 	StatusCode []*CloudFunctionStatusCodePoint `json:"StatusCode,omitnil,omitempty" name:"StatusCode"`
 
-	// <p>Top list of request paths</p>
+	// <p>Top request paths</p>
 	PathTop []*CloudFunctionPathTopItem `json:"PathTop,omitnil,omitempty" name:"PathTop"`
 
 	// <p>Error rate time series</p>
@@ -519,35 +519,35 @@ type CloudFunctionMetricsSeries struct {
 }
 
 type CloudFunctionPathTopItem struct {
-	// <p>Request path</p>
+	// <p>Request path.</p>
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// <p>Number of invocations</p>
+	// <p>Number of calls.</p>
 	Calls *int64 `json:"Calls,omitnil,omitempty" name:"Calls"`
 }
 
 type CloudFunctionProjectRequestCountData struct {
-	// <p>Site region: mainland or intl</p>
+	// <p>Site region. Valid values: mainland and intl.</p>
 	Site *string `json:"Site,omitnil,omitempty" name:"Site"`
 
-	// <p>Query scope</p>
+	// <p>Query scope.</p>
 	Scope *CloudFunctionProjectRequestCountScope `json:"Scope,omitnil,omitempty" name:"Scope"`
 
-	// <p>Aligned query start UTC millisecond timestamp</p>
+	// <p>Aligned query start UTC timestamp in milliseconds.</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>Aligned query end UTC millisecond timestamp</p>
+	// <p>Aligned query end UTC timestamp in milliseconds.</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>List of projects sorted by request count in descending order, up to 1,000 entries</p>
+	// <p>List of projects sorted by request count in descending order, with a maximum of 1,000 entries.</p>
 	Items []*CloudFunctionProjectRequestCountItem `json:"Items,omitnil,omitempty" name:"Items"`
 }
 
 type CloudFunctionProjectRequestCountItem struct {
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Total number of requests within the time range</p>
+	// <p>Total number of requests within the time range.</p>
 	RequestCount *int64 `json:"RequestCount,omitnil,omitempty" name:"RequestCount"`
 }
 
@@ -563,7 +563,7 @@ type CloudFunctionProjectRequestCountScope struct {
 }
 
 type CloudFunctionRequestCountPoint struct {
-	// <p>Bucket start UTC millisecond timestamp</p>
+	// <p>Bucket start UTC timestamp in milliseconds</p>
 	Ts *int64 `json:"Ts,omitnil,omitempty" name:"Ts"`
 
 	// <p>Number of calls</p>
@@ -600,10 +600,10 @@ type CosCredentials struct {
 
 // Predefined struct for user
 type CreateDatabaseRequestParams struct {
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+	// <p>Database name. It must be 1–31 characters long, start with a lowercase letter, and contain only lowercase letters, digits, or underscores. Reserved words are not allowed.</p><p>Database name. It can contain up to 31 characters and must match ^[a-z][a-z0-9_]{0,30}$. Reserved words are not allowed.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>
@@ -612,20 +612,20 @@ type CreateDatabaseRequestParams struct {
 	// <p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+	// <p>Binding alias. It takes effect only when ProjectId is specified. Default value: Name. It must be unique within the same project.</p><p>It takes effect only when ProjectId is also specified. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 
-	// <p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+	// <p>Display name. It can contain up to 128 characters. Default value: Name.</p><p>Display name. It can contain up to 128 characters. Default value: Name.</p>
 	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
 }
 
 type CreateDatabaseRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database name, 1–31 characters, starting with a lowercase letter, containing only lowercase letters, digits, or underscores, and not a reserved word.</p><p>Database name. Maximum length: 31. It must match ^[a-z][a-z0-9_]{0,30}$ and cannot be a reserved word.</p>
+	// <p>Database name. It must be 1–31 characters long, start with a lowercase letter, and contain only lowercase letters, digits, or underscores. Reserved words are not allowed.</p><p>Database name. It can contain up to 31 characters and must match ^[a-z][a-z0-9_]{0,30}$. Reserved words are not allowed.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>Database region: ap-guangzhou or ap-singapore. It cannot be replaced by the common parameter Region.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore.</p>
@@ -634,10 +634,10 @@ type CreateDatabaseRequest struct {
 	// <p>ID of the project to bind. If omitted, no project is bound.</p><p>Project ID. If not specified, no project is bound. If specified, the project is bound after the database becomes READY, and the alias defaults to Name.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Binding alias. It takes effect only when ProjectId is specified. It defaults to Name and must be unique within the same project.</p><p>It takes effect only when ProjectId is also passed in. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
+	// <p>Binding alias. It takes effect only when ProjectId is specified. Default value: Name. It must be unique within the same project.</p><p>It takes effect only when ProjectId is also specified. Default value: Name. It must match ^[A-Za-z][A-Za-z0-9_]{0,62}$ and be unique within the same project.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 
-	// <p>Display name. Maximum length: 128. It defaults to Name.</p><p>Display name. Maximum length: 128. It defaults to Name.</p>
+	// <p>Display name. It can contain up to 128 characters. Default value: Name.</p><p>Display name. It can contain up to 128 characters. Default value: Name.</p>
 	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
 }
 
@@ -676,10 +676,10 @@ type CreateDatabaseResponseParams struct {
 	// <p>Display name of the database.</p><p>Display name</p>
 	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
 
-	// <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+	// <p>Active plan based on which the quota is calculated.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
 	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
 
-	// <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+	// <p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
 	// <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
@@ -688,10 +688,10 @@ type CreateDatabaseResponseParams struct {
 	// <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Error code for database creation failure, for example, ProvisionFailed. It is null on success.</p><p>Error code. It is null on success</p>
+	// <p>Error code for database creation failure, for example, ProvisionFailed. It is null when the operation succeeds.</p><p>Error code. It is empty when the operation succeeds</p>
 	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
 
-	// <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage quota is reached and the database is set to read-only. It is false when the query fails.</p>
+	// <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the read fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
 	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
 
 	// <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
@@ -703,10 +703,10 @@ type CreateDatabaseResponseParams struct {
 	// <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
 	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
 
-	// <p>Creation time.</p><p>Creation time in ISO 8601 format</p>
+	// <p>Creation time.</p><p>Creation time, in ISO 8601 format.</p>
 	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
 
-	// <p>Last modification time.</p><p>Last modification time in ISO 8601 format</p>
+	// <p>Last modification time.</p><p>Last modification time, in ISO 8601 format.</p>
 	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -731,86 +731,86 @@ func (r *CreateDatabaseResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateDeploymentRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+	// <p>Trigger source. Valid values: Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, and Gitlab.</p>
 	ViaMeta *string `json:"ViaMeta,omitnil,omitempty" name:"ViaMeta"`
 
-	// <p>Environment slug. Production, Preview, or custom environment</p>
+	// <p>Environment slug. Valid values: Production, Preview, or a custom environment.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
-	// <p>Code source. For upload artifact, pass Upload.</p>
+	// <p>Code source. Pass in Upload for uploaded artifacts.</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// <p>Artifact type. Zip or Folder</p>
+	// <p>Artifact type. Valid values: Zip and Folder.</p>
 	DistType *string `json:"DistType,omitnil,omitempty" name:"DistType"`
 
-	// <p>Object path of the uploaded artifact in the temporary bucket</p>
+	// <p>Object path of the uploaded artifact in the temporary bucket.</p>
 	TempBucketPath *string `json:"TempBucketPath,omitnil,omitempty" name:"TempBucketPath"`
 
-	// <p>Build branch</p>
+	// <p>Build branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Submit hash</p>
+	// <p>Commit hash.</p>
 	RepoCommitHash *string `json:"RepoCommitHash,omitnil,omitempty" name:"RepoCommitHash"`
 
-	// <p>Commit description</p>
+	// <p>Commit message.</p>
 	RepoCommitMsg *string `json:"RepoCommitMsg,omitnil,omitempty" name:"RepoCommitMsg"`
 
-	// <p>Build source</p>
+	// <p>Build source.</p>
 	BuildFrom *string `json:"BuildFrom,omitnil,omitempty" name:"BuildFrom"`
 
-	// <p>Template ID</p>
+	// <p>Template ID.</p>
 	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
-	// <p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
+	// <p>Build specifications. Currently, the server still reads from edgeone.json. This field is reserved for now.</p>
 	CiSpec *string `json:"CiSpec,omitnil,omitempty" name:"CiSpec"`
 }
 
 type CreateDeploymentRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Trigger source. Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, Gitlab</p>
+	// <p>Trigger source. Valid values: Github, ReDeploy, Api, Webhook, Upload, Coding, Gitee, and Gitlab.</p>
 	ViaMeta *string `json:"ViaMeta,omitnil,omitempty" name:"ViaMeta"`
 
-	// <p>Environment slug. Production, Preview, or custom environment</p>
+	// <p>Environment slug. Valid values: Production, Preview, or a custom environment.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
-	// <p>Code source. For upload artifact, pass Upload.</p>
+	// <p>Code source. Pass in Upload for uploaded artifacts.</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// <p>Artifact type. Zip or Folder</p>
+	// <p>Artifact type. Valid values: Zip and Folder.</p>
 	DistType *string `json:"DistType,omitnil,omitempty" name:"DistType"`
 
-	// <p>Object path of the uploaded artifact in the temporary bucket</p>
+	// <p>Object path of the uploaded artifact in the temporary bucket.</p>
 	TempBucketPath *string `json:"TempBucketPath,omitnil,omitempty" name:"TempBucketPath"`
 
-	// <p>Build branch</p>
+	// <p>Build branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Submit hash</p>
+	// <p>Commit hash.</p>
 	RepoCommitHash *string `json:"RepoCommitHash,omitnil,omitempty" name:"RepoCommitHash"`
 
-	// <p>Commit description</p>
+	// <p>Commit message.</p>
 	RepoCommitMsg *string `json:"RepoCommitMsg,omitnil,omitempty" name:"RepoCommitMsg"`
 
-	// <p>Build source</p>
+	// <p>Build source.</p>
 	BuildFrom *string `json:"BuildFrom,omitnil,omitempty" name:"BuildFrom"`
 
-	// <p>Template ID</p>
+	// <p>Template ID.</p>
 	TemplateId *string `json:"TemplateId,omitnil,omitempty" name:"TemplateId"`
 
-	// <p>Build specification. The current server still reads from edgeone.json. This field is reserved for now.</p>
+	// <p>Build specifications. Currently, the server still reads from edgeone.json. This field is reserved for now.</p>
 	CiSpec *string `json:"CiSpec,omitnil,omitempty" name:"CiSpec"`
 }
 
@@ -847,7 +847,7 @@ func (r *CreateDeploymentRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateDeploymentResponseParams struct {
-	// <p>Deployment ID</p>
+	// <p>Deployment ID.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -878,19 +878,19 @@ type CreateEnvironmentRequestParams struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment name, 2 to 32 characters</p>
+	// <p>Environment name, 2–32 characters</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+	// <p>Environment identifier, 2–32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It is unique within a project (case-insensitive). If not passed, it is automatically generated from Name.</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 
-	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Branch rules cannot overlap with those of other environments in the project. If not passed, it is empty by default.</p>
 	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
 
-	// <p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+	// <p>Whether to automatically deploy when a push is made to the associated branch. Default value: false.</p>
 	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
 
-	// <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+	// <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment.</p>
 	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
@@ -903,19 +903,19 @@ type CreateEnvironmentRequest struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment name, 2 to 32 characters</p>
+	// <p>Environment name, 2–32 characters</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Environment identifier, 2 to 32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It must be unique within the project (case-insensitive). If not passed, it is automatically generated from Name</p>
+	// <p>Environment identifier, 2–32 characters. Only letters, digits, and hyphens are supported, and it must start and end with a letter or digit. It is unique within a project (case-insensitive). If not passed, it is automatically generated from Name.</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 
-	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can be up to 255 characters. The rules cannot overlap with branch rules of other environments in the project. If not passed, the default is empty</p>
+	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Branch rules cannot overlap with those of other environments in the project. If not passed, it is empty by default.</p>
 	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
 
-	// <p>Whether to automatically deploy when associated branches are pushed. Default value: false</p>
+	// <p>Whether to automatically deploy when a push is made to the associated branch. Default value: false.</p>
 	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
 
-	// <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment</p>
+	// <p>Environment-specific environment variables. After creation, the scope is fixed to the current environment.</p>
 	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
@@ -946,7 +946,7 @@ func (r *CreateEnvironmentRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateEnvironmentResponseParams struct {
-	// <p>Identifier of the created environment</p>
+	// <p>ID of the created environment.</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -974,22 +974,22 @@ type CreateEventSubscriptionsRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+	// <p>List of subscribed event types, at least 1. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
 	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
 
-	// <p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+	// <p>Notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
 	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
 
-	// <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+	// <p>List of subscribed project IDs, with a length of 6 to 64 for each ID. If not passed, all projects under the site are subscribed (including projects created later)</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+	// <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. Required when NotificationType is webhook.</p>
 	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
 
-	// <p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+	// <p>Webhook authentication Token, with a length of 8 to 128. It is carried during push for the receiver to verify the source. If not passed, it is automatically generated and returned in the output parameters.</p>
 	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
 
-	// <p>Whether to enable the subscription. Default value: true</p>
+	// <p>Whether to enable the subscription. Default value: true.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 }
 
@@ -999,22 +999,22 @@ type CreateEventSubscriptionsRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>List of subscribed event types. At least 1 event type is required. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
+	// <p>List of subscribed event types, at least 1. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain SSL certificate issued)</p>
 	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
 
-	// <p>Notification method. Valid values: webhook (Webhook push) and internal (in-app message)</p>
+	// <p>Notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
 	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
 
-	// <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If not specified, all projects under the site are subscribed (including projects created later)</p>
+	// <p>List of subscribed project IDs, with a length of 6 to 64 for each ID. If not passed, all projects under the site are subscribed (including projects created later)</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. This parameter is required when NotificationType is webhook</p>
+	// <p>Webhook push URL. It must start with http:// or https:// and can contain up to 500 characters. Required when NotificationType is webhook.</p>
 	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
 
-	// <p>Webhook authentication Token, 8 to 128 characters in length. It is carried during push for the receiver to verify the source. If not specified, it is automatically generated and returned in the output parameters</p>
+	// <p>Webhook authentication Token, with a length of 8 to 128. It is carried during push for the receiver to verify the source. If not passed, it is automatically generated and returned in the output parameters.</p>
 	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
 
-	// <p>Whether to enable the subscription. Default value: true</p>
+	// <p>Whether to enable the subscription. Default value: true.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 }
 
@@ -1045,10 +1045,10 @@ func (r *CreateEventSubscriptionsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateEventSubscriptionsResponseParams struct {
-	// <p>Subscription ID</p>
+	// <p>Subscription ID.</p>
 	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
 
-	// <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs</p>
+	// <p>Webhook authentication Token. Keep it safe, as it will not be returned by query APIs.</p>
 	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1076,7 +1076,7 @@ type CreateKVNamespaceRequestParams struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Namespace name, 1–50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, and cannot be consecutive.</p>
+	// <p>Namespace name. It must contain 1 to 50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, or appear consecutively.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -1086,7 +1086,7 @@ type CreateKVNamespaceRequest struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Namespace name, 1–50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, and cannot be consecutive.</p>
+	// <p>Namespace name. It must contain 1 to 50 ASCII letters, digits, underscores, or hyphens. Hyphens cannot be at the beginning or end, or appear consecutively.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -1188,7 +1188,7 @@ type CreateProjectRequestParams struct {
 	// <p>Production branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Initial environment variable.</p>
+	// <p>Initial environment variables.</p>
 	EnvVars []*EnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 
 	// <p>Coding namespace. Used when Provider is Coding.</p>
@@ -1197,7 +1197,7 @@ type CreateProjectRequestParams struct {
 	// <p>Coding project ID. Used when Provider is Coding.</p>
 	CodingProjectId *int64 `json:"CodingProjectId,omitnil,omitempty" name:"CodingProjectId"`
 
-	// <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+	// <p>Build specifications.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro plan and above. If declared in a lower-tier plan, it will be processed as standard and a prompt to upgrade will be issued.</li></ul>
 	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
@@ -1255,7 +1255,7 @@ type CreateProjectRequest struct {
 	// <p>Production branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Initial environment variable.</p>
+	// <p>Initial environment variables.</p>
 	EnvVars []*EnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 
 	// <p>Coding namespace. Used when Provider is Coding.</p>
@@ -1264,7 +1264,7 @@ type CreateProjectRequest struct {
 	// <p>Coding project ID. Used when Provider is Coding.</p>
 	CodingProjectId *int64 `json:"CodingProjectId,omitnil,omitempty" name:"CodingProjectId"`
 
-	// <p>Build specification.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul>
+	// <p>Build specifications.</p><p>Valid values:</p><ul><li>standard: 4C6G, the default specification, available for all plans.</li><li>enhanced: 8C14G, available for Pro plan and above. If declared in a lower-tier plan, it will be processed as standard and a prompt to upgrade will be issued.</li></ul>
 	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
@@ -1340,10 +1340,10 @@ type CreateTenantTokenRequestParams struct {
 	// <p>Token name, 1 to 128 characters.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+	// <p>Tenant ID, up to 64 characters. A sub-token can only access projects created with the same TenantId.</p>
 	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
 
-	// <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+	// <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000]</p><p>Unit: second</p>
 	Expired *int64 `json:"Expired,omitnil,omitempty" name:"Expired"`
 }
 
@@ -1356,10 +1356,10 @@ type CreateTenantTokenRequest struct {
 	// <p>Token name, 1 to 128 characters.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Tenant ID, up to 64 characters. Sub-tokens can only access projects created with the same TenantId.</p>
+	// <p>Tenant ID, up to 64 characters. A sub-token can only access projects created with the same TenantId.</p>
 	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
 
-	// <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000].</p><p>Unit: second</p>
+	// <p>Validity period, starting from the time of issuance.</p><p>Value range: [10, 315360000]</p><p>Unit: second</p>
 	Expired *int64 `json:"Expired,omitnil,omitempty" name:"Expired"`
 }
 
@@ -1390,13 +1390,13 @@ type CreateTenantTokenResponseParams struct {
 	// <p>Issued sub-token</p>
 	TokenData *TenantTokenData `json:"TokenData,omitnil,omitempty" name:"TokenData"`
 
-	// <p>AppId of the account</p>
+	// <p>Account AppId</p>
 	AppId *int64 `json:"AppId,omitnil,omitempty" name:"AppId"`
 
-	// <p>Uin of the root account</p>
+	// <p>Root account Uin</p>
 	Uin *string `json:"Uin,omitnil,omitempty" name:"Uin"`
 
-	// <p>Uin of the caller sub-account</p>
+	// <p>Caller sub-account Uin</p>
 	SubAccountUin *string `json:"SubAccountUin,omitnil,omitempty" name:"SubAccountUin"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1421,32 +1421,32 @@ func (r *CreateTenantTokenResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateZoneCustomDomainRequestParams struct {
-	// <p>Site ID</p>
+	// <p>Zone ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Custom domain name</p>
+	// <p>Custom domain name.</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// <p>Environment slug. If not passed, it is determined by the backend.</p>
+	// <p>Environment slug. If not specified, it is determined by the backend.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
 type CreateZoneCustomDomainRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Site ID</p>
+	// <p>Zone ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Custom domain name</p>
+	// <p>Custom domain name.</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// <p>Environment slug. If not passed, it is determined by the backend.</p>
+	// <p>Environment slug. If not specified, it is determined by the backend.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
@@ -1474,10 +1474,10 @@ func (r *CreateZoneCustomDomainRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type CreateZoneCustomDomainResponseParams struct {
-	// <p>Domain name.</p>
+	// <p>Domain name</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// <p>Domain configuration ID</p>
+	// <p>Domain name configuration ID</p>
 	Id *string `json:"Id,omitnil,omitempty" name:"Id"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1501,21 +1501,21 @@ func (r *CreateZoneCustomDomainResponse) FromJsonString(s string) error {
 }
 
 type CustomDomainInput struct {
-	// <p>Domain name.</p>
+	// <p>Domain name</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// <p>Certificate ID</p>
 	CertificateId *string `json:"CertificateId,omitnil,omitempty" name:"CertificateId"`
 
-	// <p>Verification status. Verify, Pass, Fail</p>
+	// <p>Verification status. Valid values: Verify, Pass, and Fail.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Whether not to apply for a certificate.</p>
+	// <p>Whether to not apply for a certificate</p>
 	NoCertificate *bool `json:"NoCertificate,omitnil,omitempty" name:"NoCertificate"`
 }
 
 type CustomDomainItem struct {
-	// <p>Domain name.</p>
+	// <p>Domain name</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 }
 
@@ -1523,37 +1523,37 @@ type Database struct {
 	// <p>ID of the platform-managed PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Database name</p>
+	// <p>Database name.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Display name</p>
+	// <p>Display name.</p>
 	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
 
-	// <p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
+	// <p>Plan derived by site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
 	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
 
 	// <p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// <p>Site to which the database belongs</p>
+	// <p>Site to which the database belongs.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Failure code. Empty when the operation succeeds.</p>
+	// <p>Failure code. Empty if the operation succeeds.</p>
 	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
 
 	// <p>Whether the database is set to read-only when the storage quota is reached. If the query fails, this parameter is set to false.</p>
 	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
 
-	// <p>Data API hostname. This parameter is not returned if the region is unknown.</p>
+	// <p>Data API hostname. Not returned if the region is unknown.</p>
 	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
 
-	// <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. This parameter is not returned if the region is unknown.</p>
+	// <p>Data API URL, in the format of https://{DataApiHost}/rest/v1. Not returned if the region is unknown.</p>
 	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
 
-	// <p>Public Data API key, starting with pk_. This parameter is not returned if it is not available in the ledger. The sk_ key is issued only in RevealDatabaseCredential.</p>
+	// <p>Public Data API key, starting with pk_. Not returned if it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
 	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
 
 	// <p>Creation time in ISO 8601 format.</p>
@@ -1578,7 +1578,7 @@ type DatabaseBinding struct {
 }
 
 type DatabaseFilter struct {
-	// <p>Database name prefix match, with LIKE wildcards escaped. Maximum length: 64.</p>
+	// <p>Database name prefix match. LIKE wildcards are escaped. Maximum length: 64.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>Exact match. Valid values: CREATING, READY, MIGRATING, DELETING, and FAILED. DELETED is not accepted.</p>
@@ -1601,20 +1601,20 @@ type DatabaseTable struct {
 
 // Predefined struct for user
 type DeleteDatabaseRequestParams struct {
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
 type DeleteDatabaseRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
@@ -1643,7 +1643,7 @@ type DeleteDatabaseResponseParams struct {
 	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>DELETED on success.</p><p>DELETED on success</p>
+	// <p>DELETED if the operation is successful.</p><p>DELETED if the operation is successful.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -1668,26 +1668,26 @@ func (r *DeleteDatabaseResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteEnvironmentRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Identifier of the environment to delete (case-insensitive)</p>
+	// <p>Identifier of the environment to delete (case-insensitive).</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 }
 
 type DeleteEnvironmentRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Identifier of the environment to delete (case-insensitive)</p>
+	// <p>Identifier of the environment to delete (case-insensitive).</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 }
 
@@ -1739,7 +1739,7 @@ type DeleteEventSubscriptionsRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+	// <p>List of subscription IDs to delete. Each item is a numeric string. A maximum of 100 items is allowed.</p>
 	SubscriptionIds []*string `json:"SubscriptionIds,omitnil,omitempty" name:"SubscriptionIds"`
 }
 
@@ -1749,7 +1749,7 @@ type DeleteEventSubscriptionsRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>List of subscription IDs to delete. Each ID is a numeric string. You can specify up to 100 IDs</p>
+	// <p>List of subscription IDs to delete. Each item is a numeric string. A maximum of 100 items is allowed.</p>
 	SubscriptionIds []*string `json:"SubscriptionIds,omitnil,omitempty" name:"SubscriptionIds"`
 }
 
@@ -1861,10 +1861,10 @@ type DeleteKVRecordRequestParams struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+	// <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 }
 
@@ -1874,10 +1874,10 @@ type DeleteKVRecordRequest struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+	// <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 }
 
@@ -1986,26 +1986,26 @@ func (r *DeletePlatformMiddlewareResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteProjectCustomDomainsRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Domain to unbind</p>
+	// <p>Domain name to unbind.</p>
 	CustomDomains []*string `json:"CustomDomains,omitnil,omitempty" name:"CustomDomains"`
 }
 
 type DeleteProjectCustomDomainsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Domain to unbind</p>
+	// <p>Domain name to unbind.</p>
 	CustomDomains []*string `json:"CustomDomains,omitnil,omitempty" name:"CustomDomains"`
 }
 
@@ -2060,7 +2060,7 @@ type DeleteProjectEnvsRequestParams struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
+	// <p>Environment variables to delete. Pass the Key (or Id). Value is required but is not used for matching.</p>
 	EnvVars []*EnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
@@ -2073,7 +2073,7 @@ type DeleteProjectEnvsRequest struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variables to delete. Pass Key (or Id). Value is required but not used for matching.</p>
+	// <p>Environment variables to delete. Pass the Key (or Id). Value is required but is not used for matching.</p>
 	EnvVars []*EnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
@@ -2122,20 +2122,20 @@ func (r *DeleteProjectEnvsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DeleteProjectRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
 type DeleteProjectRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
@@ -2189,7 +2189,7 @@ type DeleteTokensRequestParams struct {
 	// <p>List of Token IDs to delete.</p>
 	TokenIds []*string `json:"TokenIds,omitnil,omitempty" name:"TokenIds"`
 
-	// <p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+	// <p>Tenant ID. If specified, all sub-tokens under this tenant will be invalidated.</p>
 	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
 }
 
@@ -2202,7 +2202,7 @@ type DeleteTokensRequest struct {
 	// <p>List of Token IDs to delete.</p>
 	TokenIds []*string `json:"TokenIds,omitnil,omitempty" name:"TokenIds"`
 
-	// <p>Tenant ID. If this parameter is passed, all sub-tokens under this tenant will be invalidated.</p>
+	// <p>Tenant ID. If specified, all sub-tokens under this tenant will be invalidated.</p>
 	TenantId *string `json:"TenantId,omitnil,omitempty" name:"TenantId"`
 }
 
@@ -2262,46 +2262,46 @@ type Deployment struct {
 	// <p>Success,Failed,Process,Invalid,Pending,Timeout,Cancelled</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Original status before deployment removal</p>
+	// <p>Original status of the deployment before removal</p>
 	OriginalStatus *string `json:"OriginalStatus,omitnil,omitempty" name:"OriginalStatus"`
 
-	// <p>Build exit code. 0 indicates success</p>
+	// <p>Build exit code. 0 indicates success.</p>
 	Code *int64 `json:"Code,omitnil,omitempty" name:"Code"`
 
-	// <p>Build duration, in milliseconds.</p>
+	// <p>Build duration in milliseconds.</p>
 	BuildCost *string `json:"BuildCost,omitnil,omitempty" name:"BuildCost"`
 
 	// <p>Trigger source. Github, ReDeploy, Api, Coding, Gitee, Upload, Gitlab</p>
 	ViaMeta *string `json:"ViaMeta,omitnil,omitempty" name:"ViaMeta"`
 
-	// <p>Environment slug</p>
+	// <p>Environment slug.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
-	// <p>Branch</p>
+	// <p>Branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Submit hash</p>
+	// <p>Commit hash.</p>
 	RepoCommitHash *string `json:"RepoCommitHash,omitnil,omitempty" name:"RepoCommitHash"`
 
-	// <p>Commit description</p>
+	// <p>Commit message.</p>
 	RepoCommitMsg *string `json:"RepoCommitMsg,omitnil,omitempty" name:"RepoCommitMsg"`
 
-	// <p>Access address of this deployment</p>
+	// <p>Access URL of this deployment.</p>
 	PreviewUrl *string `json:"PreviewUrl,omitnil,omitempty" name:"PreviewUrl"`
 
-	// <p>Default domain address of the project</p>
+	// <p>Default domain URL of the project.</p>
 	ProjectUrl *string `json:"ProjectUrl,omitnil,omitempty" name:"ProjectUrl"`
 
-	// <p>Whether it is the current production version</p>
+	// <p>Indicates whether it is the current production version.</p>
 	UsedInProd *bool `json:"UsedInProd,omitnil,omitempty" name:"UsedInProd"`
 
-	// <p>Address of a cover</p>
+	// <p>Cover URL.</p>
 	CoverUrl *string `json:"CoverUrl,omitnil,omitempty" name:"CoverUrl"`
 
-	// <p>Routing configuration, JSON string</p>
+	// <p>Route configuration, a JSON string.</p>
 	MetaData *string `json:"MetaData,omitnil,omitempty" name:"MetaData"`
 
-	// <p>Repository address used for this deployment</p>
+	// <p>Repository URL used for this deployment.</p>
 	DplRepoUrl *string `json:"DplRepoUrl,omitnil,omitempty" name:"DplRepoUrl"`
 
 	// <p>Creation time.</p>
@@ -2324,22 +2324,22 @@ type DescribeAgentMetricsByZoneRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+	// <p>Start time in Unix seconds. It is used together with EndTime. If not specified, TimeRange takes effect.</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// <p>End time in Unix seconds</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+	// <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default value: 24hour.</p>
 	TimeRange *string `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
 
-	// <p>Environment filter: all, production, preview. Default: all</p>
+	// <p>Environment filter: all, production, preview. Default value: all.</p>
 	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
 
-	// <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+	// <p>Page number, starting from 0. Skipped entries = Offset × Limit. This parameter applies only to Projects details.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+	// <p>Maximum number of items per page (1–100, default: 10). This parameter applies only to Projects details.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -2349,22 +2349,22 @@ type DescribeAgentMetricsByZoneRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in Unix seconds (used together with EndTime; if not specified, TimeRange takes effect)</p>
+	// <p>Start time in Unix seconds. It is used together with EndTime. If not specified, TimeRange takes effect.</p>
 	StartTime *int64 `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
 	// <p>End time in Unix seconds</p>
 	EndTime *int64 `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default: 24hour</p>
+	// <p>Quick time range: 15min, 30min, 1hour, 6hour, 24hour, 3day, 7day, 14day, 30day. Default value: 24hour.</p>
 	TimeRange *string `json:"TimeRange,omitnil,omitempty" name:"TimeRange"`
 
-	// <p>Environment filter: all, production, preview. Default: all</p>
+	// <p>Environment filter: all, production, preview. Default value: all.</p>
 	Environment *string `json:"Environment,omitnil,omitempty" name:"Environment"`
 
-	// <p>Page number (starting from 0; Skipped records = Offset × Limit). Applies only to Projects details</p>
+	// <p>Page number, starting from 0. Skipped entries = Offset × Limit. This parameter applies only to Projects details.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Maximum number of projects per page (1–100, default: 10). Applies only to Projects details</p>
+	// <p>Maximum number of items per page (1–100, default: 10). This parameter applies only to Projects details.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -2407,7 +2407,7 @@ type DescribeAgentMetricsByZoneResponseParams struct {
 	// <p>Detailed list of the current page grouped by project</p>
 	Projects []*AgentZoneProjectMetric `json:"Projects,omitnil,omitempty" name:"Projects"`
 
-	// <p>Whether the APM single-return limit is reached</p>
+	// <p>Indicates whether the APM single-return limit is reached</p>
 	HitLimit *bool `json:"HitLimit,omitnil,omitempty" name:"HitLimit"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2435,7 +2435,7 @@ type DescribeBlobStatsRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+	// <p>Aggregation granularity. Valid values: 5min, 1hour, and 1day.</p>
 	Granularity *string `json:"Granularity,omitnil,omitempty" name:"Granularity"`
 
 	// <p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
@@ -2457,7 +2457,7 @@ type DescribeBlobStatsRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Aggregation granularity: 5min, 1hour, or 1day</p>
+	// <p>Aggregation granularity. Valid values: 5min, 1hour, and 1day.</p>
 	Granularity *string `json:"Granularity,omitnil,omitempty" name:"Granularity"`
 
 	// <p>UTC start time in the format of YYYY-MM-DD HH:mm:ss</p>
@@ -2499,10 +2499,10 @@ func (r *DescribeBlobStatsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeBlobStatsResponseParams struct {
-	// <p>Request and traffic time series list</p>
+	// <p>List of request and traffic time series.</p>
 	TimeSeries []*BlobTimeSeriesItem `json:"TimeSeries,omitnil,omitempty" name:"TimeSeries"`
 
-	// <p>Storage capacity snapshot curve</p>
+	// <p>Storage capacity snapshot curve.</p>
 	Storage []*BlobStoragePoint `json:"Storage,omitnil,omitempty" name:"Storage"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2527,56 +2527,56 @@ func (r *DescribeBlobStatsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeCloudFunctionMetricsRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+	// <p>Start time in strict ISO 8601 format with an explicit time zone (Z or ±HH:mm).</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in the same format as StartTime</p>
+	// <p>End time in the same format as StartTime.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+	// <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days).</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+	// <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate.</p>
 	Metrics []*string `json:"Metrics,omitnil,omitempty" name:"Metrics"`
 
-	// <p>Project ID, filter by single project</p>
+	// <p>Project ID. Filters by a single project.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Project type: cloud_function, agent</p>
+	// <p>Project type: cloud_function, agent.</p>
 	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
 
-	// <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+	// <p>Deployment environment slug (case-sensitive): Production, Preview.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
 type DescribeCloudFunctionMetricsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in strict ISO 8601 format with explicit timezone (Z or ±HH:mm)</p>
+	// <p>Start time in strict ISO 8601 format with an explicit time zone (Z or ±HH:mm).</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in the same format as StartTime</p>
+	// <p>End time in the same format as StartTime.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days)</p>
+	// <p>Aggregation granularity: 5min (span ≤ 3 days), hour (≤ 8 days), day (≤ 32 days).</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate</p>
+	// <p>Non-empty metric list: request_count, duration, mem_usage, mem_duration, status_code, path_top, error_rate.</p>
 	Metrics []*string `json:"Metrics,omitnil,omitempty" name:"Metrics"`
 
-	// <p>Project ID, filter by single project</p>
+	// <p>Project ID. Filters by a single project.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Project type: cloud_function, agent</p>
+	// <p>Project type: cloud_function, agent.</p>
 	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
 
-	// <p>Deployment environment slug (case-sensitive): Production, Preview</p>
+	// <p>Deployment environment slug (case-sensitive): Production, Preview.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
@@ -2636,13 +2636,13 @@ type DescribeCloudFunctionProjectRequestCountRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+	// <p>Start time in strict ISO 8601 format with an explicit time zone. The maximum span is 32 days.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in the same format as StartTime</p>
+	// <p>End time in the same format as StartTime.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Project type: cloud_function, agent</p>
+	// <p>Project type: cloud_function or agent.</p>
 	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
 }
 
@@ -2652,13 +2652,13 @@ type DescribeCloudFunctionProjectRequestCountRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in strict ISO 8601 with an explicit time zone; Maximum span: 32 days</p>
+	// <p>Start time in strict ISO 8601 format with an explicit time zone. The maximum span is 32 days.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in the same format as StartTime</p>
+	// <p>End time in the same format as StartTime.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Project type: cloud_function, agent</p>
+	// <p>Project type: cloud_function or agent.</p>
 	ProjectType *string `json:"ProjectType,omitnil,omitempty" name:"ProjectType"`
 }
 
@@ -2686,7 +2686,7 @@ func (r *DescribeCloudFunctionProjectRequestCountRequest) FromJsonString(s strin
 
 // Predefined struct for user
 type DescribeCloudFunctionProjectRequestCountResponseParams struct {
-	// <p>Aggregated request count result by project</p>
+	// <p>Aggregated request count of the project</p>
 	Data *CloudFunctionProjectRequestCountData `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2711,26 +2711,26 @@ func (r *DescribeCloudFunctionProjectRequestCountResponse) FromJsonString(s stri
 
 // Predefined struct for user
 type DescribeCosTempTokenRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project name. The temporary path is concatenated based on it.</p>
+	// <p>Project name. Temporary paths are concatenated based on it.</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 
-	// <p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
+	// <p>Project ID. If ProjectName is not passed, it is used to look up the project name.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
 type DescribeCosTempTokenRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project name. The temporary path is concatenated based on it.</p>
+	// <p>Project name. Temporary paths are concatenated based on it.</p>
 	ProjectName *string `json:"ProjectName,omitnil,omitempty" name:"ProjectName"`
 
-	// <p>Project ID. Used to reverse-check the project name when ProjectName is not passed in.</p>
+	// <p>Project ID. If ProjectName is not passed, it is used to look up the project name.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
@@ -2763,13 +2763,13 @@ type DescribeCosTempTokenResponseParams struct {
 	// <p>COS region</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// <p>Upload path, format: appId/projectName/timestamp</p>
+	// <p>Upload path in the format of appId/projectName/timestamp</p>
 	TargetPath *string `json:"TargetPath,omitnil,omitempty" name:"TargetPath"`
 
-	// <p>Temporary key expiration time in Unix seconds</p>
+	// <p>Expiration time of the temporary key, in Unix seconds</p>
 	ExpiredTime *int64 `json:"ExpiredTime,omitnil,omitempty" name:"ExpiredTime"`
 
-	// <p>Time when the temporary key expires in ISO 8601</p>
+	// <p>Expiration time of the temporary key, in ISO 8601 format</p>
 	Expiration *string `json:"Expiration,omitnil,omitempty" name:"Expiration"`
 
 	// <p>Temporary key</p>
@@ -2797,20 +2797,20 @@ func (r *DescribeCosTempTokenResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDatabaseBindingsRequestParams struct {
-	// <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database ID.</p>
+	// <p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
 type DescribeDatabaseBindingsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database ID.</p>
+	// <p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
@@ -2836,7 +2836,7 @@ func (r *DescribeDatabaseBindingsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDatabaseBindingsResponseParams struct {
-	// <p>Binding list.</p>
+	// <p>Binding list</p>
 	Bindings []*DatabaseBinding `json:"Bindings,omitnil,omitempty" name:"Bindings"`
 
 	// <p>Total quantity.</p>
@@ -2867,7 +2867,7 @@ type DescribeDatabaseDetailRequestParams struct {
 	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, which consists of "makers-" plus 8 lowercase letters or digits.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
@@ -2877,7 +2877,7 @@ type DescribeDatabaseDetailRequest struct {
 	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, consisting of "makers-" plus 8 lowercase letters or digits.</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID, which consists of "makers-" plus 8 lowercase letters or digits.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
@@ -2903,49 +2903,49 @@ func (r *DescribeDatabaseDetailRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDatabaseDetailResponseParams struct {
-	// <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database. It consists of "makers-" plus 8 lowercase letters or digits.</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>ID of the platform-hosted PostgreSQL database, in the format of "makers-" plus 8 lowercase letters or digits</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Database name.</p><p>Database name.</p>
+	// <p>Database name.</p><p>Database name</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Display name of the database.</p><p>Display name.</p>
+	// <p>Display name of the database.</p><p>Display name</p>
 	DisplayName *string `json:"DisplayName,omitnil,omitempty" name:"DisplayName"`
 
 	// <p>Active plan. Quotas are calculated based on this plan.</p><p>Plan derived from the site. Valid values: plan-free, plan-makers-pro, and plan-makers-business. The maximum number of databases is calculated based on this plan.</p>
 	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
 
-	// <p>Region where the database resides, not the region for common request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the common parameter Region.</p>
+	// <p>Region where the database resides, not the region for public request access.</p><p>Region where the database resides. Valid values: ap-guangzhou and ap-singapore. This is the database region, not the public parameter Region.</p>
 	Region *string `json:"Region,omitnil,omitempty" name:"Region"`
 
-	// <p>Workspace to which the database belongs.</p><p>Site to which the database belongs.</p>
+	// <p>Workspace to which the database belongs.</p><p>Site to which the database belongs</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p>
+	// <p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED.</p><p>Database status. Valid values: CREATING, READY, MIGRATING, DELETING, DELETED, and FAILED</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Failure code for database creation, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Failure code. It is empty when the operation succeeds.</p>
+	// <p>Error code for database creation failure, for example, ProvisionFailed. It is null when the creation succeeds.</p><p>Error code. It is empty when the creation succeeds</p>
 	FailureCode *string `json:"FailureCode,omitnil,omitempty" name:"FailureCode"`
 
-	// <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database is set to read-only. It is false when the query fails.</p>
+	// <p>Indicates whether the database is set to read-only due to storage exceeding the limit. It is false when the query fails.</p><p>It is true when the storage reaches the quota and the database has been set to read-only. It is false when the query fails.</p>
 	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
 
 	// <p>Data API hostname. It is not returned when unavailable.</p><p>Data API hostname. It is not returned when the region is unknown.</p>
 	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
 
-	// <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
+	// <p>Data API URL. It is not returned when unavailable.</p><p>Data API URL, in the format of https://{DataApiHost}/rest/v1. It is not returned when the region is unknown.</p>
 	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
 
 	// <p>Public Data API key, starting with pk_. It is not returned when unavailable.</p><p>Public Data API key, starting with pk_. It is not returned when it is not in the ledger. The sk_ key is only issued in RevealDatabaseCredential.</p>
 	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
 
-	// <p>Creation time.</p><p>Creation time in ISO 8601 format.</p>
+	// <p>Creation time.</p><p>Creation time, in ISO 8601 format</p>
 	CreatedOn *string `json:"CreatedOn,omitnil,omitempty" name:"CreatedOn"`
 
-	// <p>Last modification time.</p><p>Last modification time in ISO 8601 format.</p>
+	// <p>Last modification time.</p><p>Last modification time, in ISO 8601 format</p>
 	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
 
-	// <p>Actual disk usage of the database in bytes. It is returned only when the database is READY and the usage is read. The default value is not equal to 0.</p>
+	// <p>Actual disk usage of the database, in bytes. It is returned only when the database is READY and the usage is read. The default value is not 0.</p>
 	StorageUsedBytes *int64 `json:"StorageUsedBytes,omitnil,omitempty" name:"StorageUsedBytes"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -2973,7 +2973,7 @@ type DescribeDatabaseObjectsRequestParams struct {
 	// <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database ID. The database must be READY.</p>
+	// <p>Database ID. The database must be in the READY state.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
@@ -2983,7 +2983,7 @@ type DescribeDatabaseObjectsRequest struct {
 	// <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Database ID. The database must be READY.</p>
+	// <p>Database ID. The database must be in the READY state.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 }
 
@@ -3012,7 +3012,7 @@ type DescribeDatabaseObjectsResponseParams struct {
 	// <p>Database ID.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Tables and views under public.</p>
+	// <p>Tables and views in the public schema.</p>
 	Tables []*DatabaseTable `json:"Tables,omitnil,omitempty" name:"Tables"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3069,16 +3069,16 @@ func (r *DescribeDatabaseQuotaRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDatabaseQuotaResponseParams struct {
-	// <p>Echoes the input plan. Default value: plan-free.</p>
+	// <p>Echoes the input plan. Defaults to plan-free.</p>
 	Plan *string `json:"Plan,omitnil,omitempty" name:"Plan"`
 
 	// <p>Maximum number of databases for this plan. For allowlisted AppIds, the value is 9007199254740991, indicating no upper limit.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Number of undeleted databases under this AppId.</p>
+	// <p>Number of undeleted databases under this AppId</p>
 	Used *int64 `json:"Used,omitnil,omitempty" name:"Used"`
 
-	// <p>Maximum storage per database for the plan (MB).</p><p>Default value: 100.</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
+	// <p>Maximum storage per database for the plan (MB)</p><p>Default value: 100</p><p>Free: 100, Pro: 8192, Business: 153600.</p>
 	StorageQuotaMb *uint64 `json:"StorageQuotaMb,omitnil,omitempty" name:"StorageQuotaMb"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3103,7 +3103,7 @@ func (r *DescribeDatabaseQuotaResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDatabasesRequestParams struct {
-	// <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>Page number, starting from 1. Ignored if PageSize is not specified.</p>
@@ -3119,7 +3119,7 @@ type DescribeDatabasesRequestParams struct {
 type DescribeDatabasesRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
 	// <p>Page number, starting from 1. Ignored if PageSize is not specified.</p>
@@ -3159,7 +3159,7 @@ type DescribeDatabasesResponseParams struct {
 	// <p>Database list</p>
 	Databases []*Database `json:"Databases,omitnil,omitempty" name:"Databases"`
 
-	// <p>Total number of filtered entries, ignoring pagination</p>
+	// <p>Total number of filtered records, ignoring pagination</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3184,26 +3184,26 @@ func (r *DescribeDatabasesResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDeploymentLogRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Deployment ID</p>
+	// <p>Deployment ID.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 }
 
 type DescribeDeploymentLogRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Deployment ID</p>
+	// <p>Deployment ID.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 }
 
@@ -3230,7 +3230,7 @@ func (r *DescribeDeploymentLogRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeDeploymentLogResponseParams struct {
-	// <p>Build log address</p>
+	// <p>Build log URL.</p>
 	LogUrl *string `json:"LogUrl,omitnil,omitempty" name:"LogUrl"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3261,7 +3261,7 @@ type DescribeDeploymentsRequestParams struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Query by deployment ID</p>
+	// <p>Query by deployment ID.</p>
 	DeploymentIds []*string `json:"DeploymentIds,omitnil,omitempty" name:"DeploymentIds"`
 
 	// <p>Filter conditions.</p>
@@ -3295,7 +3295,7 @@ type DescribeDeploymentsRequest struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Query by deployment ID</p>
+	// <p>Query by deployment ID.</p>
 	DeploymentIds []*string `json:"DeploymentIds,omitnil,omitempty" name:"DeploymentIds"`
 
 	// <p>Filter conditions.</p>
@@ -3378,20 +3378,20 @@ func (r *DescribeDeploymentsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeEnvironmentsRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers zone ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
 type DescribeEnvironmentsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers zone ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
@@ -3420,7 +3420,7 @@ type DescribeEnvironmentsResponseParams struct {
 	// <p>Total.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// <p>Environment list</p>
+	// <p>List of environments.</p>
 	Environments []*Environment `json:"Environments,omitnil,omitempty" name:"Environments"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3445,50 +3445,50 @@ func (r *DescribeEnvironmentsResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeEventSubscriptionsRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Page number, starting from 1</p>
+	// <p>Page number, starting from 1.</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// <p>Number of entries per page. Valid values: 1 to 100</p>
+	// <p>Number of entries per page. Valid range: 1–100.</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// <p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+	// <p>Filters by project ID and returns records that subscribe to this project or to all projects.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+	// <p>Filters by event type and returns subscriptions that include this event type. Valid values are the same as EventTypes in CreateEventSubscriptions.</p>
 	EventType *string `json:"EventType,omitnil,omitempty" name:"EventType"`
 
-	// <p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+	// <p>Filters by notification method. Valid values: webhook (Webhook push) and internal (in-site message).</p>
 	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
 
-	// <p>Filter by enabled status</p>
+	// <p>Filters by enablement status.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 }
 
 type DescribeEventSubscriptionsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Page number, starting from 1</p>
+	// <p>Page number, starting from 1.</p>
 	PageNumber *int64 `json:"PageNumber,omitnil,omitempty" name:"PageNumber"`
 
-	// <p>Number of entries per page. Valid values: 1 to 100</p>
+	// <p>Number of entries per page. Valid range: 1–100.</p>
 	PageSize *int64 `json:"PageSize,omitnil,omitempty" name:"PageSize"`
 
-	// <p>Filter by project ID. Returns records that subscribe to the specified project or to all projects</p>
+	// <p>Filters by project ID and returns records that subscribe to this project or to all projects.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Filter by event type. Returns subscriptions that include the specified event type. Valid values are the same as EventTypes in CreateEventSubscriptions</p>
+	// <p>Filters by event type and returns subscriptions that include this event type. Valid values are the same as EventTypes in CreateEventSubscriptions.</p>
 	EventType *string `json:"EventType,omitnil,omitempty" name:"EventType"`
 
-	// <p>Filter by notification method. Valid values: webhook (Webhook push) and internal (internal message)</p>
+	// <p>Filters by notification method. Valid values: webhook (Webhook push) and internal (in-site message).</p>
 	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
 
-	// <p>Filter by enabled status</p>
+	// <p>Filters by enablement status.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 }
 
@@ -3550,16 +3550,16 @@ type DescribeKVBindingsRequestParams struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Filters by exact namespace ID. It must contain at least one non-whitespace character.</p>
+	// <p>Filters by the exact namespace ID. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Filters by exact project ID of the current site. It must contain at least one non-whitespace character.</p>
+	// <p>Filters by the exact project ID of the current site. It must contain at least one non-whitespace character.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
 	// <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Maximum number of rows to return per page. The value is an integer ranging from 1 to 100. Default value: 20.</p>
+	// <p>Maximum number of rows to return per page. The value is an integer from 1 to 100. Default value: 20.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3569,16 +3569,16 @@ type DescribeKVBindingsRequest struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Filters by exact namespace ID. It must contain at least one non-whitespace character.</p>
+	// <p>Filters by the exact namespace ID. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Filters by exact project ID of the current site. It must contain at least one non-whitespace character.</p>
+	// <p>Filters by the exact project ID of the current site. It must contain at least one non-whitespace character.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
 	// <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Maximum number of rows to return per page. The value is an integer ranging from 1 to 100. Default value: 20.</p>
+	// <p>Maximum number of rows to return per page. The value is an integer from 1 to 100. Default value: 20.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3607,10 +3607,10 @@ func (r *DescribeKVBindingsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKVBindingsResponseParams struct {
-	// <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+	// <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// <p>List of bindings on this page. If there are no results on this page, an empty array is returned.</p>
+	// <p>List of bindings on this page. If there are no results on this page, it is an empty array.</p>
 	Bindings []*KVBindingItem `json:"Bindings,omitnil,omitempty" name:"Bindings"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3638,16 +3638,16 @@ type DescribeKVKeysRequestParams struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Filter by key prefix. Omit this parameter to disable filtering. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+	// <p>Key prefix filter. Omit this parameter if no filtering is needed. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
 	Prefix *string `json:"Prefix,omitnil,omitempty" name:"Prefix"`
 
-	// <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit this parameter for the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as-is. Do not pass an empty string.</p>
+	// <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit it on the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as is. Do not pass an empty string.</p>
 	Cursor *string `json:"Cursor,omitnil,omitempty" name:"Cursor"`
 
-	// <p>Maximum number of keys to return per page. If omitted, the default value is 20. Valid range: 1–1000.</p>
+	// <p>Maximum number of keys to return per page. If omitted, the default value is 20. The value range is 1–1000.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3657,16 +3657,16 @@ type DescribeKVKeysRequest struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Filter by key prefix. Omit this parameter to disable filtering. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
+	// <p>Key prefix filter. Omit this parameter if no filtering is needed. If provided, it must be 1–512 bytes of UTF-8 text, with spaces preserved. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
 	Prefix *string `json:"Prefix,omitnil,omitempty" name:"Prefix"`
 
-	// <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit this parameter for the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as-is. Do not pass an empty string.</p>
+	// <p>Opaque pagination cursor. It must be 1–4096 bytes of UTF-8 text, and unpaired UTF-16 surrogates are not allowed. Omit it on the first page. For subsequent pages, pass the non-empty NextCursor from the previous page as is. Do not pass an empty string.</p>
 	Cursor *string `json:"Cursor,omitnil,omitempty" name:"Cursor"`
 
-	// <p>Maximum number of keys to return per page. If omitted, the default value is 20. Valid range: 1–1000.</p>
+	// <p>Maximum number of keys to return per page. If omitted, the default value is 20. The value range is 1–1000.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3695,10 +3695,10 @@ func (r *DescribeKVKeysRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKVKeysResponseParams struct {
-	// <p>List of matched key names, excluding values. If no key is matched, an empty array is returned.</p>
+	// <p>List of matched key names, excluding values. An empty array is returned if no key matches.</p>
 	Keys []*string `json:"Keys,omitnil,omitempty" name:"Keys"`
 
-	// <p>If there is a next page, pass this value as the Cursor for the next request. If this is the last page, this parameter is an empty string.</p>
+	// <p>If there is a next page, pass this value as the Cursor for the next request. It is an empty string on the last page.</p>
 	NextCursor *string `json:"NextCursor,omitnil,omitempty" name:"NextCursor"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3723,38 +3723,38 @@ func (r *DescribeKVKeysResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKVNamespacesRequestParams struct {
-	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character</p>
+	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Exact filter for namespace ID. It must contain at least one non-whitespace character</p>
+	// <p>Exact match filter for namespace ID. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Exact match filter by name. LIKE fuzzy match is not supported. It must contain 1–63 ASCII letters, digits, underscores, or hyphens</p>
+	// <p>Exact match filter by name. Fuzzy match with LIKE is not supported. The value must be 1–63 ASCII letters, digits, underscores, or hyphens.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default: 0</p>
+	// <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default: 20</p>
+	// <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default value: 20.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
 type DescribeKVNamespacesRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character</p>
+	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Exact filter for namespace ID. It must contain at least one non-whitespace character</p>
+	// <p>Exact match filter for namespace ID. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Exact match filter by name. LIKE fuzzy match is not supported. It must contain 1–63 ASCII letters, digits, underscores, or hyphens</p>
+	// <p>Exact match filter by name. Fuzzy match with LIKE is not supported. The value must be 1–63 ASCII letters, digits, underscores, or hyphens.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default: 0</p>
+	// <p>Offset from which to start returning rows (starting from 0, not a page number). Only non-negative safe integers are accepted. Default value: 0.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default: 20</p>
+	// <p>Maximum number of rows to return per page. The value must be an integer from 1 to 100. Default value: 20.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 }
 
@@ -3783,10 +3783,10 @@ func (r *DescribeKVNamespacesRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKVNamespacesResponseParams struct {
-	// <p>Total number of rows that meet all filter criteria, unaffected by Offset and Limit.</p>
+	// <p>Total number of rows that meet all filter conditions, unaffected by Offset and Limit.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// <p>List of namespaces on this page. If there are no results on this page, it is an empty array.</p>
+	// <p>List of namespaces on this page. If there are no results on this page, an empty array is returned.</p>
 	Namespaces []*KVNamespaceItem `json:"Namespaces,omitnil,omitempty" name:"Namespaces"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3814,7 +3814,7 @@ type DescribeKVRecordRequestParams struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
 	// <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
@@ -3827,7 +3827,7 @@ type DescribeKVRecordRequest struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>KV namespace ID under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
 	// <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
@@ -3857,10 +3857,10 @@ func (r *DescribeKVRecordRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribeKVRecordResponseParams struct {
-	// <p>true if the key exists; false only when the key is confirmed to not exist</p>
+	// <p>true if the key exists; false only if the key is confirmed not to exist</p>
 	Found *bool `json:"Found,omitnil,omitempty" name:"Found"`
 
-	// <p>Text if the key exists. Empty text is also considered a hit. null only when the key is confirmed to be missing</p>
+	// <p>Text if the key exists, and empty text is also considered a hit; null only if the key is confirmed missing</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3917,7 +3917,7 @@ func (r *DescribePlatformMiddlewareRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type DescribePlatformMiddlewareResponseParams struct {
-	// <p>List of middleware.</p>
+	// <p>Middleware list.</p>
 	Scripts []*MiddlewareScript `json:"Scripts,omitnil,omitempty" name:"Scripts"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -3990,10 +3990,10 @@ type DescribePlatformMiddlewareTokenResponseParams struct {
 	// <p>Actual upload path, which is passed in when calling ModifyPlatformMiddleware.</p>
 	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
 
-	// <p>Tencent Cloud COS bucket temporary secret ID.</p>
+	// <p>Temporary secret ID of the Tencent Cloud COS bucket.</p>
 	TmpSecretId *string `json:"TmpSecretId,omitnil,omitempty" name:"TmpSecretId"`
 
-	// <p>Tencent Cloud COS bucket temporary secret Key.</p>
+	// <p>Temporary secret Key of the Tencent Cloud COS bucket.</p>
 	TmpSecretKey *string `json:"TmpSecretKey,omitnil,omitempty" name:"TmpSecretKey"`
 
 	// <p>Tencent Cloud COS Token.</p>
@@ -4027,20 +4027,20 @@ func (r *DescribePlatformMiddlewareTokenResponse) FromJsonString(s string) error
 
 // Predefined struct for user
 type DescribeProjectDatabasesRequestParams struct {
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID.</p><p>Project ID.</p>
+	// <p>Project ID.</p><p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
 type DescribeProjectDatabasesRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID.</p><p>Project ID.</p>
+	// <p>Project ID.</p><p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 }
 
@@ -4069,7 +4069,7 @@ type DescribeProjectDatabasesResponseParams struct {
 	// <p>Undeleted databases bound to the project.</p><p>Bound databases</p>
 	Databases []*ProjectDatabase `json:"Databases,omitnil,omitempty" name:"Databases"`
 
-	// <p>Total number of matched entries.</p><p>Total number of entries</p>
+	// <p>Total number of matched entries.</p><p>Total count</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4100,7 +4100,7 @@ type DescribeProjectEnvsRequestParams struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Only return the variables of the environment slug</p>
+	// <p>Only return variables for this environment slug.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
@@ -4113,7 +4113,7 @@ type DescribeProjectEnvsRequest struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Only return the variables of the environment slug</p>
+	// <p>Only return variables for this environment slug.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
@@ -4168,25 +4168,25 @@ type DescribeProjectsRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
+	// <p>Page offset, starting from 0. The backend skips Offset * Limit records.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Number of items per page. Maximum value: 100.</p>
+	// <p>Number of entries per page. Maximum value: 100.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
+	// <p>Filter conditions. Valid values of Name: ProjectId, Name, Status, and Provider.</p>
 	Filters []*ProjectFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>Query by project ID</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
+	// <p>Sorting field. Valid values: CreatedOn and ModifiedOn. Default value: CreatedOn.</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
+	// <p>Sorting order. Valid values: Asc, Desc, ASC, and DESC. Default value: DESC.</p>
 	OrderType *string `json:"OrderType,omitnil,omitempty" name:"OrderType"`
 
-	// <p>Source. Only return the Upload project on drop</p>
+	// <p>Source. Only Upload projects are returned when the value is drop.</p>
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
 	// <p>Fuzzy search by project name</p>
@@ -4199,25 +4199,25 @@ type DescribeProjectsRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Page number offset, starting from 0. The backend skips Offset * Limit entries</p>
+	// <p>Page offset, starting from 0. The backend skips Offset * Limit records.</p>
 	Offset *int64 `json:"Offset,omitnil,omitempty" name:"Offset"`
 
-	// <p>Number of items per page. Maximum value: 100.</p>
+	// <p>Number of entries per page. Maximum value: 100.</p>
 	Limit *int64 `json:"Limit,omitnil,omitempty" name:"Limit"`
 
-	// <p>Filter criteria. Name parameter values: ProjectId, Name, Status, Provider</p>
+	// <p>Filter conditions. Valid values of Name: ProjectId, Name, Status, and Provider.</p>
 	Filters []*ProjectFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
 	// <p>Query by project ID</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>Sorting field. CreatedOn, ModifiedOn. Default: CreatedOn</p>
+	// <p>Sorting field. Valid values: CreatedOn and ModifiedOn. Default value: CreatedOn.</p>
 	OrderBy *string `json:"OrderBy,omitnil,omitempty" name:"OrderBy"`
 
-	// <p>Sorting order. Asc, Desc, ASC, DESC. Default: DESC</p>
+	// <p>Sorting order. Valid values: Asc, Desc, ASC, and DESC. Default value: DESC.</p>
 	OrderType *string `json:"OrderType,omitnil,omitempty" name:"OrderType"`
 
-	// <p>Source. Only return the Upload project on drop</p>
+	// <p>Source. Only Upload projects are returned when the value is drop.</p>
 	Source *string `json:"Source,omitnil,omitempty" name:"Source"`
 
 	// <p>Fuzzy search by project name</p>
@@ -4256,7 +4256,7 @@ type DescribeProjectsResponseParams struct {
 	// <p>Total.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// <p>Project list</p>
+	// <p>List of projects.</p>
 	Projects []*Project `json:"Projects,omitnil,omitempty" name:"Projects"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4284,22 +4284,22 @@ type DescribeTimingFunctionAnalysisDataRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 with a time zone</p>
+	// <p>Start time in ISO 8601 format with a time zone.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 with a time zone</p>
+	// <p>End time in ISO 8601 format with a time zone.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, day</p>
+	// <p>Time granularity: min, 5min, hour, and day.</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+	// <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics.</p>
 	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
 
 	// <p>List of filter conditions</p>
 	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Statistical region: global, mainland, overseas</p>
+	// <p>Statistical region: global, mainland, and overseas.</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
 	// <p>Project ID</p>
@@ -4318,22 +4318,22 @@ type DescribeTimingFunctionAnalysisDataRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 with a time zone</p>
+	// <p>Start time in ISO 8601 format with a time zone.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 with a time zone</p>
+	// <p>End time in ISO 8601 format with a time zone.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, day</p>
+	// <p>Time granularity: min, 5min, hour, and day.</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics</p>
+	// <p>List of metric names: function_requestCount, function_cpuCostTime, function_wallClockTime, and p50/p90/p99 percentile metrics.</p>
 	MetricNames []*string `json:"MetricNames,omitnil,omitempty" name:"MetricNames"`
 
 	// <p>List of filter conditions</p>
 	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Statistical region: global, mainland, overseas</p>
+	// <p>Statistical region: global, mainland, and overseas.</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
 	// <p>Project ID</p>
@@ -4404,16 +4404,16 @@ type DescribeTimingFunctionRequestCountDataRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 format with timezone</p>
+	// <p>Start time in ISO 8601 format with time zone.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 format with timezone</p>
+	// <p>End time in ISO 8601 format with time zone.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, day</p>
+	// <p>Time granularity: min, 5min, hour, and day.</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>Statistical region: global, mainland, overseas</p>
+	// <p>Statistical region: global, mainland, and overseas.</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
 	// <p>Project ID</p>
@@ -4432,16 +4432,16 @@ type DescribeTimingFunctionRequestCountDataRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 format with timezone</p>
+	// <p>Start time in ISO 8601 format with time zone.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 format with timezone</p>
+	// <p>End time in ISO 8601 format with time zone.</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, day</p>
+	// <p>Time granularity: min, 5min, hour, and day.</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
-	// <p>Statistical region: global, mainland, overseas</p>
+	// <p>Statistical region: global, mainland, and overseas.</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
 	// <p>Project ID</p>
@@ -4482,7 +4482,7 @@ func (r *DescribeTimingFunctionRequestCountDataRequest) FromJsonString(s string)
 
 // Predefined struct for user
 type DescribeTimingFunctionRequestCountDataResponseParams struct {
-	// <p>Three curves: Total requests/successful executions/failed executions</p>
+	// <p>Three curves: total requests, successful executions, and abnormal executions.</p>
 	Data []*GroupedTypeValueItem `json:"Data,omitnil,omitempty" name:"Data"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4510,28 +4510,28 @@ type DescribeTimingL7StatusCategoryDataRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 format with a time zone</p>
+	// <p>Start time, in ISO 8601 format with time zone</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 format with a time zone</p>
+	// <p>End time, in ISO 8601 format with time zone</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, and day</p>
+	// <p>Time granularity: min, 5min, hour, day</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
 	// <p>List of filter conditions</p>
 	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Statistical region: global, mainland, and overseas</p>
+	// <p>Statistical region: global, mainland, overseas</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// <p>Project ID, used to filter by a single project</p>
+	// <p>Project ID, filter by a single project</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
 	// <p>Deployment environment slug</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
-	// <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+	// <p>Specified list of domain names (takes precedence over automatic domain lookup by ProjectId)</p>
 	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
 }
 
@@ -4541,28 +4541,28 @@ type DescribeTimingL7StatusCategoryDataRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 format with a time zone</p>
+	// <p>Start time, in ISO 8601 format with time zone</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 format with a time zone</p>
+	// <p>End time, in ISO 8601 format with time zone</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, and day</p>
+	// <p>Time granularity: min, 5min, hour, day</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
 	// <p>List of filter conditions</p>
 	Filters []*AnalysisFilter `json:"Filters,omitnil,omitempty" name:"Filters"`
 
-	// <p>Statistical region: global, mainland, and overseas</p>
+	// <p>Statistical region: global, mainland, overseas</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// <p>Project ID, used to filter by a single project</p>
+	// <p>Project ID, filter by a single project</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
 	// <p>Deployment environment slug</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
-	// <p>List of specified domain names (takes precedence over automatic domain lookup by ProjectId)</p>
+	// <p>Specified list of domain names (takes precedence over automatic domain lookup by ProjectId)</p>
 	Hosts []*string `json:"Hosts,omitnil,omitempty" name:"Hosts"`
 }
 
@@ -4626,7 +4626,7 @@ type DescribeZoneCustomDomainsRequestParams struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Only query these domain names. If not passed, return the domain name under the project.</p>
+	// <p>Only query these domains. If not specified, all domains under the project are returned.</p>
 	CustomDomains []*CustomDomainInput `json:"CustomDomains,omitnil,omitempty" name:"CustomDomains"`
 }
 
@@ -4639,7 +4639,7 @@ type DescribeZoneCustomDomainsRequest struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Only query these domain names. If not passed, return the domain name under the project.</p>
+	// <p>Only query these domains. If not specified, all domains under the project are returned.</p>
 	CustomDomains []*CustomDomainInput `json:"CustomDomains,omitnil,omitempty" name:"CustomDomains"`
 }
 
@@ -4669,7 +4669,7 @@ type DescribeZoneCustomDomainsResponseParams struct {
 	// <p>Total.</p>
 	TotalCount *int64 `json:"TotalCount,omitnil,omitempty" name:"TotalCount"`
 
-	// <p>Domain name list.</p>
+	// <p>Domain list.</p>
 	PagesDomains []*ZoneDomain `json:"PagesDomains,omitnil,omitempty" name:"PagesDomains"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -4697,13 +4697,13 @@ type DescribeZoneL7AnalysisDataRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+	// <p>Start time in ISO 8601 format with time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 format with a time zone</p>
+	// <p>End time in ISO 8601 format with time zone</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, and day</p>
+	// <p>Time granularity: min, 5min, hour, day</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
 	// <p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
@@ -4716,13 +4716,13 @@ type DescribeZoneL7AnalysisDataRequest struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Start time in ISO 8601 format with a time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
+	// <p>Start time in ISO 8601 format with time zone, for example, 2026-12-08T15:00:00+08:00. The maximum span is 32 days.</p>
 	StartTime *string `json:"StartTime,omitnil,omitempty" name:"StartTime"`
 
-	// <p>End time in ISO 8601 format with a time zone</p>
+	// <p>End time in ISO 8601 format with time zone</p>
 	EndTime *string `json:"EndTime,omitnil,omitempty" name:"EndTime"`
 
-	// <p>Time granularity: min, 5min, hour, and day</p>
+	// <p>Time granularity: min, 5min, hour, day</p>
 	Interval *string `json:"Interval,omitnil,omitempty" name:"Interval"`
 
 	// <p>List of metric names, such as l7Flow_flux, l7Flow_request, and l7Flow_bandwidth</p>
@@ -4778,30 +4778,30 @@ func (r *DescribeZoneL7AnalysisDataResponse) FromJsonString(s string) error {
 }
 
 type DnsVerification struct {
-	// <p>Record type, TXT</p>
+	// <p>Record type. Valid value: TXT.</p>
 	RecordType *string `json:"RecordType,omitnil,omitempty" name:"RecordType"`
 
-	// <p>Host record</p>
+	// <p>Host record.</p>
 	Subdomain *string `json:"Subdomain,omitnil,omitempty" name:"Subdomain"`
 
-	// <p>Record value</p>
+	// <p>Record value.</p>
 	RecordValue *string `json:"RecordValue,omitnil,omitempty" name:"RecordValue"`
 }
 
 type EnvVar struct {
-	// <p>Variable name, up to 255 characters.</p>
+	// <p>Variable name, up to 255 characters</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// <p>Variable value, up to 1000 characters.</p>
+	// <p>Variable value, up to 1000 characters</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
 	// <p>Variable ID. Do not pass this parameter when creating.</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>Remarks, up to 255 characters.</p>
+	// <p>Remarks, up to 255 characters</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// <p>slug of the effective environment, such as Production and Preview. Environments of multiple rows with the same Key cannot overlap.</p>
+	// <p>slug of the environment where the variable takes effect, such as Production and Preview. Environments of multiple lines with the same Key cannot overlap.</p>
 	Env []*string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
@@ -4815,13 +4815,13 @@ type Environment struct {
 	// <p>Production,Preview,Custom</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Associate a branch. Wildcards are supported.</p>
+	// <p>Associated branch. Wildcards are supported.</p>
 	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
 
-	// <p>Whether to deploy automatically. Production is always true</p>
+	// <p>Indicates whether to deploy automatically. The value is always true for Production.</p>
 	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
 
-	// <p>Bound custom domain name</p>
+	// <p>Bound custom domain name.</p>
 	CustomDomains []*string `json:"CustomDomains,omitnil,omitempty" name:"CustomDomains"`
 
 	// <p>Environment variable.</p>
@@ -4835,62 +4835,62 @@ type Environment struct {
 }
 
 type EnvironmentEnvVar struct {
-	// <p>Variable ID</p>
+	// <p>Variable ID.</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>Variable name</p>
+	// <p>Variable name.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// <p>Variable value</p>
+	// <p>Variable value.</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
 	// <p>Remarks.</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 
-	// <p>Effective environment slug</p>
+	// <p>slug of the environment where the variable takes effect.</p>
 	Env []*string `json:"Env,omitnil,omitempty" name:"Env"`
 }
 
 type EnvironmentVariableInput struct {
-	// <p>Environment variable ID. Only used by ModifyEnvironment: Passing the ID of an existing variable modifies the variable by ID (the Key can be changed). CreateEnvironment ignores this field</p>
+	// <p>Environment variable ID. Only used by ModifyEnvironment: Pass in the ID of an existing variable to modify it by ID (Key can be changed); CreateEnvironment ignores this field.</p>
 	Id *int64 `json:"Id,omitnil,omitempty" name:"Id"`
 
-	// <p>Variable name, up to 255 characters, and must be unique within the same request</p>
+	// <p>Variable name, up to 255 characters, must be unique within the same request.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
-	// <p>Variable value, up to 1,000 characters</p>
+	// <p>Variable value, up to 1000 characters.</p>
 	Value *string `json:"Value,omitnil,omitempty" name:"Value"`
 
-	// <p>Remarks, up to 255 characters</p>
+	// <p>Remarks, up to 255 characters.</p>
 	Comment *string `json:"Comment,omitnil,omitempty" name:"Comment"`
 }
 
 type EventSubscription struct {
-	// <p>Subscription ID</p>
+	// <p>Subscription ID.</p>
 	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
 
-	// <p>Site ID</p>
+	// <p>Site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>List of subscribed project IDs. null indicates all projects under the site are subscribed</p>
+	// <p>List of project IDs subscribed. A null value indicates all projects under the site are subscribed.</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>List of subscribed event types</p>
+	// <p>List of subscribed event types.</p>
 	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
 
-	// <p>Notification method: webhook (Webhook push) or internal (inbox message)</p>
+	// <p>Notification method: webhook (Webhook push) or internal (in-site message).</p>
 	NotificationType *string `json:"NotificationType,omitnil,omitempty" name:"NotificationType"`
 
-	// <p>Webhook push URL. null for non-webhook methods</p>
+	// <p>Webhook push URL. It is null for non-webhook methods.</p>
 	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
 
 	// <p>Whether to enable.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 
-	// <p>Creation time in ISO 8601 format (UTC)</p>
+	// <p>Creation time in ISO 8601 format (UTC).</p>
 	CreatedAt *string `json:"CreatedAt,omitnil,omitempty" name:"CreatedAt"`
 
-	// <p>Update time in ISO 8601 format (UTC)</p>
+	// <p>Update time in ISO 8601 format (UTC).</p>
 	UpdatedAt *string `json:"UpdatedAt,omitnil,omitempty" name:"UpdatedAt"`
 }
 
@@ -4899,7 +4899,7 @@ type ExecuteDatabaseStatementRequestParams struct {
 	// <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+	// <p>Only ADMIN is supported. The historical lowercase admin is also compatible.</p>
 	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 
 	// <p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>
@@ -4908,7 +4908,7 @@ type ExecuteDatabaseStatementRequestParams struct {
 	// <p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>
 	Parameters *string `json:"Parameters,omitnil,omitempty" name:"Parameters"`
 
-	// <p>Workspace ID. It must belong to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 }
 
@@ -4918,7 +4918,7 @@ type ExecuteDatabaseStatementRequest struct {
 	// <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Only ADMIN is supported. The lowercase admin is compatible for backward compatibility.</p>
+	// <p>Only ADMIN is supported. The historical lowercase admin is also compatible.</p>
 	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 
 	// <p>SQL statement to execute, up to 10,000 characters. When executed through the console, each statement has a timeout of 15 seconds and returns up to 200 rows.</p>
@@ -4927,7 +4927,7 @@ type ExecuteDatabaseStatementRequest struct {
 	// <p>Binding parameters, as a JSON array string. Only one SQL statement is allowed when this parameter is used.</p>
 	Parameters *string `json:"Parameters,omitnil,omitempty" name:"Parameters"`
 
-	// <p>Workspace ID. It must belong to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 }
 
@@ -4956,10 +4956,10 @@ func (r *ExecuteDatabaseStatementRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ExecuteDatabaseStatementResponseParams struct {
-	// <p>ID of the platform-managed PostgreSQL database.</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Actual execution scope. ADMIN is returned.</p>
+	// <p>Actual execution scope. The value ADMIN is returned.</p>
 	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 
 	// <p>PostgreSQL command tag of the last statement.</p>
@@ -4971,7 +4971,7 @@ type ExecuteDatabaseStatementResponseParams struct {
 	// <p>Row results of the last statement, as a JSON array string.</p>
 	Rows *string `json:"Rows,omitnil,omitempty" name:"Rows"`
 
-	// <p>Indicates whether the results of the last statement are truncated.</p>
+	// <p>Whether the result of the last statement is truncated.</p>
 	Truncated *bool `json:"Truncated,omitnil,omitempty" name:"Truncated"`
 
 	// <p>JSON array string of row-by-row results. The decoded Rows is an array.</p>
@@ -4998,43 +4998,43 @@ func (r *ExecuteDatabaseStatementResponse) FromJsonString(s string) error {
 }
 
 type FileVerification struct {
-	// <p>Verification file path</p>
+	// <p>Verification file path.</p>
 	Path *string `json:"Path,omitnil,omitempty" name:"Path"`
 
-	// <p>Verify file content</p>
+	// <p>Verification file content.</p>
 	Content *string `json:"Content,omitnil,omitempty" name:"Content"`
 }
 
 type ForceRedirectConfig struct {
-	// <p>on or off</p>
+	// on or off
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// <p>301,302,307,308</p>
+	// 301,302,307,308
 	RedirectStatusCode *int64 `json:"RedirectStatusCode,omitnil,omitempty" name:"RedirectStatusCode"`
 }
 
 type GroupedTypeValueItem struct {
-	// <p>Group identifier, such as 1XX–5XX or total/ok/exception</p>
+	// <p>Group identifier, such as 1XX–5XX or total/ok/exception.</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Curve legend name</p>
+	// <p>Legend name of the curve.</p>
 	Legend *string `json:"Legend,omitnil,omitempty" name:"Legend"`
 
-	// <p>List of metric time series in this group</p>
+	// <p>List of metric time series in this group.</p>
 	TypeValue []*MetricTypeValue `json:"TypeValue,omitnil,omitempty" name:"TypeValue"`
 }
 
 type HstsConfig struct {
-	// <p>on or off</p>
+	// on or off
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 
-	// <p>Valid period in seconds.</p>
+	// Validity period, in seconds
 	MaxAge *int64 `json:"MaxAge,omitnil,omitempty" name:"MaxAge"`
 
-	// <p>on or off</p>
+	// on or off
 	IncludeSubDomains *string `json:"IncludeSubDomains,omitnil,omitempty" name:"IncludeSubDomains"`
 
-	// <p>on or off</p>
+	// on or off
 	Preload *string `json:"Preload,omitnil,omitempty" name:"Preload"`
 }
 
@@ -5045,15 +5045,15 @@ type KVBindingItem struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Name of the variable bound to this namespace in the project</p>
+	// <p>Name of the variable bound to this namespace in the project.</p>
 	VarName *string `json:"VarName,omitnil,omitempty" name:"VarName"`
 }
 
 type KVNamespaceItem struct {
-	// <p>Namespace ID</p>
+	// <p>Namespace ID.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>Namespace name</p>
+	// <p>Namespace name.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 }
 
@@ -5066,16 +5066,16 @@ type MetricTypeValue struct {
 	// <p>Metric name.</p>
 	MetricName *string `json:"MetricName,omitnil,omitempty" name:"MetricName"`
 
-	// <p>Cumulative value over the interval</p>
+	// <p>Cumulative value over the interval.</p>
 	Sum *float64 `json:"Sum,omitnil,omitempty" name:"Sum"`
 
-	// <p>Maximum value over the interval</p>
+	// <p>Maximum value over the interval.</p>
 	Max *float64 `json:"Max,omitnil,omitempty" name:"Max"`
 
-	// <p>Average value over the interval</p>
+	// <p>Average value over the interval.</p>
 	Avg *float64 `json:"Avg,omitnil,omitempty" name:"Avg"`
 
-	// <p>Time series detail points</p>
+	// <p>Time series data points.</p>
 	Detail []*TimingDetail `json:"Detail,omitnil,omitempty" name:"Detail"`
 }
 
@@ -5101,13 +5101,13 @@ type ModifyDatabaseBindingRequestParams struct {
 	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Project ID.</p><p>Project ID</p>
+	// <p>Project ID.</p><p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+	// <p>Environment variable prefix, which must start with a letter and can contain only letters, digits, and underscores. It can contain up to 63 characters and must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 }
 
@@ -5117,13 +5117,13 @@ type ModifyDatabaseBindingRequest struct {
 	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
+	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Project ID.</p><p>Project ID</p>
+	// <p>Project ID.</p><p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variable prefix. It must start with a letter and can contain only letters, digits, and underscores, with a maximum length of 63 characters. It must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project</p>
+	// <p>Environment variable prefix, which must start with a letter and can contain only letters, digits, and underscores. It can contain up to 63 characters and must be unique within a project.</p><p>New environment variable prefix. ^[A-Za-z][A-Za-z0-9_]{0,62}$, unique within a project.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 }
 
@@ -5160,7 +5160,7 @@ type ModifyDatabaseBindingResponseParams struct {
 	// <p>Project ID.</p><p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Bound environment variable prefix.</p><p>Alias.</p>
+	// <p>Prefix of the bound environment variable.</p><p>Alias.</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5184,51 +5184,147 @@ func (r *ModifyDatabaseBindingResponse) FromJsonString(s string) error {
 }
 
 // Predefined struct for user
-type ModifyEnvironmentRequestParams struct {
+type ModifyDomainHttpConfigRequestParams struct {
 	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Domain name whose HTTP configuration is to be modified</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>IPv6 switch</p>
+	Ipv6 *SwitchConfig `json:"Ipv6,omitnil,omitempty" name:"Ipv6"`
+
+	// <p>HTTP/2 switch</p>
+	Http2 *SwitchConfig `json:"Http2,omitnil,omitempty" name:"Http2"`
+
+	// <p>OCSP stapling switch</p>
+	OcspStapling *SwitchConfig `json:"OcspStapling,omitnil,omitempty" name:"OcspStapling"`
+
+	// <p>Forced HTTPS redirect</p>
+	ForceRedirect *ForceRedirectConfig `json:"ForceRedirect,omitnil,omitempty" name:"ForceRedirect"`
+
+	// <p>HSTS configuration</p>
+	Hsts *HstsConfig `json:"Hsts,omitnil,omitempty" name:"Hsts"`
+}
+
+type ModifyDomainHttpConfigRequest struct {
+	*tchttp.BaseRequest
+	
+	// <p>Makers site ID</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Domain name whose HTTP configuration is to be modified</p>
+	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
+
+	// <p>IPv6 switch</p>
+	Ipv6 *SwitchConfig `json:"Ipv6,omitnil,omitempty" name:"Ipv6"`
+
+	// <p>HTTP/2 switch</p>
+	Http2 *SwitchConfig `json:"Http2,omitnil,omitempty" name:"Http2"`
+
+	// <p>OCSP stapling switch</p>
+	OcspStapling *SwitchConfig `json:"OcspStapling,omitnil,omitempty" name:"OcspStapling"`
+
+	// <p>Forced HTTPS redirect</p>
+	ForceRedirect *ForceRedirectConfig `json:"ForceRedirect,omitnil,omitempty" name:"ForceRedirect"`
+
+	// <p>HSTS configuration</p>
+	Hsts *HstsConfig `json:"Hsts,omitnil,omitempty" name:"Hsts"`
+}
+
+func (r *ModifyDomainHttpConfigRequest) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDomainHttpConfigRequest) FromJsonString(s string) error {
+	f := make(map[string]interface{})
+	if err := json.Unmarshal([]byte(s), &f); err != nil {
+		return err
+	}
+	delete(f, "ZoneId")
+	delete(f, "Domain")
+	delete(f, "Ipv6")
+	delete(f, "Http2")
+	delete(f, "OcspStapling")
+	delete(f, "ForceRedirect")
+	delete(f, "Hsts")
+	if len(f) > 0 {
+		return tcerr.NewTencentCloudSDKError("ClientError.BuildRequestError", "ModifyDomainHttpConfigRequest has unknown keys!", "")
+	}
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyDomainHttpConfigResponseParams struct {
+	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
+	RequestId *string `json:"RequestId,omitnil,omitempty" name:"RequestId"`
+}
+
+type ModifyDomainHttpConfigResponse struct {
+	*tchttp.BaseResponse
+	Response *ModifyDomainHttpConfigResponseParams `json:"Response"`
+}
+
+func (r *ModifyDomainHttpConfigResponse) ToJsonString() string {
+    b, _ := json.Marshal(r)
+    return string(b)
+}
+
+// FromJsonString It is highly **NOT** recommended to use this function
+// because it has no param check, nor strict type check
+func (r *ModifyDomainHttpConfigResponse) FromJsonString(s string) error {
+	return json.Unmarshal([]byte(s), &r)
+}
+
+// Predefined struct for user
+type ModifyEnvironmentRequestParams struct {
+	// <p>Makers site ID.</p>
+	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
+
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
+	// <p>ID of the environment to modify (case-insensitive). Valid values for built-in environments: Production and Preview.</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 
-	// <p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
+	// <p>Environment name, 2–32 characters. Built-in environments cannot be modified.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
+	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project.</p>
 	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
 
-	// <p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
+	// <p>Indicates whether to automatically deploy when associated branches are pushed. This parameter does not take effect for the Production environment.</p>
 	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
 
-	// <p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
+	// <p>Environment-specific environment variables. If not passed, the existing variables remain unchanged. If passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added.</p>
 	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
 type ModifyEnvironmentRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Identifier of the environment to modify (case-insensitive). Built-in environments: Production and Preview</p>
+	// <p>ID of the environment to modify (case-insensitive). Valid values for built-in environments: Production and Preview.</p>
 	Slug *string `json:"Slug,omitnil,omitempty" name:"Slug"`
 
-	// <p>Environment name, 2 to 32 characters. Built-in environments cannot be modified</p>
+	// <p>Environment name, 2–32 characters. Built-in environments cannot be modified.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project</p>
+	// <p>List of associated Git branch rules. glob wildcards are supported, and each rule can contain up to 255 characters. Passing this parameter replaces the entire list, and the rules cannot overlap with those of other environments in the project.</p>
 	Branches []*string `json:"Branches,omitnil,omitempty" name:"Branches"`
 
-	// <p>Indicates whether to deploy automatically when associated branches are pushed. This parameter does not take effect for the Production environment</p>
+	// <p>Indicates whether to automatically deploy when associated branches are pushed. This parameter does not take effect for the Production environment.</p>
 	AutoDeploy *bool `json:"AutoDeploy,omitnil,omitempty" name:"AutoDeploy"`
 
-	// <p>Environment-specific environment variables. If this parameter is not passed, the variables remain unchanged. If it is passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added</p>
+	// <p>Environment-specific environment variables. If not passed, the existing variables remain unchanged. If passed (including an empty array), all variables are replaced: Variables not in the list are deleted, and new keys are added.</p>
 	EnvVars []*EnvironmentVariableInput `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
@@ -5281,50 +5377,50 @@ func (r *ModifyEnvironmentResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyEventSubscriptionsRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+	// <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions.</p>
 	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
 
-	// <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+	// <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the existing list is replaced as a whole. If not specified, the list remains unchanged.</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+	// <p>List of subscribed event types. If specified, at least one event type is required and the existing list is replaced as a whole. If not specified, the list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued).</p>
 	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
 
-	// <p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+	// <p>Webhook push URL, up to 500 characters. If not specified, it remains unchanged.</p>
 	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
 
-	// <p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+	// <p>Webhook authentication Token, 8 to 128 characters in length. If not specified, it remains unchanged.</p>
 	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
 
-	// <p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+	// <p>Whether to enable the subscription. If not specified, it remains unchanged.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 }
 
 type ModifyEventSubscriptionsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions</p>
+	// <p>ID of the subscription to modify, that is, the SubscriptionId returned by CreateEventSubscriptions / DescribeEventSubscriptions.</p>
 	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
 
-	// <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the entire list is replaced. If not specified, the existing list remains unchanged</p>
+	// <p>List of subscribed project IDs. Each ID is 6 to 64 characters in length. If specified, the existing list is replaced as a whole. If not specified, the list remains unchanged.</p>
 	ProjectIds []*string `json:"ProjectIds,omitnil,omitempty" name:"ProjectIds"`
 
-	// <p>List of subscribed event types. If specified, at least 1 event type is required and the entire list is replaced. If not specified, the existing list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued)</p>
+	// <p>List of subscribed event types. If specified, at least one event type is required and the existing list is replaced as a whole. If not specified, the list remains unchanged. Valid values: deployment.created (deployment created), deployment.building (deployment building), deployment.succeeded (deployment succeeded), deployment.failed (deployment failed), deployment.promoted (deployment promoted), project.created (project created), project.deleted (project deleted), project.updated (project updated), domain.added (domain added), domain.verified (domain verified), domain.ssl.issued (domain certificate issued).</p>
 	EventTypes []*string `json:"EventTypes,omitnil,omitempty" name:"EventTypes"`
 
-	// <p>Webhook push URL, up to 500 characters in length. If not specified, the existing URL remains unchanged</p>
+	// <p>Webhook push URL, up to 500 characters. If not specified, it remains unchanged.</p>
 	TargetUrl *string `json:"TargetUrl,omitnil,omitempty" name:"TargetUrl"`
 
-	// <p>Webhook authentication token, 8 to 128 characters in length. If not specified, the existing token remains unchanged</p>
+	// <p>Webhook authentication Token, 8 to 128 characters in length. If not specified, it remains unchanged.</p>
 	WebhookToken *string `json:"WebhookToken,omitnil,omitempty" name:"WebhookToken"`
 
-	// <p>Whether to enable the subscription. If not specified, the existing setting remains unchanged</p>
+	// <p>Whether to enable the subscription. If not specified, it remains unchanged.</p>
 	IsActive *bool `json:"IsActive,omitnil,omitempty" name:"IsActive"`
 }
 
@@ -5355,7 +5451,7 @@ func (r *ModifyEventSubscriptionsRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyEventSubscriptionsResponseParams struct {
-	// <p>ID of the modified subscription</p>
+	// <p>ID of the modified subscription.</p>
 	SubscriptionId *string `json:"SubscriptionId,omitnil,omitempty" name:"SubscriptionId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5386,7 +5482,7 @@ type ModifyPlatformMiddlewareRequestParams struct {
 	// <p>Name of the uploaded middleware file.</p>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to use the above API to query the COS temporary secret key and then upload the middleware content to the platform COS bucket.</p>
+	// <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to query the COS temporary key using the above API and then upload the middleware content to the platform COS bucket.</p>
 	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
 }
 
@@ -5399,7 +5495,7 @@ type ModifyPlatformMiddlewareRequest struct {
 	// <p>Name of the uploaded middleware file.</p>
 	FileName *string `json:"FileName,omitnil,omitempty" name:"FileName"`
 
-	// <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to use the above API to query the COS temporary secret key and then upload the middleware content to the platform COS bucket.</p>
+	// <p>SourceKey returned by DescribePlatformMiddlewareToken.<br>Before calling this API, make sure to query the COS temporary key using the above API and then upload the middleware content to the platform COS bucket.</p>
 	SourceKey *string `json:"SourceKey,omitnil,omitempty" name:"SourceKey"`
 }
 
@@ -5463,26 +5559,26 @@ func (r *ModifyPlatformMiddlewareResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type ModifyProjectEnvsRequestParams struct {
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variable to write to</p>
+	// <p>Environment variables to write.</p>
 	EnvVars []*EnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
 type ModifyProjectEnvsRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID</p>
+	// <p>Makers site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Environment variable to write to</p>
+	// <p>Environment variables to write.</p>
 	EnvVars []*EnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 }
 
@@ -5661,7 +5757,7 @@ type ModifyZoneCustomDomainEnvRequestParams struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Domain name.</p>
+	// <p>Domain name</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// <p>Target environment slug</p>
@@ -5677,7 +5773,7 @@ type ModifyZoneCustomDomainEnvRequest struct {
 	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Domain name.</p>
+	// <p>Domain name</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// <p>Target environment slug</p>
@@ -5711,7 +5807,7 @@ type ModifyZoneCustomDomainEnvResponseParams struct {
 	// <p>Domain name.</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
-	// <p>Environment slug after toggling</p>
+	// <p>slug of the environment after switching.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -5735,7 +5831,7 @@ func (r *ModifyZoneCustomDomainEnvResponse) FromJsonString(s string) error {
 }
 
 type NsVerification struct {
-	// <p>NS server</p>
+	// <p>NS server.</p>
 	NameServers []*string `json:"NameServers,omitnil,omitempty" name:"NameServers"`
 }
 
@@ -5751,85 +5847,85 @@ type OwnershipVerification struct {
 }
 
 type Project struct {
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
 	// <p>Project name.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
-	// <p>Project status. Normal, Ban, Unlink, Process, Pending, Offline</p>
+	// <p>Project status. Valid values: Normal, Ban, Unlink, Process, Pending, and Offline.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Site ID</p>
+	// <p>Site ID.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Acceleration region. mainland, overseas, global</p>
+	// <p>Acceleration region. Valid values: mainland, overseas, and global.</p>
 	Area *string `json:"Area,omitnil,omitempty" name:"Area"`
 
-	// <p>Code source. Github, Gitee, Coding, Upload, Gitlab, Bitbucket, Cnb</p>
+	// <p>Code source. Valid values: Github, Gitee, Coding, Upload, Gitlab, Bitbucket, and Cnb.</p>
 	Provider *string `json:"Provider,omitnil,omitempty" name:"Provider"`
 
-	// <p>Create Source. Template, Custom, CLI, Guest</p>
+	// <p>Creation source. Valid values: Template, Custom, CLI, and Guest.</p>
 	Channel *string `json:"Channel,omitnil,omitempty" name:"Channel"`
 
 	// <p>Preset domain name.</p>
 	PresetDomain *string `json:"PresetDomain,omitnil,omitempty" name:"PresetDomain"`
 
-	// <p>Preset domain name status</p>
+	// <p>Preset domain name status.</p>
 	PresetDomainStatus *string `json:"PresetDomainStatus,omitnil,omitempty" name:"PresetDomainStatus"`
 
-	// <p>Project root directory</p>
+	// <p>Project root directory.</p>
 	RootDir *string `json:"RootDir,omitnil,omitempty" name:"RootDir"`
 
-	// <p>Build artifact directory</p>
+	// <p>Build artifact directory.</p>
 	OutputDir *string `json:"OutputDir,omitnil,omitempty" name:"OutputDir"`
 
-	// <p>Build command</p>
+	// <p>Build command.</p>
 	BuildCmd *string `json:"BuildCmd,omitnil,omitempty" name:"BuildCmd"`
 
-	// <p>Installation command</p>
+	// <p>Install command.</p>
 	InstallCmd *string `json:"InstallCmd,omitnil,omitempty" name:"InstallCmd"`
 
-	// <p>Framework</p>
+	// <p>Framework.</p>
 	Framework *string `json:"Framework,omitnil,omitempty" name:"Framework"`
 
-	// <p>Node.js version</p>
+	// <p>Node.js version.</p>
 	NodejsVersion *string `json:"NodejsVersion,omitnil,omitempty" name:"NodejsVersion"`
 
-	// <p>Repository address</p>
+	// <p>Repository URL.</p>
 	RepoUrl *string `json:"RepoUrl,omitnil,omitempty" name:"RepoUrl"`
 
-	// <p>Repository owner</p>
+	// <p>Repository owner.</p>
 	RepoOwner *string `json:"RepoOwner,omitnil,omitempty" name:"RepoOwner"`
 
-	// <p>Repository name</p>
+	// <p>Repository name.</p>
 	RepoName *string `json:"RepoName,omitnil,omitempty" name:"RepoName"`
 
-	// <p>Production branch</p>
+	// <p>Production branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Preview Branch</p>
+	// <p>Preview branch.</p>
 	RepoPreBranches []*string `json:"RepoPreBranches,omitnil,omitempty" name:"RepoPreBranches"`
 
-	// <p>Deployment region</p>
+	// <p>Deployment region.</p>
 	Regions *Regions `json:"Regions,omitnil,omitempty" name:"Regions"`
 
 	// <p>Environment variable.</p>
 	EnvVars []*ProjectEnvVar `json:"EnvVars,omitnil,omitempty" name:"EnvVars"`
 
-	// <p>Custom domain name</p>
+	// <p>Custom domain.</p>
 	CustomDomains []*CustomDomainItem `json:"CustomDomains,omitnil,omitempty" name:"CustomDomains"`
 
-	// <p>Last deployment</p>
+	// <p>Latest deployment.</p>
 	Deployment *ProjectDeployment `json:"Deployment,omitnil,omitempty" name:"Deployment"`
 
-	// <p>Whether it is an Agent project. 1: yes, 0: no</p>
+	// <p>Whether it is an Agent project. 1: Yes; 0: No.</p>
 	IsAgent *int64 `json:"IsAgent,omitnil,omitempty" name:"IsAgent"`
 
-	// <p>Agent framework. Non-Agent project is empty</p>
+	// <p>Agent framework. This field is empty for non-Agent projects.</p>
 	AgentFramework *string `json:"AgentFramework,omitnil,omitempty" name:"AgentFramework"`
 
-	// <p>Whether it hits a user-level wildcard domain name. 1: yes, 0: no</p>
+	// <p>Whether a user-level wildcard domain is matched. 1: Yes; 0: No.</p>
 	IsTld *int64 `json:"IsTld,omitnil,omitempty" name:"IsTld"`
 
 	// <p>Creation time.</p>
@@ -5837,10 +5933,13 @@ type Project struct {
 
 	// <p>Update time.</p>
 	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
+
+	// <p>Build specification customer contract.</p><p>Enumeration values:</p><ul><li>standard: 4C6G, default tier, available for all plans.</li><li>enhanced: 8C14G, available for Pro and higher plans. If declared in a lower-tier plan, it is processed as standard and a prompt to upgrade is displayed.</li></ul><p>Default value: standard.</p>
+	BuildMachine *string `json:"BuildMachine,omitnil,omitempty" name:"BuildMachine"`
 }
 
 type ProjectDatabase struct {
-	// <p>Binding record ID, starting with pgbind-.</p>
+	// <p>Binding record ID, starting with pgbind-</p>
 	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
 
 	// <p>Database ID</p>
@@ -5855,24 +5954,24 @@ type ProjectDatabase struct {
 	// <p>Database status</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
-	// <p>Indicates whether the database is set to read-only because the storage limit is exceeded.</p>
+	// <p>Whether the storage is set to read-only due to exceeding the limit</p>
 	StorageOverLimit *bool `json:"StorageOverLimit,omitnil,omitempty" name:"StorageOverLimit"`
 
 	// <p>Environment variable prefix</p>
 	Alias *string `json:"Alias,omitnil,omitempty" name:"Alias"`
 
-	// <p>Data API address. This parameter is not returned if it does not exist.</p>
+	// <p>Data API address. It is not returned if it does not exist.</p>
 	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
 }
 
 type ProjectDeployment struct {
-	// <p>Deployment ID</p>
+	// <p>Deployment ID.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 
-	// <p>Project ID</p>
+	// <p>Project ID.</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Deployment state</p>
+	// <p>Deployment status.</p>
 	Status *string `json:"Status,omitnil,omitempty" name:"Status"`
 
 	// <p>Build duration, in milliseconds.</p>
@@ -5881,22 +5980,22 @@ type ProjectDeployment struct {
 	// <p>Trigger source.</p>
 	ViaMeta *string `json:"ViaMeta,omitnil,omitempty" name:"ViaMeta"`
 
-	// <p>Environment slug</p>
+	// <p>Environment slug.</p>
 	Env *string `json:"Env,omitnil,omitempty" name:"Env"`
 
-	// <p>Branch</p>
+	// <p>Branch.</p>
 	RepoBranch *string `json:"RepoBranch,omitnil,omitempty" name:"RepoBranch"`
 
-	// <p>Submit hash</p>
+	// <p>Commit hash.</p>
 	RepoCommitHash *string `json:"RepoCommitHash,omitnil,omitempty" name:"RepoCommitHash"`
 
-	// <p>Commit description</p>
+	// <p>Commit message.</p>
 	RepoCommitMsg *string `json:"RepoCommitMsg,omitnil,omitempty" name:"RepoCommitMsg"`
 
-	// <p>Preview address</p>
+	// <p>Preview URL.</p>
 	PreviewUrl *string `json:"PreviewUrl,omitnil,omitempty" name:"PreviewUrl"`
 
-	// <p>Address of a cover</p>
+	// <p>Cover URL.</p>
 	CoverUrl *string `json:"CoverUrl,omitnil,omitempty" name:"CoverUrl"`
 
 	// <p>Creation time.</p>
@@ -5905,7 +6004,7 @@ type ProjectDeployment struct {
 	// <p>Update time.</p>
 	ModifiedOn *string `json:"ModifiedOn,omitnil,omitempty" name:"ModifiedOn"`
 
-	// <p>Repository address used for this deployment</p>
+	// <p>Repository URL used for this deployment.</p>
 	DplRepoUrl *string `json:"DplRepoUrl,omitnil,omitempty" name:"DplRepoUrl"`
 }
 
@@ -5918,7 +6017,7 @@ type ProjectEnvVar struct {
 }
 
 type ProjectFilter struct {
-	// <p>Filter field. ProjectId, Name, Status, Provider</p>
+	// <p>Filter field. Valid values: ProjectId, Name, Status, and Provider.</p>
 	Name *string `json:"Name,omitnil,omitempty" name:"Name"`
 
 	// <p>Filter value</p>
@@ -5933,7 +6032,7 @@ type PutKVRecordRequestParams struct {
 	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
+	// <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
 	// <p>Non-empty UTF-8 text, 1–1048576 bytes (1 MiB). Unpaired UTF-16 surrogates are not allowed. Submit the text directly without Base64 encoding.</p>
@@ -5949,7 +6048,7 @@ type PutKVRecordRequest struct {
 	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
-	// <p>UTF-8 text, 1–512 bytes. Spaces are preserved. C0/C1 control characters (including DEL) or unpaired UTF-16 surrogates are not allowed.</p>
+	// <p>UTF-8 text, 1–512 bytes. Spaces are retained. C0/C1 control characters (including DEL) and unpaired UTF-16 surrogates are not allowed.</p>
 	Key *string `json:"Key,omitnil,omitempty" name:"Key"`
 
 	// <p>Non-empty UTF-8 text, 1–1048576 bytes (1 MiB). Unpaired UTF-16 surrogates are not allowed. Submit the text directly without Base64 encoding.</p>
@@ -6001,7 +6100,7 @@ func (r *PutKVRecordResponse) FromJsonString(s string) error {
 }
 
 type Regions struct {
-	// <p>Chinese mainland</p>
+	// <p>Chinese mainland region</p>
 	Mainland []*string `json:"Mainland,omitnil,omitempty" name:"Mainland"`
 
 	// <p>Overseas region</p>
@@ -6010,26 +6109,26 @@ type Regions struct {
 
 // Predefined struct for user
 type RevealDatabaseCredentialRequestParams struct {
-	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+	// <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+	// <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not passed, the default value `authenticator` is used.</p>
 	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 }
 
 type RevealDatabaseCredentialRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Workspace ID. It must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
+	// <p>ID of the platform-managed PostgreSQL database. The database must be in the READY state.</p><p>Database ID. The database must be READY.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not specified, `authenticator` is used by default.</p>
+	// <p>Credential scope. Only `authenticator` is accepted. Default value: `authenticator`.</p><p>Only `authenticator` is accepted. If not passed, the default value `authenticator` is used.</p>
 	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 }
 
@@ -6056,22 +6155,22 @@ func (r *RevealDatabaseCredentialRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RevealDatabaseCredentialResponseParams struct {
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Fixed to authenticator.</p><p>Fixed authenticator.</p>
+	// <p>Fixed value: authenticator.</p><p>Fixed value: authenticator</p>
 	Scope *string `json:"Scope,omitnil,omitempty" name:"Scope"`
 
-	// <p>Public key of the Data API, starting with pk_. If it does not exist, this parameter is not returned.</p><p>Starts with pk_. If it does not exist in the ledger, this parameter is not returned.</p>
+	// <p>Public key of Data API, starting with pk_. This field is not returned if it does not exist.</p><p>Starts with pk_. This field is not returned if it does not exist in the ledger.</p>
 	PublishableKey *string `json:"PublishableKey,omitnil,omitempty" name:"PublishableKey"`
 
-	// <p>Used only on the server, starting with sk_. If it does not exist, this parameter is not returned.</p><p>Starts with sk_. Can only be placed on the server. If it does not exist in the ledger, this parameter is not returned.</p>
+	// <p>Used only on the server side, starting with sk_. This field is not returned if it does not exist.</p><p>Starts with sk_. It can only be stored on the server side. This field is not returned if it does not exist in the ledger.</p>
 	SecretKey *string `json:"SecretKey,omitnil,omitempty" name:"SecretKey"`
 
-	// <p>Hostname of the Data API. If it is unavailable, this parameter is not returned.</p><p>Hostname of the Data API.</p>
+	// <p>Hostname of Data API. This field is not returned if it is unavailable.</p><p>Hostname of Data API</p>
 	DataApiHost *string `json:"DataApiHost,omitnil,omitempty" name:"DataApiHost"`
 
-	// <p>Address of the Data API. If it is unavailable, this parameter is not returned.</p><p>https://{DataApiHost}/rest/v1</p>
+	// <p>Data API URL. This field is not returned if it is unavailable.</p><p>https://{DataApiHost}/rest/v1</p>
 	DataApiUrl *string `json:"DataApiUrl,omitnil,omitempty" name:"DataApiUrl"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -6096,26 +6195,26 @@ func (r *RevealDatabaseCredentialResponse) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RevertDeploymentRequestParams struct {
-	// <p>Makers site ID.</p>
+	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID.</p>
+	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+	// <p>Target deployment ID. The deployment must have the Env set to Production and the Status set to Success.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 }
 
 type RevertDeploymentRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Makers site ID.</p>
+	// <p>Makers site ID</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>Project ID.</p>
+	// <p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
-	// <p>Target deployment ID. It must be a deployment whose Env is Production and Status is Success.</p>
+	// <p>Target deployment ID. The deployment must have the Env set to Production and the Status set to Success.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 }
 
@@ -6142,7 +6241,7 @@ func (r *RevertDeploymentRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type RevertDeploymentResponseParams struct {
-	// <p>ID of the production deployment after the switch</p>
+	// <p>ID of the production deployment after the switch.</p>
 	DeploymentId *string `json:"DeploymentId,omitnil,omitempty" name:"DeploymentId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -6216,7 +6315,7 @@ type RotateDatabaseCredentialResponseParams struct {
 	// <p>ID of the database whose credential has been rotated.</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Scope of this rotation, which is the same as the requested value.</p>
+	// <p>Scope of this rotation, consistent with the requested value.</p>
 	CredentialType *string `json:"CredentialType,omitnil,omitempty" name:"CredentialType"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -6240,7 +6339,7 @@ func (r *RotateDatabaseCredentialResponse) FromJsonString(s string) error {
 }
 
 type SwitchConfig struct {
-	// <p>on or off</p>
+	// on or off
 	Switch *string `json:"Switch,omitnil,omitempty" name:"Switch"`
 }
 
@@ -6257,7 +6356,7 @@ type TenantTokenData struct {
 	// <p>Token type. It is always tenant.</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Last active time, in Unix seconds. It is empty if never used.</p>
+	// <p>Last active time, in Unix seconds. Empty if never used.</p>
 	Active *int64 `json:"Active,omitnil,omitempty" name:"Active"`
 
 	// <p>Expiration time, in Unix seconds.</p>
@@ -6268,19 +6367,19 @@ type TenantTokenData struct {
 }
 
 type TimingDetail struct {
-	// <p>Unix timestamp in seconds</p>
+	// <p>Unix timestamp in seconds.</p>
 	Timestamp *int64 `json:"Timestamp,omitnil,omitempty" name:"Timestamp"`
 
-	// <p>Metric value at this time point</p>
+	// <p>Metric value at the time point.</p>
 	Value *float64 `json:"Value,omitnil,omitempty" name:"Value"`
 }
 
 // Predefined struct for user
 type UnbindDatabaseRequestParams struct {
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
 	// <p>Project ID.</p><p>Project ID</p>
@@ -6290,10 +6389,10 @@ type UnbindDatabaseRequestParams struct {
 type UnbindDatabaseRequest struct {
 	*tchttp.BaseRequest
 	
-	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard uses it to confirm that the site belongs to the current account.</p>
+	// <p>Workspace ID, which must belong to the current account.</p><p>Makers site ID. The site guard is used to confirm that the site belongs to the current account.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the platform-hosted PostgreSQL database.</p><p>Database ID</p>
+	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
 	// <p>Project ID.</p><p>Project ID</p>
@@ -6323,13 +6422,13 @@ func (r *UnbindDatabaseRequest) FromJsonString(s string) error {
 
 // Predefined struct for user
 type UnbindDatabaseResponseParams struct {
-	// <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID.</p>
+	// <p>Binding record ID, starting with pgbind-.</p><p>Binding record ID</p>
 	BindingId *string `json:"BindingId,omitnil,omitempty" name:"BindingId"`
 
-	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID.</p>
+	// <p>ID of the platform-managed PostgreSQL database.</p><p>Database ID</p>
 	DatabaseId *string `json:"DatabaseId,omitnil,omitempty" name:"DatabaseId"`
 
-	// <p>Project ID.</p><p>Project ID.</p>
+	// <p>Project ID.</p><p>Project ID</p>
 	ProjectId *string `json:"ProjectId,omitnil,omitempty" name:"ProjectId"`
 
 	// The unique request ID, generated by the server, will be returned for every request (if the request fails to reach the server for other reasons, the request will not obtain a RequestId). RequestId is required for locating a problem.
@@ -6357,7 +6456,7 @@ type UnbindKVNamespaceFromProjectRequestParams struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>ID of the KV namespace under this site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
 	// <p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>
@@ -6370,7 +6469,7 @@ type UnbindKVNamespaceFromProjectRequest struct {
 	// <p>Site ID. It must be explicitly specified and contain at least one non-whitespace character.</p>
 	ZoneId *string `json:"ZoneId,omitnil,omitempty" name:"ZoneId"`
 
-	// <p>ID of the KV namespace under the site. It must contain at least one non-whitespace character.</p>
+	// <p>ID of the KV namespace under this site. It must contain at least one non-whitespace character.</p>
 	NamespaceId *string `json:"NamespaceId,omitnil,omitempty" name:"NamespaceId"`
 
 	// <p>ID of the project under the same site. It must contain at least one non-whitespace character.</p>
@@ -6424,7 +6523,7 @@ type ZoneDomain struct {
 	// <p>Custom or Preset</p>
 	Type *string `json:"Type,omitnil,omitempty" name:"Type"`
 
-	// <p>Domain name.</p>
+	// <p>Domain name</p>
 	Domain *string `json:"Domain,omitnil,omitempty" name:"Domain"`
 
 	// <p>Domain name status</p>
@@ -6442,7 +6541,7 @@ type ZoneDomain struct {
 	// <p>CNAME</p>
 	Cname *string `json:"Cname,omitnil,omitempty" name:"Cname"`
 
-	// <p>Primary domain name.</p>
+	// <p>Main domain name</p>
 	MainDomain *string `json:"MainDomain,omitnil,omitempty" name:"MainDomain"`
 
 	// <p>IPv6</p>

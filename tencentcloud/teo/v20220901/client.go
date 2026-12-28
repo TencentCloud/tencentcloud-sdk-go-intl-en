@@ -427,6 +427,62 @@ func (c *Client) CheckFreeCertificateVerificationWithContext(ctx context.Context
     return
 }
 
+func NewCheckResourceRequest() (request *CheckResourceRequest) {
+    request = &CheckResourceRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "CheckResource")
+    
+    
+    return
+}
+
+func NewCheckResourceResponse() (response *CheckResourceResponse) {
+    response = &CheckResourceResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CheckResource
+// This API is used to check whether a resource exists.
+//
+// error code that may be returned:
+//  INTERNALERROR_PROXYSERVER = "InternalError.ProxyServer"
+//  UNAUTHORIZEDOPERATION_CAMUNAUTHORIZED = "UnauthorizedOperation.CamUnauthorized"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNAUTHORIZEDOPERATION_UNKNOWN = "UnauthorizedOperation.Unknown"
+func (c *Client) CheckResource(request *CheckResourceRequest) (response *CheckResourceResponse, err error) {
+    return c.CheckResourceWithContext(context.Background(), request)
+}
+
+// CheckResource
+// This API is used to check whether a resource exists.
+//
+// error code that may be returned:
+//  INTERNALERROR_PROXYSERVER = "InternalError.ProxyServer"
+//  UNAUTHORIZEDOPERATION_CAMUNAUTHORIZED = "UnauthorizedOperation.CamUnauthorized"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNAUTHORIZEDOPERATION_UNKNOWN = "UnauthorizedOperation.Unknown"
+func (c *Client) CheckResourceWithContext(ctx context.Context, request *CheckResourceRequest) (response *CheckResourceResponse, err error) {
+    if request == nil {
+        request = NewCheckResourceRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "CheckResource")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CheckResource require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCheckResourceResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewConfirmMultiPathGatewayOriginACLRequest() (request *ConfirmMultiPathGatewayOriginACLRequest) {
     request = &ConfirmMultiPathGatewayOriginACLRequest{
         BaseRequest: &tchttp.BaseRequest{},

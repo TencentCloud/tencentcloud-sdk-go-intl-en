@@ -65,7 +65,7 @@ func NewBindDatabaseResponse() (response *BindDatabaseResponse) {
 }
 
 // BindDatabase
-// This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+// This API is used to bind a READY database to a project in the same site. On the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -81,7 +81,7 @@ func (c *Client) BindDatabase(request *BindDatabaseRequest) (response *BindDatab
 }
 
 // BindDatabase
-// This API is used to bind a READY database to a project in the same site. In the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
+// This API is used to bind a READY database to a project in the same site. On the next deployment, {Alias}_URL, {Alias}_PUBLISHABLE_KEY, and {Alias}_SECRET_KEY are injected by alias. The default alias is MY_PG.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -129,7 +129,7 @@ func NewBindKVNamespaceToProjectResponse() (response *BindKVNamespaceToProjectRe
 }
 
 // BindKVNamespaceToProject
-// This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+// This API is used to bind a new KV namespace under the current account and site to a live project at the same site by variable name. Old KV namespaces are not accepted. No business fields are returned on success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -145,7 +145,7 @@ func (c *Client) BindKVNamespaceToProject(request *BindKVNamespaceToProjectReque
 }
 
 // BindKVNamespaceToProject
-// This API is used to bind the new KV namespaces under the current account and site to live projects in the same site by variable name. Old KV namespaces are not accepted. No business fields are returned upon success.
+// This API is used to bind a new KV namespace under the current account and site to a live project at the same site by variable name. Old KV namespaces are not accepted. No business fields are returned on success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -249,7 +249,7 @@ func NewCancelDeploymentResponse() (response *CancelDeploymentResponse) {
 }
 
 // CancelDeployment
-// This API is used to cancel a deployment in the Pending or Process state.
+// This API is used to cancel a deployment in the `Pending` or `Process` state.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -262,7 +262,7 @@ func (c *Client) CancelDeployment(request *CancelDeploymentRequest) (response *C
 }
 
 // CancelDeployment
-// This API is used to cancel a deployment in the Pending or Process state.
+// This API is used to cancel a deployment in the `Pending` or `Process` state.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -307,7 +307,7 @@ func NewCreateDatabaseResponse() (response *CreateDatabaseResponse) {
 }
 
 // CreateDatabase
-// This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+// This API is used to create a platform-managed PostgreSQL instance. It is completed synchronously, and Status is READY on success. Use DatabaseRegion instead of the common parameter Region for the database region. You can optionally bind it to a project after it is ready.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -327,7 +327,7 @@ func (c *Client) CreateDatabase(request *CreateDatabaseRequest) (response *Creat
 }
 
 // CreateDatabase
-// This API is used to create a platform-managed PostgreSQL database. It is synchronous, and Status is READY when successful. Use DatabaseRegion for the database region instead of the common Region parameter. You can optionally bind it to a project after it is ready.
+// This API is used to create a platform-managed PostgreSQL instance. It is completed synchronously, and Status is READY on success. Use DatabaseRegion instead of the common parameter Region for the database region. You can optionally bind it to a project after it is ready.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -379,7 +379,7 @@ func NewCreateDeploymentResponse() (response *CreateDeploymentResponse) {
 }
 
 // CreateDeployment
-// This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
+// This API is used to create a deployment. When uploading artifacts, pass `Upload` for `ViaMeta` and `Provider`, and pass the path of the uploaded object for `TempBucketPath`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -395,7 +395,7 @@ func (c *Client) CreateDeployment(request *CreateDeploymentRequest) (response *C
 }
 
 // CreateDeployment
-// This API is used to create a deployment. When uploading an artifact, pass Upload for ViaMeta and Provider, and pass the path of the uploaded object for TempBucketPath.
+// This API is used to create a deployment. When uploading artifacts, pass `Upload` for `ViaMeta` and `Provider`, and pass the path of the uploaded object for `TempBucketPath`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -443,7 +443,7 @@ func NewCreateEnvironmentResponse() (response *CreateEnvironmentResponse) {
 }
 
 // CreateEnvironment
-// This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+// This API is used to create a custom environment (Custom type) for a project. You can specify the environment Slug, associated Git branch, auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -457,7 +457,7 @@ func (c *Client) CreateEnvironment(request *CreateEnvironmentRequest) (response 
 }
 
 // CreateEnvironment
-// This API is used to create a custom environment (`Custom` type) for a project. You can specify the environment identifier `Slug`, the associated Git branch, the auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
+// This API is used to create a custom environment (Custom type) for a project. You can specify the environment Slug, associated Git branch, auto-deployment switch, and environment-specific environment variables. The number of custom environments is limited by the site plan, and the free plan does not support them. Branch rules cannot overlap with those of other environments in the project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -503,7 +503,7 @@ func NewCreateEventSubscriptionsResponse() (response *CreateEventSubscriptionsRe
 }
 
 // CreateEventSubscriptions
-// This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+// This API is used to create an event subscription at a site. When events such as project deployment, project changes, and domain changes occur, notifications are pushed according to the notification method. Only one subscription can be created for each notification method at each site. For the Webhook method, you need to provide a push URL. When pushing, the WebhookToken is used by the receiver to verify the source. If it is not specified, it is automatically generated.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -514,7 +514,7 @@ func (c *Client) CreateEventSubscriptions(request *CreateEventSubscriptionsReque
 }
 
 // CreateEventSubscriptions
-// This API is used to create an event subscription under a site. Notifications are pushed through the specified notification method when events such as project deployment, project changes, and domain changes occur. Only one subscription can be created for each notification method per site. For the Webhook method, a push URL is required. During push, the WebhookToken is used by the receiver to verify the source, and it is automatically generated if not specified.
+// This API is used to create an event subscription at a site. When events such as project deployment, project changes, and domain changes occur, notifications are pushed according to the notification method. Only one subscription can be created for each notification method at each site. For the Webhook method, you need to provide a push URL. When pushing, the WebhookToken is used by the receiver to verify the source. If it is not specified, it is automatically generated.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -557,7 +557,7 @@ func NewCreateKVNamespaceResponse() (response *CreateKVNamespaceResponse) {
 }
 
 // CreateKVNamespace
-// This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+// This API is used to create a new KV namespace in an explicitly specified site and return its `NamespaceId`. `NamespaceId` cannot be passed in during creation.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -572,7 +572,7 @@ func (c *Client) CreateKVNamespace(request *CreateKVNamespaceRequest) (response 
 }
 
 // CreateKVNamespace
-// This API is used to create a new KV namespace in an explicitly specified site and return its NamespaceId. NamespaceId cannot be passed in during creation.
+// This API is used to create a new KV namespace in an explicitly specified site and return its `NamespaceId`. `NamespaceId` cannot be passed in during creation.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -681,7 +681,7 @@ func NewCreateTenantTokenResponse() (response *CreateTenantTokenResponse) {
 }
 
 // CreateTenantToken
-// This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+// This API is used to issue a sub API Token for a tenant (Type is tenant). A sub Token can only access projects with the same TenantId. A tenant can have only one sub Token. Issuing it again renews it based on the new Expired value and returns the same Token. You can delete it by TenantId using the DeleteTokens API.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -695,7 +695,7 @@ func (c *Client) CreateTenantToken(request *CreateTenantTokenRequest) (response 
 }
 
 // CreateTenantToken
-// This API is used to issue a sub-API token for a tenant (Type is tenant). A sub-token can only access projects with the same TenantId. A tenant can have only one sub-token. Issuing it again renews the same token with the new Expired value and returns the same token. You can delete it by TenantId using the DeleteTokens API.
+// This API is used to issue a sub API Token for a tenant (Type is tenant). A sub Token can only access projects with the same TenantId. A tenant can have only one sub Token. Issuing it again renews it based on the new Expired value and returns the same Token. You can delete it by TenantId using the DeleteTokens API.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -741,7 +741,7 @@ func NewCreateZoneCustomDomainResponse() (response *CreateZoneCustomDomainRespon
 }
 
 // CreateZoneCustomDomain
-// Bind a custom domain name to a specified environment of a project.
+// This API is used to bind a custom domain to a specified environment of a project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -756,7 +756,7 @@ func (c *Client) CreateZoneCustomDomain(request *CreateZoneCustomDomainRequest) 
 }
 
 // CreateZoneCustomDomain
-// Bind a custom domain name to a specified environment of a project.
+// This API is used to bind a custom domain to a specified environment of a project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -803,7 +803,7 @@ func NewDeleteDatabaseResponse() (response *DeleteDatabaseResponse) {
 }
 
 // DeleteDatabase
-// This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+// This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the deletion succeeds directly. If it is in the MIGRATING state, the deletion is rejected.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -816,7 +816,7 @@ func (c *Client) DeleteDatabase(request *DeleteDatabaseRequest) (response *Delet
 }
 
 // DeleteDatabase
-// This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the API returns success directly. If the database is in the MIGRATING state, the API rejects the request.
+// This API is used to delete a platform-managed PostgreSQL database. If the database is already in the DELETED state, the deletion succeeds directly. If it is in the MIGRATING state, the deletion is rejected.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -861,7 +861,7 @@ func NewDeleteEnvironmentResponse() (response *DeleteEnvironmentResponse) {
 }
 
 // DeleteEnvironment
-// This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+// This API is used to delete a custom environment of a project. Built-in environments (Production and Preview) cannot be deleted. After deletion, the deployment records under this environment are moved to the Preview environment. Environment variables that apply only to this environment are deleted, and for variables shared by multiple environments, only the scope of this environment is removed.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -874,7 +874,7 @@ func (c *Client) DeleteEnvironment(request *DeleteEnvironmentRequest) (response 
 }
 
 // DeleteEnvironment
-// This API is used to delete a custom environment of a project. Built-in environments (`Production` and `Preview`) cannot be deleted. After deletion, the deployment records under the environment are moved to the `Preview` environment. Environment variables that apply only to the environment are deleted, and for variables shared by multiple environments, only the scope of the environment is removed.
+// This API is used to delete a custom environment of a project. Built-in environments (Production and Preview) cannot be deleted. After deletion, the deployment records under this environment are moved to the Preview environment. Environment variables that apply only to this environment are deleted, and for variables shared by multiple environments, only the scope of this environment is removed.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -919,7 +919,7 @@ func NewDeleteEventSubscriptionsResponse() (response *DeleteEventSubscriptionsRe
 }
 
 // DeleteEventSubscriptions
-// This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+// This API is used to delete event subscriptions under a site in batches. A maximum of 100 subscriptions can be deleted at a time, and duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -931,7 +931,7 @@ func (c *Client) DeleteEventSubscriptions(request *DeleteEventSubscriptionsReque
 }
 
 // DeleteEventSubscriptions
-// This API is used to delete event subscriptions under a site in batches, with a maximum of 100 per request. Duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
+// This API is used to delete event subscriptions under a site in batches. A maximum of 100 subscriptions can be deleted at a time, and duplicate IDs are automatically deduplicated. If any subscription does not exist or does not belong to the site, the entire batch is not deleted and an error is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -975,7 +975,7 @@ func NewDeleteKVNamespaceResponse() (response *DeleteKVNamespaceResponse) {
 }
 
 // DeleteKVNamespace
-// This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+// This API is used to delete a new KV namespace that is no longer bound to any project in a specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -991,7 +991,7 @@ func (c *Client) DeleteKVNamespace(request *DeleteKVNamespaceRequest) (response 
 }
 
 // DeleteKVNamespace
-// This API is used to delete a new KV namespace that is not bound to any project in the specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
+// This API is used to delete a new KV namespace that is no longer bound to any project in a specified site. If the namespace is still bound to any project, `ResourceInUse.KVNamespaceBound` is returned, and all bindings must be removed first. The `Force` parameter is not supported, and cascading unbinding is not performed. If the namespace does not exist, an error is returned instead of treating the deletion as successful. No business fields are returned upon success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1039,7 +1039,7 @@ func NewDeleteKVRecordResponse() (response *DeleteKVRecordResponse) {
 }
 
 // DeleteKVRecord
-// This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+// This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed not to exist, the operation is also considered successful. However, if the namespace does not exist, you do not have the required permissions, or a service error occurs, the operation is not considered successful.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1055,7 +1055,7 @@ func (c *Client) DeleteKVRecord(request *DeleteKVRecordRequest) (response *Delet
 }
 
 // DeleteKVRecord
-// This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed to not exist, the deletion is also considered successful. If the namespace does not exist, you do not have the required permissions, or a service error occurs, the deletion is not considered successful.
+// This API is used to delete a single record by its full key name. No business fields are returned upon success. If the key is confirmed not to exist, the operation is also considered successful. However, if the namespace does not exist, you do not have the required permissions, or a service error occurs, the operation is not considered successful.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1103,7 +1103,7 @@ func NewDeletePlatformMiddlewareResponse() (response *DeletePlatformMiddlewareRe
 }
 
 // DeletePlatformMiddleware
-// This API is used to delete the platform request middleware.
+// This API is used to delete platform request middleware.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1112,7 +1112,7 @@ func (c *Client) DeletePlatformMiddleware(request *DeletePlatformMiddlewareReque
 }
 
 // DeletePlatformMiddleware
-// This API is used to delete the platform request middleware.
+// This API is used to delete platform request middleware.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1153,7 +1153,7 @@ func NewDeleteProjectResponse() (response *DeleteProjectResponse) {
 }
 
 // DeleteProject
-// Delete a project. In-progress builds prevent deletion.
+// This API is used to delete a project. In-progress builds prevent the deletion.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1166,7 +1166,7 @@ func (c *Client) DeleteProject(request *DeleteProjectRequest) (response *DeleteP
 }
 
 // DeleteProject
-// Delete a project. In-progress builds prevent deletion.
+// This API is used to delete a project. In-progress builds prevent the deletion.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1211,7 +1211,7 @@ func NewDeleteProjectCustomDomainsResponse() (response *DeleteProjectCustomDomai
 }
 
 // DeleteProjectCustomDomains
-// Unbind a custom domain name from a project by domain name.
+// This API is used to unbind a custom domain from a project by domain.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1224,7 +1224,7 @@ func (c *Client) DeleteProjectCustomDomains(request *DeleteProjectCustomDomainsR
 }
 
 // DeleteProjectCustomDomains
-// Unbind a custom domain name from a project by domain name.
+// This API is used to unbind a custom domain from a project by domain.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1269,7 +1269,7 @@ func NewDeleteProjectEnvsResponse() (response *DeleteProjectEnvsResponse) {
 }
 
 // DeleteProjectEnvs
-// Delete environment variables by EnvVars. Match by Id or Key. Value is required but not used for matching. You can pass any value.
+// This API is used to delete environment variables by EnvVars. Matching is performed by Id or Key. Value is required but not used for matching, and any value can be passed.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1282,7 +1282,7 @@ func (c *Client) DeleteProjectEnvs(request *DeleteProjectEnvsRequest) (response 
 }
 
 // DeleteProjectEnvs
-// Delete environment variables by EnvVars. Match by Id or Key. Value is required but not used for matching. You can pass any value.
+// This API is used to delete environment variables by EnvVars. Matching is performed by Id or Key. Value is required but not used for matching, and any value can be passed.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1327,7 +1327,7 @@ func NewDeleteTokensResponse() (response *DeleteTokensResponse) {
 }
 
 // DeleteTokens
-// This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+// This API is used to delete an API token by TokenId, or revoke all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1340,7 +1340,7 @@ func (c *Client) DeleteTokens(request *DeleteTokensRequest) (response *DeleteTok
 }
 
 // DeleteTokens
-// This API is used to delete an API token by TokenId, or invalidate all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
+// This API is used to delete an API token by TokenId, or revoke all sub-tokens under a tenant by TenantId. At least one of TokenIds and TenantId must be passed. If no matching token is found, FailedOperation is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1385,7 +1385,7 @@ func NewDescribeAgentMetricsByZoneResponse() (response *DescribeAgentMetricsByZo
 }
 
 // DescribeAgentMetricsByZone
-// This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+// This API is used to query site-level KPI overviews, time series charts, and project-based paginated details for Agent calls, model calls, error rates, average latency, and Token consumption.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1398,7 +1398,7 @@ func (c *Client) DescribeAgentMetricsByZone(request *DescribeAgentMetricsByZoneR
 }
 
 // DescribeAgentMetricsByZone
-// This API is used to query site-level Agent invocations, model invocations, error rate, average latency, Token consumption KPI overview, time series charts, and paginated details by project.
+// This API is used to query site-level KPI overviews, time series charts, and project-based paginated details for Agent calls, model calls, error rates, average latency, and Token consumption.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1443,7 +1443,7 @@ func NewDescribeBlobStatsResponse() (response *DescribeBlobStatsResponse) {
 }
 
 // DescribeBlobStats
-// This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+// This API is used to query the read/write request counts, upstream/downstream traffic time series, and storage capacity snapshot curves of blobs under a site or a specified project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1456,7 +1456,7 @@ func (c *Client) DescribeBlobStats(request *DescribeBlobStatsRequest) (response 
 }
 
 // DescribeBlobStats
-// This API is used to query the read/write request count, upstream/downstream traffic time series, and storage capacity snapshot curves of Blobs under a site or a specified project.
+// This API is used to query the read/write request counts, upstream/downstream traffic time series, and storage capacity snapshot curves of blobs under a site or a specified project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1501,7 +1501,7 @@ func NewDescribeCloudFunctionMetricsResponse() (response *DescribeCloudFunctionM
 }
 
 // DescribeCloudFunctionMetrics
-// This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+// This API is used to query the time series data of cloud function or Agent invocations, execution duration, memory usage, resource usage, status code distribution, error rate, and Top paths.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1514,7 +1514,7 @@ func (c *Client) DescribeCloudFunctionMetrics(request *DescribeCloudFunctionMetr
 }
 
 // DescribeCloudFunctionMetrics
-// This API is used to query the invocation count, execution duration, memory usage, resource usage, status code distribution, error rate, and Top path time series data of cloud functions or agents.
+// This API is used to query the time series data of cloud function or Agent invocations, execution duration, memory usage, resource usage, status code distribution, error rate, and Top paths.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1617,7 +1617,7 @@ func NewDescribeCosTempTokenResponse() (response *DescribeCosTempTokenResponse) 
 }
 
 // DescribeCosTempToken
-// Get the COS bucket, region, target path, and temporary key for uploading artifacts.
+// This API is used to obtain the COS bucket, region, target path, and temporary credentials for uploading artifacts.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1630,7 +1630,7 @@ func (c *Client) DescribeCosTempToken(request *DescribeCosTempTokenRequest) (res
 }
 
 // DescribeCosTempToken
-// Get the COS bucket, region, target path, and temporary key for uploading artifacts.
+// This API is used to obtain the COS bucket, region, target path, and temporary credentials for uploading artifacts.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1675,7 +1675,7 @@ func NewDescribeDatabaseBindingsResponse() (response *DescribeDatabaseBindingsRe
 }
 
 // DescribeDatabaseBindings
-// This API is used to list the projects bound to a database in descending order by binding time.
+// This API is used to list the projects bound to a library in descending order by binding time.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1688,7 +1688,7 @@ func (c *Client) DescribeDatabaseBindings(request *DescribeDatabaseBindingsReque
 }
 
 // DescribeDatabaseBindings
-// This API is used to list the projects bound to a database in descending order by binding time.
+// This API is used to list the projects bound to a library in descending order by binding time.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1791,7 +1791,7 @@ func NewDescribeDatabaseObjectsResponse() (response *DescribeDatabaseObjectsResp
 }
 
 // DescribeDatabaseObjects
-// This API is used to list tables and views under the public schema. The database must be in the READY state.
+// This API is used to list tables and views under `public`. The database must be `READY`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1804,7 +1804,7 @@ func (c *Client) DescribeDatabaseObjects(request *DescribeDatabaseObjectsRequest
 }
 
 // DescribeDatabaseObjects
-// This API is used to list tables and views under the public schema. The database must be in the READY state.
+// This API is used to list tables and views under `public`. The database must be `READY`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1849,7 +1849,7 @@ func NewDescribeDatabaseQuotaResponse() (response *DescribeDatabaseQuotaResponse
 }
 
 // DescribeDatabaseQuota
-// This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+// This API is used to query the account database quota. Used counts undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1862,7 +1862,7 @@ func (c *Client) DescribeDatabaseQuota(request *DescribeDatabaseQuotaRequest) (r
 }
 
 // DescribeDatabaseQuota
-// This API is used to query the account database quota. Used counts the undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
+// This API is used to query the account database quota. Used counts undeleted databases by AppId. Limit is determined by the input parameter Plan, and defaults to plan-free.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1907,7 +1907,7 @@ func NewDescribeDatabasesResponse() (response *DescribeDatabasesResponse) {
 }
 
 // DescribeDatabases
-// This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+// This API is used to list the databases that are not deleted under the specified AppId, in descending order by creation time. If PageSize is not specified, all databases are returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1920,7 +1920,7 @@ func (c *Client) DescribeDatabases(request *DescribeDatabasesRequest) (response 
 }
 
 // DescribeDatabases
-// This API is used to list the undeleted databases under the specified AppId in descending order by creation time. If PageSize is not specified, all databases are returned.
+// This API is used to list the databases that are not deleted under the specified AppId, in descending order by creation time. If PageSize is not specified, all databases are returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1965,7 +1965,7 @@ func NewDescribeDeploymentLogResponse() (response *DescribeDeploymentLogResponse
 }
 
 // DescribeDeploymentLog
-// Return the access address of the build log.
+// This API is used to return the access URL of build logs.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -1978,7 +1978,7 @@ func (c *Client) DescribeDeploymentLog(request *DescribeDeploymentLogRequest) (r
 }
 
 // DescribeDeploymentLog
-// Return the access address of the build log.
+// This API is used to return the access URL of build logs.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2023,7 +2023,7 @@ func NewDescribeDeploymentsResponse() (response *DescribeDeploymentsResponse) {
 }
 
 // DescribeDeployments
-// Query deployment records of a project.
+// This API is used to query the deployment records of a project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2036,7 +2036,7 @@ func (c *Client) DescribeDeployments(request *DescribeDeploymentsRequest) (respo
 }
 
 // DescribeDeployments
-// Query deployment records of a project.
+// This API is used to query the deployment records of a project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2081,7 +2081,7 @@ func NewDescribeEnvironmentsResponse() (response *DescribeEnvironmentsResponse) 
 }
 
 // DescribeEnvironments
-// Query environments in a project, including built-in Production, Preview, and custom environments.
+// This API is used to query environments in a project, including the built-in Production and Preview environments and custom environments.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2094,7 +2094,7 @@ func (c *Client) DescribeEnvironments(request *DescribeEnvironmentsRequest) (res
 }
 
 // DescribeEnvironments
-// Query environments in a project, including built-in Production, Preview, and custom environments.
+// This API is used to query environments in a project, including the built-in Production and Preview environments and custom environments.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2139,7 +2139,7 @@ func NewDescribeEventSubscriptionsResponse() (response *DescribeEventSubscriptio
 }
 
 // DescribeEventSubscriptions
-// This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+// This API is used to paginate event subscriptions under a site. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2150,7 +2150,7 @@ func (c *Client) DescribeEventSubscriptions(request *DescribeEventSubscriptionsR
 }
 
 // DescribeEventSubscriptions
-// This API is used to query event subscriptions under a site with pagination. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
+// This API is used to paginate event subscriptions under a site. It supports filtering by project, event type, notification method, and enablement status, and returns results in ascending order by subscription ID.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2193,7 +2193,7 @@ func NewDescribeKVBindingsResponse() (response *DescribeKVBindingsResponse) {
 }
 
 // DescribeKVBindings
-// This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+// This API is used to query the new KV project bindings of the current account in a specified site. If all filter conditions are omitted, all new KV bindings of the site are listed. If both NamespaceId and ProjectId are passed in, the intersection is returned. When querying by ProjectId, project validation may return ResourceNotFound.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2209,7 +2209,7 @@ func (c *Client) DescribeKVBindings(request *DescribeKVBindingsRequest) (respons
 }
 
 // DescribeKVBindings
-// This API is used to query the new KV project bindings of the current account in the specified site. If all filter conditions are omitted, all new KV bindings in the site are listed. If both `NamespaceId` and `ProjectId` are specified, the intersection is returned. When querying by `ProjectId`, project validation may return `ResourceNotFound`.
+// This API is used to query the new KV project bindings of the current account in a specified site. If all filter conditions are omitted, all new KV bindings of the site are listed. If both NamespaceId and ProjectId are passed in, the intersection is returned. When querying by ProjectId, project validation may return ResourceNotFound.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2257,7 +2257,7 @@ func NewDescribeKVKeysResponse() (response *DescribeKVKeysResponse) {
 }
 
 // DescribeKVKeys
-// This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+// This API is used to list key names by page in a specified namespace, with optional prefix filtering. It does not return values. Stop paging when NextCursor is an empty string.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2273,7 +2273,7 @@ func (c *Client) DescribeKVKeys(request *DescribeKVKeysRequest) (response *Descr
 }
 
 // DescribeKVKeys
-// This API is used to list key names by page in a specified namespace, with optional prefix filtering. Values are not returned. Stop paging when `NextCursor` is an empty string.
+// This API is used to list key names by page in a specified namespace, with optional prefix filtering. It does not return values. Stop paging when NextCursor is an empty string.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2321,7 +2321,7 @@ func NewDescribeKVNamespacesResponse() (response *DescribeKVNamespacesResponse) 
 }
 
 // DescribeKVNamespaces
-// This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+// This API is used to query the new KV namespaces of the current account under a specified site. If all filters are omitted, all new KV namespaces under the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name must be an exact match, and LIKE fuzzy matching is not supported.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2336,7 +2336,7 @@ func (c *Client) DescribeKVNamespaces(request *DescribeKVNamespacesRequest) (res
 }
 
 // DescribeKVNamespaces
-// This API is used to query the new KV namespaces of the current account in the specified site. If all filter conditions are omitted, all new KV namespaces in the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name is matched exactly, and fuzzy matching with LIKE is not supported.
+// This API is used to query the new KV namespaces of the current account under a specified site. If all filters are omitted, all new KV namespaces under the site are listed. If both NamespaceId and Name are specified, the intersection is returned. Name must be an exact match, and LIKE fuzzy matching is not supported.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2383,7 +2383,7 @@ func NewDescribeKVRecordResponse() (response *DescribeKVRecordResponse) {
 }
 
 // DescribeKVRecord
-// This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+// This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed not to exist. A lack of permissions, a nonexistent namespace, or a service error is not considered a missing key.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2399,7 +2399,7 @@ func (c *Client) DescribeKVRecord(request *DescribeKVRecordRequest) (response *D
 }
 
 // DescribeKVRecord
-// This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed to not exist. Lack of permissions, a nonexistent namespace, or a service error are not considered as a missing key.
+// This API is used to read a single record by its full key name. Found=false and Value=null are returned only when the key is confirmed not to exist. A lack of permissions, a nonexistent namespace, or a service error is not considered a missing key.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2447,7 +2447,7 @@ func NewDescribePlatformMiddlewareResponse() (response *DescribePlatformMiddlewa
 }
 
 // DescribePlatformMiddleware
-// This API is used to query the platform request middleware.
+// This API is used to query platform request middleware.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2456,7 +2456,7 @@ func (c *Client) DescribePlatformMiddleware(request *DescribePlatformMiddlewareR
 }
 
 // DescribePlatformMiddleware
-// This API is used to query the platform request middleware.
+// This API is used to query platform request middleware.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2497,7 +2497,7 @@ func NewDescribePlatformMiddlewareTokenResponse() (response *DescribePlatformMid
 }
 
 // DescribePlatformMiddlewareToken
-// This API is used to query the upload Token of the platform middleware.
+// This API is used to query the upload Token for platform middleware.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2512,7 +2512,7 @@ func (c *Client) DescribePlatformMiddlewareToken(request *DescribePlatformMiddle
 }
 
 // DescribePlatformMiddlewareToken
-// This API is used to query the upload Token of the platform middleware.
+// This API is used to query the upload Token for platform middleware.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2559,7 +2559,7 @@ func NewDescribeProjectDatabasesResponse() (response *DescribeProjectDatabasesRe
 }
 
 // DescribeProjectDatabases
-// This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+// This API is used to list the libraries bound to a project in descending order by binding time. Deleted libraries are not displayed.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2572,7 +2572,7 @@ func (c *Client) DescribeProjectDatabases(request *DescribeProjectDatabasesReque
 }
 
 // DescribeProjectDatabases
-// This API is used to list the databases bound to a project in descending order by binding time. Deleted databases are not displayed.
+// This API is used to list the libraries bound to a project in descending order by binding time. Deleted libraries are not displayed.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2617,7 +2617,7 @@ func NewDescribeProjectEnvsResponse() (response *DescribeProjectEnvsResponse) {
 }
 
 // DescribeProjectEnvs
-// Query project environment variables. If Env is not specified, return all application scopes.
+// This API is used to query project environment variables. If `Env` is not passed in, variables in all scopes are returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2630,7 +2630,7 @@ func (c *Client) DescribeProjectEnvs(request *DescribeProjectEnvsRequest) (respo
 }
 
 // DescribeProjectEnvs
-// Query project environment variables. If Env is not specified, return all application scopes.
+// This API is used to query project environment variables. If `Env` is not passed in, variables in all scopes are returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2675,7 +2675,7 @@ func NewDescribeProjectsResponse() (response *DescribeProjectsResponse) {
 }
 
 // DescribeProjects
-// This API is used to query projects under a site by page. Offset is the page number offset, and the backend skips Offset * Limit items.
+// This API is used to query projects under a site by page. Offset is the page offset, and the backend skips Offset * Limit items.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2688,7 +2688,7 @@ func (c *Client) DescribeProjects(request *DescribeProjectsRequest) (response *D
 }
 
 // DescribeProjects
-// This API is used to query projects under a site by page. Offset is the page number offset, and the backend skips Offset * Limit items.
+// This API is used to query projects under a site by page. Offset is the page offset, and the backend skips Offset * Limit items.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2733,7 +2733,7 @@ func NewDescribeTimingFunctionAnalysisDataResponse() (response *DescribeTimingFu
 }
 
 // DescribeTimingFunctionAnalysisData
-// This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+// This API is used to query the execution count, CPU time, wall-clock time, and percentile time series data of edge functions under a site or project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2746,7 +2746,7 @@ func (c *Client) DescribeTimingFunctionAnalysisData(request *DescribeTimingFunct
 }
 
 // DescribeTimingFunctionAnalysisData
-// This API is used to query the execution count, CPU time, wall-clock time, and quantile time series data of edge functions under a site or project.
+// This API is used to query the execution count, CPU time, wall-clock time, and percentile time series data of edge functions under a site or project.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2907,7 +2907,7 @@ func NewDescribeZoneCustomDomainsResponse() (response *DescribeZoneCustomDomains
 }
 
 // DescribeZoneCustomDomains
-// Queries the custom and preset domain names of a project under a site.
+// This API is used to query the custom domain names and preset domain names of a project under a site.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2920,7 +2920,7 @@ func (c *Client) DescribeZoneCustomDomains(request *DescribeZoneCustomDomainsReq
 }
 
 // DescribeZoneCustomDomains
-// Queries the custom and preset domain names of a project under a site.
+// This API is used to query the custom domain names and preset domain names of a project under a site.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2965,7 +2965,7 @@ func NewDescribeZoneL7AnalysisDataResponse() (response *DescribeZoneL7AnalysisDa
 }
 
 // DescribeZoneL7AnalysisData
-// This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+// This API is used to query Makers site-level L7 access time series data (traffic, requests, and bandwidth). The usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -2978,7 +2978,7 @@ func (c *Client) DescribeZoneL7AnalysisData(request *DescribeZoneL7AnalysisDataR
 }
 
 // DescribeZoneL7AnalysisData
-// This API is used to query site-level L7 access time series data (traffic, number of requests, and bandwidth) for Makers. Usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
+// This API is used to query Makers site-level L7 access time series data (traffic, requests, and bandwidth). The usage of wildcard domains and non-wildcard domains is automatically merged in the backend.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3081,7 +3081,7 @@ func NewModifyDatabaseBindingResponse() (response *ModifyDatabaseBindingResponse
 }
 
 // ModifyDatabaseBinding
-// This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+// This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, `ResourceNotFound` is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3095,7 +3095,7 @@ func (c *Client) ModifyDatabaseBinding(request *ModifyDatabaseBindingRequest) (r
 }
 
 // ModifyDatabaseBinding
-// This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, ResourceNotFound is returned.
+// This API is used to modify the alias of an existing binding. If the alias remains unchanged, the operation succeeds directly. If the binding does not exist, `ResourceNotFound` is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3121,6 +3121,64 @@ func (c *Client) ModifyDatabaseBindingWithContext(ctx context.Context, request *
     return
 }
 
+func NewModifyDomainHttpConfigRequest() (request *ModifyDomainHttpConfigRequest) {
+    request = &ModifyDomainHttpConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyDomainHttpConfig")
+    
+    
+    return
+}
+
+func NewModifyDomainHttpConfigResponse() (response *ModifyDomainHttpConfigResponse) {
+    response = &ModifyDomainHttpConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyDomainHttpConfig
+// This API is used to modify the HTTP configuration of a domain name, including IPv6, HTTP/2, OCSP stapling, forced HTTPS redirect, and HSTS. Configuration items that are not passed in remain unchanged.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDomainHttpConfig(request *ModifyDomainHttpConfigRequest) (response *ModifyDomainHttpConfigResponse, err error) {
+    return c.ModifyDomainHttpConfigWithContext(context.Background(), request)
+}
+
+// ModifyDomainHttpConfig
+// This API is used to modify the HTTP configuration of a domain name, including IPv6, HTTP/2, OCSP stapling, forced HTTPS redirect, and HSTS. Configuration items that are not passed in remain unchanged.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+func (c *Client) ModifyDomainHttpConfigWithContext(ctx context.Context, request *ModifyDomainHttpConfigRequest) (response *ModifyDomainHttpConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyDomainHttpConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyDomainHttpConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyDomainHttpConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyDomainHttpConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyEnvironmentRequest() (request *ModifyEnvironmentRequest) {
     request = &ModifyEnvironmentRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3141,7 +3199,7 @@ func NewModifyEnvironmentResponse() (response *ModifyEnvironmentResponse) {
 }
 
 // ModifyEnvironment
-// This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+// This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The names of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always automatically deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible in this environment are replaced.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3155,7 +3213,7 @@ func (c *Client) ModifyEnvironment(request *ModifyEnvironmentRequest) (response 
 }
 
 // ModifyEnvironment
-// This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The name of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always auto-deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible under the environment are replaced.
+// This API is used to modify the name, associated branch, auto-deployment switch, or environment-specific environment variables of a project environment. The environment is located by `ProjectId` + `Slug`, and `Slug` cannot be modified. The names of built-in environments (`Production` and `Preview`) cannot be modified. `Production` is always automatically deployed, and `AutoDeploy` does not take effect for it. When `EnvVars` is passed in, all environment variables visible in this environment are replaced.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3201,7 +3259,7 @@ func NewModifyEventSubscriptionsResponse() (response *ModifyEventSubscriptionsRe
 }
 
 // ModifyEventSubscriptions
-// This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+// This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by SubscriptionId, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If ProjectIds or EventTypes are passed in, they are replaced as a whole. At least one modifiable field must be passed in.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3213,7 +3271,7 @@ func (c *Client) ModifyEventSubscriptions(request *ModifyEventSubscriptionsReque
 }
 
 // ModifyEventSubscriptions
-// This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by `SubscriptionId`, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If `ProjectIds` or `EventTypes` is passed in, it is replaced as a whole. At least one modifiable field must be passed in.
+// This API is used to modify the project scope, event types, push URL, authentication Token, or enablement status of an existing event subscription under a site. The subscription is located by SubscriptionId, and the notification method cannot be modified. Fields that are not passed in remain unchanged. If ProjectIds or EventTypes are passed in, they are replaced as a whole. At least one modifiable field must be passed in.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3257,15 +3315,15 @@ func NewModifyPlatformMiddlewareResponse() (response *ModifyPlatformMiddlewareRe
 }
 
 // ModifyPlatformMiddleware
-// This API is used to modify the platform request middleware.
+// This API is used to modify platform request middleware.
 //
 // This API cannot be used to directly upload files or code content. The correct steps are as follows:
 //
 // 
 //
-// 1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+// 1. Use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary key.
 //
-// 2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+// 2. Use the temporary key obtained in step 1 to upload the middleware content to the platform COS bucket.
 //
 // 3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
 //
@@ -3280,15 +3338,15 @@ func (c *Client) ModifyPlatformMiddleware(request *ModifyPlatformMiddlewareReque
 }
 
 // ModifyPlatformMiddleware
-// This API is used to modify the platform request middleware.
+// This API is used to modify platform request middleware.
 //
 // This API cannot be used to directly upload files or code content. The correct steps are as follows:
 //
 // 
 //
-// 1. First, use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary secret key.
+// 1. Use DescribePlatformMiddlewareToken to query the Tencent Cloud COS temporary key.
 //
-// 2. Use the temporary secret key obtained in step 1 to upload the middleware content to the platform COS bucket.
+// 2. Use the temporary key obtained in step 1 to upload the middleware content to the platform COS bucket.
 //
 // 3. Call this API and pass in the SourceKey and FileName returned by DescribePlatformMiddlewareToken.
 //
@@ -3393,7 +3451,7 @@ func NewModifyProjectEnvsResponse() (response *ModifyProjectEnvsResponse) {
 }
 
 // ModifyProjectEnvs
-// Write environment variables based on the passed-in EnvVars.
+// This API is used to write environment variables based on the passed-in `EnvVars`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3408,7 +3466,7 @@ func (c *Client) ModifyProjectEnvs(request *ModifyProjectEnvsRequest) (response 
 }
 
 // ModifyProjectEnvs
-// Write environment variables based on the passed-in EnvVars.
+// This API is used to write environment variables based on the passed-in `EnvVars`.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3455,7 +3513,7 @@ func NewModifyZoneCustomDomainEnvResponse() (response *ModifyZoneCustomDomainEnv
 }
 
 // ModifyZoneCustomDomainEnv
-// Switch a bound custom domain name to another environment.
+// This API is used to switch a bound custom domain to another environment.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3470,7 +3528,7 @@ func (c *Client) ModifyZoneCustomDomainEnv(request *ModifyZoneCustomDomainEnvReq
 }
 
 // ModifyZoneCustomDomainEnv
-// Switch a bound custom domain name to another environment.
+// This API is used to switch a bound custom domain to another environment.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3517,7 +3575,7 @@ func NewPutKVRecordResponse() (response *PutKVRecordResponse) {
 }
 
 // PutKVRecord
-// This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+// This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only block writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned on success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3534,7 +3592,7 @@ func (c *Client) PutKVRecord(request *PutKVRecordRequest) (response *PutKVRecord
 }
 
 // PutKVRecord
-// This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only prevent writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned upon success.
+// This API is used to write a single text record. If the key already exists, its value is overwritten. Setting an expiration time is not supported. Storage capacity limits only block writes. If the write operation quota is also reached, LimitExceeded.CreateKvStorageQuotaExceeded is returned first. No business fields are returned on success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3583,7 +3641,7 @@ func NewRevealDatabaseCredentialResponse() (response *RevealDatabaseCredentialRe
 }
 
 // RevealDatabaseCredential
-// This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+// This API is used to deliver the pk_, sk_, and URL of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3596,7 +3654,7 @@ func (c *Client) RevealDatabaseCredential(request *RevealDatabaseCredentialReque
 }
 
 // RevealDatabaseCredential
-// This API is used to deliver the pk_, sk_, and address of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
+// This API is used to deliver the pk_, sk_, and URL of the Data API. The database must be READY. Scope only accepts authenticator. The database password is not returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3641,7 +3699,7 @@ func NewRevertDeploymentResponse() (response *RevertDeploymentResponse) {
 }
 
 // RevertDeployment
-// This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+// This API is used to switch the production environment to a specified historical deployment. The preset domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3654,7 +3712,7 @@ func (c *Client) RevertDeployment(request *RevertDeploymentRequest) (response *R
 }
 
 // RevertDeployment
-// This API is used to switch the production environment to a specified historical deployment. The default domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
+// This API is used to switch the production environment to a specified historical deployment. The preset domain and the Production custom domain point to it, and it is set as the current production version. You can only switch to a deployment whose Env is Production and Status is Success. Otherwise, ResourceNotFound is returned.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3699,7 +3757,7 @@ func NewRotateDatabaseCredentialResponse() (response *RotateDatabaseCredentialRe
 }
 
 // RotateDatabaseCredential
-// This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+// This API is used to update the key information `PUBLISHABLE_KEY` and `SECRET_KEY`. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3712,7 +3770,7 @@ func (c *Client) RotateDatabaseCredential(request *RotateDatabaseCredentialReque
 }
 
 // RotateDatabaseCredential
-// This API is used to update the key information PUBLISHABLE_KEY and SECRET_KEY. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
+// This API is used to update the key information `PUBLISHABLE_KEY` and `SECRET_KEY`. The old keys become invalid immediately after the update. The project needs to be redeployed to use the new keys, and access will be interrupted during the process.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3815,7 +3873,7 @@ func NewUnbindKVNamespaceFromProjectResponse() (response *UnbindKVNamespaceFromP
 }
 
 // UnbindKVNamespaceFromProject
-// This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+// This API is used to unbind a new KV namespace from a project under a specified site. If both are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return ResourceNotFound. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned on success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
@@ -3831,7 +3889,7 @@ func (c *Client) UnbindKVNamespaceFromProject(request *UnbindKVNamespaceFromProj
 }
 
 // UnbindKVNamespaceFromProject
-// This API is used to unbind a new KV namespace from a project in the specified site. If both the namespace and the project are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return `ResourceNotFound`. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned upon success.
+// This API is used to unbind a new KV namespace from a project under a specified site. If both are still valid, repeated unbinding succeeds even if the binding no longer exists. Project validation may return ResourceNotFound. Unbinding only modifies the management plane configuration and does not revoke access rights of deployed versions in real time. The change takes effect only after the original deployment is redeployed or the related configuration is refreshed. No business fields are returned on success.
 //
 // error code that may be returned:
 //  FAILEDOPERATION = "FailedOperation"
