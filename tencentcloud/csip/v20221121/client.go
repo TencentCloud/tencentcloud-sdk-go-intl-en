@@ -463,6 +463,86 @@ func (c *Client) BatchModifyBaselinePolicyWithContext(ctx context.Context, reque
     return
 }
 
+func NewBatchModifyImageBuildRiskWhitelistRequest() (request *BatchModifyImageBuildRiskWhitelistRequest) {
+    request = &BatchModifyImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyImageBuildRiskWhitelistResponse() (response *BatchModifyImageBuildRiskWhitelistResponse) {
+    response = &BatchModifyImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyImageBuildRiskWhitelist
+// This API is used to modify the risk allowlist for container image build instructions in batches.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageBuildRiskWhitelist(request *BatchModifyImageBuildRiskWhitelistRequest) (response *BatchModifyImageBuildRiskWhitelistResponse, err error) {
+    return c.BatchModifyImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyImageBuildRiskWhitelist
+// This API is used to modify the risk allowlist for container image build instructions in batches.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageBuildRiskWhitelistWithContext(ctx context.Context, request *BatchModifyImageBuildRiskWhitelistRequest) (response *BatchModifyImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewBatchModifyImageRegistryTimedScanTaskConfigRequest() (request *BatchModifyImageRegistryTimedScanTaskConfigRequest) {
     request = &BatchModifyImageRegistryTimedScanTaskConfigRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -539,6 +619,86 @@ func (c *Client) BatchModifyImageRegistryTimedScanTaskConfigWithContext(ctx cont
     request.SetContext(ctx)
     
     response = NewBatchModifyImageRegistryTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewBatchModifyImageSensitiveFileWhitelistRequest() (request *BatchModifyImageSensitiveFileWhitelistRequest) {
+    request = &BatchModifyImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "BatchModifyImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewBatchModifyImageSensitiveFileWhitelistResponse() (response *BatchModifyImageSensitiveFileWhitelistResponse) {
+    response = &BatchModifyImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// BatchModifyImageSensitiveFileWhitelist
+// This API is used to modify the sensitive file allowlist for container images in batches.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageSensitiveFileWhitelist(request *BatchModifyImageSensitiveFileWhitelistRequest) (response *BatchModifyImageSensitiveFileWhitelistResponse, err error) {
+    return c.BatchModifyImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// BatchModifyImageSensitiveFileWhitelist
+// This API is used to modify the sensitive file allowlist for container images in batches.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) BatchModifyImageSensitiveFileWhitelistWithContext(ctx context.Context, request *BatchModifyImageSensitiveFileWhitelistRequest) (response *BatchModifyImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewBatchModifyImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "BatchModifyImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("BatchModifyImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewBatchModifyImageSensitiveFileWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -6007,6 +6167,86 @@ func (c *Client) CreateImageAssociatedHostListExportJobWithContext(ctx context.C
     return
 }
 
+func NewCreateImageAssociatedSuperNodeListExportJobRequest() (request *CreateImageAssociatedSuperNodeListExportJobRequest) {
+    request = &CreateImageAssociatedSuperNodeListExportJobRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageAssociatedSuperNodeListExportJob")
+    
+    
+    return
+}
+
+func NewCreateImageAssociatedSuperNodeListExportJobResponse() (response *CreateImageAssociatedSuperNodeListExportJobResponse) {
+    response = &CreateImageAssociatedSuperNodeListExportJobResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageAssociatedSuperNodeListExportJob
+// This API is used to create a task of exporting the super nodes associated with an image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageAssociatedSuperNodeListExportJob(request *CreateImageAssociatedSuperNodeListExportJobRequest) (response *CreateImageAssociatedSuperNodeListExportJobResponse, err error) {
+    return c.CreateImageAssociatedSuperNodeListExportJobWithContext(context.Background(), request)
+}
+
+// CreateImageAssociatedSuperNodeListExportJob
+// This API is used to create a task of exporting the super nodes associated with an image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageAssociatedSuperNodeListExportJobWithContext(ctx context.Context, request *CreateImageAssociatedSuperNodeListExportJobRequest) (response *CreateImageAssociatedSuperNodeListExportJobResponse, err error) {
+    if request == nil {
+        request = NewCreateImageAssociatedSuperNodeListExportJobRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageAssociatedSuperNodeListExportJob")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageAssociatedSuperNodeListExportJob require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageAssociatedSuperNodeListExportJobResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewCreateImageBuildRiskListExportJobRequest() (request *CreateImageBuildRiskListExportJobRequest) {
     request = &CreateImageBuildRiskListExportJobRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -6163,6 +6403,86 @@ func (c *Client) CreateImageBuildRiskWhitelistWithContext(ctx context.Context, r
     request.SetContext(ctx)
     
     response = NewCreateImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewCreateImageCICDAccessTokenRequest() (request *CreateImageCICDAccessTokenRequest) {
+    request = &CreateImageCICDAccessTokenRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "CreateImageCICDAccessToken")
+    
+    
+    return
+}
+
+func NewCreateImageCICDAccessTokenResponse() (response *CreateImageCICDAccessTokenResponse) {
+    response = &CreateImageCICDAccessTokenResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// CreateImageCICDAccessToken
+// This API is used to create a CICD access Token for image scanning.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageCICDAccessToken(request *CreateImageCICDAccessTokenRequest) (response *CreateImageCICDAccessTokenResponse, err error) {
+    return c.CreateImageCICDAccessTokenWithContext(context.Background(), request)
+}
+
+// CreateImageCICDAccessToken
+// This API is used to create a CICD access Token for image scanning.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) CreateImageCICDAccessTokenWithContext(ctx context.Context, request *CreateImageCICDAccessTokenRequest) (response *CreateImageCICDAccessTokenResponse, err error) {
+    if request == nil {
+        request = NewCreateImageCICDAccessTokenRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "CreateImageCICDAccessToken")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("CreateImageCICDAccessToken require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewCreateImageCICDAccessTokenResponse()
     err = c.Send(request, response)
     return
 }
@@ -32641,6 +32961,60 @@ func (c *Client) DescribeHighBaseLineRiskListWithContext(ctx context.Context, re
     return
 }
 
+func NewDescribeHostImageListRequest() (request *DescribeHostImageListRequest) {
+    request = &DescribeHostImageListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeHostImageList")
+    
+    
+    return
+}
+
+func NewDescribeHostImageListResponse() (response *DescribeHostImageListResponse) {
+    response = &DescribeHostImageListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeHostImageList
+// This API is used to query the local image list and return basic image information and associated container/host statistics. When ClusterCaMD5 is empty, all images are queried without risk information enrichment. When it is not empty, images are filtered by cluster and enriched with scan status, vulnerability/Trojan/sensitive information counts, and scan time. Filter supports 4 types: Host, ImageId, ImageName, and HasRunningContainer. Sorting field allowlist: CreateTime, ContainerCount, HostCount, and ImageName.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeHostImageList(request *DescribeHostImageListRequest) (response *DescribeHostImageListResponse, err error) {
+    return c.DescribeHostImageListWithContext(context.Background(), request)
+}
+
+// DescribeHostImageList
+// This API is used to query the local image list and return basic image information and associated container/host statistics. When ClusterCaMD5 is empty, all images are queried without risk information enrichment. When it is not empty, images are filtered by cluster and enriched with scan status, vulnerability/Trojan/sensitive information counts, and scan time. Filter supports 4 types: Host, ImageId, ImageName, and HasRunningContainer. Sorting field allowlist: CreateTime, ContainerCount, HostCount, and ImageName.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+func (c *Client) DescribeHostImageListWithContext(ctx context.Context, request *DescribeHostImageListRequest) (response *DescribeHostImageListResponse, err error) {
+    if request == nil {
+        request = NewDescribeHostImageListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeHostImageList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeHostImageList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeHostImageListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeHostKBRiskListRequest() (request *DescribeHostKBRiskListRequest) {
     request = &DescribeHostKBRiskListRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -33575,6 +33949,86 @@ func (c *Client) DescribeImageAssociatedHostListWithContext(ctx context.Context,
     return
 }
 
+func NewDescribeImageAssociatedSuperNodeListRequest() (request *DescribeImageAssociatedSuperNodeListRequest) {
+    request = &DescribeImageAssociatedSuperNodeListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageAssociatedSuperNodeList")
+    
+    
+    return
+}
+
+func NewDescribeImageAssociatedSuperNodeListResponse() (response *DescribeImageAssociatedSuperNodeListResponse) {
+    response = &DescribeImageAssociatedSuperNodeListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageAssociatedSuperNodeList
+// Query the super node associated with the image
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageAssociatedSuperNodeList(request *DescribeImageAssociatedSuperNodeListRequest) (response *DescribeImageAssociatedSuperNodeListResponse, err error) {
+    return c.DescribeImageAssociatedSuperNodeListWithContext(context.Background(), request)
+}
+
+// DescribeImageAssociatedSuperNodeList
+// Query the super node associated with the image
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageAssociatedSuperNodeListWithContext(ctx context.Context, request *DescribeImageAssociatedSuperNodeListRequest) (response *DescribeImageAssociatedSuperNodeListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageAssociatedSuperNodeListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageAssociatedSuperNodeList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageAssociatedSuperNodeList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageAssociatedSuperNodeListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeImageBuildRiskDetailRequest() (request *DescribeImageBuildRiskDetailRequest) {
     request = &DescribeImageBuildRiskDetailRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -33651,6 +34105,166 @@ func (c *Client) DescribeImageBuildRiskDetailWithContext(ctx context.Context, re
     request.SetContext(ctx)
     
     response = NewDescribeImageBuildRiskDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageBuildRiskListRequest() (request *DescribeImageBuildRiskListRequest) {
+    request = &DescribeImageBuildRiskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageBuildRiskList")
+    
+    
+    return
+}
+
+func NewDescribeImageBuildRiskListResponse() (response *DescribeImageBuildRiskListResponse) {
+    response = &DescribeImageBuildRiskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageBuildRiskList
+// This API is used to query the risk list for image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskList(request *DescribeImageBuildRiskListRequest) (response *DescribeImageBuildRiskListResponse, err error) {
+    return c.DescribeImageBuildRiskListWithContext(context.Background(), request)
+}
+
+// DescribeImageBuildRiskList
+// This API is used to query the risk list for image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskListWithContext(ctx context.Context, request *DescribeImageBuildRiskListRequest) (response *DescribeImageBuildRiskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageBuildRiskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageBuildRiskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageBuildRiskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageBuildRiskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageBuildRiskWhitelistRequest() (request *DescribeImageBuildRiskWhitelistRequest) {
+    request = &DescribeImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeImageBuildRiskWhitelistResponse() (response *DescribeImageBuildRiskWhitelistResponse) {
+    response = &DescribeImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageBuildRiskWhitelist
+// This API is used to query the risk allowlist for container image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskWhitelist(request *DescribeImageBuildRiskWhitelistRequest) (response *DescribeImageBuildRiskWhitelistResponse, err error) {
+    return c.DescribeImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeImageBuildRiskWhitelist
+// This API is used to query the risk allowlist for container image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageBuildRiskWhitelistWithContext(ctx context.Context, request *DescribeImageBuildRiskWhitelistRequest) (response *DescribeImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageBuildRiskWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -34691,6 +35305,246 @@ func (c *Client) DescribeImageRegistryTimedScanTaskPreviewWithContext(ctx contex
     request.SetContext(ctx)
     
     response = NewDescribeImageRegistryTimedScanTaskPreviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileCategoryListRequest() (request *DescribeImageSensitiveFileCategoryListRequest) {
+    request = &DescribeImageSensitiveFileCategoryListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileCategoryList")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileCategoryListResponse() (response *DescribeImageSensitiveFileCategoryListResponse) {
+    response = &DescribeImageSensitiveFileCategoryListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileCategoryList
+// This API is used to query the list of sensitive file categories in images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileCategoryList(request *DescribeImageSensitiveFileCategoryListRequest) (response *DescribeImageSensitiveFileCategoryListResponse, err error) {
+    return c.DescribeImageSensitiveFileCategoryListWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileCategoryList
+// This API is used to query the list of sensitive file categories in images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileCategoryListWithContext(ctx context.Context, request *DescribeImageSensitiveFileCategoryListRequest) (response *DescribeImageSensitiveFileCategoryListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileCategoryListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileCategoryList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileCategoryList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileCategoryListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileDetailRequest() (request *DescribeImageSensitiveFileDetailRequest) {
+    request = &DescribeImageSensitiveFileDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileDetail")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileDetailResponse() (response *DescribeImageSensitiveFileDetailResponse) {
+    response = &DescribeImageSensitiveFileDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileDetail
+// This API is used to query the details of sensitive files in images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileDetail(request *DescribeImageSensitiveFileDetailRequest) (response *DescribeImageSensitiveFileDetailResponse, err error) {
+    return c.DescribeImageSensitiveFileDetailWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileDetail
+// This API is used to query the details of sensitive files in images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileDetailWithContext(ctx context.Context, request *DescribeImageSensitiveFileDetailRequest) (response *DescribeImageSensitiveFileDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeImageSensitiveFileListRequest() (request *DescribeImageSensitiveFileListRequest) {
+    request = &DescribeImageSensitiveFileListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeImageSensitiveFileList")
+    
+    
+    return
+}
+
+func NewDescribeImageSensitiveFileListResponse() (response *DescribeImageSensitiveFileListResponse) {
+    response = &DescribeImageSensitiveFileListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeImageSensitiveFileList
+// This API is used to query the list of sensitive files in images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileList(request *DescribeImageSensitiveFileListRequest) (response *DescribeImageSensitiveFileListResponse, err error) {
+    return c.DescribeImageSensitiveFileListWithContext(context.Background(), request)
+}
+
+// DescribeImageSensitiveFileList
+// This API is used to query the list of sensitive files in images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeImageSensitiveFileListWithContext(ctx context.Context, request *DescribeImageSensitiveFileListRequest) (response *DescribeImageSensitiveFileListResponse, err error) {
+    if request == nil {
+        request = NewDescribeImageSensitiveFileListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeImageSensitiveFileList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeImageSensitiveFileList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeImageSensitiveFileListResponse()
     err = c.Send(request, response)
     return
 }
@@ -36157,6 +37011,326 @@ func (c *Client) DescribeLocalImageAssetComponentListWithContext(ctx context.Con
     return
 }
 
+func NewDescribeLocalImageAssetComponentRelatedImageListRequest() (request *DescribeLocalImageAssetComponentRelatedImageListRequest) {
+    request = &DescribeLocalImageAssetComponentRelatedImageListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetComponentRelatedImageList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetComponentRelatedImageListResponse() (response *DescribeLocalImageAssetComponentRelatedImageListResponse) {
+    response = &DescribeLocalImageAssetComponentRelatedImageListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetComponentRelatedImageList
+// This API is used to query the list of images associated with a local image component.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetComponentRelatedImageList(request *DescribeLocalImageAssetComponentRelatedImageListRequest) (response *DescribeLocalImageAssetComponentRelatedImageListResponse, err error) {
+    return c.DescribeLocalImageAssetComponentRelatedImageListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetComponentRelatedImageList
+// This API is used to query the list of images associated with a local image component.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetComponentRelatedImageListWithContext(ctx context.Context, request *DescribeLocalImageAssetComponentRelatedImageListRequest) (response *DescribeLocalImageAssetComponentRelatedImageListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetComponentRelatedImageListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetComponentRelatedImageList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetComponentRelatedImageList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetComponentRelatedImageListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetDetailRequest() (request *DescribeLocalImageAssetDetailRequest) {
+    request = &DescribeLocalImageAssetDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetDetail")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetDetailResponse() (response *DescribeLocalImageAssetDetailResponse) {
+    response = &DescribeLocalImageAssetDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetDetail
+// This API is used to query the details of local image assets.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetDetail(request *DescribeLocalImageAssetDetailRequest) (response *DescribeLocalImageAssetDetailResponse, err error) {
+    return c.DescribeLocalImageAssetDetailWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetDetail
+// This API is used to query the details of local image assets.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetDetailWithContext(ctx context.Context, request *DescribeLocalImageAssetDetailRequest) (response *DescribeLocalImageAssetDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetListRequest() (request *DescribeLocalImageAssetListRequest) {
+    request = &DescribeLocalImageAssetListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetListResponse() (response *DescribeLocalImageAssetListResponse) {
+    response = &DescribeLocalImageAssetListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetList
+// This API is used to query the list of local image assets.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetList(request *DescribeLocalImageAssetListRequest) (response *DescribeLocalImageAssetListResponse, err error) {
+    return c.DescribeLocalImageAssetListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetList
+// This API is used to query the list of local image assets.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetListWithContext(ctx context.Context, request *DescribeLocalImageAssetListRequest) (response *DescribeLocalImageAssetListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssetOverviewRequest() (request *DescribeLocalImageAssetOverviewRequest) {
+    request = &DescribeLocalImageAssetOverviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssetOverview")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssetOverviewResponse() (response *DescribeLocalImageAssetOverviewResponse) {
+    response = &DescribeLocalImageAssetOverviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssetOverview
+// This API is used to query the local image asset overview.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetOverview(request *DescribeLocalImageAssetOverviewRequest) (response *DescribeLocalImageAssetOverviewResponse, err error) {
+    return c.DescribeLocalImageAssetOverviewWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssetOverview
+// This API is used to query the local image asset overview.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssetOverviewWithContext(ctx context.Context, request *DescribeLocalImageAssetOverviewRequest) (response *DescribeLocalImageAssetOverviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssetOverviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssetOverview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssetOverview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssetOverviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLocalImageAssociatedAssetCountRequest() (request *DescribeLocalImageAssociatedAssetCountRequest) {
     request = &DescribeLocalImageAssociatedAssetCountRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -36233,6 +37407,86 @@ func (c *Client) DescribeLocalImageAssociatedAssetCountWithContext(ctx context.C
     request.SetContext(ctx)
     
     response = NewDescribeLocalImageAssociatedAssetCountResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedClusterListRequest() (request *DescribeLocalImageAssociatedClusterListRequest) {
+    request = &DescribeLocalImageAssociatedClusterListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedClusterList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedClusterListResponse() (response *DescribeLocalImageAssociatedClusterListResponse) {
+    response = &DescribeLocalImageAssociatedClusterListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedClusterList
+// This API is used to query the information of clusters associated with local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedClusterList(request *DescribeLocalImageAssociatedClusterListRequest) (response *DescribeLocalImageAssociatedClusterListResponse, err error) {
+    return c.DescribeLocalImageAssociatedClusterListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedClusterList
+// This API is used to query the information of clusters associated with local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedClusterListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedClusterListRequest) (response *DescribeLocalImageAssociatedClusterListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedClusterListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedClusterList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedClusterList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedClusterListResponse()
     err = c.Send(request, response)
     return
 }
@@ -36317,6 +37571,886 @@ func (c *Client) DescribeLocalImageAssociatedContainerListWithContext(ctx contex
     return
 }
 
+func NewDescribeLocalImageAssociatedHostListRequest() (request *DescribeLocalImageAssociatedHostListRequest) {
+    request = &DescribeLocalImageAssociatedHostListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedHostList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedHostListResponse() (response *DescribeLocalImageAssociatedHostListResponse) {
+    response = &DescribeLocalImageAssociatedHostListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedHostList
+// This API is used to query the list of host assets associated with a local image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedHostList(request *DescribeLocalImageAssociatedHostListRequest) (response *DescribeLocalImageAssociatedHostListResponse, err error) {
+    return c.DescribeLocalImageAssociatedHostListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedHostList
+// This API is used to query the list of host assets associated with a local image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedHostListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedHostListRequest) (response *DescribeLocalImageAssociatedHostListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedHostListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedHostList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedHostList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedHostListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageAssociatedSuperNodeListRequest() (request *DescribeLocalImageAssociatedSuperNodeListRequest) {
+    request = &DescribeLocalImageAssociatedSuperNodeListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageAssociatedSuperNodeList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageAssociatedSuperNodeListResponse() (response *DescribeLocalImageAssociatedSuperNodeListResponse) {
+    response = &DescribeLocalImageAssociatedSuperNodeListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageAssociatedSuperNodeList
+// This API is used to query the super nodes associated with a local image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedSuperNodeList(request *DescribeLocalImageAssociatedSuperNodeListRequest) (response *DescribeLocalImageAssociatedSuperNodeListResponse, err error) {
+    return c.DescribeLocalImageAssociatedSuperNodeListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageAssociatedSuperNodeList
+// This API is used to query the super nodes associated with a local image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageAssociatedSuperNodeListWithContext(ctx context.Context, request *DescribeLocalImageAssociatedSuperNodeListRequest) (response *DescribeLocalImageAssociatedSuperNodeListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageAssociatedSuperNodeListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageAssociatedSuperNodeList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageAssociatedSuperNodeList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageAssociatedSuperNodeListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageBuildRiskListRequest() (request *DescribeLocalImageBuildRiskListRequest) {
+    request = &DescribeLocalImageBuildRiskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageBuildRiskList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageBuildRiskListResponse() (response *DescribeLocalImageBuildRiskListResponse) {
+    response = &DescribeLocalImageBuildRiskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageBuildRiskList
+// This API is used to query the risk list of local image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskList(request *DescribeLocalImageBuildRiskListRequest) (response *DescribeLocalImageBuildRiskListResponse, err error) {
+    return c.DescribeLocalImageBuildRiskListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageBuildRiskList
+// This API is used to query the risk list of local image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskListWithContext(ctx context.Context, request *DescribeLocalImageBuildRiskListRequest) (response *DescribeLocalImageBuildRiskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageBuildRiskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageBuildRiskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageBuildRiskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageBuildRiskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageBuildRiskWhitelistRequest() (request *DescribeLocalImageBuildRiskWhitelistRequest) {
+    request = &DescribeLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageBuildRiskWhitelistResponse() (response *DescribeLocalImageBuildRiskWhitelistResponse) {
+    response = &DescribeLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageBuildRiskWhitelist
+// This API is used to query the risk allowlist for local image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskWhitelist(request *DescribeLocalImageBuildRiskWhitelistRequest) (response *DescribeLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.DescribeLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageBuildRiskWhitelist
+// This API is used to query the risk allowlist for local image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *DescribeLocalImageBuildRiskWhitelistRequest) (response *DescribeLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageComponentListRequest() (request *DescribeLocalImageComponentListRequest) {
+    request = &DescribeLocalImageComponentListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageComponentList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageComponentListResponse() (response *DescribeLocalImageComponentListResponse) {
+    response = &DescribeLocalImageComponentListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageComponentList
+// Query the local image component list.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageComponentList(request *DescribeLocalImageComponentListRequest) (response *DescribeLocalImageComponentListResponse, err error) {
+    return c.DescribeLocalImageComponentListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageComponentList
+// Query the local image component list.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageComponentListWithContext(ctx context.Context, request *DescribeLocalImageComponentListRequest) (response *DescribeLocalImageComponentListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageComponentListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageComponentList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageComponentList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageComponentListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageLastSyncTimeRequest() (request *DescribeLocalImageLastSyncTimeRequest) {
+    request = &DescribeLocalImageLastSyncTimeRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageLastSyncTime")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageLastSyncTimeResponse() (response *DescribeLocalImageLastSyncTimeResponse) {
+    response = &DescribeLocalImageLastSyncTimeResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageLastSyncTime
+// This API is used to query the last sync time of local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLastSyncTime(request *DescribeLocalImageLastSyncTimeRequest) (response *DescribeLocalImageLastSyncTimeResponse, err error) {
+    return c.DescribeLocalImageLastSyncTimeWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageLastSyncTime
+// This API is used to query the last sync time of local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLastSyncTimeWithContext(ctx context.Context, request *DescribeLocalImageLastSyncTimeRequest) (response *DescribeLocalImageLastSyncTimeResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageLastSyncTimeRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageLastSyncTime")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageLastSyncTime require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageLastSyncTimeResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageLayerListRequest() (request *DescribeLocalImageLayerListRequest) {
+    request = &DescribeLocalImageLayerListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageLayerList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageLayerListResponse() (response *DescribeLocalImageLayerListResponse) {
+    response = &DescribeLocalImageLayerListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageLayerList
+// This API is used to query the list of local image layer information.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLayerList(request *DescribeLocalImageLayerListRequest) (response *DescribeLocalImageLayerListResponse, err error) {
+    return c.DescribeLocalImageLayerListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageLayerList
+// This API is used to query the list of local image layer information.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageLayerListWithContext(ctx context.Context, request *DescribeLocalImageLayerListRequest) (response *DescribeLocalImageLayerListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageLayerListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageLayerList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageLayerList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageLayerListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageScanSubTaskListRequest() (request *DescribeLocalImageScanSubTaskListRequest) {
+    request = &DescribeLocalImageScanSubTaskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageScanSubTaskList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageScanSubTaskListResponse() (response *DescribeLocalImageScanSubTaskListResponse) {
+    response = &DescribeLocalImageScanSubTaskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageScanSubTaskList
+// This API is used to query the subtask information of local image scanning.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanSubTaskList(request *DescribeLocalImageScanSubTaskListRequest) (response *DescribeLocalImageScanSubTaskListResponse, err error) {
+    return c.DescribeLocalImageScanSubTaskListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageScanSubTaskList
+// This API is used to query the subtask information of local image scanning.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanSubTaskListWithContext(ctx context.Context, request *DescribeLocalImageScanSubTaskListRequest) (response *DescribeLocalImageScanSubTaskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageScanSubTaskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageScanSubTaskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageScanSubTaskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageScanSubTaskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageScanTaskListRequest() (request *DescribeLocalImageScanTaskListRequest) {
+    request = &DescribeLocalImageScanTaskListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageScanTaskList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageScanTaskListResponse() (response *DescribeLocalImageScanTaskListResponse) {
+    response = &DescribeLocalImageScanTaskListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageScanTaskList
+// This API is used to query the list of local image scan tasks.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanTaskList(request *DescribeLocalImageScanTaskListRequest) (response *DescribeLocalImageScanTaskListResponse, err error) {
+    return c.DescribeLocalImageScanTaskListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageScanTaskList
+// This API is used to query the list of local image scan tasks.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageScanTaskListWithContext(ctx context.Context, request *DescribeLocalImageScanTaskListRequest) (response *DescribeLocalImageScanTaskListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageScanTaskListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageScanTaskList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageScanTaskList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageScanTaskListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileDetailRequest() (request *DescribeLocalImageSensitiveFileDetailRequest) {
+    request = &DescribeLocalImageSensitiveFileDetailRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageSensitiveFileDetail")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileDetailResponse() (response *DescribeLocalImageSensitiveFileDetailResponse) {
+    response = &DescribeLocalImageSensitiveFileDetailResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageSensitiveFileDetail
+// This API is used to query the details of sensitive files in a local image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileDetail(request *DescribeLocalImageSensitiveFileDetailRequest) (response *DescribeLocalImageSensitiveFileDetailResponse, err error) {
+    return c.DescribeLocalImageSensitiveFileDetailWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageSensitiveFileDetail
+// This API is used to query the details of sensitive files in a local image.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileDetailWithContext(ctx context.Context, request *DescribeLocalImageSensitiveFileDetailRequest) (response *DescribeLocalImageSensitiveFileDetailResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageSensitiveFileDetailRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageSensitiveFileDetail")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageSensitiveFileDetail require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageSensitiveFileDetailResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileListRequest() (request *DescribeLocalImageSensitiveFileListRequest) {
+    request = &DescribeLocalImageSensitiveFileListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageSensitiveFileList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageSensitiveFileListResponse() (response *DescribeLocalImageSensitiveFileListResponse) {
+    response = &DescribeLocalImageSensitiveFileListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageSensitiveFileList
+// This API is used to query the list of sensitive files in local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileList(request *DescribeLocalImageSensitiveFileListRequest) (response *DescribeLocalImageSensitiveFileListResponse, err error) {
+    return c.DescribeLocalImageSensitiveFileListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageSensitiveFileList
+// This API is used to query the list of sensitive files in local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageSensitiveFileListWithContext(ctx context.Context, request *DescribeLocalImageSensitiveFileListRequest) (response *DescribeLocalImageSensitiveFileListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageSensitiveFileListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageSensitiveFileList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageSensitiveFileList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageSensitiveFileListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeLocalImageSensitiveFileWhitelistRequest() (request *DescribeLocalImageSensitiveFileWhitelistRequest) {
     request = &DescribeLocalImageSensitiveFileWhitelistRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -36393,6 +38527,566 @@ func (c *Client) DescribeLocalImageSensitiveFileWhitelistWithContext(ctx context
     request.SetContext(ctx)
     
     response = NewDescribeLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskConfigRequest() (request *DescribeLocalImageTimedScanTaskConfigRequest) {
+    request = &DescribeLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskConfigResponse() (response *DescribeLocalImageTimedScanTaskConfigResponse) {
+    response = &DescribeLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageTimedScanTaskConfig
+// This API is used to view the scheduled scan task configuration for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskConfig(request *DescribeLocalImageTimedScanTaskConfigRequest) (response *DescribeLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.DescribeLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageTimedScanTaskConfig
+// This API is used to view the scheduled scan task configuration for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *DescribeLocalImageTimedScanTaskConfigRequest) (response *DescribeLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskPreviewRequest() (request *DescribeLocalImageTimedScanTaskPreviewRequest) {
+    request = &DescribeLocalImageTimedScanTaskPreviewRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageTimedScanTaskPreview")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageTimedScanTaskPreviewResponse() (response *DescribeLocalImageTimedScanTaskPreviewResponse) {
+    response = &DescribeLocalImageTimedScanTaskPreviewResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageTimedScanTaskPreview
+// This API is used to query the preview of scheduled local image scan tasks.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskPreview(request *DescribeLocalImageTimedScanTaskPreviewRequest) (response *DescribeLocalImageTimedScanTaskPreviewResponse, err error) {
+    return c.DescribeLocalImageTimedScanTaskPreviewWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageTimedScanTaskPreview
+// This API is used to query the preview of scheduled local image scan tasks.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageTimedScanTaskPreviewWithContext(ctx context.Context, request *DescribeLocalImageTimedScanTaskPreviewRequest) (response *DescribeLocalImageTimedScanTaskPreviewResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageTimedScanTaskPreviewRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageTimedScanTaskPreview")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageTimedScanTaskPreview require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageTimedScanTaskPreviewResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVirusListRequest() (request *DescribeLocalImageVirusListRequest) {
+    request = &DescribeLocalImageVirusListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVirusList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVirusListResponse() (response *DescribeLocalImageVirusListResponse) {
+    response = &DescribeLocalImageVirusListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVirusList
+// This API is used to query the list of trojans and viruses in local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusList(request *DescribeLocalImageVirusListRequest) (response *DescribeLocalImageVirusListResponse, err error) {
+    return c.DescribeLocalImageVirusListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVirusList
+// This API is used to query the list of trojans and viruses in local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusListWithContext(ctx context.Context, request *DescribeLocalImageVirusListRequest) (response *DescribeLocalImageVirusListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVirusListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVirusList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVirusList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVirusListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVirusWhitelistRequest() (request *DescribeLocalImageVirusWhitelistRequest) {
+    request = &DescribeLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVirusWhitelistResponse() (response *DescribeLocalImageVirusWhitelistResponse) {
+    response = &DescribeLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVirusWhitelist
+// This API is used to query the trojan allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusWhitelist(request *DescribeLocalImageVirusWhitelistRequest) (response *DescribeLocalImageVirusWhitelistResponse, err error) {
+    return c.DescribeLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVirusWhitelist
+// This API is used to query the trojan allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVirusWhitelistWithContext(ctx context.Context, request *DescribeLocalImageVirusWhitelistRequest) (response *DescribeLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVulListRequest() (request *DescribeLocalImageVulListRequest) {
+    request = &DescribeLocalImageVulListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVulList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVulListResponse() (response *DescribeLocalImageVulListResponse) {
+    response = &DescribeLocalImageVulListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVulList
+// This API is used to query the list of vulnerabilities in local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulList(request *DescribeLocalImageVulListRequest) (response *DescribeLocalImageVulListResponse, err error) {
+    return c.DescribeLocalImageVulListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVulList
+// This API is used to query the list of vulnerabilities in local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulListWithContext(ctx context.Context, request *DescribeLocalImageVulListRequest) (response *DescribeLocalImageVulListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVulListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVulList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVulList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVulListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVulSummaryListRequest() (request *DescribeLocalImageVulSummaryListRequest) {
+    request = &DescribeLocalImageVulSummaryListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVulSummaryList")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVulSummaryListResponse() (response *DescribeLocalImageVulSummaryListResponse) {
+    response = &DescribeLocalImageVulSummaryListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVulSummaryList
+// This API is used to query the vulnerability overview list of local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulSummaryList(request *DescribeLocalImageVulSummaryListRequest) (response *DescribeLocalImageVulSummaryListResponse, err error) {
+    return c.DescribeLocalImageVulSummaryListWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVulSummaryList
+// This API is used to query the vulnerability overview list of local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulSummaryListWithContext(ctx context.Context, request *DescribeLocalImageVulSummaryListRequest) (response *DescribeLocalImageVulSummaryListResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVulSummaryListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVulSummaryList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVulSummaryList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVulSummaryListResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeLocalImageVulWhitelistRequest() (request *DescribeLocalImageVulWhitelistRequest) {
+    request = &DescribeLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewDescribeLocalImageVulWhitelistResponse() (response *DescribeLocalImageVulWhitelistResponse) {
+    response = &DescribeLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeLocalImageVulWhitelist
+// This API is used to query the vulnerability allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulWhitelist(request *DescribeLocalImageVulWhitelistRequest) (response *DescribeLocalImageVulWhitelistResponse, err error) {
+    return c.DescribeLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// DescribeLocalImageVulWhitelist
+// This API is used to query the vulnerability allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) DescribeLocalImageVulWhitelistWithContext(ctx context.Context, request *DescribeLocalImageVulWhitelistRequest) (response *DescribeLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewDescribeLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeLocalImageVulWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -39607,6 +42301,84 @@ func (c *Client) DescribePortScanTaskCountWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewDescribePortScanTaskCountResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePostPayStatusRequest() (request *DescribePostPayStatusRequest) {
+    request = &DescribePostPayStatusRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribePostPayStatus")
+    
+    
+    return
+}
+
+func NewDescribePostPayStatusResponse() (response *DescribePostPayStatusResponse) {
+    response = &DescribePostPayStatusResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePostPayStatus
+// This API is used to query the resource status of each postpaid module under the current account in batches. It only queries the current account, does not use the member selector, and does not query prepaid quotas, business switches, or usage.
+//
+// 
+//
+// Each module returns the latest normal or isolated resources, and destroyed resources are considered not activated. Duplicate modules in the request are automatically deduplicated, and the return order is consistent with the order of first appearance.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePostPayStatus(request *DescribePostPayStatusRequest) (response *DescribePostPayStatusResponse, err error) {
+    return c.DescribePostPayStatusWithContext(context.Background(), request)
+}
+
+// DescribePostPayStatus
+// This API is used to query the resource status of each postpaid module under the current account in batches. It only queries the current account, does not use the member selector, and does not query prepaid quotas, business switches, or usage.
+//
+// 
+//
+// Each module returns the latest normal or isolated resources, and destroyed resources are considered not activated. Duplicate modules in the request are automatically deduplicated, and the return order is consistent with the order of first appearance.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePostPayStatusWithContext(ctx context.Context, request *DescribePostPayStatusRequest) (response *DescribePostPayStatusResponse, err error) {
+    if request == nil {
+        request = NewDescribePostPayStatusRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribePostPayStatus")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePostPayStatus require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePostPayStatusResponse()
     err = c.Send(request, response)
     return
 }
@@ -44047,6 +46819,58 @@ func (c *Client) DescribeSkillScanResultWithContext(ctx context.Context, request
     return
 }
 
+func NewDescribeSkillScanUsageStatRequest() (request *DescribeSkillScanUsageStatRequest) {
+    request = &DescribeSkillScanUsageStatRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeSkillScanUsageStat")
+    
+    
+    return
+}
+
+func NewDescribeSkillScanUsageStatResponse() (response *DescribeSkillScanUsageStatResponse) {
+    response = &DescribeSkillScanUsageStatResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeSkillScanUsageStat
+// This API is used to get the total usage of Skill scan tasks during specified time periods, and return the total consumption count, prepaid consumption count, and postpaid consumption count. Data of this month is used for statistics by default, and you can specify a time range through StartTime and EndTime.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSkillScanUsageStat(request *DescribeSkillScanUsageStatRequest) (response *DescribeSkillScanUsageStatResponse, err error) {
+    return c.DescribeSkillScanUsageStatWithContext(context.Background(), request)
+}
+
+// DescribeSkillScanUsageStat
+// This API is used to get the total usage of Skill scan tasks during specified time periods, and return the total consumption count, prepaid consumption count, and postpaid consumption count. Data of this month is used for statistics by default, and you can specify a time range through StartTime and EndTime.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+func (c *Client) DescribeSkillScanUsageStatWithContext(ctx context.Context, request *DescribeSkillScanUsageStatRequest) (response *DescribeSkillScanUsageStatResponse, err error) {
+    if request == nil {
+        request = NewDescribeSkillScanUsageStatRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeSkillScanUsageStat")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeSkillScanUsageStat require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeSkillScanUsageStatResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeSourceIPAssetRequest() (request *DescribeSourceIPAssetRequest) {
     request = &DescribeSourceIPAssetRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -45339,6 +48163,130 @@ func (c *Client) DescribeUserDspmInfoListWithContext(ctx context.Context, reques
     return
 }
 
+func NewDescribeUserImageScanInfoListRequest() (request *DescribeUserImageScanInfoListRequest) {
+    request = &DescribeUserImageScanInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeUserImageScanInfoList")
+    
+    
+    return
+}
+
+func NewDescribeUserImageScanInfoListResponse() (response *DescribeUserImageScanInfoListResponse) {
+    response = &DescribeUserImageScanInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserImageScanInfoList
+// This API is used to query the container image scan quota information of group member accounts for displaying the multi-account quota list.
+//
+// 
+//
+// This API is used to return the quota source (self-purchased or shared), quota and usage of the corresponding order, and account information for each account.
+//
+// 
+//
+// Additional notes:
+//
+// 1. The target account is the group member account converted from the common parameter MemberId. If MemberId is not passed, the current logged-in account is used. Duplicate members are deduplicated, and results are returned in ascending order by AppID;
+//
+// 2. If an account has purchased container image scanning itself (including orders in active, isolated, or trial status), the quota source is returned as self-purchased. If the account has not purchased it but has been shared by another account, the quota source is returned as shared. If neither applies, the quota fields are 0;
+//
+// 3. The container image scan quota is calculated uniformly by order, not split by account: ImageScanNum and UsedCount are both values of the order to which the account belongs. Shared accounts return the values of the shared source order, and accounts under the same order return the same values;
+//
+// 4. The remaining scan count of an order = ImageScanNum - UsedCount. Trial orders are calculated in the same way as active orders;
+//
+// 5. TrialStatus indicates whether the order to which the account belongs is in trial: 0 means not in trial (active, isolated, or no order), and 1 means in trial. The quota fields of trial orders are calculated in the same way as active orders, and the frontend distinguishes accounts in trial based on this field;
+//
+// 6. If account information fails to be obtained, Uin, NickName, Role, and Department return empty strings, CloudType returns 0, and quota information is still returned normally.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserImageScanInfoList(request *DescribeUserImageScanInfoListRequest) (response *DescribeUserImageScanInfoListResponse, err error) {
+    return c.DescribeUserImageScanInfoListWithContext(context.Background(), request)
+}
+
+// DescribeUserImageScanInfoList
+// This API is used to query the container image scan quota information of group member accounts for displaying the multi-account quota list.
+//
+// 
+//
+// This API is used to return the quota source (self-purchased or shared), quota and usage of the corresponding order, and account information for each account.
+//
+// 
+//
+// Additional notes:
+//
+// 1. The target account is the group member account converted from the common parameter MemberId. If MemberId is not passed, the current logged-in account is used. Duplicate members are deduplicated, and results are returned in ascending order by AppID;
+//
+// 2. If an account has purchased container image scanning itself (including orders in active, isolated, or trial status), the quota source is returned as self-purchased. If the account has not purchased it but has been shared by another account, the quota source is returned as shared. If neither applies, the quota fields are 0;
+//
+// 3. The container image scan quota is calculated uniformly by order, not split by account: ImageScanNum and UsedCount are both values of the order to which the account belongs. Shared accounts return the values of the shared source order, and accounts under the same order return the same values;
+//
+// 4. The remaining scan count of an order = ImageScanNum - UsedCount. Trial orders are calculated in the same way as active orders;
+//
+// 5. TrialStatus indicates whether the order to which the account belongs is in trial: 0 means not in trial (active, isolated, or no order), and 1 means in trial. The quota fields of trial orders are calculated in the same way as active orders, and the frontend distinguishes accounts in trial based on this field;
+//
+// 6. If account information fails to be obtained, Uin, NickName, Role, and Department return empty strings, CloudType returns 0, and quota information is still returned normally.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserImageScanInfoListWithContext(ctx context.Context, request *DescribeUserImageScanInfoListRequest) (response *DescribeUserImageScanInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserImageScanInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeUserImageScanInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserImageScanInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserImageScanInfoListResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeUserInfoRequest() (request *DescribeUserInfoRequest) {
     request = &DescribeUserInfoRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -45419,6 +48367,126 @@ func (c *Client) DescribeUserInfoWithContext(ctx context.Context, request *Descr
     request.SetContext(ctx)
     
     response = NewDescribeUserInfoResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribeUserNetScanInfoListRequest() (request *DescribeUserNetScanInfoListRequest) {
+    request = &DescribeUserNetScanInfoListRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "DescribeUserNetScanInfoList")
+    
+    
+    return
+}
+
+func NewDescribeUserNetScanInfoListResponse() (response *DescribeUserNetScanInfoListResponse) {
+    response = &DescribeUserNetScanInfoListResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeUserNetScanInfoList
+// This API is used to query the network risk scan quota information of group member accounts for displaying the multi-account quota list.
+//
+// 
+//
+// This API is used to return the quota source of each account (self-purchased or shared), the quota of the associated order, the used amount in the current cycle, and the account information.
+//
+// 
+//
+// Additional notes:
+//
+// 1. The target account is the group member account converted from the public parameter MemberId. If MemberId is not passed, the current logged-in account itself is used. Duplicate members are deduplicated, and results are returned in ascending order by AppID.
+//
+// 2. If an account has purchased network risk scan itself (including orders in active, isolated, or trial status), the quota is returned as self-purchased. If the account has not purchased it but has been shared by another account, the quota is returned as shared. If neither applies, the quota fields are 0.
+//
+// 3. The network risk scan quota is calculated uniformly by order, not split by account: NetScanNum and UsedCount are both the values of the order to which the account belongs. A shared account returns the values of the sharing source order, and accounts under the same order return the same values.
+//
+// 4. The trial quota of a trial order is also returned through NetScanNum. The remaining scan count of the order = NetScanNum - UsedCount.
+//
+// 5. If account information fails to be obtained, Uin, NickName, Role, and Department return empty strings, CloudType returns 0, and quota information is still returned normally.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserNetScanInfoList(request *DescribeUserNetScanInfoListRequest) (response *DescribeUserNetScanInfoListResponse, err error) {
+    return c.DescribeUserNetScanInfoListWithContext(context.Background(), request)
+}
+
+// DescribeUserNetScanInfoList
+// This API is used to query the network risk scan quota information of group member accounts for displaying the multi-account quota list.
+//
+// 
+//
+// This API is used to return the quota source of each account (self-purchased or shared), the quota of the associated order, the used amount in the current cycle, and the account information.
+//
+// 
+//
+// Additional notes:
+//
+// 1. The target account is the group member account converted from the public parameter MemberId. If MemberId is not passed, the current logged-in account itself is used. Duplicate members are deduplicated, and results are returned in ascending order by AppID.
+//
+// 2. If an account has purchased network risk scan itself (including orders in active, isolated, or trial status), the quota is returned as self-purchased. If the account has not purchased it but has been shared by another account, the quota is returned as shared. If neither applies, the quota fields are 0.
+//
+// 3. The network risk scan quota is calculated uniformly by order, not split by account: NetScanNum and UsedCount are both the values of the order to which the account belongs. A shared account returns the values of the sharing source order, and accounts under the same order return the same values.
+//
+// 4. The trial quota of a trial order is also returned through NetScanNum. The remaining scan count of the order = NetScanNum - UsedCount.
+//
+// 5. If account information fails to be obtained, Uin, NickName, Role, and Department return empty strings, CloudType returns 0, and quota information is still returned normally.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  DRYRUNOPERATION = "DryRunOperation"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCEINSUFFICIENT = "ResourceInsufficient"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  RESOURCESSOLDOUT = "ResourcesSoldOut"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+//  UNSUPPORTEDOPERATION = "UnsupportedOperation"
+func (c *Client) DescribeUserNetScanInfoListWithContext(ctx context.Context, request *DescribeUserNetScanInfoListRequest) (response *DescribeUserNetScanInfoListResponse, err error) {
+    if request == nil {
+        request = NewDescribeUserNetScanInfoListRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "DescribeUserNetScanInfoList")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeUserNetScanInfoList require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeUserNetScanInfoListResponse()
     err = c.Send(request, response)
     return
 }
@@ -52883,6 +55951,86 @@ func (c *Client) ModifyIaCTokenPeriodWithContext(ctx context.Context, request *M
     return
 }
 
+func NewModifyImageBuildRiskWhitelistRequest() (request *ModifyImageBuildRiskWhitelistRequest) {
+    request = &ModifyImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewModifyImageBuildRiskWhitelistResponse() (response *ModifyImageBuildRiskWhitelistResponse) {
+    response = &ModifyImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyImageBuildRiskWhitelist
+// This API is used to modify the risk allowlist for container image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageBuildRiskWhitelist(request *ModifyImageBuildRiskWhitelistRequest) (response *ModifyImageBuildRiskWhitelistResponse, err error) {
+    return c.ModifyImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyImageBuildRiskWhitelist
+// This API is used to modify the risk allowlist for container image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageBuildRiskWhitelistWithContext(ctx context.Context, request *ModifyImageBuildRiskWhitelistRequest) (response *ModifyImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyImageCICDAccessTokenRequest() (request *ModifyImageCICDAccessTokenRequest) {
     request = &ModifyImageCICDAccessTokenRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -53119,6 +56267,86 @@ func (c *Client) ModifyImageRegistryTimedScanTaskConfigWithContext(ctx context.C
     request.SetContext(ctx)
     
     response = NewModifyImageRegistryTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyImageSensitiveFileWhitelistRequest() (request *ModifyImageSensitiveFileWhitelistRequest) {
+    request = &ModifyImageSensitiveFileWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyImageSensitiveFileWhitelist")
+    
+    
+    return
+}
+
+func NewModifyImageSensitiveFileWhitelistResponse() (response *ModifyImageSensitiveFileWhitelistResponse) {
+    response = &ModifyImageSensitiveFileWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyImageSensitiveFileWhitelist
+// This API is used to modify the sensitive file allowlist for container images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageSensitiveFileWhitelist(request *ModifyImageSensitiveFileWhitelistRequest) (response *ModifyImageSensitiveFileWhitelistResponse, err error) {
+    return c.ModifyImageSensitiveFileWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyImageSensitiveFileWhitelist
+// This API is used to modify the sensitive file allowlist for container images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyImageSensitiveFileWhitelistWithContext(ctx context.Context, request *ModifyImageSensitiveFileWhitelistRequest) (response *ModifyImageSensitiveFileWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyImageSensitiveFileWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyImageSensitiveFileWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyImageSensitiveFileWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyImageSensitiveFileWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -53363,6 +56591,86 @@ func (c *Client) ModifyImageVulWhitelistWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyLocalImageBuildRiskWhitelistRequest() (request *ModifyLocalImageBuildRiskWhitelistRequest) {
+    request = &ModifyLocalImageBuildRiskWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageBuildRiskWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageBuildRiskWhitelistResponse() (response *ModifyLocalImageBuildRiskWhitelistResponse) {
+    response = &ModifyLocalImageBuildRiskWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageBuildRiskWhitelist
+// This API is used to modify the risk allowlist for local image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageBuildRiskWhitelist(request *ModifyLocalImageBuildRiskWhitelistRequest) (response *ModifyLocalImageBuildRiskWhitelistResponse, err error) {
+    return c.ModifyLocalImageBuildRiskWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageBuildRiskWhitelist
+// This API is used to modify the risk allowlist for local image build instructions.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageBuildRiskWhitelistWithContext(ctx context.Context, request *ModifyLocalImageBuildRiskWhitelistRequest) (response *ModifyLocalImageBuildRiskWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageBuildRiskWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageBuildRiskWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageBuildRiskWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageBuildRiskWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyLocalImageSensitiveFileWhitelistRequest() (request *ModifyLocalImageSensitiveFileWhitelistRequest) {
     request = &ModifyLocalImageSensitiveFileWhitelistRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -53439,6 +56747,246 @@ func (c *Client) ModifyLocalImageSensitiveFileWhitelistWithContext(ctx context.C
     request.SetContext(ctx)
     
     response = NewModifyLocalImageSensitiveFileWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageTimedScanTaskConfigRequest() (request *ModifyLocalImageTimedScanTaskConfigRequest) {
+    request = &ModifyLocalImageTimedScanTaskConfigRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageTimedScanTaskConfig")
+    
+    
+    return
+}
+
+func NewModifyLocalImageTimedScanTaskConfigResponse() (response *ModifyLocalImageTimedScanTaskConfigResponse) {
+    response = &ModifyLocalImageTimedScanTaskConfigResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageTimedScanTaskConfig
+// This API is used to modify the scheduled scan task configuration for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageTimedScanTaskConfig(request *ModifyLocalImageTimedScanTaskConfigRequest) (response *ModifyLocalImageTimedScanTaskConfigResponse, err error) {
+    return c.ModifyLocalImageTimedScanTaskConfigWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageTimedScanTaskConfig
+// This API is used to modify the scheduled scan task configuration for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageTimedScanTaskConfigWithContext(ctx context.Context, request *ModifyLocalImageTimedScanTaskConfigRequest) (response *ModifyLocalImageTimedScanTaskConfigResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageTimedScanTaskConfigRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageTimedScanTaskConfig")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageTimedScanTaskConfig require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageTimedScanTaskConfigResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageVirusWhitelistRequest() (request *ModifyLocalImageVirusWhitelistRequest) {
+    request = &ModifyLocalImageVirusWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageVirusWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageVirusWhitelistResponse() (response *ModifyLocalImageVirusWhitelistResponse) {
+    response = &ModifyLocalImageVirusWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageVirusWhitelist
+// This API is used to modify the trojan allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVirusWhitelist(request *ModifyLocalImageVirusWhitelistRequest) (response *ModifyLocalImageVirusWhitelistResponse, err error) {
+    return c.ModifyLocalImageVirusWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageVirusWhitelist
+// This API is used to modify the trojan allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVirusWhitelistWithContext(ctx context.Context, request *ModifyLocalImageVirusWhitelistRequest) (response *ModifyLocalImageVirusWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageVirusWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageVirusWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageVirusWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageVirusWhitelistResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyLocalImageVulWhitelistRequest() (request *ModifyLocalImageVulWhitelistRequest) {
+    request = &ModifyLocalImageVulWhitelistRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyLocalImageVulWhitelist")
+    
+    
+    return
+}
+
+func NewModifyLocalImageVulWhitelistResponse() (response *ModifyLocalImageVulWhitelistResponse) {
+    response = &ModifyLocalImageVulWhitelistResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyLocalImageVulWhitelist
+// This API is used to modify the vulnerability allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVulWhitelist(request *ModifyLocalImageVulWhitelistRequest) (response *ModifyLocalImageVulWhitelistResponse, err error) {
+    return c.ModifyLocalImageVulWhitelistWithContext(context.Background(), request)
+}
+
+// ModifyLocalImageVulWhitelist
+// This API is used to modify the vulnerability allowlist for local images.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) ModifyLocalImageVulWhitelistWithContext(ctx context.Context, request *ModifyLocalImageVulWhitelistRequest) (response *ModifyLocalImageVulWhitelistResponse, err error) {
+    if request == nil {
+        request = NewModifyLocalImageVulWhitelistRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyLocalImageVulWhitelist")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyLocalImageVulWhitelist require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyLocalImageVulWhitelistResponse()
     err = c.Send(request, response)
     return
 }
@@ -56347,6 +59895,116 @@ func (c *Client) ModifySecurityScoreRuleWithContext(ctx context.Context, request
     return
 }
 
+func NewModifyShareQuotaRequest() (request *ModifyShareQuotaRequest) {
+    request = &ModifyShareQuotaRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "ModifyShareQuota")
+    
+    
+    return
+}
+
+func NewModifyShareQuotaResponse() (response *ModifyShareQuotaResponse) {
+    response = &ModifyShareQuotaResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyShareQuota
+// This API is used to modify the shared account list of each billing module for the current account. It is used to submit the "Edit Shared Quota" dialog box.
+//
+// 
+//
+// This API is used to fully replace the shared account set by module: pass in the final shared account list of a module, and accounts not in the list will be unshared; pass in an empty array to disable sharing for the module.
+//
+// 
+//
+// Additional notes:
+//
+// 1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a parameter error is returned;
+//
+// 2. Shared accounts must be within the organization member scope and manageable by the order account. They are not required to be in the list selected by MemberId this time. Duplicate accounts are automatically deduplicated, and the same account cannot be passed in repeatedly for the same module;
+//
+// 3. Unmanageable accounts and conflicting accounts are automatically removed without blocking the request. The removal reasons are as follows:
+//
+// SELF: The shared account includes the operator itself
+//
+// NOT_MANAGED: The account is not within the manageable scope of the current order account
+//
+// SELF_BOUGHT: The account has already purchased the quota for this module on its own
+//
+// SHARED_BY_OTHER: The account has already been shared the quota for this module by another account
+//
+// 4. Each module is processed independently. The failure of a single module does not affect other modules. You can determine the result of each module through the Status and Msg of ModuleResults;
+//
+// 5. When all passed-in accounts are removed, the full replacement is still performed (the shared list will be emptied), and the Msg of the corresponding item in ModuleResults returns "all shared appids skipped";
+//
+// 6. Only the unified sharing modules mentioned above are supported. If the request contains COS_AUDIT or other unsupported modules, a parameter error is returned for the entire request, and no module is written. To share COS auditing, use the ModifyCosAuditMonitorAccount API.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyShareQuota(request *ModifyShareQuotaRequest) (response *ModifyShareQuotaResponse, err error) {
+    return c.ModifyShareQuotaWithContext(context.Background(), request)
+}
+
+// ModifyShareQuota
+// This API is used to modify the shared account list of each billing module for the current account. It is used to submit the "Edit Shared Quota" dialog box.
+//
+// 
+//
+// This API is used to fully replace the shared account set by module: pass in the final shared account list of a module, and accounts not in the list will be unshared; pass in an empty array to disable sharing for the module.
+//
+// 
+//
+// Additional notes:
+//
+// 1. Only administrators or delegated administrators can call this API. If a regular member calls this API, a parameter error is returned;
+//
+// 2. Shared accounts must be within the organization member scope and manageable by the order account. They are not required to be in the list selected by MemberId this time. Duplicate accounts are automatically deduplicated, and the same account cannot be passed in repeatedly for the same module;
+//
+// 3. Unmanageable accounts and conflicting accounts are automatically removed without blocking the request. The removal reasons are as follows:
+//
+// SELF: The shared account includes the operator itself
+//
+// NOT_MANAGED: The account is not within the manageable scope of the current order account
+//
+// SELF_BOUGHT: The account has already purchased the quota for this module on its own
+//
+// SHARED_BY_OTHER: The account has already been shared the quota for this module by another account
+//
+// 4. Each module is processed independently. The failure of a single module does not affect other modules. You can determine the result of each module through the Status and Msg of ModuleResults;
+//
+// 5. When all passed-in accounts are removed, the full replacement is still performed (the shared list will be emptied), and the Msg of the corresponding item in ModuleResults returns "all shared appids skipped";
+//
+// 6. Only the unified sharing modules mentioned above are supported. If the request contains COS_AUDIT or other unsupported modules, a parameter error is returned for the entire request, and no module is written. To share COS auditing, use the ModifyCosAuditMonitorAccount API.
+//
+// error code that may be returned:
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+func (c *Client) ModifyShareQuotaWithContext(ctx context.Context, request *ModifyShareQuotaRequest) (response *ModifyShareQuotaResponse, err error) {
+    if request == nil {
+        request = NewModifyShareQuotaRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "ModifyShareQuota")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyShareQuota require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyShareQuotaResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewModifyShareUserAKRequest() (request *ModifyShareUserAKRequest) {
     request = &ModifyShareUserAKRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -58125,6 +61783,86 @@ func (c *Client) StopImageRegistryScanTaskWithContext(ctx context.Context, reque
     request.SetContext(ctx)
     
     response = NewStopImageRegistryScanTaskResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewStopLocalImageScanTaskRequest() (request *StopLocalImageScanTaskRequest) {
+    request = &StopLocalImageScanTaskRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("csip", APIVersion, "StopLocalImageScanTask")
+    
+    
+    return
+}
+
+func NewStopLocalImageScanTaskResponse() (response *StopLocalImageScanTaskResponse) {
+    response = &StopLocalImageScanTaskResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// StopLocalImageScanTask
+// This API is used to stop a local image scan task.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopLocalImageScanTask(request *StopLocalImageScanTaskRequest) (response *StopLocalImageScanTaskResponse, err error) {
+    return c.StopLocalImageScanTaskWithContext(context.Background(), request)
+}
+
+// StopLocalImageScanTask
+// This API is used to stop a local image scan task.
+//
+// error code that may be returned:
+//  AUTHFAILURE = "AuthFailure"
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDFILTER = "InvalidFilter"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_RESOURCEID = "InvalidParameter.ResourceId"
+//  INVALIDPARAMETERVALUE = "InvalidParameterValue"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  MISSINGPARAMETER = "MissingParameter"
+//  OPERATIONDENIED = "OperationDenied"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEINUSE = "ResourceInUse"
+//  RESOURCENOTFOUND = "ResourceNotFound"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION_NOPERMISSION = "UnauthorizedOperation.NoPermission"
+//  UNKNOWNPARAMETER = "UnknownParameter"
+func (c *Client) StopLocalImageScanTaskWithContext(ctx context.Context, request *StopLocalImageScanTaskRequest) (response *StopLocalImageScanTaskResponse, err error) {
+    if request == nil {
+        request = NewStopLocalImageScanTaskRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "csip", APIVersion, "StopLocalImageScanTask")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("StopLocalImageScanTask require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewStopLocalImageScanTaskResponse()
     err = c.Send(request, response)
     return
 }

@@ -8925,6 +8925,60 @@ func (c *Client) DescribeInferenceServiceDeploymentRecordsWithContext(ctx contex
     return
 }
 
+func NewDescribeInferenceServiceInstancesRequest() (request *DescribeInferenceServiceInstancesRequest) {
+    request = &DescribeInferenceServiceInstancesRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("teo", APIVersion, "DescribeInferenceServiceInstances")
+    
+    
+    return
+}
+
+func NewDescribeInferenceServiceInstancesResponse() (response *DescribeInferenceServiceInstancesResponse) {
+    response = &DescribeInferenceServiceInstancesResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribeInferenceServiceInstances
+// This API is used to query the instance list of a specified inference service. It is commonly used to view the deployed instances of an inference service and their running status.
+//
+// error code that may be returned:
+//  INVALIDPARAMETERVALUE_ZONENOTFOUND = "InvalidParameterValue.ZoneNotFound"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_INFERENCESERVICE = "ResourceNotFound.InferenceService"
+func (c *Client) DescribeInferenceServiceInstances(request *DescribeInferenceServiceInstancesRequest) (response *DescribeInferenceServiceInstancesResponse, err error) {
+    return c.DescribeInferenceServiceInstancesWithContext(context.Background(), request)
+}
+
+// DescribeInferenceServiceInstances
+// This API is used to query the instance list of a specified inference service. It is commonly used to view the deployed instances of an inference service and their running status.
+//
+// error code that may be returned:
+//  INVALIDPARAMETERVALUE_ZONENOTFOUND = "InvalidParameterValue.ZoneNotFound"
+//  OPERATIONDENIED = "OperationDenied"
+//  RESOURCENOTFOUND_INFERENCESERVICE = "ResourceNotFound.InferenceService"
+func (c *Client) DescribeInferenceServiceInstancesWithContext(ctx context.Context, request *DescribeInferenceServiceInstancesRequest) (response *DescribeInferenceServiceInstancesResponse, err error) {
+    if request == nil {
+        request = NewDescribeInferenceServiceInstancesRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "teo", APIVersion, "DescribeInferenceServiceInstances")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribeInferenceServiceInstances require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribeInferenceServiceInstancesResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribeInferenceServiceMonitorDataRequest() (request *DescribeInferenceServiceMonitorDataRequest) {
     request = &DescribeInferenceServiceMonitorDataRequest{
         BaseRequest: &tchttp.BaseRequest{},
