@@ -2477,6 +2477,134 @@ func (c *Client) DescribePlatformMiddlewareWithContext(ctx context.Context, requ
     return
 }
 
+func NewDescribePlatformMiddlewareEnvsRequest() (request *DescribePlatformMiddlewareEnvsRequest) {
+    request = &DescribePlatformMiddlewareEnvsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribePlatformMiddlewareEnvs")
+    
+    
+    return
+}
+
+func NewDescribePlatformMiddlewareEnvsResponse() (response *DescribePlatformMiddlewareEnvsResponse) {
+    response = &DescribePlatformMiddlewareEnvsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformMiddlewareEnvs
+// This API is used to query the list of environment variables of the platform request middleware in a specified workspace (site), in reverse chronological order by creation time. For encrypted variables, the Value is always returned as an empty string. Environment variables are injected into the env of fetch(request, env, ctx), with a maximum of 64 variables.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareEnvs(request *DescribePlatformMiddlewareEnvsRequest) (response *DescribePlatformMiddlewareEnvsResponse, err error) {
+    return c.DescribePlatformMiddlewareEnvsWithContext(context.Background(), request)
+}
+
+// DescribePlatformMiddlewareEnvs
+// This API is used to query the list of environment variables of the platform request middleware in a specified workspace (site), in reverse chronological order by creation time. For encrypted variables, the Value is always returned as an empty string. Environment variables are injected into the env of fetch(request, env, ctx), with a maximum of 64 variables.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareEnvsWithContext(ctx context.Context, request *DescribePlatformMiddlewareEnvsRequest) (response *DescribePlatformMiddlewareEnvsResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformMiddlewareEnvsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribePlatformMiddlewareEnvs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformMiddlewareEnvs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformMiddlewareEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewDescribePlatformMiddlewareKvBindsRequest() (request *DescribePlatformMiddlewareKvBindsRequest) {
+    request = &DescribePlatformMiddlewareKvBindsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "DescribePlatformMiddlewareKvBinds")
+    
+    
+    return
+}
+
+func NewDescribePlatformMiddlewareKvBindsResponse() (response *DescribePlatformMiddlewareKvBindsResponse) {
+    response = &DescribePlatformMiddlewareKvBindsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// DescribePlatformMiddlewareKvBinds
+// This API is used to query the KV namespace binding list of the platform request middleware in a specified workspace (site). The bound variable names are injected into the runtime as global variables with the js_binding prefix for middleware scripts to call KV methods. The NamespaceId is the OeKvNsId used in other KV APIs.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareKvBinds(request *DescribePlatformMiddlewareKvBindsRequest) (response *DescribePlatformMiddlewareKvBindsResponse, err error) {
+    return c.DescribePlatformMiddlewareKvBindsWithContext(context.Background(), request)
+}
+
+// DescribePlatformMiddlewareKvBinds
+// This API is used to query the KV namespace binding list of the platform request middleware in a specified workspace (site). The bound variable names are injected into the runtime as global variables with the js_binding prefix for middleware scripts to call KV methods. The NamespaceId is the OeKvNsId used in other KV APIs.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) DescribePlatformMiddlewareKvBindsWithContext(ctx context.Context, request *DescribePlatformMiddlewareKvBindsRequest) (response *DescribePlatformMiddlewareKvBindsResponse, err error) {
+    if request == nil {
+        request = NewDescribePlatformMiddlewareKvBindsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "DescribePlatformMiddlewareKvBinds")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("DescribePlatformMiddlewareKvBinds require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewDescribePlatformMiddlewareKvBindsResponse()
+    err = c.Send(request, response)
+    return
+}
+
 func NewDescribePlatformMiddlewareTokenRequest() (request *DescribePlatformMiddlewareTokenRequest) {
     request = &DescribePlatformMiddlewareTokenRequest{
         BaseRequest: &tchttp.BaseRequest{},
@@ -3369,6 +3497,134 @@ func (c *Client) ModifyPlatformMiddlewareWithContext(ctx context.Context, reques
     request.SetContext(ctx)
     
     response = NewModifyPlatformMiddlewareResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPlatformMiddlewareEnvsRequest() (request *ModifyPlatformMiddlewareEnvsRequest) {
+    request = &ModifyPlatformMiddlewareEnvsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyPlatformMiddlewareEnvs")
+    
+    
+    return
+}
+
+func NewModifyPlatformMiddlewareEnvsResponse() (response *ModifyPlatformMiddlewareEnvsResponse) {
+    response = &ModifyPlatformMiddlewareEnvsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPlatformMiddlewareEnvs
+// This API is used to fully overwrite the environment variables of the platform request middleware for the site based on the complete target list, with a maximum of 64 items. Variables that are not passed in will be deleted. After a successful save, if the middleware has been published, the original text will be re-read from COS and the js_mod will be recompiled and delivered, without refreshing the wildcard domain. On success, the same Envs structure as the query API is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareEnvs(request *ModifyPlatformMiddlewareEnvsRequest) (response *ModifyPlatformMiddlewareEnvsResponse, err error) {
+    return c.ModifyPlatformMiddlewareEnvsWithContext(context.Background(), request)
+}
+
+// ModifyPlatformMiddlewareEnvs
+// This API is used to fully overwrite the environment variables of the platform request middleware for the site based on the complete target list, with a maximum of 64 items. Variables that are not passed in will be deleted. After a successful save, if the middleware has been published, the original text will be re-read from COS and the js_mod will be recompiled and delivered, without refreshing the wildcard domain. On success, the same Envs structure as the query API is returned.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareEnvsWithContext(ctx context.Context, request *ModifyPlatformMiddlewareEnvsRequest) (response *ModifyPlatformMiddlewareEnvsResponse, err error) {
+    if request == nil {
+        request = NewModifyPlatformMiddlewareEnvsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyPlatformMiddlewareEnvs")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPlatformMiddlewareEnvs require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPlatformMiddlewareEnvsResponse()
+    err = c.Send(request, response)
+    return
+}
+
+func NewModifyPlatformMiddlewareKvBindsRequest() (request *ModifyPlatformMiddlewareKvBindsRequest) {
+    request = &ModifyPlatformMiddlewareKvBindsRequest{
+        BaseRequest: &tchttp.BaseRequest{},
+    }
+    
+    request.Init().WithApiInfo("makers", APIVersion, "ModifyPlatformMiddlewareKvBinds")
+    
+    
+    return
+}
+
+func NewModifyPlatformMiddlewareKvBindsResponse() (response *ModifyPlatformMiddlewareKvBindsResponse) {
+    response = &ModifyPlatformMiddlewareKvBindsResponse{
+        BaseResponse: &tchttp.BaseResponse{},
+    } 
+    return
+
+}
+
+// ModifyPlatformMiddlewareKvBinds
+// This API is used to fully overwrite the KV bindings of the platform request middleware for the site based on the complete target list, and refresh all platform wildcard domains of the site. Pass an empty array to clear all bindings. A namespace can be bound only once in the same site, and variable names cannot be duplicated.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareKvBinds(request *ModifyPlatformMiddlewareKvBindsRequest) (response *ModifyPlatformMiddlewareKvBindsResponse, err error) {
+    return c.ModifyPlatformMiddlewareKvBindsWithContext(context.Background(), request)
+}
+
+// ModifyPlatformMiddlewareKvBinds
+// This API is used to fully overwrite the KV bindings of the platform request middleware for the site based on the complete target list, and refresh all platform wildcard domains of the site. Pass an empty array to clear all bindings. A namespace can be bound only once in the same site, and variable names cannot be duplicated.
+//
+// error code that may be returned:
+//  FAILEDOPERATION = "FailedOperation"
+//  INTERNALERROR = "InternalError"
+//  INVALIDPARAMETER = "InvalidParameter"
+//  INVALIDPARAMETER_SECURITY = "InvalidParameter.Security"
+//  LIMITEXCEEDED = "LimitExceeded"
+//  REQUESTLIMITEXCEEDED = "RequestLimitExceeded"
+//  RESOURCEUNAVAILABLE = "ResourceUnavailable"
+//  UNAUTHORIZEDOPERATION = "UnauthorizedOperation"
+func (c *Client) ModifyPlatformMiddlewareKvBindsWithContext(ctx context.Context, request *ModifyPlatformMiddlewareKvBindsRequest) (response *ModifyPlatformMiddlewareKvBindsResponse, err error) {
+    if request == nil {
+        request = NewModifyPlatformMiddlewareKvBindsRequest()
+    }
+    c.InitBaseRequest(&request.BaseRequest, "makers", APIVersion, "ModifyPlatformMiddlewareKvBinds")
+    
+    if c.GetCredential() == nil {
+        return nil, errors.New("ModifyPlatformMiddlewareKvBinds require credential")
+    }
+
+    request.SetContext(ctx)
+    
+    response = NewModifyPlatformMiddlewareKvBindsResponse()
     err = c.Send(request, response)
     return
 }
